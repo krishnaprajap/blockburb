@@ -21,11 +21,11 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 |---|---|
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
-| v1.02 10,000 Words a Day | **STILLS APPROVED, FULL RENDER RUNNING** (2 Dec 2026, cloud session). Voice, timings, lip sync, story.js, audio done; owner approved the test stills + 3 staging changes (Patch stands by the bench, sits behind Grandpa on the dock, leans on him in beat 11). Next: finish.sh -> owner reviews the MP4 -> post. Do NOT re-render stills. |
+| v1.02 10,000 Words a Day | **RENDERED on the owner's PC (GPU)** (3 Dec 2026). `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, -14.1 LUFS, QA clean). Fix: Grandpa's counter tag hidden under the end card (it covered the question). Next: owner reviews the MP4 -> post. |
 | v1.03 The Night Shift | **SCRIPT LOCKED** (2 Dec 2026). `episodes/v1.03-night-shift/script.md`. Sequel to v1.01 (Grandpa's shadow). Voice after v1.02. |
 
 **Launch batch: 1 of 7 posted.** v1.02 + v1.03 scripts locked; v1.04 to v1.07 still to pick and write.
-**Next step (new chat):** v1.02 is rendering in the cloud session (owner gets the MP4 there). A local session on the owner's PC: only add the `GPU=1` render switch from `hq/ROADMAP.md` and test ONE frame for speed; do not redo v1.02. Then v1.03 the same way (read `engine/STAGING.md`). Then pick and write v1.04 to v1.07.
+**Next step (new chat):** owner reviews + posts v1.02. GPU render works on the owner's PC (`GPU=1`, ~0.09 s/frame; finish.sh needs a `python3` on PATH on Windows). Then v1.03 the same way (read `engine/STAGING.md`). Then pick and write v1.04 to v1.07.
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.

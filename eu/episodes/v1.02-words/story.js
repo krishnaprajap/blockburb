@@ -234,7 +234,7 @@ export function shot(f, A) {
     }
     placeChar(CH.grandpa, gPos, Math.PI, gPose, gFace, blink(11), gMouth);   // facing -z: Grandpa's inner arm = right, Patch's = left
     placeChar(CH.patch, pPos, Math.PI, pPose, pFace, blink(3));
-    tagOn(UI.tagG, CH.grandpa, gN, gN <= 0 ? "red" : "gold");
+    if (f < 776) tagOn(UI.tagG, CH.grandpa, gN, gN <= 0 ? "red" : "gold");   // hidden under the end card (it covered the question)
     return S;
   }
 
