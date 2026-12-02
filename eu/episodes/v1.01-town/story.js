@@ -19,9 +19,9 @@ export function shot(f, A) {
   for (const c of Object.values(CH)) c.root.visible = false;
   for (const c of Object.values(CH)) c.root.rotation.x = 0;
   if (!DUVET) { const T = A.THREE, g = new T.Group(), m = (c) => new T.MeshStandardMaterial({ color: c, roughness: 0.9 });
-    const top = new T.Mesh(new T.BoxGeometry(7.3, 0.55, 8.4), m("#2f6fd6")); top.position.set(0, 0, 0); g.add(top);
-    const fold = new T.Mesh(new T.BoxGeometry(7.4, 0.7, 1.2), m("#f4f4f2")); fold.position.set(0, 0.03, -4.0); g.add(fold);
-    for (const s2 of [-1, 1]) { const side = new T.Mesh(new T.BoxGeometry(0.4, 1.3, 8.4), m("#2a63c4")); side.position.set(s2 * 3.6, -0.45, 0); g.add(side); }
+    const top = new T.Mesh(new T.BoxGeometry(5.6, 0.55, 8.4), m("#2f6fd6")); top.position.set(0.85, 0, 0); g.add(top);
+    const fold = new T.Mesh(new T.BoxGeometry(5.7, 0.7, 1.2), m("#f4f4f2")); fold.position.set(0.85, 0.03, -4.0); g.add(fold);
+    for (const s2 of [1]) { const side = new T.Mesh(new T.BoxGeometry(0.4, 1.3, 8.4), m("#2a63c4")); side.position.set(s2 * 3.6, -0.45, 0); g.add(side); }
     g.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.userData.nd = "world"; } });
     A.CH.patch.root.parent.add(g); DUVET = g; }
   DUVET.visible = false;
@@ -29,7 +29,7 @@ export function shot(f, A) {
   W.skyPanel.visible = false; W.roomPanel.visible = false; for (const m of Object.values(W.ov)) m.visible = false;
   CH.shadow.hat.visible = true; hatOpacity(1);
   W.photo.position.set(RX + 2.75, 2.58, -11.15); W.photo.rotation.y = 0.45;
-  const S = { look: "night", sunFrom: [18, 42, -90], center: [PX, 0, -28], shadowR: 30, dof: [0, 10], ov: [] };
+  const S = { look: "night", sunFrom: [8, 70, -34], center: [PX, 0, -28], shadowR: 30, dof: [0, 10], ov: [] };
   const blink = (k) => ((f + k) % 97 < 4 ? 1 : 0);
   room(false); sets(false, false);
   const HX = A.SETS.HX, DX = A.SETS.DX;
@@ -68,9 +68,9 @@ export function shot(f, A) {
     } else if (f < 220) { // 3: wide: midnight, every shadow in town switches off - except Patch's
       const gone = { ava: 176, boss: 183, sam: 190 };
       placeChar(CH.patch, [PX, 0, -30], 0, addPose(POSES.idle(f), { neckY: 0.25 * Math.sin(f * 0.05) }), f > 194 ? "shock" : "smile");
-      placeChar(CH.ava, [X - 13, 0.5, -20], Math.PI / 2 - 0.3, addPose(POSES.idle(f + 9), { neckX: f > gone.ava ? 0.4 : 0 }), f > gone.ava + 2 ? "shock" : "smile");
-      placeChar(CH.boss, [X + 13, 0.5, -36], -Math.PI / 2 + 0.3, addPose(POSES.idle(f + 30), { neckX: f > gone.boss ? 0.4 : 0 }), f > gone.boss + 2 ? "shock" : "smile");
-      placeChar(CH.sam, [X + 13.5, 0.5, -18], -Math.PI / 2 + 0.5, addPose(POSES.idle(f + 50), { neckX: f > gone.sam ? 0.4 : 0 }), f > gone.sam + 2 ? "shock" : "grin");
+      placeChar(CH.ava, [X - 13, 0.5, -20], Math.PI / 2 - 0.3, addPose(mixPose(POSES.idle(f + 9), POSES.shock(), ss(ramp(f, gone.ava, gone.ava + 5))), { neckY: f > gone.ava ? 0.5 * Math.sin((f - gone.ava) * 0.15) : 0 }), f > gone.ava + 2 ? "shock" : "smile");
+      placeChar(CH.boss, [X + 13, 0.5, -36], -Math.PI / 2 + 0.3, addPose(mixPose(POSES.idle(f + 30), POSES.shock(), ss(ramp(f, gone.boss, gone.boss + 5))), { neckY: f > gone.boss ? 0.5 * Math.sin((f - gone.boss) * 0.15) : 0 }), f > gone.boss + 2 ? "shock" : "smile");
+      placeChar(CH.sam, [X + 13.5, 0.5, -18], -Math.PI / 2 + 0.5, addPose(mixPose(POSES.idle(f + 50), POSES.shock(), ss(ramp(f, gone.sam, gone.sam + 5))), { neckY: f > gone.sam ? 0.5 * Math.sin((f - gone.sam) * 0.15) : 0 }), f > gone.sam + 2 ? "shock" : "grin");
       for (const [k, g] of Object.entries(gone)) setCast(CH[k], f < g);
       const mid = f >= 168;
       S.ov.push(() => { paint.chip(mid ? "12:00 AM" : "11:59 PM", mid, mid && f < 176 && f % 4 < 2); overlay(W.ov.chip, 0, 0.62, 0.075); });
@@ -108,7 +108,7 @@ export function shot(f, A) {
   // ---------------- Patch's bedroom (locked room). Bed: x RX+5.9..13.1, foot z -0.25, mattress top 2.0
   lamps(false); room(true);
   S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [RX + 6, 0, -5]; S.shadowR = 20;
-  const PB = [RX + 9.5, 0.35, -9.6], SB = [RX + 6.4, 0.1, -2.4], SR = -Math.PI / 2;
+  const PB = [RX + 9.5, 0.35, -9.6], SB = [RX + 6.1, 0.1, -2.4], SR = -Math.PI / 2;
   if (f < 426) { // 7-8: it sits on the end of his bed. He checks the patch notes.
     const phone = f >= 381;
     placeChar(CH.patch, PB, 0, phone ? addPose(bedSit, { shRX: -0.95, shRZ: -0.3, elR: -1.35, wrR: 0.15, neckX: 0.3, phone: true }) : addPose(bedSit, { neckX: 0.1 }), phone ? "shock" : "horror", blink(3));
