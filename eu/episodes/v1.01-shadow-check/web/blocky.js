@@ -112,6 +112,13 @@ const sleevePainter = (o, which) => (g, W, H, face) => {
 };
 const legPainter = (o, which) => (g, W, H, face) => {
   const P = o.pants.base, dark = shade(P, 0.75);
+  if (which !== "foot" && o.pants.denim) {
+    fill(g, W, H, P); for (let i = 0; i < 260; i++) { g.fillStyle = i % 2 ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.07)"; g.fillRect((i * 97) % W, (i * 57) % H, 3, 2); }
+    if (face === "side") { g.fillStyle = shade(P, 1.15); g.fillRect(W * 0.46, 0, W * 0.08, H); }
+    if (face === "front" && which === "upper") { g.strokeStyle = "#e0b04a"; g.lineWidth = W * 0.025; g.setLineDash([W * 0.05, W * 0.04]); g.beginPath(); g.moveTo(W * 0.1, H * 0.08); g.quadraticCurveTo(W * 0.35, H * 0.3, W * 0.35, 0); g.stroke(); g.setLineDash([]); }
+    if (which === "lower" && face !== "top" && face !== "bottom") { g.fillStyle = shade(P, 1.25); g.fillRect(0, H * 0.74, W, H * 0.26); g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, H * 0.74, W, H * 0.03); }
+    return;
+  }
   if (which !== "foot") {
     fill(g, W, H, P);
     if (o.pants.seams && (face === "front" || face === "back")) { g.strokeStyle = shade(P, 0.8); g.lineWidth = W * 0.025; for (const x of [0.2, 0.8]) { g.beginPath(); g.moveTo(W * x, 0); g.lineTo(W * x, H); g.stroke(); } }
@@ -243,6 +250,15 @@ function hairGroup(o) {
     const fr = (a) => sm01(0.45, 1.0, Math.abs(a));
     g.add(hairShell(mat, (a) => 0.42 - 0.4 * fr(a) - 0.18 * sm01(2.2, 3.1, Math.abs(a)), (a, v) => 0.05 + 0.07 * (1 - v) + (a < 0 ? 0.03 : 0)));
     const q = add(new THREE.SphereGeometry(1, 28, 16), -0.12, 0.62, 0.22, -0.35, 0.2, 0.25); q.scale.set(0.46, 0.16, 0.36);
+    return g;
+  }
+  if (st === "long") { // long flowing hair (Ava): centre part, frames the face, falls past the shoulders; white headband + star clips
+    const side = (a) => sm01(0.5, 0.95, Math.abs(a));
+    const bottom = (a) => 0.47 * (1 - side(a)) + (-1.45 + 0.05 * Math.sin(a * 9) - 0.12 * sm01(2.4, 3.1, Math.abs(a))) * side(a);
+    const thick = (a, v) => 0.04 + 0.025 * (1 - v) + side(a) * (0.03 + 0.16 * v * v);
+    g.add(hairShell(mat, bottom, thick));
+    const band = new THREE.Mesh(new THREE.TorusGeometry(HEAD_R + 0.12, 0.055, 8, 40, Math.PI), plastic({ color: "#f4f4f2", roughness: 0.35 })); band.position.set(0, 0.3, 0.16); band.rotation.set(-0.25, 0, 0); band.scale.set(1.0, 0.72, 1); g.add(band);
+    for (const [x, y, z, r] of [[0.5, 0.5, 0.4, 0.9], [-0.48, 0.42, 0.44, -0.6]]) { const st2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.1, 0), plastic({ color: "#e8eaee", metalness: 0.6, roughness: 0.25 })); st2.position.set(x, y, z); st2.scale.set(1, 1.4, 0.45); st2.rotation.set(0, r, 0.6); g.add(st2); }
     return g;
   }
   if (st === "bob2") { // soft bob (Ava): side-swept bangs, ends curl under at the jaw, wavy edge, star clip
@@ -401,7 +417,7 @@ export function makeChar(o) {
     const hp = new THREE.Group(); hp.position.set(side * 0.5, 0, 0); hip.add(hp);
     const up = part(1, 1.12, 1, mats6(1, 1.12, 1, legPainter(o, "upper")), 0.08); up.position.y = -0.5; hp.add(up);
     const kn = new THREE.Group(); kn.position.y = -0.95; hp.add(kn);
-    const lo = part(0.97, 0.88, 0.97, mats6(0.97, 0.88, 0.97, legPainter(o, "lower")), 0.08); lo.position.y = -0.38; kn.add(lo);
+    const lo = part(0.97, 0.88, 0.97, mats6(0.97, 0.88, 0.97, legPainter(o, "lower")), 0.08); lo.position.y = -0.38; if (o.pants.baggy) lo.scale.set(1.12, 1, 1.12); kn.add(lo);
     const an = new THREE.Group(); an.position.y = -0.78; kn.add(an);
     const ft = part(1.0, 0.3, 1.18, mats6(1.0, 0.3, 1.18, legPainter(o, "foot")), 0.12); ft.position.set(0, -0.12, 0.08); an.add(ft);
     return { hp, kn, an };
@@ -480,7 +496,7 @@ export const OUTFITS = {
   patch: { skin: "#eccaa4", freckles: true, shirt: { type: "bomber", base: "#ea7a38", tee: "#1c1c20", rib: "#2a2a30" }, pants: { base: "#3c3c44", seams: true }, shoes: "#f4f4f2",
     hair: { color: "#1d1b21", style: "short" }, beanie: "#c9962c", lanyard: true },
   max: { skin: "#f2c79a", shirt: { type: "hoodie", base: "#2fa3b5" }, pants: { base: "#3d5fa8" }, shoes: "#f4f4f2", hair: { color: "#5a3a24", style: "swoop" } },
-  ava: { skin: "#c98d5e", girl: true, skirt: "#4a6fc4", shirt: { type: "tee", base: "#f08a2c", stripe: "#ffe066" }, pants: { base: "#c98d5e" }, shoes: "#e2453c", hair: { color: "#3a2418", style: "bob2" } },
+  ava: { skin: "#c98d5e", girl: true, shirt: { type: "tee", base: "#f08a2c", stripe: "#ffe066" }, pants: { base: "#8fb0dc", denim: true, baggy: true }, shoes: "#e2453c", hair: { color: "#3a2418", style: "long" } },
   boss: { skin: "#f0c8a8", shirt: { type: "suit", base: "#2c3550", tie: "#c62f35" }, pants: { base: "#2c3550" }, shoes: "#1c1c22", hair: { color: "#a2a8b0", style: "neat" }, mustache: "#a2a8b0" },
   sam: { skin: "#8d5a3b", shirt: { type: "hoodie", base: "#f0c23a" }, pants: { base: "#5a4636" }, shoes: "#2f6fd6", hair: { color: "#17141b", style: "curls" } },
 };

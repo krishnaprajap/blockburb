@@ -12,3 +12,4 @@ What to take from them:
 - **ref20 (town layout)**: a planned grid town seen from above. Take the *planning*: blocks between streets, yellow centre lines,
   parking lots for big buildings, a school with a sports field, a water tower, a lake/river at the edge, buildings packed close
   along the streets with trees between, and varied building sizes. Not the exact map.
+- **ref21-23 (female avatars)**: long flowing hair (centre part, headbands, clips), baggy jeans / wide-leg pants, cropped tops. Inspiration only.
