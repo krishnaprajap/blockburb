@@ -52,7 +52,7 @@ Shadow Check stays as it is (no re-shoot).
   - `web/blocky.js` characters, `web/props.js` prop library, `web/showcase.js` **the locked town** (x=-4000) + room (x=-5000),
     `web/motion.js`, `web/physics.js`, `web/main.js` renderer + looks + built-in v1.01 story. `web/world.js` = the OLD test street (v1.01 only).
   - `web/sets.js` LOCKED indoor sets: Patch's hallway + bathroom (x=-6000), the Developer's office (x=-7000)
-  - tools: `render.mjs`, `verify.mjs` (no-render check), `clipcheck.mjs` (no-render clipping check), `floatcheck.mjs`, `lipsync.py`, `timing.py`, `mix.py`, `finish.sh`, `captions.py`, `dsp.py`
+  - tools: `render.mjs`, `verify.mjs` (no-render check), `clipcheck.mjs` (no-render clipping check), `floatcheck.mjs`, `overlapcheck.mjs` (no-render audit: town/set objects going into each other), `lipsync.py`, `timing.py`, `mix.py`, `finish.sh`, `captions.py`, `dsp.py`
 - `eu/episodes/<id>/`: ONE episode's own files only: `script.md`, `post.md`, `voice.wav`, `story.js` (its shots), audio cue script, `work/`, `frames/`, `out/`.
   `v1.01-shadow-check/` = the first episode (kept as is; its story is built into the engine, so it has no story.js).
 - `reference/`: the old flat-cartoon Earth Update package (v1.01/v1.02) and the old "Max" voice take
@@ -109,7 +109,7 @@ Reference: `hq/characters/` (cast lineup, 12 expressions, lip-sync mouths, hair)
 
 ## EVERYTHING LOCKED (2 Dec 2026)
 Town, props (real scale), characters and motion pack are all locked. Float check: `node engine/floatcheck.mjs`
-lists anything floating or sunk; run it after any change. Expected items on the list: wall frames, curtains, ceiling light,
+lists anything floating or sunk; run it after any change. Also `node engine/overlapcheck.mjs` (objects into each other; expected: grass in bushes, far trees in hills, wall joins, monitors on desks). Expected items on the list: wall frames, curtains, ceiling light,
 traffic-light arms, rocks/bushes/flower stems/grass set into the ground.
 
 ## Tool notes

@@ -28,7 +28,7 @@ Measured facts for staging shots in the locked town. Never guess these. X = SHOW
   Grandpa alone (6.0, 5.0, 7.5 -> 0, 3.6, 0, 46); Patch with phone (1.4, 5.6, 8.2 -> -4.2, 4.3, 1.4, 48); front (4.0, 5.6, 10.5 -> -1.8, 4.0, 0.5, 50).
 ### Main St, west sidewalk (shops)
 - Walkable x from X-17 to X-9.5 (curb), y 0.5. Shop fronts face +x at x X-23: CAFE z -32, PIZZA -18, BAKERY -4, BOOKS 10, TOYS 24.
-- Obstacles: lamps (X-9.5, z -26 / 4 / 34), vending machine (X-15, -11), bike (X-14, 3.5), bench (X-14, 17), hydrant (X-9.8, 18), bus stop (X+13, 9).
+- Obstacles: lamps (X-9.5, z -26 / 4 / 34), vending machine (X-15, -11), bike (X-14, 3.5), bench (X-14, 17), hydrant (X-9.8, 18), bus stop (X+12.2, 9).
 - Spots used: Patch (X-13.5, -26) with phone, cam (X-10.8, 5.4, -17.2) -> (X-12.3, 4.1, -26). Two talking at PIZZA: Patch (X-14.9, -17.2, ry PI/2-0.5),
   Sam (X-11.2, -17.2, ry -PI/2+0.5), cam (X-11.4, 5.8, -5.5) -> (X-13.05, 4.7, -17.2) (clears the vending machine). Street wide: cam (X-10.2, 6.2, 9) -> (X-14, 3.8, -10).
 ### Lake dock (park, north-west)
@@ -37,6 +37,7 @@ Measured facts for staging shots in the locked town. Never guess these. X = SHOW
 - Cameras: from the water, wide, town + water tower behind (X-108.5, 4.3, -161) -> (X-99.5, 3.0, -148.5); front (X-102.6, 4.4, -158.4) -> (X-100, 3.2, -147.2);
   from behind toward the sunrise (X-101.4, 5.0, -135.5) -> (X-100, 2.6, -162). Dawn light: look "dusk", sunFrom [-10, 22, -90].
 ### Developer's office (sets.js, x = -7000): copy the dev block from v1.02 story.js (step back FIRST, then drop arms, then turn).
+### Overlap fix (2 Dec 2026): east house at z -88 removed (was inside the town hall), gas station car now at (X+58.5, -34), room nightstand at RX+4.3, bookshelf RX+0, park trees moved off the gazebo/bench area. Run `node engine/overlapcheck.mjs` after any town change.
 ### Water tower (X-70, -122). Gazebo (X-100, -110). Town hall clock tower in the east (11:59).
 
 ## Overlays (screen space, cx/cy in -1..1, h = fraction of screen height)
