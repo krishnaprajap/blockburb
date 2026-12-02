@@ -1,4 +1,5 @@
-# v1.03 options (5 scripts, owner picks one)
+# Script options written 2 Dec 2026
+Owner's picks: **D locked as v1.03** (`episodes/v1.03-night-shift/`). **A and E liked** (ready for v1.04+). B and C not picked.
 Research rules used: twist planted early (rewatch value), hidden/emotional reveal, end on the twist (no CTA),
 each story breaks the template in its own way, a different Developer verdict every episode.
 No Grandpa alive (v1.01 continuity). Max not used (saved for v1.07).

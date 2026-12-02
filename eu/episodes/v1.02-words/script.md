@@ -1,7 +1,8 @@
 # Earth Update v1.02 — 10,000 Words a Day
 
 Title: If Grandpa Stops Talking, Don't Panic 🤫
-Status: script v1, waiting for the owner's approval.
+Status: **SCRIPT LOCKED** (2 Dec 2026). Waiting for the owner's voice audio.
+Continuity: Grandpa is alive here (v1.01 implies he's gone); the owner locked it as is.
 
 ## Voice script (paste this into the voice tool)
 

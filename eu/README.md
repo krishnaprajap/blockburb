@@ -21,9 +21,11 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 |---|---|
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
+| v1.02 10,000 Words a Day | **SCRIPT LOCKED** (2 Dec 2026). `episodes/v1.02-words/script.md`. Waiting for the owner's voice audio. |
+| v1.03 The Night Shift | **SCRIPT LOCKED** (2 Dec 2026). `episodes/v1.03-night-shift/script.md`. Sequel to v1.01 (Grandpa's shadow). Voice after v1.02. |
 
-**Launch batch: 1 of 7 posted.** 6 to make (v1.02 to v1.07).
-**Next step:** write the 6 scripts (from the backlog + new ideas), owner approves them in one go, owner records all 6 voices, then render each one.
+**Launch batch: 1 of 7 posted.** v1.02 + v1.03 scripts locked; v1.04 to v1.07 still to pick and write.
+**Next step (new chat):** tell the owner **v1.02 is next**. Owner sends the v1.02 voice audio → word timings + lip sync → `story.js` → test stills for approval → clip check → render. Then v1.03 the same way. Then pick and write v1.04 to v1.07.
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
@@ -45,15 +47,14 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 - Music + SFX exactly 6 dB under the voice, voice untouched, -14 LUFS.
 
 ## Backlog (owner liked, 2 Dec 2026; scripts not written yet)
-Launch picks (v1.02-v1.07, order proposed):
-- v1.02 Hide and Seek Is Patched: nobody can be found after 10 PM (known issue: Sam is still hiding, since 1998)
-- v1.03 Midnight Has Been Removed, clock stuck at 11:59 (known issue: Grandpa's birthday is tomorrow)
-- v1.04 Everyone Has 3 Lives over their heads (known issue: the Boss has 1)
-- v1.05 Everyone Gets 10,000 Words a Day (known issue: Grandpa saved all of his for you)
-- v1.06 Your Phone Battery Now Uses Your Lifespan (known issue: the Developer is at 1%)
-- v1.07 Someone Else Is Playing on Your Save File (known issue: he's been here longer than you; Max silhouette tease)
+Launch picks (v1.02-v1.07):
+- v1.02 10,000 Words a Day: SCRIPT LOCKED
+- v1.03 The Night Shift: SCRIPT LOCKED
+- v1.04 to v1.07: to pick. **Owner liked, full scripts ready:** One Day Left (A) and The Fourth Heart (E, the 3-lives idea), in `eu/script-options.md`.
+  Still proposed: Your Phone Battery Uses Your Lifespan; Someone Else Is Playing on Your Save File (Max silhouette tease, planned for v1.07).
 Next:
-- Night Is Now Skippable (known issue: something lives in the skipped hours)
+- Hide and Seek After 10 PM (script B in `eu/script-options.md`, not picked)
+- Midnight Has Been Removed (Grandpa alive; check continuity with v1.01)
 - Lost Things Respawn at the Fountain at Midnight (known issue: something nobody remembers losing)
 - One Undo Per Lifetime (known issue: someone just used theirs on you)
 - Rain Only Falls on Sad People (known issue: a small cloud follows Grandpa)
