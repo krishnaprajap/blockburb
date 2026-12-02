@@ -1,14 +1,17 @@
 # HQ: channel level
 
-- Channel: **Blockburb**. Blocky-style story Shorts, YouTube Shorts + Instagram Reels, general audience (not made for kids).
+- Channel: **Blockburb**. YouTube https://www.youtube.com/@blockburb · Instagram https://www.instagram.com/blockburb.tv/ (accounts created 2 Dec 2026; Instagram = Creator account, Video creator). Blocky-style story Shorts, YouTube Shorts + Instagram Reels, general audience (not made for kids).
 - Full bible: `CHANNEL.md` (Patch's look, series, script rules).
 - Patch: `patch/patch_v3_APPROVED.jpg` is the locked look. `patch/patch_reference.png` was the owner's original sheet. `patch/old/` holds rejected versions.
-- Cadence to start: 3–4 Shorts a week.
+- Cadence: **daily** (posting plan: `POSTING.md`). Launch only with 7 finished episodes; 6 PM US Eastern = 4:30 AM IST (3:30 AM in US summer).
 - Voice: owner records (Kokoro is free and local; ElevenLabs is the one approved paid exception). Young, fast, "In this town" style.
 - Money: YouTube Partner Program (1,000 subs + 10M Shorts views in 90 days), Instagram for reach, the Roblox game (see `game/README.md`).
 - Done (2 Dec 2026): town, props, characters, motion pack and physics are all locked (see CLAUDE.md).
-- Still to do: logo, banner, bio, posting plan.
-- **Next step (HQ):** none urgent; logo/banner/bio when the owner asks.
+- Logo LOCKED (2 Dec 2026): option K, split face. Patch (sunset) | Max as a dark silhouette with one glowing eye (night), golden glitch crack between. `hq/logo/blockburb_logo_APPROVED.png` (2160, from 2x plates: `RAW=work/raw2 python3 split.py`), `blockburb_logo_800.png` (upload size); built by `hq/logo/split.py`. Old logo C kept as `blockburb_logo_C_old*.png`.
+- Banner LOCKED (2 Dec 2026): cast at sunset in the park, Max silhouette (glowing eyes) behind the BLOCKBURB title, "NEW STORIES EVERY DAY". `hq/banner/blockburb_banner_APPROVED.png` (2560x1440, from 3x plates: `SCALE=3 Q=1` render, `RAW=work/raw3 python3 banner.py`).
+- Bio: `hq/BIO.md` (daily wording).
+- Posting plan: `POSTING.md` (approved 2 Dec 2026). HQ setup is done.
+- **Next step (HQ):** none. The real work is EU: write the 6 new scripts needed for launch (codeword EU).
 - Future work and the owner's decisions on suggestions: `ROADMAP.md`.
 
 ## Cast plan (decided 2 Dec 2026)
@@ -17,5 +20,5 @@
   Design each one only when the first script that needs them is approved, show the owner a turnaround, lock the look, then reuse forever.
 - **Guests**: one per episode only when the story needs it (e.g. Grandpa in v1.01); they can return.
 - **Townspeople (locked 2 Dec 2026)**: Ava (girl: long chestnut hair, white headband, pink heart tee, baggy jeans), Sam (tight curls), the Boss (neat grey hair + moustache). Already at Patch's quality. Looks: `hq/characters/`.
-- **Max**: the old main character. **Kept secret for a huge twist later.** Do not use, show or mention him in any video until the owner decides the twist.
+- **Max**: the old main character, the planned **second hero**. **Kept secret for a big reveal later.** Until the owner decides the reveal: Max appears only as a dark silhouette (as in the logo), never named, never his real face, in any video, banner or post.
 - No new characters unless an approved script needs one.

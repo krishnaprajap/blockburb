@@ -1,5 +1,5 @@
 // usage: node render.mjs <outDir> "<frames>"   frames: "0-1255" | "5,40,100" | "0-100:4"
-// env: RESUME=1 skip existing, W/H override size, Q jpeg quality
+// env: RESUME=1 skip existing, SCALE=2 renders at 2x (2160x3840), Q jpeg quality
 import { createRequire } from "module";
 import http from "http";
 import fs from "fs";
@@ -40,7 +40,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
 page.on("console", (m) => { const t = m.text(); if (!/GPU stall|swiftshader/i.test(t)) console.log("[page]", t); });
 page.on("pageerror", (e) => { console.error("[pageerror]", e.message); process.exitCode = 2; });
-await page.goto(`http://127.0.0.1:${port}/index.html`);
+await page.goto(`http://127.0.0.1:${port}/index.html${process.env.SCALE ? "?scale=" + process.env.SCALE : ""}`);
 await page.waitForFunction("window.ready === true", null, { timeout: 180000 });
 const q = Number(process.env.Q || 0.95);
 let done = 0; const t0 = Date.now();
