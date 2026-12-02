@@ -36,6 +36,7 @@ here all along, without wasting time or tokens.
   and then only the part you need.
 
 ## Working rules
+- Making an episode: read `engine/STAGING.md` (not the big engine files) and copy v1.02's story.js. One stills round, then show the owner.
 - Owner preferences: see "Owner preferences" in `CLAUDE.md`.
 - Locked work (town, props, characters, motion, physics, indoor sets, v1.01 Town) never changes without the owner's OK.
 - Every new render: match or beat v1.01 (Town) quality; run `engine/clipcheck.mjs` and fix every clip before the full render.

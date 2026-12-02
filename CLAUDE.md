@@ -124,10 +124,17 @@ traffic-light arms, rocks/bushes/flower stems/grass set into the ground.
 
 ## Clipping watch (owner, 2 Dec 2026): ALWAYS
 Characters and objects must never go through each other. For every episode, before the full render:
-1. `node $E/clipcheck.mjs .` (FRAMES="0-839:6" default, MIN=0.25). It lists every frame where a character part goes into a prop/set or another character.
+1. `node $E/clipcheck.mjs .` (FRAMES="0-839:6" default, MIN=0.25). Exact rotated-box check (no false alarms; `LEGACY=1` = old check). It lists every frame where a character part goes into a prop/set or another character.
 2. Fix every hit. Only allowed contacts: sitting/lying on the seat/bed they use, hand-holding. Write them in the episode notes.
 3. Also look for clipping in the test stills (hands into desks while arms move, doors, cars on driveways, blankets over a sitter).
 Found in v1.01 (left as is, it's posted): hands dropping through the dev desk while stepping back (step back first, then drop arms), Patch brushing the open bathroom door.
+
+## Token + time rules (owner, 2 Dec 2026): ALWAYS
+- **Staging = `engine/STAGING.md`** (measured places, camera distances, character widths, arm left/right, overlay spots). Read it; never read
+  main.js/showcase.js/props.js to find coordinates. New place = measure once, add it there.
+- Copy `eu/episodes/v1.02-words/story.js` as the template (counter tags, hook text, phone, issue card, end card, dev office).
+- One render call with one still per shot -> contact sheet -> at most ONE fix round -> show the owner. Never guess a distance, side or size: look it up.
+- Full render: 4 parallel ranges + finish.sh in the background (no tokens while waiting). It takes about 1.5 h on this machine.
 
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
