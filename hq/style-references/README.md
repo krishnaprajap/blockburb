@@ -9,3 +9,6 @@ What to take from them:
 - **Interiors**: warm lamp light, wood floors with planks, rugs, bookshelves with colourful books, framed pictures, plants (hanging and potted), sofa + coffee table, TV unit, ceiling lights/fans, beds with posts, nightstands with drawers and knobs, toys on the floor.
 - **Characters**: chunky Roblox-style proportions, simple faces, clothing detail (zips, pockets, cuffs, badges, belts), hats and hair as clean sculpted shapes.
 - **Light**: soft shadows, warm vs cool contrast, glowing windows and lamps, light haze/fog in the distance.
+- **ref20 (town layout)**: a planned grid town seen from above. Take the *planning*: blocks between streets, yellow centre lines,
+  parking lots for big buildings, a school with a sports field, a water tower, a lake/river at the edge, buildings packed close
+  along the streets with trees between, and varied building sizes. Not the exact map.
