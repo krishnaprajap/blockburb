@@ -7,6 +7,7 @@ __pycache__/
 **/work/motion/
 **/work/final/
 **/work/phys/
+hq/logo/work/
 # rebuildable render output for NEW episodes (v1.01's existing files stay tracked until the owner approves untracking)
 eu/episodes/*/frames/
 town/episodes/*/frames/
