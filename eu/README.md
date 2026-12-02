@@ -21,6 +21,8 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 |---|---|
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 
+**Next step:** phase 2: write and approve the next EU script (backlog below), then the owner records the voice.
+
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
 1. Make a new episode folder with only its own files (script, post, voice, story, audio cues); the engine is shared, never copied.

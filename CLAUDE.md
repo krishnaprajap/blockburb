@@ -4,7 +4,17 @@ Blocky-style story Shorts channel (YouTube Shorts + Instagram Reels). The owner 
 Everything free and local (ElevenLabs is the one approved exception). The owner approves every script and look.
 Keep this separate from the owner's GTA channel: nothing from it goes in here.
 
-**New chat? The owner types `/blockburb` (or `/blockburb EU`).** That runs `setup.sh`, loads the rules and the series status.
+**New chat? The owner types `/blockburb` (or `/blockburb EU`).** It loads only that series and reports its status and next step.
+
+## Owner preferences (always)
+- Short casual replies; finished files. The owner approves every script, every look and every render before the next step.
+- "Don't make anything" / "don't create anything" = talk only.
+- **Photos (stills) only** for reviews; no videos or full renders unless the owner asks.
+- Keep token use low: don't reread files, don't explore the repo, use grep for lookups.
+- One codeword (series) per message; never mix ideas. "Lock" = approved and frozen; never change locked work without the owner's OK.
+- Everything free and local (ElevenLabs is the one approved paid exception). Nothing from the GTA channel.
+- Ask before anything destructive or anything that could affect production. Don't re-shoot existing videos.
+- Commit + push important work to `main`.
 
 ## Codewords (one idea per message, never mix; ask if none is given)
 | Code | Idea | Folder |
@@ -83,6 +93,10 @@ Reference: `hq/characters/` (cast lineup, 12 expressions, lip-sync mouths, hair)
 Town, props (real scale), characters and motion pack are all locked. Float check: `node floatcheck.mjs` (from the episode folder)
 lists anything floating or sunk; run it after any change. Expected items on the list: wall frames, curtains, ceiling light,
 traffic-light arms, rocks/bushes/flower stems/grass set into the ground.
+
+## Tool notes
+- Word timings: `pip install faster-whisper` (only when needed) and run with `HF_HUB_DISABLE_XET=1` or the model download fails.
+  Decode audio with ffmpeg into numpy first (the bundled `av` version errors on `metadata_errors`).
 
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.

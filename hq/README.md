@@ -6,7 +6,9 @@
 - Cadence to start: 3–4 Shorts a week.
 - Voice: owner records (Kokoro is free and local; ElevenLabs is the one approved paid exception). Young, fast, "In this town" style.
 - Money: YouTube Partner Program (1,000 subs + 10M Shorts views in 90 days), Instagram for reach, the Roblox game (see `game/README.md`).
+- Done (2 Dec 2026): town, props, characters, motion pack and physics are all locked (see CLAUDE.md).
 - Still to do: logo, banner, bio, posting plan.
+- **Next step (HQ):** none urgent; logo/banner/bio when the owner asks.
 - Future work and the owner's decisions on suggestions: `ROADMAP.md`.
 
 ## Cast plan (decided 2 Dec 2026)

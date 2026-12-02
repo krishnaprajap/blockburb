@@ -6,5 +6,7 @@ A LAB idea that does well gets promoted to a full series.
 ## Status
 Nothing made yet.
 
+**Next step:** none yet; start when the owner picks a LAB idea.
+
 ## Naming
 Tests: LAB-TEST 1, LAB-TEST 2… (no version numbers). Folder: `lab/tests/lab-test-1-name/`.

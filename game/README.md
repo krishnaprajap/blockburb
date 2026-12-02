@@ -18,6 +18,8 @@ Pitched 1 Dec 2026:
    - Money: 2x coins pass, Patch's beanie, early access to the next update, private servers.
 Later note from the owner: a tycoon + simulator + story mix.
 
+**Next step:** the owner chooses the concept (4 pitches above, none approved). Nothing gets built before that.
+
 ## Money (no pay-to-win)
 Game passes (flashlight, 2x coins, Patch's beanie), developer products (revive, hint), private servers, Premium payouts. Robux to cash via DevEx (check Roblox's current minimum and rate).
 

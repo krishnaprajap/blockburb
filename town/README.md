@@ -11,5 +11,7 @@ Job: take a share of the views from a proven viral format.
 ## Status
 Nothing made in this repo yet. Earlier TOWN work (Ep01 "Timer Town", Ep02 "Grey Hair", Ep03 "Grade Height") was on the owner's old laptop folder, which is abandoned. Start fresh after EU quality is locked.
 
+**Next step:** after EU scripts are underway: pitch fresh "In this town" rules (avoid ideas big channels already did).
+
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).
