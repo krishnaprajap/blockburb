@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokoro Voice Studio</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --text:#e9ecf2; --mute:#9aa3b2; --acc:#ffd23f; --acc2:#4cc9f0; --bad:#ff6b6b; --ok:#5ee6a0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 24px 8px}
+  h1{margin:0;font-size:22px;letter-spacing:.2px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--mute);font-size:13px;margin-top:4px}
+  main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:16px 24px 32px;max-width:1300px}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);font-weight:600}
+  textarea{width:100%;min-height:230px;resize:vertical;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:15px;line-height:1.5}
+  .meta{display:flex;gap:14px;color:var(--mute);font-size:13px;margin-top:8px;flex-wrap:wrap}
+  .meta b{color:var(--text)}
+  label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+  select,input[type=text]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+  .row{display:flex;align-items:center;gap:10px}
+  .row input[type=range]{flex:1;accent-color:var(--acc)}
+  .val{min-width:64px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .chip:hover{border-color:var(--acc)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button.main{background:var(--acc);color:#141414;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
+  button.sec{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .status{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:13px;color:var(--mute);min-height:40px}
+  .status.err{color:var(--bad)} .status.ok{color:var(--ok)}
+  .bar{height:6px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}
+  .bar>div{height:100%;width:0;background:var(--acc2);transition:width .2s}
+  audio{width:100%;margin-top:12px}
+  .out{display:none;margin-top:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--text)}
+  .voices{display:flex;flex-direction:column;gap:8px;max-height:620px;overflow:auto;padding-right:4px}
+  .v{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .v.sel{border-color:var(--acc)}
+  .v .n{font-weight:600}
+  .v .d{color:var(--mute);font-size:12px}
+  .v button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+  .v button.use{border-color:var(--acc);color:var(--acc)}
+  .tag{font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px}
+  .tips{color:var(--mute);font-size:13px;margin:0;padding-left:18px}
+  .tips li{margin:4px 0}
+  code{background:var(--panel2);padding:1px 5px;border-radius:5px;color:var(--acc)}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .filters .chip.on{background:var(--acc);color:#141414;border-color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kokoro <span>Voice Studio</span></h1>
+  <div class="sub">Free text-to-speech that runs on your own laptop. Nothing to install: the first click downloads the voice model once, then it works offline.</div>
+</header>
+
+<main>
+  <!-- LEFT: script + controls -->
+  <section class="card">
+    <h2>1 · Script</h2>
+    <textarea id="text">Earth just installed update one point zero four.
+New feature: everyone's thoughts now show up as subtitles.
+Day one, every first date ended in four seconds.
+Max found a loophole.
+If you think in another language, nobody can read it.
+So he learned Korean in a week.
+Known issue: his boss learned it in three days.
+Max's subtitle today: "Please don't fire me."
+The Developer turned his own subtitles off.</textarea>
+    <div class="meta"><span>Words: <b id="wc">0</b></span><span>Estimated length: <b id="est">0 s</b></span><span>Voice: <b id="curVoice">-</b></span></div>
+
+    <h2 style="margin-top:20px">2 · Sound</h2>
+    <label>Quick presets</label>
+    <div class="presets">
+      <button class="chip" data-preset="reel">⚡ Fast reel</button>
+      <button class="chip" data-preset="natural">🙂 Natural</button>
+      <button class="chip" data-preset="young">🧢 Younger</button>
+      <button class="chip" data-preset="adult">🎙 Adult / deeper</button>
+      <button class="chip" data-preset="trailer">🎬 Movie trailer</button>
+    </div>
+
+    <label>Speed <span style="color:var(--mute)">(1.0 = normal)</span></label>
+    <div class="row"><input id="speed" type="range" min="0.6" max="1.8" step="0.05" value="1.15"><span class="val" id="speedV"></span></div>
+
+    <label>Pitch <span style="color:var(--mute)">(up = younger and brighter, down = older and deeper)</span></label>
+    <div class="row"><input id="pitch" type="range" min="-5" max="5" step="0.5" value="0"><span class="val" id="pitchV"></span></div>
+
+    <label>Pause between sentences</label>
+    <div class="row"><input id="gap" type="range" min="0" max="800" step="20" value="120"><span class="val" id="gapV"></span></div>
+
+    <div class="grid2">
+      <div>
+        <label>Quality</label>
+        <select id="dtype">
+          <option value="q8">Fast (92 MB download)</option>
+          <option value="fp32">Best quality (326 MB download)</option>
+        </select>
+      </div>
+      <div>
+        <label>Engine</label>
+        <select id="device">
+          <option value="auto">Auto (GPU if available)</option>
+          <option value="webgpu">GPU (WebGPU)</option>
+          <option value="wasm">CPU</option>
+        </select>
+      </div>
+    </div>
+    <label class="check"><input id="norm" type="checkbox" checked> Make it loud and even (normalise volume)</label>
+
+    <div class="btns">
+      <button class="main" id="go">▶ Generate voice</button>
+      <button class="sec" id="dl" disabled>⬇ Download WAV</button>
+    </div>
+    <div class="status" id="status">Pick a voice on the right, then press <b>Generate voice</b>.</div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="out" id="out"><audio id="player" controls></audio></div>
+  </section>
+
+  <!-- RIGHT: voices -->
+  <section class="card">
+    <h2>3 · Voices (all 28)</h2>
+    <label style="margin-top:0">Test line for "Preview"</label>
+    <input id="testLine" type="text" value="Earth just got an update, and nobody asked for it.">
+    <div class="filters" style="margin-top:12px" id="filters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="m">Male</button>
+      <button class="chip" data-f="f">Female</button>
+      <button class="chip" data-f="a">American</button>
+      <button class="chip" data-f="b">British</button>
+    </div>
+    <div class="btns" style="margin:0 0 12px">
+      <button class="sec" id="previewAll">🔊 Preview all voices (one after another)</button>
+    </div>
+    <div class="voices" id="voices"></div>
+
+    <h2 style="margin-top:18px">Tips for a punchier read</h2>
+    <ul class="tips">
+      <li>Short sentences sound fastest. Full stops make the clean pauses.</li>
+      <li>Write numbers as words: <code>one point zero four</code>, not <code>1.04</code>.</li>
+      <li>Speed 1.15 to 1.25 plus pitch +1 gives an energetic young narrator.</li>
+      <li>For an adult or deeper narrator, try <code>am_onyx</code>, <code>am_fenrir</code>, <code>bm_george</code> or <code>bm_lewis</code> with pitch −1 to −2.</li>
+      <li>Keep pitch within ±3. Beyond that, voices start sounding robotic.</li>
+    </ul>
+  </section>
+</main>
+
+<script type="module">
+const VOICES = [
+  // id, gender, accent, description, grade note
+  ["af_heart","f","a","Warm, expressive, the best overall","★ top"],
+  ["af_bella","f","a","Energetic, bright","★ top"],
+  ["af_nicole","f","a","Soft, close-up, whispery",""],
+  ["af_nova","f","a","Clear, modern",""],
+  ["af_sarah","f","a","Friendly, natural",""],
+  ["af_sky","f","a","Light, young-sounding",""],
+  ["af_alloy","f","a","Neutral, steady",""],
+  ["af_aoede","f","a","Smooth, calm",""],
+  ["af_jessica","f","a","Casual",""],
+  ["af_kore","f","a","Confident",""],
+  ["af_river","f","a","Relaxed",""],
+  ["am_michael","m","a","Adult, solid narrator","★ adult"],
+  ["am_fenrir","m","a","Deep, strong","adult"],
+  ["am_onyx","m","a","Deep, serious","adult"],
+  ["am_adam","m","a","Adult, plain",""],
+  ["am_echo","m","a","Mid, clear",""],
+  ["am_eric","m","a","Confident, mid",""],
+  ["am_liam","m","a","Younger, casual",""],
+  ["am_puck","m","a","Playful, upbeat","young"],
+  ["am_santa","m","a","Jolly, older (novelty)",""],
+  ["bf_emma","f","b","British, polished","★ top"],
+  ["bf_isabella","f","b","British, warm",""],
+  ["bf_alice","f","b","British, crisp",""],
+  ["bf_lily","f","b","British, soft",""],
+  ["bm_george","m","b","British, adult, rich","★ adult"],
+  ["bm_fable","m","b","British, storyteller",""],
+  ["bm_lewis","m","b","British, deep","adult"],
+  ["bm_daniel","m","b","British, calm",""],
+];
+
+const $ = (id) => document.getElementById(id);
+const store = { get(k,d){ try{ const v=localStorage.getItem("kvs_"+k); return v===null?d:v; }catch{ return d; } },
+                set(k,v){ try{ localStorage.setItem("kvs_"+k,v); }catch{} } };
+
+let voice = store.get("voice","af_heart");
+let tts = null, loadedKey = "", lastWav = null, busy = false, filter = "all";
+
+// ---------- UI wiring ----------
+const sliders = { speed:[v=>v.toFixed(2)+"×"], pitch:[v=>(v>0?"+":"")+v+" st"], gap:[v=>v+" ms"] };
+for (const k of Object.keys(sliders)) {
+  const el = $(k); el.value = store.get(k, el.value);
+  const upd = () => { $(k+"V").textContent = sliders[k][0](parseFloat(el.value)); store.set(k, el.value); estimate(); };
+  el.addEventListener("input", upd); upd();
+}
+for (const k of ["dtype","device"]) { const el=$(k); el.value = store.get(k, el.value); el.addEventListener("change",()=>store.set(k,el.value)); }
+$("norm").checked = store.get("norm","1")==="1"; $("norm").addEventListener("change",()=>store.set("norm",$("norm").checked?"1":"0"));
+$("text").value = store.get("text", $("text").value);
+$("text").addEventListener("input", ()=>{ store.set("text",$("text").value); estimate(); });
+
+const PRESETS = {
+  reel:    {speed:1.2,  pitch:0.5, gap:80},
+  natural: {speed:1.0,  pitch:0,   gap:200},
+  young:   {speed:1.15, pitch:1.5, gap:100},
+  adult:   {speed:1.05, pitch:-1.5,gap:180},
+  trailer: {speed:0.9,  pitch:-3,  gap:420},
+};
+document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
+  const p = PRESETS[b.dataset.preset];
+  for (const k in p) { $(k).value = p[k]; $(k).dispatchEvent(new Event("input")); }
+});
+
+function estimate(){
+  const words = ($("text").value.match(/\S+/g)||[]).length;
+  $("wc").textContent = words;
+  const sec = words / (2.5 * parseFloat($("speed").value)) ;
+  $("est").textContent = "≈ " + sec.toFixed(0) + " s";
+  $("curVoice").textContent = voice;
+}
+
+function renderVoices(){
+  const box = $("voices"); box.innerHTML = "";
+  for (const [id,g,acc,desc,tag] of VOICES) {
+    if (filter!=="all" && filter!==g && filter!==acc) continue;
+    const row = document.createElement("div");
+    row.className = "v" + (id===voice ? " sel" : "");
+    row.innerHTML = `<div><div class="n">${id}${tag?`<span class="tag">${tag}</span>`:""}</div><div class="d">${g==="m"?"Male":"Female"} · ${acc==="a"?"American":"British"} · ${desc}</div></div>
+      <button data-a="prev">▶ Preview</button><button data-a="use" class="${id===voice?"use":""}">${id===voice?"✓ Using":"Use"}</button>`;
+    row.querySelector('[data-a="prev"]').onclick = () => preview(id);
+    row.querySelector('[data-a="use"]').onclick = () => { voice=id; store.set("voice",id); renderVoices(); estimate(); };
+    box.appendChild(row);
+  }
+}
+document.querySelectorAll("#filters .chip").forEach(c => c.onclick = () => {
+  filter = c.dataset.f; document.querySelectorAll("#filters .chip").forEach(x=>x.classList.toggle("on",x===c)); renderVoices();
+});
+
+function status(msg, cls=""){ const s=$("status"); s.className="status "+cls; s.innerHTML=msg; }
+function progress(p){ $("bar").style.width = Math.max(0,Math.min(100,p)) + "%"; }
+
+// ---------- model ----------
+async function loadModel(){
+  const dtypeSel = $("dtype").value;
+  let device = $("device").value;
+  if (device==="auto") device = ("gpu" in navigator) ? "webgpu" : "wasm";
+  const dtype = device==="webgpu" ? "fp32" : dtypeSel;
+  const key = device+"|"+dtype;
+  if (tts && loadedKey===key) return tts;
+
+  status("Loading the Kokoro library…"); progress(2);
+  let mod;
+  try { mod = await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.0/dist/kokoro.web.js"); }
+  catch(e){ mod = await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.0/+esm"); }
+  const { KokoroTTS } = mod;
+
+  const files = {};
+  const opts = { dtype, device, progress_callback: (p) => {
+      if (p && p.file && typeof p.loaded==="number" && p.total) {
+        files[p.file] = [p.loaded, p.total];
+        let l=0,t=0; for (const f in files){ l+=files[f][0]; t+=files[f][1]; }
+        progress(100*l/t);
+        status(`Downloading the voice model (first time only): ${(l/1e6).toFixed(0)} / ${(t/1e6).toFixed(0)} MB`);
+      }
+  }};
+  try {
+    tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", opts);
+  } catch (e) {
+    if (device==="webgpu") {             // GPU failed, so fall back to the CPU
+      status("GPU not available, switching to CPU…");
+      tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {...opts, device:"wasm", dtype: dtypeSel});
+      loadedKey = "wasm|"+dtypeSel; return tts;
+    }
+    throw e;
+  }
+  loadedKey = key;
+  return tts;
+}
+
+// ---------- audio helpers ----------
+function splitSentences(text){
+  return text.replace(/\r/g,"").split(/\n+/).flatMap(l => l.match(/[^.!?…]+[.!?…]+["”’')\]]*|[^.!?…]+$/g) || [])
+             .map(s=>s.trim()).filter(Boolean);
+}
+// Pitch shift: we generate at speed/p, then resample by p. The speed stays as chosen and the pitch moves by p.
+function resample(x, factor){
+  if (Math.abs(factor-1) < 1e-4) return x;
+  const n = Math.floor(x.length / factor), y = new Float32Array(n);
+  for (let i=0;i<n;i++){ const t=i*factor, i0=t|0, f=t-i0; y[i] = (x[i0]||0)*(1-f) + (x[i0+1]||0)*f; }
+  return y;
+}
+function trimSilence(x, thr=0.004){
+  let a=0,b=x.length-1; while(a<b && Math.abs(x[a])<thr) a++; while(b>a && Math.abs(x[b])<thr) b--;
+  a=Math.max(0,a-240); b=Math.min(x.length-1,b+480); return x.subarray(a,b+1);
+}
+function normalise(x){
+  let pk=0; for (const v of x) pk=Math.max(pk,Math.abs(v));
+  if (pk<1e-6) return x; const g=0.89/pk; const y=new Float32Array(x.length); for(let i=0;i<x.length;i++) y[i]=x[i]*g; return y;
+}
+function toWav(samples, sr){
+  const buf = new ArrayBuffer(44 + samples.length*2), v = new DataView(buf);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,"RIFF"); v.setUint32(4,36+samples.length*2,true); w(8,"WAVE"); w(12,"fmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true);
+  v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,samples.length*2,true);
+  for (let i=0;i<samples.length;i++){ const s=Math.max(-1,Math.min(1,samples[i])); v.setInt16(44+i*2, s<0?s*0x8000:s*0x7fff, true); }
+  return new Blob([buf],{type:"audio/wav"});
+}
+
+async function synth(text, voiceId, onStep){
+  const model = await loadModel();
+  const speed = parseFloat($("speed").value), st = parseFloat($("pitch").value);
+  const p = Math.pow(2, st/12);
+  const gapMs = parseFloat($("gap").value);
+  const parts = splitSentences(text);
+  const out = []; let sr = 24000;
+  for (let i=0;i<parts.length;i++){
+    onStep && onStep(i, parts.length, parts[i]);
+    const a = await model.generate(parts[i], { voice: voiceId, speed: Math.max(0.3, speed / p) });
+    sr = a.sampling_rate || 24000;
+    let x = trimSilence(a.audio);
+    x = resample(x, p);
+    out.push(x);
+    if (i < parts.length-1) out.push(new Float32Array(Math.round(sr*gapMs/1000)));
+  }
+  let total = out.reduce((n,x)=>n+x.length,0), y = new Float32Array(total), o=0;
+  for (const x of out){ y.set(x,o); o+=x.length; }
+  if ($("norm").checked) y = normalise(y);
+  return { samples:y, sr };
+}
+
+function lock(b){ busy=b; $("go").disabled=b; $("previewAll").disabled=b; }
+
+$("go").onclick = async () => {
+  if (busy) return; lock(true);
+  try {
+    const text = $("text").value.trim(); if (!text) { status("Type or paste a script first.","err"); return; }
+    const t0 = performance.now();
+    const { samples, sr } = await synth(text, voice, (i,n,s)=>{ progress(100*i/n); status(`Speaking line ${i+1} of ${n}: “${s.slice(0,60)}”`); });
+    lastWav = toWav(samples, sr);
+    $("player").src = URL.createObjectURL(lastWav); $("out").style.display="block"; $("player").play().catch(()=>{});
+    $("dl").disabled = false; progress(100);
+    status(`Done: ${(samples.length/sr).toFixed(1)} seconds of audio in ${((performance.now()-t0)/1000).toFixed(0)} s. Press <b>Download WAV</b> to save it.`,"ok");
+  } catch (e) { console.error(e); status("Something went wrong: "+(e.message||e)+". Check your internet for the first download, or switch Engine to CPU.","err"); }
+  finally { lock(false); }
+};
+
+$("dl").onclick = () => {
+  if (!lastWav) return;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(lastWav);
+  a.download = `voice_${voice}_${$("speed").value}x_${$("pitch").value}st.wav`; a.click();
+};
+
+let previewAudio = new Audio();
+async function preview(id){
+  if (busy) return; lock(true);
+  try {
+    status(`Previewing ${id}…`);
+    const { samples, sr } = await synth($("testLine").value || "Hello there.", id);
+    previewAudio.src = URL.createObjectURL(toWav(samples,sr)); await previewAudio.play().catch(()=>{});
+    status(`Previewing <b>${id}</b>. Press <b>Use</b> on that row to pick it.`,"ok"); progress(100);
+  } catch(e){ console.error(e); status("Preview failed: "+(e.message||e),"err"); }
+  finally { lock(false); }
+}
+
+$("previewAll").onclick = async () => {
+  if (busy) return; lock(true);
+  try {
+    const list = VOICES.filter(v => filter==="all" || filter===v[1] || filter===v[2]);
+    for (let i=0;i<list.length;i++){
+      const id=list[i][0];
+      status(`Preview ${i+1} of ${list.length}: <b>${id}</b>`); progress(100*i/list.length);
+      const { samples, sr } = await synth($("testLine").value || "Hello there.", id);
+      previewAudio.src = URL.createObjectURL(toWav(samples,sr));
+      await new Promise(res => { previewAudio.onended = res; previewAudio.play().catch(res); });
+      await new Promise(r=>setTimeout(r,250));
+    }
+    status("Finished previewing all voices. Press <b>Use</b> on the one you liked.","ok"); progress(100);
+  } catch(e){ console.error(e); status("Preview failed: "+(e.message||e),"err"); }
+  finally { lock(false); }
+};
+
+renderVoices(); estimate();
+</script>
+</body>
+</html>

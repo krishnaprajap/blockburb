@@ -1,0 +1,148 @@
+{
+ "duration": 25.887347,
+ "frames30": 777,
+ "source": "silence-align (cost 0.92)",
+ "segments": [
+  [
+   0.0,
+   3.0019
+  ],
+  [
+   3.47893,
+   4.08474
+  ],
+  [
+   4.54306,
+   4.93306
+  ],
+  [
+   5.11746,
+   5.9617
+  ],
+  [
+   6.11005,
+   7.71279
+  ],
+  [
+   8.44009,
+   9.07426
+  ],
+  [
+   9.4959,
+   10.4924
+  ],
+  [
+   11.076,
+   11.6546
+  ],
+  [
+   12.0572,
+   13.2229
+  ],
+  [
+   13.8248,
+   14.9562
+  ],
+  [
+   15.3105,
+   16.0285
+  ],
+  [
+   16.4946,
+   17.15
+  ],
+  [
+   17.5702,
+   18.3733
+  ],
+  [
+   18.9526,
+   19.7316
+  ],
+  [
+   20.1442,
+   21.9098
+  ],
+  [
+   22.3761,
+   25.6421
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Earth just installed update one point zero two.",
+   "s": 0.0,
+   "e": 3.002
+  },
+  {
+   "text": "New feature:",
+   "s": 3.479,
+   "e": 4.085
+  },
+  {
+   "text": "text \"on my way,\"",
+   "s": 4.543,
+   "e": 5.962
+  },
+  {
+   "text": "and you teleport halfway there.",
+   "s": 6.11,
+   "e": 7.713
+  },
+  {
+   "text": "Day one,",
+   "s": 8.44,
+   "e": 9.074
+  },
+  {
+   "text": "nobody was late.",
+   "s": 9.496,
+   "e": 10.492
+  },
+  {
+   "text": "Day two,",
+   "s": 11.076,
+   "e": 11.655
+  },
+  {
+   "text": "traffic disappeared.",
+   "s": 12.057,
+   "e": 13.223
+  },
+  {
+   "text": "Max found a loophole.",
+   "s": 13.825,
+   "e": 14.956
+  },
+  {
+   "text": "Send it again.",
+   "s": 15.31,
+   "e": 16.029
+  },
+  {
+   "text": "And again.",
+   "s": 16.495,
+   "e": 17.15
+  },
+  {
+   "text": "And again.",
+   "s": 17.57,
+   "e": 18.373
+  },
+  {
+   "text": "Known issue:",
+   "s": 18.953,
+   "e": 19.732
+  },
+  {
+   "text": "halfway never reaches zero.",
+   "s": 20.144,
+   "e": 21.91
+  },
+  {
+   "text": "Max has been one millimeter from his desk since Tuesday.",
+   "s": 22.376,
+   "e": 25.642
+  }
+ ]
+}

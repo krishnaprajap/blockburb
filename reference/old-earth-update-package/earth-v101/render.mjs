@@ -1,0 +1,56 @@
+// usage: node render.mjs <outDir> "<frames>"   frames: "0-1255" | "5,40,100" | "0-100:4"
+// env: RESUME=1 skip existing, W/H override size, Q jpeg quality
+import { createRequire } from "module";
+import http from "http";
+import fs from "fs";
+import path from "path";
+const require = createRequire("/home/claude/.npm-global/lib/node_modules/");
+const { chromium } = require("playwright");
+
+const outDir = process.argv[2] || "frames";
+const spec = process.argv[3] || "0";
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "web");
+fs.mkdirSync(outDir, { recursive: true });
+
+const frames = [];
+for (const part of spec.split(",")) {
+  const [rng, step] = part.split(":");
+  if (rng.includes("-")) { const [a, b] = rng.split("-").map(Number); for (let f = a; f <= b; f += Number(step || 1)) frames.push(f); }
+  else frames.push(Number(rng));
+}
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
+const server = http.createServer((req, res) => {
+  const p = path.join(root, decodeURIComponent(req.url.split("?")[0]));
+  fs.readFile(p, (e, d) => {
+    if (e) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { "Content-Type": MIME[path.extname(p)] || "application/octet-stream" }); res.end(d);
+  });
+});
+await new Promise((r) => server.listen(0, r));
+const port = server.address().port;
+const browser = await chromium.launch({
+  headless: true,
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-sandbox",
+    "--enable-webgl", "--disable-dev-shm-usage"],
+});
+const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
+page.on("console", (m) => { const t = m.text(); if (!/GPU stall|swiftshader/i.test(t)) console.log("[page]", t); });
+page.on("pageerror", (e) => { console.error("[pageerror]", e.message); process.exitCode = 2; });
+await page.goto(`http://127.0.0.1:${port}/index.html`);
+await page.waitForFunction("window.ready === true", null, { timeout: 180000 });
+const q = Number(process.env.Q || 0.95);
+let done = 0; const t0 = Date.now();
+for (const f of frames) {
+  const file = path.join(outDir, `f${String(f).padStart(4, "0")}.jpg`);
+  if (process.env.RESUME && fs.existsSync(file) && fs.statSync(file).size > 1000) { done++; continue; }
+  const url = await page.evaluate(([f, q]) => window.renderFrame(f, q), [f, q]);
+  fs.writeFileSync(file, Buffer.from(url.split(",")[1], "base64"));
+  done++;
+  if (done % 10 === 0 || frames.length < 40) {
+    const el = (Date.now() - t0) / 1000;
+    console.log(`frame ${f}  ${done}/${frames.length}  ${(el / done).toFixed(2)} s/f  elapsed ${el.toFixed(0)} s`);
+  }
+}
+await browser.close();
+server.close();
+console.log("DONE", done);

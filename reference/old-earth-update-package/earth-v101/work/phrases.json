@@ -1,0 +1,183 @@
+{
+ "duration": 37.146122,
+ "frames30": 1114,
+ "source": "silence-align (cost 1.45)",
+ "segments": [
+  [
+   0.0,
+   2.9539
+  ],
+  [
+   3.28812,
+   3.93971
+  ],
+  [
+   4.29834,
+   7.01274
+  ],
+  [
+   7.58179,
+   8.23948
+  ],
+  [
+   8.56073,
+   10.1083
+  ],
+  [
+   10.5645,
+   11.1983
+  ],
+  [
+   11.5118,
+   13.8966
+  ],
+  [
+   14.4004,
+   15.6976
+  ],
+  [
+   16.0733,
+   18.289
+  ],
+  [
+   18.7783,
+   21.1144
+  ],
+  [
+   21.594,
+   22.7696
+  ],
+  [
+   23.1375,
+   24.0316
+  ],
+  [
+   24.3087,
+   25.5741
+  ],
+  [
+   25.7251,
+   26.3561
+  ],
+  [
+   26.7856,
+   27.5063
+  ],
+  [
+   27.7939,
+   30.2767
+  ],
+  [
+   30.7109,
+   31.3079
+  ],
+  [
+   31.5722,
+   32.2171
+  ],
+  [
+   32.3752,
+   33.77
+  ],
+  [
+   33.9279,
+   34.748
+  ],
+  [
+   35.1314,
+   36.9406
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Earth just installed update one point zero one.",
+   "s": 0.0,
+   "e": 2.954
+  },
+  {
+   "text": "New feature:",
+   "s": 3.288,
+   "e": 3.94
+  },
+  {
+   "text": "every minute on your phone is taken from your sleep.",
+   "s": 4.298,
+   "e": 7.013
+  },
+  {
+   "text": "Day one,",
+   "s": 7.582,
+   "e": 8.239
+  },
+  {
+   "text": "everyone was exhausted.",
+   "s": 8.561,
+   "e": 10.108
+  },
+  {
+   "text": "Day two,",
+   "s": 10.565,
+   "e": 11.198
+  },
+  {
+   "text": "people started throwing their phones into lakes.",
+   "s": 11.512,
+   "e": 13.897
+  },
+  {
+   "text": "Max found a loophole.",
+   "s": 14.4,
+   "e": 15.698
+  },
+  {
+   "text": "Phone time doesn't count if you're asleep.",
+   "s": 16.073,
+   "e": 18.289
+  },
+  {
+   "text": "So he taught himself to scroll in his sleep.",
+   "s": 18.778,
+   "e": 21.114
+  },
+  {
+   "text": "Eight hours a night.",
+   "s": 21.594,
+   "e": 22.77
+  },
+  {
+   "text": "Fully rested.",
+   "s": 23.137,
+   "e": 24.032
+  },
+  {
+   "text": "Fully updated on everything.",
+   "s": 24.309,
+   "e": 26.356
+  },
+  {
+   "text": "Known issue:",
+   "s": 26.786,
+   "e": 27.506
+  },
+  {
+   "text": "sleep-scrolling has no undo button.",
+   "s": 27.794,
+   "e": 30.277
+  },
+  {
+   "text": "Last night,",
+   "s": 30.711,
+   "e": 31.308
+  },
+  {
+   "text": "Max liked every photo his boss ever posted.",
+   "s": 31.572,
+   "e": 34.748
+  },
+  {
+   "text": "Going back to twenty fourteen.",
+   "s": 35.131,
+   "e": 36.941
+  }
+ ]
+}

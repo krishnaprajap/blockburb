@@ -1,11 +1,3 @@
-# rebuildable render output
-ep-*/frames/
-ep-*/work/*.wav
-ep-*/work/test/
-ep-*/work/turn/
-ep-*/work/*.log
-ep-*/out/qa/
-ep-*/out/*.mp4
 node_modules/
 __pycache__/
 *.pyc
