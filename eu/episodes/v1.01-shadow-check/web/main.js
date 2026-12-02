@@ -232,6 +232,7 @@ function applyLook(S) {
   W.roomLamp.intensity = L.room || 0; W.lampShade.material.emissiveIntensity = L.room ? 1.4 : 0.35;
   W.hallLight.intensity = L.hall || 0; W.bathLight.intensity = L.hall ? 55 : 0;
   W.devLight.intensity = L.dev || 0; W.devRgb.intensity = L.dev ? 70 : 0;
+  if (S.fog) { scene.fog.near = S.fog[0]; scene.fog.far = S.fog[1]; }
 }
 function setCast(c, on) { c.root.traverse((m) => { if (m.isMesh && m.material.type !== "MeshBasicMaterial") m.castShadow = on; }); }
 function hatOpacity(a) { const m = CH.shadow.hatMat; m.transparent = a < 0.999; m.opacity = a; m.depthWrite = a > 0.5; }
@@ -303,14 +304,17 @@ function showShot(f) { // prop showcase stills (950-954)
   W.skyPanel.visible = false; W.roomPanel.visible = false; for (const m of Object.values(W.ov)) m.visible = false;
   const X = SHOW.SX, RX = SHOW.RX, v = f - 950;
   const S = { look: "day", dof: [0, 10], ov: [], center: [X, 0, -30], shadowR: 55, sunFrom: [-60, 48, 35] };
-  const night = v === 2, room = v >= 3;
+  const night = false, room = v >= 5;
   for (const l of SHOW.lamps) l.intensity = night ? 160 : 0;
   for (const l of SHOW.room) l.intensity = room ? l.userData.on : 0;
-  if (v === 0) S.cam = { pos: [X + 4, 6.5, 20], look: [X - 5, 6, -35], fov: 62 };
-  if (v === 1) { S.cam = { pos: [X + 42, 58, 14], look: [X - 4, 0, -62], fov: 60 }; S.center = [X, 0, -60]; S.shadowR = 95; }
-  if (v === 2) { S.look = "night"; S.sunFrom = [25, 40, -90]; S.cam = { pos: [X + 4.5, 5, 13], look: [X - 1, 5.5, -40], fov: 60 }; }
+  const CZ = SHOW.CZ;
+  if (v === 0) { S.cam = { pos: [X + 130, 150, CZ + 130], look: [X - 5, 0, CZ - 20], fov: 52 }; S.center = [X, 0, CZ]; S.shadowR = 170; S.fog = [500, 1400]; }
+  if (v === 1) { S.cam = { pos: [X - 3, 6.5, CZ + 40], look: [X + 6, 7, CZ - 30], fov: 62 }; S.center = [X + 10, 0, CZ]; S.shadowR = 60; }
+  if (v === 2) { S.cam = { pos: [X + 4, 6, -92], look: [X - 3, 4.5, -170], fov: 58 }; S.center = [X, 0, -135]; S.shadowR = 60; }
+  if (v === 3) { S.cam = { pos: [X - 36, 9, CZ - 16], look: [X - 75, 1.5, CZ - 40], fov: 60 }; S.center = [X - 70, 0, CZ - 35]; S.shadowR = 55; }
+  if (v === 4) { S.cam = { pos: [X + 92, 6.5, CZ - 2], look: [X + 40, 9, CZ - 12], fov: 60 }; S.center = [X + 55, 0, CZ]; S.shadowR = 60; }
   if (room) { S.look = "room"; S.sunFrom = [20, 30, 40]; S.sunI = 0.35; S.center = [RX, 0, -1]; S.shadowR = 24;
-    S.cam = v === 3 ? { pos: [RX + 13.5, 11, 4.5], look: [RX - 4, 4, -6], fov: 64 } : { pos: [RX - 12.5, 8.5, 12.5], look: [RX + 5, 3.5, -8], fov: 62 }; }
+    S.cam = v === 5 ? { pos: [RX + 13.5, 11, 4.5], look: [RX - 4, 4, -6], fov: 64 } : { pos: [RX - 12.5, 8.5, 12.5], look: [RX + 5, 3.5, -8], fov: 62 }; }
   return S;
 }
 function shot(f) {

@@ -251,3 +251,66 @@ export function toyCar(col = "#f0c23a") { const g = G(); rb(g, 1.0, 0.45, 2, col
   for (const [x, z] of [[0.5, 0.6], [-0.5, 0.6], [0.5, -0.6], [-0.5, -0.6]]) cyl(g, 0.22, 0.22, 0.15, "#1d1e24", x, 0.22, z, 12, 0, Math.PI / 2); return g; }
 export function curtains(col = "#e8c9a0", w = 8, h = 7) { const g = G(); cyl(g, 0.1, 0.1, w + 1, "#5a3f2a", 0, h, 0, 8, 0, Math.PI / 2);
   for (const s of [-1, 1]) for (let i = 0; i < 4; i++) cyl(g, 0.3, 0.38, h - 0.3, mat(col, { roughness: 0.9 }), s * (w / 2 - 0.3 - i * 0.5), h / 2, (i % 2) * 0.15, 10); return g; }
+
+// ================================================================ TOWN (round 2)
+export function fence(len = 8, col = "#f4f1ea") { const g = G(); for (const y of [0.9, 1.9]) rb(g, len, 0.25, 0.15, col, 0, y, 0, 0.05);
+  for (let x = -len / 2 + 0.3; x <= len / 2; x += 0.9) { rb(g, 0.35, 2.4, 0.2, col, x, 1.2, 0.1, 0.06); add(g, new THREE.ConeGeometry(0.25, 0.35, 4), mat(col), x, 2.55, 0.1, 0, Math.PI / 4); } return g; }
+export function clockFace(time = "12:00") { // round clock dial drawn on a canvas; hands from "h:mm"
+  const [h, m] = time.split(":").map(Number);
+  return ctex(256, 256, (c, w) => { c.fillStyle = "#fbf6e8"; c.beginPath(); c.arc(128, 128, 120, 0, 7); c.fill(); c.lineWidth = 10; c.strokeStyle = "#2e333d"; c.stroke();
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; c.fillStyle = "#2e333d"; c.fillRect(128 + Math.sin(a) * 98 - 4, 128 - Math.cos(a) * 98 - 4, 8, 8); }
+    const hand = (a, l, wd) => { c.lineWidth = wd; c.lineCap = "round"; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.sin(a) * l, 128 - Math.cos(a) * l); c.stroke(); };
+    hand(((h % 12) + m / 60) / 12 * Math.PI * 2, 60, 12); hand(m / 60 * Math.PI * 2, 92, 7); c.fillStyle = "#2e333d"; c.beginPath(); c.arc(128, 128, 10, 0, 7); c.fill(); });
+}
+export function townHall(time = "11:59") {
+  const g = G(), stone = "#e9e1cf", trim = "#ffffff", roof = "#3f5a8a";
+  rb(g, 26, 12, 14, stone, 0, 6, 0, 0.15); rb(g, 27, 0.8, 15, trim, 0, 12.4, 0, 0.15);
+  for (let i = 0; i < 3; i++) rb(g, 14 - i * 1.5, 0.6, 3 - i * 0.6, "#cfc6b2", 0, 0.3 + i * 0.6, 8.2 + i * 0.3, 0.08);
+  for (const x of [-5.5, -2, 2, 5.5]) { cyl(g, 0.75, 0.85, 9.6, trim, x, 6.6, 8, 16); rb(g, 2, 0.5, 2, trim, x, 11.6, 8, 0.08); }
+  rb(g, 14, 1.2, 4, trim, 0, 12.6, 8, 0.1); const tri = new THREE.Shape([new THREE.Vector2(-7.5, 0), new THREE.Vector2(7.5, 0), new THREE.Vector2(0, 3.2)]);
+  add(g, new THREE.ExtrudeGeometry(tri, { depth: 4, bevelEnabled: false }), mat(trim), 0, 13.2, 6);
+  for (const x of [-10, -6.5, 6.5, 10]) for (const y of [4, 9]) { rb(g, 2, 3, 0.3, mat("#ffe3a0", { emissive: "#ffcf70", emissiveIntensity: 0.35 }), x, y, 7.05, 0.05); rb(g, 2.5, 0.4, 0.6, trim, x, y - 1.7, 7.2, 0.05); }
+  rb(g, 3, 5.5, 0.3, "#6e4a2e", 0, 2.75, 7.05, 0.1);
+  rb(g, 6, 14, 6, stone, 0, 19, -1, 0.15); rb(g, 6.6, 0.8, 6.6, trim, 0, 26.2, -1, 0.1);
+  const face = clockFace(time); for (const [x, z, ry] of [[0, 2.05, 0], [3.05, -1, Math.PI / 2], [-3.05, -1, -Math.PI / 2]]) { const d = add(g, new THREE.CircleGeometry(2.2, 32), plastic({ map: face }), x, 20.5, z, 0, ry); g.userData.clock = d; rb(g, 0.3, 0.3, 0.1, "#2e333d", x, 20.5, z, 0.05, ry); }
+  add(g, new THREE.ConeGeometry(4.6, 6, 4), mat(roof), 0, 29.6, -1, 0, Math.PI / 4); sph(g, 0.4, "#d9b25a", 0, 32.8, -1);
+  const sign = ctex(512, 96, (c, w, h) => { c.fillStyle = "#2c3550"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffd84a"; c.font = "64px Anton, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("BLOCKBURB TOWN HALL", w / 2, h / 2 + 3); });
+  add(g, new THREE.PlaneGeometry(9, 1.7), plastic({ map: sign }), 0, 14.2, 10.05);
+  g.userData.face = face; return g;
+}
+export function gasStation() {
+  const g = G();
+  for (const [x, z] of [[-6, -3], [6, -3], [-6, 3], [6, 3]]) rb(g, 0.8, 8, 0.8, "#d9dde3", x, 4, z, 0.1);
+  rb(g, 16, 1.2, 10, "#f4f4f2", 0, 8.4, 0, 0.2); rb(g, 16.2, 0.6, 10.2, "#e2453c", 0, 7.7, 0, 0.1);
+  for (let i = 0; i < 4; i++) rb(g, 3, 0.1, 1, glow("#ffffff", 1.2), -5 + i * 3.4, 7.3, 0, 0.03);
+  for (const x of [-3, 3]) { rb(g, 3.6, 0.4, 2, "#a9adb5", x, 0.2, 0, 0.1); rb(g, 1.6, 3.6, 1.2, "#f4f4f2", x, 2.2, 0, 0.2); rb(g, 1.2, 0.9, 0.1, glow("#9be38b", 0.6), x, 2.9, 0.62, 0.05); rb(g, 1.7, 0.6, 1.3, "#e2453c", x, 4.2, 0, 0.15); cyl(g, 0.08, 0.08, 1.6, "#1d1e24", x + 0.9, 2.2, 0.4, 6, 0.4); }
+  rb(g, 10, 6, 7, "#f2e6d0", 0, 3, -10, 0.15); rb(g, 10.4, 0.6, 7.4, "#e2453c", 0, 6.2, -10, 0.1);
+  rb(g, 6, 3, 0.2, mat("#a8d8f0", { emissive: "#ffe8b0", emissiveIntensity: 0.3 }), -1, 2.5, -6.45, 0.05); rb(g, 1.6, 4, 0.2, "#2c3550", 3.5, 2, -6.45, 0.05);
+  const s = ctex(256, 96, (c, w, h) => { c.fillStyle = "#e2453c"; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; c.font = "72px Anton, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("GAS", w / 2, h / 2 + 3); });
+  cyl(g, 0.3, 0.3, 9, "#d9dde3", 9.5, 4.5, 4, 8); rb(g, 3.4, 1.6, 0.4, plastic({ map: s, emissive: "#ffffff", emissiveIntensity: 0.2, emissiveMap: s }), 9.5, 9.6, 4, 0.1);
+  return g;
+}
+export function pond(r = 9) {
+  const g = G();
+  add(g, new THREE.CylinderGeometry(r, r, 0.1, 9), mat("#4aa8d8", { roughness: 0.05, metalness: 0.1, emissive: "#1d6a9a", emissiveIntensity: 0.2, envMapIntensity: 1.5 }), 0, 0.08, 0);
+  add(g, new THREE.CylinderGeometry(r + 0.8, r + 1.2, 0.12, 9), flat("#d8c79a"), 0, 0.04, 0);
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2 + (i % 3) * 0.1; blob(g, 0.7 + (i % 3) * 0.25, i % 2 ? "#8a8f99" : "#9aa0aa", Math.cos(a) * (r + 0.6), 0.25, Math.sin(a) * (r + 0.6), [1.3, 0.6, 1], 0); }
+  for (const [x, z] of [[-3, 2], [2, -3], [4, 3], [-5, -2]]) { add(g, new THREE.CylinderGeometry(0.7, 0.7, 0.05, 12, 1, false, 0, Math.PI * 1.8), mat("#4caf50"), x, 0.16, z); }
+  sph(g, 0.25, "#ff9ad0", -3, 0.3, 2);
+  for (let i = 0; i < 10; i++) { const a = 2 + i * 0.12; cyl(g, 0.05, 0.05, 1.8 + (i % 3) * 0.5, "#5a8a3a", Math.cos(a) * (r - 0.5), 1.0, Math.sin(a) * (r - 0.5), 5); sph(g, 0.12, "#7a5234", Math.cos(a) * (r - 0.5), 1.9 + (i % 3) * 0.25, Math.sin(a) * (r - 0.5), [1, 2.2, 1]); }
+  return g;
+}
+export function swingSet() { const g = G(), red = "#e2453c";
+  for (const x of [-4, 4]) for (const s of [-1, 1]) add(g, new THREE.CylinderGeometry(0.2, 0.2, 7.4, 8), mat(red), x, 3.5, s * 1.4, s * 0.4);
+  cyl(g, 0.22, 0.22, 8.6, "#2f6fd6", 0, 6.9, 0, 10, 0, Math.PI / 2);
+  for (const x of [-2, 2]) { for (const dz of [-0.45, 0.45]) cyl(g, 0.04, 0.04, 4.6, "#9aa1a8", x, 4.6, dz, 6); rb(g, 1.6, 0.2, 1.2, "#f0c23a", x, 2.3, 0, 0.08); } return g; }
+export function slide() { const g = G();
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) rb(g, 0.3, 5, 0.3, "#2f6fd6", x, 2.5, z - 3, 0.05);
+  rb(g, 2.6, 0.3, 2.6, "#f0c23a", 0, 5, -3, 0.06); for (let i = 0; i < 6; i++) rb(g, 2, 0.15, 0.25, "#9aa1a8", 0, 0.6 + i * 0.75, -4.4, 0.04);
+  const s = add(g, new THREE.BoxGeometry(2, 0.2, 7.2), mat("#3fbf5f", { roughness: 0.2 }), 0, 2.7, 0.9, -0.72); for (const x of [-1, 1]) add(g, new THREE.BoxGeometry(0.15, 0.5, 7.2), mat("#3fbf5f"), x, 2.95, 0.9, -0.72);
+  rb(g, 2, 0.2, 1.4, "#3fbf5f", 0, 0.35, 4.0, 0.06); return g; }
+export function hill(s = 1, col = "#5fae4e") { const g = G(); blob(g, 20 * s, col, 0, -4 * s, 0, [1.4, 0.55, 1.1], 1); blob(g, 12 * s, "#6cbb58", 10 * s, 2 * s, 6 * s, [1.2, 0.6, 1], 1); return g; }
+export function mountain(s = 1) { const g = G(); add(g, new THREE.ConeGeometry(40 * s, 70 * s, 6), flat("#8f98a6"), 0, 35 * s, 0); add(g, new THREE.ConeGeometry(14.5 * s, 25 * s, 6), flat("#f4f6f8"), 0, 57.5 * s, 0); return g; }
+export function streetSign(a = "MAIN ST", b = "PARK AVE") { const g = G(); cyl(g, 0.12, 0.12, 8, "#2f7d4a", 0, 4, 0, 8);
+  for (const [t, y, ry] of [[a, 7.8, 0], [b, 7.2, Math.PI / 2]]) { const tx = ctex(256, 64, (c, w, h) => { c.fillStyle = "#2f7d4a"; c.fillRect(0, 0, w, h); c.strokeStyle = "#fff"; c.lineWidth = 4; c.strokeRect(4, 4, w - 8, h - 8); c.fillStyle = "#fff"; c.font = "40px Anton, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(t, w / 2, h / 2 + 2); });
+    add(g, new THREE.BoxGeometry(3.6, 0.8, 0.1), [mat("#2f7d4a"), mat("#2f7d4a"), mat("#2f7d4a"), mat("#2f7d4a"), plastic({ map: tx }), plastic({ map: tx })], 0, y, 0, 0, ry); } return g; }
