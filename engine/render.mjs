@@ -1,6 +1,7 @@
 // usage: node render.mjs <outDir> "<frames>"   frames: "0-1255" | "5,40,100" | "0-100:4"
 // env: RESUME=1 skip existing, SCALE=2 renders at 2x (2160x3840), Q jpeg quality
 import { createRequire } from "module";
+import { fileURLToPath } from "url";
 import http from "http";
 import fs from "fs";
 import path from "path";
@@ -12,7 +13,7 @@ const { chromium } = require("playwright");
 
 const outDir = process.argv[2] || "frames";
 const spec = process.argv[3] || "0";
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "web");
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "web");
 fs.mkdirSync(outDir, { recursive: true });
 
 const frames = [];
