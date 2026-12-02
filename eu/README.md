@@ -44,8 +44,20 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 - Captions never covered by a panel (`work/caption_pos.json` moves them).
 - Music + SFX exactly 6 dB under the voice, voice untouched, -14 LUFS.
 
-## Backlog (pitches, not approved)
-- The Last Person Awake Gets DELETED (sibling; known issue: only from the group chat)
-- The Moon Was a FREE TRIAL (known issue: 8 billion new emails, 8 billion moons)
-- Your Reflection Is Now 1 Second Ahead (known issue: today it shook its head)
-- Mom Can See Your Search History Over Your Head (family comedy, "send this to your sibling")
+## Backlog (owner liked, 2 Dec 2026; scripts not written yet)
+Launch picks (v1.02-v1.07, order proposed):
+- v1.02 Hide and Seek Is Patched: nobody can be found after 10 PM (known issue: Sam is still hiding, since 1998)
+- v1.03 Midnight Has Been Removed, clock stuck at 11:59 (known issue: Grandpa's birthday is tomorrow)
+- v1.04 Everyone Has 3 Lives over their heads (known issue: the Boss has 1)
+- v1.05 Everyone Gets 10,000 Words a Day (known issue: Grandpa saved all of his for you)
+- v1.06 Your Phone Battery Now Uses Your Lifespan (known issue: the Developer is at 1%)
+- v1.07 Someone Else Is Playing on Your Save File (known issue: he's been here longer than you; Max silhouette tease)
+Next:
+- Night Is Now Skippable (known issue: something lives in the skipped hours)
+- Lost Things Respawn at the Fountain at Midnight (known issue: something nobody remembers losing)
+- One Undo Per Lifetime (known issue: someone just used theirs on you)
+- Rain Only Falls on Sad People (known issue: a small cloud follows Grandpa)
+- Doors Lead Wherever You're Thinking (known issue: Patch thought about school)
+- The Last Person Awake Gets Deleted (needs sibling; known issue: only counted from the group chat)
+- Mom Can See Your Search History Over Your Head (needs Mom; known issue: it works both ways)
+Older pitches: The Moon Was a FREE TRIAL; Your Reflection Is 1 Second Ahead; Gravity Checkpoints; Lies Loading Bar; NPC After 30 Days; Pets Leave Reviews.
