@@ -353,7 +353,7 @@ function clipShot(f) { // motion-pack test clips: 1000-1119 park, 1200-1319 shop
   const S = showShot(950); S.motion = true; S.t = t / 30; for (const l of SHOW.lamps) l.visible = false;
   const X = SHOW.SX, CZ = SHOW.CZ;
   if (A) { S.cam = { pos: [X - 55 + 6 * k, 8.5 - 1.2 * k, CZ - 13 - 12 * k], look: [X - 55, 5.5, CZ - 50], fov: 62 }; S.center = [X - 55, 0, CZ - 40]; S.shadowR = 50; S.fog = null; }
-  else { S.cam = { pos: [X - 3, 7, 62 - 8 * k], look: [X + 1, 6.5, CZ], fov: 60 }; S.center = [X, 0, 10]; S.shadowR = 70; S.fog = null; }
+  else { S.cam = { pos: [X - 12, 7, 62 - 8 * k], look: [X - 1, 6.5, CZ], fov: 60 }; S.center = [X, 0, 10]; S.shadowR = 70; S.fog = null; }
   return S;
 }
 function shot(f) {
