@@ -1,6 +1,10 @@
 # Audit: the /blockburb command (2 Dec 2026)
 
-Status: **findings only, nothing fixed yet.** The owner will approve the fixes next.
+Status: **MAINTENANCE COMPLETE (2 Dec 2026).** All fixes applied in stages; owner approved.
+- Existing v1.01 frames + audio intermediates (224 MB) are KEPT in git by the owner's decision; `.gitignore` only covers future episodes.
+- Fresh-session tests passed for EU, TOWN, LAB, GAME, HQ and no codeword: each read only `hq/README.md` + its own file
+  (HQ: `hq/README.md`, `CHANNEL.md`, `ROADMAP.md`; no codeword: nothing, it asked). No setup, no render, no installs.
+- Backup of the pre-maintenance state: branch `backup-before-maintenance`.
 
 ## 1. Loads only the selected series: mostly yes
 - Step 3 reads only the chosen folder's README; with no codeword it asks.
