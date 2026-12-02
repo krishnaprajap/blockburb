@@ -2,6 +2,13 @@
 const SX = -2000; // photo studio
 export function shot(f, A) {
   const { CH, SHOW, POSES, placeChar, addPose } = A;
+  if (f >= 10 && f <= 12) { // split logo plates: 10 Patch, 11 Max (silhouetted later), 12 empty background
+    for (const c of Object.values(CH)) c.root.visible = false;
+    const X = SHOW.SX, CZ = SHOW.CZ;
+    const S = { look: "sunset", dof: [0, 10], ov: [], center: [X - 47, 0, CZ - 12], shadowR: 25, sunFrom: [-10, 30, 60], rim: 2.5, fill: 0.5 };
+    if (f < 12) placeChar(f === 10 ? CH.patch : CH.max, [X - 47, 0.5, CZ - 10.8], 0, POSES.idle(0), f === 10 ? "smug" : "suspicious");
+    S.cam = { pos: [X - 47, 5.0, CZ - 3.8], look: [X - 47, 4.8, CZ - 10.8], fov: 36 }; return S;
+  }
   if (f > 8) return null;
   for (const c of Object.values(CH)) c.root.visible = false;
   const X = SHOW.SX, CZ = SHOW.CZ;
