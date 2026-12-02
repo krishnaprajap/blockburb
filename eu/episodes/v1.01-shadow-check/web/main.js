@@ -532,6 +532,11 @@ window.renderFrame = (f, qual = 0.95) => {
   renderer.autoClear = false; renderer.render(uiScene, camera); renderer.autoClear = true;
   return canvas.toDataURL("image/jpeg", qual);
 };
+window.shotDigest = (frames) => frames.map((f) => { // test helper (no rendering): where the camera and every visible character are
+  const S = shot(f), r = (v) => Math.round(v * 1000) / 1000, chars = {};
+  for (const [k, c] of Object.entries(CH)) if (c.root.visible) chars[k] = [c.root.position.x, c.root.position.y, c.root.position.z, c.root.rotation.y].map(r);
+  return { f, look: S.look, cam: S.cam && [...S.cam.pos, ...S.cam.look, S.cam.fov].map(r), chars, phys: !!S.physics, motion: !!S.motion };
+});
 window.floatCheck = () => { // every placed object in the town/room: does its bottom rest on something?
   const sc = SHOW.scene, rc = new THREE.Raycaster(), out = [], all = [], grounds = []; sc.updateMatrixWorld(true);
   sc.traverse((o) => { if (o.isMesh && o.visible) { all.push(o); if (o.userData.ground) grounds.push(o); } });
