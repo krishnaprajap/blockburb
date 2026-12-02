@@ -14,7 +14,8 @@ export function shot(f, A) {
   };
   const sets = (hall, dev) => { for (const l of A.SETS.hall) l.intensity = hall ? l.userData.on : 0; for (const l of A.SETS.dev) l.intensity = dev ? l.userData.on : 0; };
   const room = (on) => { for (const l of SHOW.room) l.intensity = on ? ({ 55: 0, 22: 26, 10: 14 })[l.userData.on] ?? 0 : 0; };
-  if (f >= 840) { lamps(false); room(false); sets(false, false); W.photo.position.copy(PH0.p); W.photo.rotation.y = PH0.r; return null; }
+  const COVER = f === 1900;
+  if (f >= 840 && !COVER) { lamps(false); room(false); sets(false, false); W.photo.position.copy(PH0.p); W.photo.rotation.y = PH0.r; return null; }
 
   for (const c of Object.values(CH)) c.root.visible = false;
   for (const c of Object.values(CH)) c.root.rotation.x = 0;
@@ -109,6 +110,13 @@ export function shot(f, A) {
   lamps(false); room(true);
   S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [RX + 6, 0, -5]; S.shadowR = 20;
   const PB = [RX + 9.5, 0.35, -9.6], SB = [RX + 6.1, 0.1, -2.4], SR = -Math.PI / 2;
+  if (COVER) { // cover still: Patch awake in bed, horrified, phone glowing; the shadow in Grandpa's hat on the edge of his bed
+    placeChar(CH.patch, PB, 0, addPose(bedSit, { shRX: -0.95, shRZ: -0.3, elR: -1.35, wrR: 0.15, neckX: 0.15, phone: true }), "horror");
+    placeChar(CH.shadow, SB, SR - 0.35, addPose(edgeSit(), { neckY: -0.7 }), "smile"); hatOpacity(1);
+    S.cam = { pos: [RX + 4.2, 8.6, 3.6], look: [RX + 8.6, 4.2, -8.0], fov: 50 }; S.dof = [0.8, 12];
+    S.fill = 0.5; S.fillFrom = [-6, 6, 14]; S.rim = 1.6; S.rimFrom = [-12, 10, -20];
+    return S;
+  }
   if (f < 426) { // 7-8: it sits on the end of his bed. He checks the patch notes.
     const phone = f >= 381;
     placeChar(CH.patch, PB, 0, phone ? addPose(bedSit, { shRX: -0.95, shRZ: -0.3, elR: -1.35, wrR: 0.15, neckX: 0.3, phone: true }) : addPose(bedSit, { neckX: 0.1 }), phone ? "shock" : "horror", blink(3));
