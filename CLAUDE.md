@@ -58,6 +58,14 @@ The Blockburb town layout and prop library are **approved and locked**. Referenc
 - **Do not move or remove anything in the locked town without the owner's OK.** New places are added on empty land only.
 - Episodes shoot in this town (camera + characters), not in the old `world.js` street.
 
+## CHARACTERS LOCKED (2 Dec 2026)
+Approved and locked: Patch (v3), the Developer, Grandpa (+ shadow), Ava (soft bob + star clip), Sam (tight curls), the Boss (neat grey + moustache).
+Reference: `hq/characters/` (cast lineup, 12 expressions, lip-sync mouths, hair). Code: `web/blocky.js`.
+- Faces: `setFace(expr, blink, mouth)`. Expressions: smile grin laugh sad angry worried shock horror smug wink suspicious sleep.
+  Mouths (lip sync): A E O M F. `blinkAt(frame, seed)` gives natural blinks.
+- Lip sync: `python3 lipsync.py voice.wav work/mouth.json` -> one mouth per frame; pass it as the 3rd setFace argument while a character talks.
+- Do not change a locked look without the owner's OK. New characters (Mom, sibling, best friend, neighbour) are designed only when a script needs them.
+
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
 - Shadow figure must be fully opaque (any transparency turns it brown in linear light).
