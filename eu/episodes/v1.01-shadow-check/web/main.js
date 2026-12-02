@@ -1,6 +1,6 @@
 // Blocky look test: PBR "smooth plastic" world, soft shadows, screen-space AO, ACES grade, optional depth of field, UI overlay.
 import * as THREE from "./three.module.js";
-import { makeChar, makeShadow, OUTFITS, POSES, addPose, mixPose } from "./blocky.js";
+import { makeChar, makeShadow, OUTFITS, POSES, addPose, mixPose, EXPRESSIONS, VISEMES, blinkAt } from "./blocky.js";
 import { buildWorld, W, drawSkyPanel, drawRoomPanel } from "./world.js";
 import { paintPanel, rr } from "./ui.js";
 import { buildShowcase, SHOW } from "./showcase.js";
@@ -145,7 +145,7 @@ const ss = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 const ramp = (f, a, b) => clamp((f - a) / (b - a));
 const L3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const BX = 1000;
-function placeChar(c, pos, ry, pose, face, blink = 0) { c.root.visible = true; c.root.position.set(...pos); c.root.rotation.y = ry; c.pose(pose); c.setFace(face, blink); }
+function placeChar(c, pos, ry, pose, face, blink = 0, mouth = null) { c.root.visible = true; c.root.position.set(...pos); c.root.rotation.y = ry; c.pose(pose); c.setFace(face, blink, mouth); }
 
 function studioShot(f) {
   for (const c of Object.values(CH)) c.root.visible = false;
@@ -330,7 +330,25 @@ function showShot(f) { // prop showcase stills (950-954)
     S.cam = v === 6 ? { pos: [RX + 13.5, 11, 4.5], look: [RX - 4, 4, -6], fov: 64 } : { pos: [RX - 12.5, 8.5, 12.5], look: [RX + 5, 3.5, -8], fov: 62 }; }
   return S;
 }
+function charShot(f) { // character review stills (970-991)
+  for (const c of Object.values(CH)) c.root.visible = false;
+  W.skyPanel.visible = false; W.roomPanel.visible = false; for (const m of Object.values(W.ov)) m.visible = false; for (const l of SHOW.lamps) l.visible = false;
+  const X = SHOW.SX, CZ = SHOW.CZ, v = f - 970;
+  if (v === 0) { // cast lineup on the park-side sidewalk
+    const S = { look: "day", dof: [0, 10], ov: [], center: [X - 47, 0, CZ - 12], shadowR: 25, sunFrom: [-60, 48, 45] };
+    const row = [["patch", -52.4, -10.8, "grin"], ["ava", -48, -10.8, "wink"], ["sam", -43.6, -10.8, "laugh"], ["boss", -50.2, -14.6, "smile"], ["dev", -45.8, -14.6, "smug"], ["grandpa", -41.4, -14.6, "smile"]];
+    row.forEach(([k, x, z, e], i) => placeChar(CH[k], [X + x, 0.5, CZ + z], 0.12 - 0.05 * i, POSES.idle(i * 20), e));
+    S.cam = { pos: [X - 46.8, 5.6, CZ + 20], look: [X - 46.8, 4.0, CZ - 12], fov: 46 }; return S;
+  }
+  const S = { look: "day", studio: true, dof: [0, 10], ov: [], center: [SX, 0, -10], shadowR: 14, sunFrom: [-35, 50, 40], hemiI: 0.22 };
+  const close = { pos: [SX, 5.0, -4.0], look: [SX, 4.6, -10], fov: 30 };
+  if (v <= 12) { placeChar(CH.patch, [SX, 0, -10], 0.12, POSES.idle(0), EXPRESSIONS[v - 1]); S.cam = close; return S; }
+  if (v <= 17) { placeChar(CH.patch, [SX, 0, -10], 0.12, POSES.idle(0), "smile", 0, VISEMES[v - 13]); S.cam = close; return S; }
+  const who = ["ava", "sam", "boss", "dev"][v - 18];
+  placeChar(CH[who], [SX, 0, -10], 0.55, POSES.idle(0), "smile"); S.cam = close; return S;
+}
 function shot(f) {
+  if (f >= 970 && f < 1000) return charShot(f);
   if (f >= 950 && f < 970) return showShot(f);
   if (f >= 900) { const S = studioShot(f); S.look = "day"; return S; }
   for (const c of Object.values(CH)) c.root.visible = false;
