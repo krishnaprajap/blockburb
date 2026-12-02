@@ -65,7 +65,7 @@ real shapes, lamps, plants, clutter that makes a room feel lived in). Part of ph
 
 ## TOWN LOCKED (2 Dec 2026)
 The Blockburb town layout and prop library are **approved and locked**. Reference stills: `hq/town-locked/` (day, sunset, night).
-- Code: `eu/episodes/v1.01-shadow-check/web/props.js` (prop library) + `web/showcase.js` (town at x = -4000, room at x = -5000).
+- Code: `engine/web/props.js` (prop library) + `engine/web/showcase.js` (town at x = -4000, room at x = -5000).
 - Layout: Main St (N-S) crosses Park Ave (E-W) at a real intersection; Oak Ave further south; a side street east in the north.
   South = shop street (CAFE, PIZZA, BAKERY, BOOKS, TOYS, ARCADE, FLOWERS, MEGAMART + parking). North = houses with garages and driveways.
   West = park (fountain plaza with a stone path from the sidewalk, gazebo, playground, water tower, lake with dock) + school with sports field.
