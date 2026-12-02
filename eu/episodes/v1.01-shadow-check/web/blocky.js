@@ -84,6 +84,12 @@ function upperTorsoPainter(o) {
       } else if (face === "back") { rib(0, H * 0.07); g.fillStyle = shade(base, 0.85); g.fillRect(W * 0.1, H * 0.25, W * 0.8, H * 0.012); }
       else if (face === "side") rib(0, H * 0.07);
       else if (face === "top") { g.strokeStyle = "#e0402f"; g.lineWidth = H * 0.12; for (const x of [0.3, 0.7]) { g.beginPath(); g.moveTo(W * x, 0); g.lineTo(W * x, H); g.stroke(); } }
+    } else if (S.type === "cute") {
+      if (face === "front") { g.fillStyle = dark; g.beginPath(); g.ellipse(W * 0.5, 0, W * 0.2, H * 0.15, 0, 0, Math.PI); g.fill();
+        const heart = (cx, cy, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(cx, cy + r); g.bezierCurveTo(cx - r * 1.6, cy - r * 0.2, cx - r * 0.6, cy - r * 1.3, cx, cy - r * 0.4); g.bezierCurveTo(cx + r * 0.6, cy - r * 1.3, cx + r * 1.6, cy - r * 0.2, cx, cy + r); g.fill(); };
+        heart(W * 0.5, H * 0.55, W * 0.09, "#ffffff"); heart(W * 0.5, H * 0.555, W * 0.065, S.accent);
+        g.strokeStyle = "#d9b25a"; g.lineWidth = W * 0.008; g.beginPath(); g.moveTo(W * 0.34, 0); g.quadraticCurveTo(W * 0.5, H * 0.3, W * 0.66, 0); g.stroke(); heart(W * 0.5, H * 0.24, W * 0.022, "#e6c15a"); }
+      g.fillStyle = dark; g.fillRect(0, H * 0.92, W, H * 0.08);
     } else if (face === "front") { // tee
       g.fillStyle = dark; g.beginPath(); g.ellipse(W * 0.5, 0, W * 0.2, H * 0.16, 0, 0, Math.PI); g.fill();
       g.fillStyle = S.stripe; g.fillRect(0, H * 0.5, W, H * 0.12);
@@ -104,7 +110,7 @@ function lowerTorsoPainter(o) {
 }
 const sleevePainter = (o, which) => (g, W, H, face) => {
   const S = o.shirt, base = S.base, dark = shade(base, 0.78);
-  const longSleeve = S.type !== "tee";
+  const longSleeve = S.type !== "tee" && S.type !== "cute";
   if (which === "upper") { vgrad(g, W, H, shade(base, 1.06), base); if (face !== "top" && !longSleeve) { g.fillStyle = dark; g.fillRect(0, H * 0.82, W, H * 0.18); } return; }
   if (which === "lower") { if (longSleeve) { fill(g, W, H, base); if (face !== "top") { g.fillStyle = S.rib || dark; g.fillRect(0, H * 0.74, W, H * 0.26); if (S.rib) { g.fillStyle = "rgba(255,255,255,0.08)"; for (let x = 0; x < W; x += W / 14) g.fillRect(x, H * 0.74, W / 50, H * 0.26); } } } else fill(g, W, H, o.skin); return; }
   fill(g, W, H, o.skin); // hand
@@ -158,19 +164,23 @@ export function drawFace(g, w, h, expr, blink = 0, freckles = false, mouth = nul
       g.save(); g.globalCompositeOperation = "destination-out"; g.beginPath(); g.moveTo(x - w * 0.08, ey - h * 0.16); g.lineTo(x + w * 0.08, ey - h * 0.16);
       g.lineTo(x + w * 0.08, ey - h * (side < 0 ? 0.0 : 0.075)); g.lineTo(x - w * 0.08, ey - h * (side < 0 ? 0.075 : 0.0)); g.closePath(); g.fill(); g.restore();
       g.lineWidth = h * 0.055; g.beginPath(); g.moveTo(x - w * 0.06, ey - h * (side < 0 ? 0.085 : 0.005)); g.lineTo(x + w * 0.06, ey - h * (side < 0 ? 0.005 : 0.085)); g.stroke(); }
+    else if (girl) { const sy = 1 - 0.6 * Math.min(blink, 0.5); g.fillStyle = "#2a1a14"; g.beginPath(); g.ellipse(x, ey, w * 0.05, h * 0.115 * sy, 0, 0, 7); g.fill();
+      g.fillStyle = "#6b3a24"; g.beginPath(); g.ellipse(x, ey + h * 0.03 * sy, w * 0.032, h * 0.06 * sy, 0, 0, 7); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(x + w * 0.016, ey - h * 0.045 * sy, w * 0.016, 0, 7); g.fill(); g.beginPath(); g.arc(x - w * 0.016, ey + h * 0.04 * sy, w * 0.008, 0, 7); g.fill();
+      const s2 = i ? 1 : -1; g.strokeStyle = ink; g.lineWidth = h * 0.024; g.beginPath(); g.moveTo(x - s2 * w * 0.03, ey - h * 0.1 * sy); g.quadraticCurveTo(x + s2 * w * 0.04, ey - h * 0.11 * sy, x + s2 * w * 0.075, ey - h * 0.13 * sy); g.stroke(); }
     else dot(x, ey, 1, 1 - 0.6 * Math.min(blink, 0.5));
     // brows
-    if (eyes !== "half" && eyes !== "angry") { const side = i ? 1 : -1, by = h * E[2], t = E[1]; g.lineWidth = h * 0.045; g.beginPath(); g.moveTo(x - w * 0.05, by + side * -t * h * 0.03); g.lineTo(x + w * 0.05, by - side * -t * h * 0.03); g.stroke(); }
+    if (eyes !== "half" && eyes !== "angry") { const side = i ? 1 : -1, by = h * E[2], t = E[1]; g.lineWidth = h * (girl ? 0.026 : 0.045); if (girl) { g.beginPath(); g.moveTo(x - w * 0.055, by + h * 0.012 - side * t * h * 0.02); g.quadraticCurveTo(x, by - h * 0.03, x + w * 0.055, by + h * 0.012 + side * t * h * 0.02); g.stroke(); return; } g.beginPath(); g.moveTo(x - w * 0.05, by + side * -t * h * 0.03); g.lineTo(x + w * 0.05, by - side * -t * h * 0.03); g.stroke(); }
   });
-  if (girl && eyes !== "closed" && eyes !== "happy") ex.forEach((x, i) => { if (eyes === "wink" && i === 1) return; const s2 = i ? 1 : -1; g.strokeStyle = ink; g.lineWidth = h * 0.022; g.lineCap = "round";
-    for (let k = 0; k < 3; k++) { const a = -0.5 - k * 0.42; g.beginPath(); g.moveTo(x + s2 * w * 0.028 * Math.cos(a + 0.4), ey - h * 0.09); g.lineTo(x + s2 * w * (0.05 + k * 0.012), ey - h * (0.12 + 0.025 * (2 - k))); g.stroke(); } });
+  if (girl && eyes !== "closed" && eyes !== "happy") ex.forEach((x, i) => { if (eyes === "wink" && i === 1) return; const s2 = i ? 1 : -1; g.strokeStyle = ink; g.lineWidth = h * 0.02; g.lineCap = "round";
+    for (const [dx, dy, ex2, ey2] of [[0.06, -0.12, 0.085, -0.15], [0.045, -0.13, 0.062, -0.165]]) { g.beginPath(); g.moveTo(x + s2 * w * dx, ey + h * dy); g.lineTo(x + s2 * w * ex2, ey + h * ey2); g.stroke(); } });
   if (girl || expr === "smile" || expr === "grin" || expr === "laugh" || expr === "wink") { g.fillStyle = girl ? "rgba(255,110,140,0.34)" : "rgba(255,120,120,0.28)"; for (const x of [0.27, 0.73]) { g.beginPath(); g.ellipse(w * x, h * 0.62, w * 0.05, h * 0.04, 0, 0, 7); g.fill(); } }
-  const m = mouth || E[3], mx = w * 0.5, my = h * 0.68; g.fillStyle = ink; g.strokeStyle = girl ? "#c2405e" : ink; g.lineWidth = h * 0.045;
+  const m = mouth || E[3], mx = w * 0.5, my = h * 0.68; g.fillStyle = ink; g.strokeStyle = girl ? "#d4456a" : ink; g.lineWidth = h * (girl ? 0.05 : 0.045);
   const open = (rw, rh, teeth = true, tongue = true) => { g.fillStyle = "#3a1418"; g.beginPath(); g.ellipse(mx, my, w * rw, h * rh, 0, 0, 7); g.fill();
     if (tongue) { g.fillStyle = "#e86a7a"; g.beginPath(); g.ellipse(mx, my + h * rh * 0.45, w * rw * 0.6, h * rh * 0.4, 0, 0, Math.PI); g.fill(); }
     if (teeth) { g.fillStyle = "#fff"; g.fillRect(mx - w * rw * 0.7, my - h * rh * 0.92, w * rw * 1.4, h * rh * 0.32); } g.lineWidth = h * 0.025; g.strokeStyle = ink; g.beginPath(); g.ellipse(mx, my, w * rw, h * rh, 0, 0, 7); g.stroke(); };
   switch (m) {
-    case "smile": g.beginPath(); g.moveTo(w * 0.42, h * 0.66); g.quadraticCurveTo(mx, h * 0.76, w * 0.58, h * 0.66); g.stroke(); break;
+    case "smile": g.beginPath(); g.moveTo(w * 0.42, h * 0.66); g.quadraticCurveTo(mx, h * 0.76, w * 0.58, h * 0.66); g.stroke(); if (girl) { g.strokeStyle = "rgba(255,255,255,0.7)"; g.lineWidth = h * 0.012; g.beginPath(); g.moveTo(w * 0.47, h * 0.695); g.lineTo(w * 0.5, h * 0.703); g.stroke(); } break;
     case "grin": g.beginPath(); g.moveTo(w * 0.38, h * 0.63); g.quadraticCurveTo(mx, h * 0.9, w * 0.62, h * 0.63); g.closePath(); g.fillStyle = "#3a1418"; g.fill(); g.fillStyle = "#fff"; g.fillRect(w * 0.4, h * 0.63, w * 0.2, h * 0.05); g.lineWidth = h * 0.025; g.stroke(); break;
     case "laugh": open(0.09, 0.1); break;
     case "frown": g.beginPath(); g.moveTo(w * 0.43, h * 0.73); g.quadraticCurveTo(mx, h * 0.64, w * 0.57, h * 0.73); g.stroke(); break;
@@ -496,7 +506,7 @@ export const OUTFITS = {
   patch: { skin: "#eccaa4", freckles: true, shirt: { type: "bomber", base: "#ea7a38", tee: "#1c1c20", rib: "#2a2a30" }, pants: { base: "#3c3c44", seams: true }, shoes: "#f4f4f2",
     hair: { color: "#1d1b21", style: "short" }, beanie: "#c9962c", lanyard: true },
   max: { skin: "#f2c79a", shirt: { type: "hoodie", base: "#2fa3b5" }, pants: { base: "#3d5fa8" }, shoes: "#f4f4f2", hair: { color: "#5a3a24", style: "swoop" } },
-  ava: { skin: "#c98d5e", girl: true, shirt: { type: "tee", base: "#f08a2c", stripe: "#ffe066" }, pants: { base: "#8fb0dc", denim: true, baggy: true }, shoes: "#e2453c", hair: { color: "#3a2418", style: "long" } },
+  ava: { skin: "#c98d5e", girl: true, shirt: { type: "cute", base: "#ffb0c8", accent: "#ff5c8a" }, pants: { base: "#8fb0dc", denim: true, baggy: true }, shoes: "#ffd0dc", hair: { color: "#5a3420", style: "long" } },
   boss: { skin: "#f0c8a8", shirt: { type: "suit", base: "#2c3550", tie: "#c62f35" }, pants: { base: "#2c3550" }, shoes: "#1c1c22", hair: { color: "#a2a8b0", style: "neat" }, mustache: "#a2a8b0" },
   sam: { skin: "#8d5a3b", shirt: { type: "hoodie", base: "#f0c23a" }, pants: { base: "#5a4636" }, shoes: "#2f6fd6", hair: { color: "#17141b", style: "curls" } },
 };

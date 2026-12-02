@@ -59,7 +59,7 @@ The Blockburb town layout and prop library are **approved and locked**. Referenc
 - Episodes shoot in this town (camera + characters), not in the old `world.js` street.
 
 ## CHARACTERS LOCKED (2 Dec 2026)
-Approved and locked: Patch (v3), the Developer, Grandpa (+ shadow), Ava (girl: long brown hair, white headband, lashes, pink lips, light baggy jeans, orange tee), Sam (tight curls), the Boss (neat grey + moustache).
+Approved and locked: Patch (v3), the Developer, Grandpa (+ shadow), Ava (girl: long chestnut hair, white headband, sparkly brown eyes, eyeliner, glossy pink lips, pink heart tee, gold heart necklace, light baggy jeans, pink sneakers), Sam (tight curls), the Boss (neat grey + moustache).
 Reference: `hq/characters/` (cast lineup, 12 expressions, lip-sync mouths, hair). Code: `web/blocky.js`.
 - Faces: `setFace(expr, blink, mouth)`. Expressions: smile grin laugh sad angry worried shock horror smug wink suspicious sleep.
   Mouths (lip sync): A E O M F. `blinkAt(frame, seed)` gives natural blinks.
