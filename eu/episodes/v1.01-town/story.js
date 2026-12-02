@@ -2,7 +2,7 @@
 // Same voice + frame timing as the original (840 frames @ 30 fps). Hallway (286-336) and the Developer (704-764) use the new
 // indoor sets in engine/web/sets.js (x = -6000 / -7000).
 // Night street: motion OFF (empty, silent town). Dusk flashback: motion ON (trees, smoke, passing cars on the far lane).
-let PH0 = null;
+let PH0 = null, DUVET = null;
 export function shot(f, A) {
   const { CH, W, SHOW, POSES, addPose, mixPose, placeChar, overlay, ss, ramp, lerp, hatOpacity, setCast, bedSit, edgeSit, paint } = A;
   if (!PH0) PH0 = { p: W.photo.position.clone(), r: W.photo.rotation.y };
@@ -17,6 +17,14 @@ export function shot(f, A) {
   if (f >= 840) { lamps(false); room(false); sets(false, false); W.photo.position.copy(PH0.p); W.photo.rotation.y = PH0.r; return null; }
 
   for (const c of Object.values(CH)) c.root.visible = false;
+  for (const c of Object.values(CH)) c.root.rotation.x = 0;
+  if (!DUVET) { const T = A.THREE, g = new T.Group(), m = (c) => new T.MeshStandardMaterial({ color: c, roughness: 0.9 });
+    const top = new T.Mesh(new T.BoxGeometry(7.3, 0.55, 8.4), m("#2f6fd6")); top.position.set(0, 0, 0); g.add(top);
+    const fold = new T.Mesh(new T.BoxGeometry(7.4, 0.7, 1.2), m("#f4f4f2")); fold.position.set(0, 0.03, -4.0); g.add(fold);
+    for (const s2 of [-1, 1]) { const side = new T.Mesh(new T.BoxGeometry(0.4, 1.3, 8.4), m("#2a63c4")); side.position.set(s2 * 3.6, -0.45, 0); g.add(side); }
+    g.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.userData.nd = "world"; } });
+    A.CH.patch.root.parent.add(g); DUVET = g; }
+  DUVET.visible = false;
   for (const k of ["ava", "boss", "sam", "patch", "kid", "grandpa", "dev"]) setCast(CH[k], true);
   W.skyPanel.visible = false; W.roomPanel.visible = false; for (const m of Object.values(W.ov)) m.visible = false;
   CH.shadow.hat.visible = true; hatOpacity(1);
@@ -67,7 +75,7 @@ export function shot(f, A) {
       const mid = f >= 168;
       S.ov.push(() => { paint.chip(mid ? "12:00 AM" : "11:59 PM", mid, mid && f < 176 && f % 4 < 2); overlay(W.ov.chip, 0, 0.62, 0.075); });
       const k = ss(ramp(f, 150, 220));
-      S.cam = { pos: [PX + 5, 25 - 2 * k, 1.6 - 2 * k], look: [PX, 0, -30.4], fov: 74 }; S.center = [PX, 0, -28.4]; S.shadowR = 32;
+      S.cam = { pos: [PX + 4, 10.5 - 1.5 * k, 4 - 2 * k], look: [PX - 1, 3.2, -32], fov: 66 }; S.center = [PX, 0, -28.4]; S.shadowR = 32;
     } else { // 4: close: his shadow is still there. The nearest streetlamp flickers.
       const sh = ss(ramp(f, 228, 236));
       placeChar(CH.patch, [PX, 0, -30], 0, addPose(mixPose(POSES.idle(f), POSES.shock(), 0.6 * sh), { neckX: 0.42 }), f < 228 ? "smile" : "horror");
@@ -128,10 +136,12 @@ export function shot(f, A) {
     S.cam = { pos: [RX + 0.4 + 0.5 * k, 5.0 - 0.3 * k, -6.0 - 0.8 * k], look: [RX + 3.0, 3.3, -11.0], fov: 36 }; S.dof = [2.5, 5.6 - 0.9 * k]; S.center = [RX + 3, 0, -10]; S.shadowR = 10; S.fill = 0.8; S.fillFrom = [-6, 8, 18];
   } else { // 12-14: he sleeps. The shadow keeps watching. End card.
     const turnH = ss(ramp(f, 650, 680));
-    placeChar(CH.patch, PB, 0, addPose(bedSit, { shLX: 0.15, shRX: 0.15, elL: -0.9, elR: -0.9, neckX: 0.3, neckZ: 0.22 }), "sleep");
+    placeChar(CH.patch, [RX + 9.5, 2.75, -5.9], 0, addPose(POSES.idle(0), { neckZ: 0.12 }), "sleep");
+    CH.patch.root.rotation.x = -Math.PI / 2;
+    DUVET.visible = true; DUVET.position.set(RX + 9.5, 3.3 + 0.04 * Math.sin(f * 0.12), -4.5);
     placeChar(CH.shadow, SB, SR, addPose(edgeSit(), { neckY: -0.85 * turnH, waistY: -0.25 * turnH }), "smile");
     const k = ss(ramp(f, 638, 840));
-    S.cam = { pos: [RX - 2.5 - 1.5 * k, 7.4 + 0.8 * k, 7 + 1.5 * k], look: [RX + 8, 3.8, -5], fov: 52 }; S.dof = [1.0, 16];
+    S.cam = { pos: [RX + 2.2 - 1.0 * k, 9.6 + 0.6 * k, 5.5 + 1.2 * k], look: [RX + 8.6, 3.0, -6.5], fov: 50 }; S.dof = [1.0, 14];
     if (f >= 764) S.ov.push(() => { paint.card(ss(ramp(f, 768, 778))); overlay(W.ov.card, 0, 0.34, 0.2 * (0.8 + 0.2 * ss(ramp(f, 768, 778)))); });
   }
   return S;

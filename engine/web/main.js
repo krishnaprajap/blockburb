@@ -274,7 +274,7 @@ function paintPhone(t) { // t = frames since the phone came up
     g.fillStyle = hot ? "rgba(255,74,61,0.18)" : "rgba(255,255,255,0.06)"; rr(g, 80, y, w - 160, 200, 28); g.fill();
     if (hot) { g.lineWidth = 6; g.strokeStyle = "#ff4a3d"; rr(g, 80, y, w - 160, 200, 28); g.stroke(); }
     g.fillStyle = r[3]; g.font = `bold 64px ${BODYF}`; g.fillText(r[0], 110, y + 100);
-    g.fillStyle = "#ffffff"; g.font = `700 40px ${BODYF}`; g.fillText(r[1], 190, y + 72); g.fillStyle = hot ? "#ffb4ad" : "#b9c2dc"; g.fillText(r[2], 190, y + 128);
+    g.fillStyle = "#ffffff"; g.font = `700 40px ${BODYF}`; g.fillText(r[1], 190, y + 72, w - 300); g.fillStyle = hot ? "#ffb4ad" : "#b9c2dc"; g.fillText(r[2], 190, y + 128, w - 300);
     g.globalAlpha = 1;
   });
   P.tex.needsUpdate = true;

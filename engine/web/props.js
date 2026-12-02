@@ -368,7 +368,7 @@ export function houseLot(wall, roof, carCol = null) { // house + garage + drivew
   add(g, new THREE.PlaneGeometry(5.8, 5.6), plastic({ map: door }), 6.5, 2.8, 4.55);
   rb(g, 6, 0.12, 11, "#c9ccd2", 6.5, 0.06, 10, 0.03);
   rb(g, 1.4, 0.1, 6, "#d8c9a6", -3, 0.05, 7.5, 0.03);
-  if (carCol) { const c = car(carCol); c.scale.setScalar(0.82); c.position.set(6.5, 0.12, 11); c.rotation.y = Math.PI; g.add(c); }
+  if (carCol) { const c = car(carCol); c.scale.setScalar(0.82); c.position.set(6.5, 0.12, 9.3); c.rotation.y = Math.PI; g.add(c); }
   return g;
 }
 export function stonePath(len = 20, w = 3) { const g = G(); add(g, new THREE.BoxGeometry(w + 0.6, 0.08, len), mat("#cdb88f", { roughness: 0.95 }), 0, 0.04, 0);
