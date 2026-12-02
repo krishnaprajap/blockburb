@@ -6,8 +6,8 @@ import { plastic, ctex } from "./blocky.js";
 export const SHOW = { SX: -4000, RX: -5000, lamps: [], room: [] };
 const tex = (w, h, draw, rx = 1, ry = 1) => { const t = ctex(w, h, draw); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
 function put(scene, g, x, y, z, ry = 0, s = 1) { g.position.set(x, y, z); g.rotation.y = ry; g.scale.setScalar(s); scene.add(g); return g; }
-function plane(scene, w, d, map, x, y, z, rough = 0.8) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), plastic({ map, roughness: rough })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; m.userData.nd = "world"; scene.add(m); return m; }
-function slab(scene, w, h, d, map, x, y, z) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), plastic({ map, roughness: 0.8 })); m.position.set(x, y, z); m.receiveShadow = true; m.castShadow = true; m.userData.nd = "world"; scene.add(m); return m; }
+function plane(scene, w, d, map, x, y, z, rough = 0.8) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), plastic({ map, roughness: rough })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; m.userData.nd = "world"; m.userData.ground = true; scene.add(m); return m; }
+function slab(scene, w, h, d, map, x, y, z) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), plastic({ map, roughness: 0.8 })); m.position.set(x, y, z); m.receiveShadow = true; m.castShadow = true; m.userData.nd = "world"; if (h < 1) m.userData.ground = true; scene.add(m); return m; }
 
 export function buildShowcase(scene) {
   // ================= BLOCKBURB TOWN: square in the middle, 4 districts on 4 roads, hills + mountains around
@@ -54,11 +54,11 @@ export function buildShowcase(scene) {
   // ---- NORTH: houses with garages + driveways
   [-88, -112, -136, -160, -184].forEach((z, i) => { for (const s2 of [-1, 1]) { if (s2 > 0 && (z === -136 || z === -160)) continue; const k = (i * 2 + (s2 > 0 ? 1 : 0));
     put(scene, P.houseLot(...hc[k % 5], cars[k % 6]), X + s2 * 30, 0, z, -s2 * Math.PI / 2);
-    put(scene, P.mailbox(), X + s2 * 16.4, y, z - 6, -s2 * Math.PI / 2); put(scene, P.tree(0.85), X + s2 * 44, 0, z + 9); } });
+    put(scene, P.mailbox(), X + s2 * 16.4, y, z - 6, -s2 * Math.PI / 2); if (Math.hypot(X + s2 * 44 - (X - 55), z + 9 - (CZ - 48)) > 20) put(scene, P.tree(0.85), X + s2 * 44, 0, z + 9); } });
   for (const z of [-100, -148, -196]) { lamps.push(put(scene, P.lampPost(), X - 9.5, y, z)); lamps.push(put(scene, P.lampPost(), X + 9.5, y, z + 24)); }
   // ---- WEST (north side): the park. Fountain plaza set back from the road, a stone path leads in from the sidewalk.
   const FX = X - 55, FZ = CZ - 48;
-  const plaza = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 0.3, 40), plastic({ map: cobble, roughness: 0.85 })); plaza.position.set(FX, 0.15, FZ); plaza.receiveShadow = true; plaza.userData.nd = "world"; scene.add(plaza);
+  const plaza = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 0.3, 40), plastic({ map: cobble, roughness: 0.85 })); plaza.position.set(FX, 0.15, FZ); plaza.userData.ground = true; plaza.receiveShadow = true; plaza.userData.nd = "world"; scene.add(plaza);
   put(scene, P.fountain(), FX, 0.3, FZ, 0, 0.85);
   for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; put(scene, P.benchS(), FX + Math.cos(a) * 9.5, 0.3, FZ + Math.sin(a) * 9.5, -a - Math.PI / 2); lamps.push(put(scene, P.lampPost(), FX + Math.cos(a + 0.4) * 11.5, 0.3, FZ + Math.sin(a + 0.4) * 11.5)); }
   put(scene, P.stonePath(19, 3.2), FX, 0, CZ - 26.5);
@@ -115,7 +115,7 @@ export function buildShowcase(scene) {
   for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + 0.2; put(scene, P.hill(1.4 + (i % 3) * 0.3), X + Math.cos(a) * 370, 0, CZ + Math.sin(a) * 370, a); }
   for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + 0.5; put(scene, P.mountain(1.4 + (i % 3) * 0.35), X + Math.cos(a) * 470, 0, CZ + Math.sin(a) * 470); }
   for (const g of lamps) { const L2 = new THREE.PointLight(0xffc979, 0, 40, 1.6); L2.position.set(g.position.x, g.position.y + 11.4, g.position.z); scene.add(L2); SHOW.lamps.push(L2); }
-  SHOW.CZ = CZ;
+  SHOW.CZ = CZ; SHOW.scene = scene;
 
   // ---------------- room (x = -5000): living-bedroom combo, floor y 0, back wall z -14, side walls x +-16
   const RX = SHOW.RX;
@@ -138,7 +138,7 @@ export function buildShowcase(scene) {
   put(scene, P.rug("#e2453c"), RX - 2, 0, 1);
   put(scene, P.sofaS("#4a5a6a"), RX - 2, 0, 10, Math.PI); put(scene, P.coffeeTableS(), RX - 2, 0, 3.6);
   put(scene, P.tvUnitS(), RX - 15, 0, 9, Math.PI / 2);
-  put(scene, P.plant(true), RX + 3.4, 0, 1.5); put(scene, P.plant(false), RX - 13.5, 4.4, -7);
+  put(scene, P.plant(true), RX + 3.4, 0, 1.5); put(scene, P.plant(false), RX - 11.9, 3.17, -4.7);
   for (const [dx, dy, c] of [[2.5, 11, "#3f8fd8"], [6.0, 10.6, "#ff8a3d"]]) put(scene, P.frame(c), RX + dx, dy, -13.85);
   put(scene, P.ceilingLight(), RX - 1, 18, -1);
   put(scene, P.toyCar("#f0c23a"), RX + 1, 0, 5, 0.6); put(scene, P.toyCar("#2f6fd6"), RX + 2.3, 0, 6.4, -0.9);

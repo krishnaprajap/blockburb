@@ -133,7 +133,7 @@ const EXPR = { // [eyes, browTilt, browY, defaultMouth]
   smug: ["half", 0, 0.3, "smirk"], wink: ["wink", -0.3, 0.25, "grin"], suspicious: ["squint", -0.6, 0.29, "flat"], sleep: ["closed", 0, 0.3, "o"],
 };
 export const EXPRESSIONS = Object.keys(EXPR), VISEMES = ["A", "E", "O", "M", "F"];
-export function drawFace(g, w, h, expr, blink = 0, freckles = false, mouth = null) {
+export function drawFace(g, w, h, expr, blink = 0, freckles = false, mouth = null, girl = false) {
   g.clearRect(0, 0, w, h);
   const E = EXPR[expr] || EXPR.smile, ink = "#1b1b22", ey = h * 0.44, ex = [w * 0.37, w * 0.63];
   if (freckles) { g.fillStyle = "rgba(150,80,50,0.55)"; for (const [x, y] of [[0.27, 0.56], [0.3, 0.6], [0.24, 0.6], [0.29, 0.53], [0.73, 0.56], [0.7, 0.6], [0.76, 0.6], [0.71, 0.53]]) { g.beginPath(); g.arc(w * x, h * y, w * 0.009, 0, 7); g.fill(); } }
@@ -155,8 +155,10 @@ export function drawFace(g, w, h, expr, blink = 0, freckles = false, mouth = nul
     // brows
     if (eyes !== "half" && eyes !== "angry") { const side = i ? 1 : -1, by = h * E[2], t = E[1]; g.lineWidth = h * 0.045; g.beginPath(); g.moveTo(x - w * 0.05, by + side * -t * h * 0.03); g.lineTo(x + w * 0.05, by - side * -t * h * 0.03); g.stroke(); }
   });
-  if (expr === "smile" || expr === "grin" || expr === "laugh" || expr === "wink") { g.fillStyle = "rgba(255,120,120,0.28)"; for (const x of [0.27, 0.73]) { g.beginPath(); g.ellipse(w * x, h * 0.62, w * 0.05, h * 0.04, 0, 0, 7); g.fill(); } }
-  const m = mouth || E[3], mx = w * 0.5, my = h * 0.68; g.fillStyle = ink; g.strokeStyle = ink; g.lineWidth = h * 0.045;
+  if (girl && eyes !== "closed" && eyes !== "happy") ex.forEach((x, i) => { if (eyes === "wink" && i === 1) return; const s2 = i ? 1 : -1; g.strokeStyle = ink; g.lineWidth = h * 0.022; g.lineCap = "round";
+    for (let k = 0; k < 3; k++) { const a = -0.5 - k * 0.42; g.beginPath(); g.moveTo(x + s2 * w * 0.028 * Math.cos(a + 0.4), ey - h * 0.09); g.lineTo(x + s2 * w * (0.05 + k * 0.012), ey - h * (0.12 + 0.025 * (2 - k))); g.stroke(); } });
+  if (girl || expr === "smile" || expr === "grin" || expr === "laugh" || expr === "wink") { g.fillStyle = girl ? "rgba(255,110,140,0.34)" : "rgba(255,120,120,0.28)"; for (const x of [0.27, 0.73]) { g.beginPath(); g.ellipse(w * x, h * 0.62, w * 0.05, h * 0.04, 0, 0, 7); g.fill(); } }
+  const m = mouth || E[3], mx = w * 0.5, my = h * 0.68; g.fillStyle = ink; g.strokeStyle = girl ? "#c2405e" : ink; g.lineWidth = h * 0.045;
   const open = (rw, rh, teeth = true, tongue = true) => { g.fillStyle = "#3a1418"; g.beginPath(); g.ellipse(mx, my, w * rw, h * rh, 0, 0, 7); g.fill();
     if (tongue) { g.fillStyle = "#e86a7a"; g.beginPath(); g.ellipse(mx, my + h * rh * 0.45, w * rw * 0.6, h * rh * 0.4, 0, 0, Math.PI); g.fill(); }
     if (teeth) { g.fillStyle = "#fff"; g.fillRect(mx - w * rw * 0.7, my - h * rh * 0.92, w * rw * 1.4, h * rh * 0.32); } g.lineWidth = h * 0.025; g.strokeStyle = ink; g.beginPath(); g.ellipse(mx, my, w * rw, h * rh, 0, 0, 7); g.stroke(); };
@@ -245,8 +247,8 @@ function hairGroup(o) {
   }
   if (st === "bob2") { // soft bob (Ava): side-swept bangs, ends curl under at the jaw, wavy edge, star clip
     const side = (a) => sm01(0.55, 1.05, Math.abs(a));
-    const bottom = (a) => (0.36 - 0.07 * sm01(-0.6, 0.6, a)) * (1 - side(a)) + (-0.32 + 0.025 * Math.sin(a * 11)) * side(a);
-    const thick = (a, v) => 0.035 + 0.03 * (1 - v) + side(a) * (0.13 * Math.sin(Math.PI * Math.min(1, v * 1.05)) * v + 0.02);
+    const bottom = (a) => (0.36 - 0.07 * sm01(-0.6, 0.6, a)) * (1 - side(a)) + (-0.6 + 0.03 * Math.sin(a * 11)) * side(a);
+    const thick = (a, v) => 0.035 + 0.03 * (1 - v) + side(a) * (0.1 * Math.sin(Math.PI * Math.min(1, v * 1.02)) * v + 0.04 + 0.06 * v * v);
     g.add(hairShell(mat, bottom, thick));
     const clip = add(new THREE.OctahedronGeometry(0.11, 0), 0.5, 0.44, 0.42); clip.material = plastic({ color: "#ffd84a", roughness: 0.3 }); clip.scale.set(1, 1, 0.5); clip.rotation.y = 0.9;
     return g;
@@ -405,6 +407,9 @@ export function makeChar(o) {
     return { hp, kn, an };
   };
   const L = arm(-1), R = arm(1), LL = leg(-1), RL = leg(1);
+  if (o.skirt) { const sk = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.42, 1.15, 32, 1, true), plastic({ color: o.skirt, roughness: 0.6, side: THREE.DoubleSide }));
+    sk.scale.set(1.0, 1, 0.62); sk.position.y = -0.2; sk.castShadow = true; hip.add(sk);
+    const hem = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.05, 6, 40), plastic({ color: shade(o.skirt, 0.75) })); hem.rotation.x = Math.PI / 2; hem.scale.set(1, 0.62, 1); hem.position.y = -0.775; hip.add(hem); }
   // phone in the right hand
   const phone = new THREE.Group();
   const pb = new THREE.Mesh(roundedBoxGeo(0.56, 0.95, 0.1, 0.05), plastic({ color: "#22232b", roughness: 0.25 })); phone.add(pb);
@@ -420,7 +425,7 @@ export function makeChar(o) {
   }
   let lastFace = null;
   const C = { hat, root, hip, waist, neck, headG, L, R, LL, RL, phone, phoneScreen: ps,
-    setFace(expr, blink = 0, mouth = null) { const k = expr + (blink > 0.5 ? "b" : blink > 0.2 ? "h" : "") + (mouth || ""); if (k !== lastFace) { drawFace(fg, 512, 460, expr, blink, !!o.freckles, mouth);
+    setFace(expr, blink = 0, mouth = null) { const k = expr + (blink > 0.5 ? "b" : blink > 0.2 ? "h" : "") + (mouth || ""); if (k !== lastFace) { drawFace(fg, 512, 460, expr, blink, !!o.freckles, mouth, !!o.girl);
         if (o.mustache) { fg.fillStyle = o.mustache; fg.beginPath(); fg.ellipse(512 * 0.44, 460 * 0.6, 46, 18, -0.25, 0, 7); fg.ellipse(512 * 0.56, 460 * 0.6, 46, 18, 0.25, 0, 7); fg.fill(); }
         if (o.glasses) { fg.strokeStyle = "#3a2f28"; fg.lineWidth = 9; for (const x of [0.37, 0.63]) { fg.beginPath(); fg.arc(512 * x, 460 * 0.44, 52, 0, 7); fg.stroke(); } fg.beginPath(); fg.moveTo(512 * 0.37 + 52, 460 * 0.42); fg.lineTo(512 * 0.63 - 52, 460 * 0.42); fg.stroke(); } ftex.needsUpdate = true; lastFace = k; } },
     pose(p = {}) {
@@ -475,7 +480,7 @@ export const OUTFITS = {
   patch: { skin: "#eccaa4", freckles: true, shirt: { type: "bomber", base: "#ea7a38", tee: "#1c1c20", rib: "#2a2a30" }, pants: { base: "#3c3c44", seams: true }, shoes: "#f4f4f2",
     hair: { color: "#1d1b21", style: "short" }, beanie: "#c9962c", lanyard: true },
   max: { skin: "#f2c79a", shirt: { type: "hoodie", base: "#2fa3b5" }, pants: { base: "#3d5fa8" }, shoes: "#f4f4f2", hair: { color: "#5a3a24", style: "swoop" } },
-  ava: { skin: "#c98d5e", shirt: { type: "tee", base: "#f08a2c", stripe: "#ffe066" }, pants: { base: "#2d3142" }, shoes: "#e2453c", hair: { color: "#231d26", style: "bob2" } },
+  ava: { skin: "#c98d5e", girl: true, skirt: "#4a6fc4", shirt: { type: "tee", base: "#f08a2c", stripe: "#ffe066" }, pants: { base: "#c98d5e" }, shoes: "#e2453c", hair: { color: "#3a2418", style: "bob2" } },
   boss: { skin: "#f0c8a8", shirt: { type: "suit", base: "#2c3550", tie: "#c62f35" }, pants: { base: "#2c3550" }, shoes: "#1c1c22", hair: { color: "#a2a8b0", style: "neat" }, mustache: "#a2a8b0" },
   sam: { skin: "#8d5a3b", shirt: { type: "hoodie", base: "#f0c23a" }, pants: { base: "#5a4636" }, shoes: "#2f6fd6", hair: { color: "#17141b", style: "curls" } },
 };

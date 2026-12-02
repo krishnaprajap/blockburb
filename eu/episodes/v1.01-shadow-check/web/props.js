@@ -255,7 +255,7 @@ export function frame(col = "#3f8fd8", w = 2.4, h = 3) { const g = G(); rb(g, w,
   const art = ctex(128, 160, (c, W, H) => { c.fillStyle = "#fbf3e2"; c.fillRect(0, 0, W, H); c.fillStyle = col; c.beginPath(); c.arc(W * 0.5, H * 0.45, 34, 0, 7); c.fill(); c.fillStyle = "#3fbf5f"; c.fillRect(0, H * 0.7, W, H * 0.3); });
   add(g, new THREE.PlaneGeometry(w - 0.4, h - 0.4), plastic({ map: art }), 0, 0, 0.11); return g; }
 export function ceilingLight() { const g = G(); cyl(g, 0.15, 0.15, 1.2, "#2e333d", 0, -0.6, 0, 8); add(g, new THREE.SphereGeometry(1.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat("#e8d8b8"), 0, -1.2, 0, Math.PI); sph(g, 0.5, glow("#fff1c8", 2), 0, -1.5, 0); g.userData.light = [0, -1.6, 0]; return g; }
-export function wardrobe() { const g = G(); rb(g, 5, 8.5, 2.6, "#8a5a36", 0, 4.4, 0, 0.12); rb(g, 5.3, 0.4, 2.9, woodD, 0, 8.8, 0, 0.08);
+export function wardrobe() { const g = G(); rb(g, 5, 8.5, 2.6, "#8a5a36", 0, 4.25, 0, 0.12); rb(g, 5.3, 0.4, 2.9, woodD, 0, 8.8, 0, 0.08);
   for (const x of [-1.25, 1.25]) { rb(g, 2.3, 6.2, 0.12, "#9a6a42", x, 5, 1.3, 0.06); rb(g, 0.12, 1.2, 0.15, "#d9b25a", x + (x < 0 ? 0.95 : -0.95), 5, 1.42, 0.04); }
   rb(g, 4.6, 1.2, 0.12, "#9a6a42", 0, 1.1, 1.3, 0.06); rb(g, 1.0, 0.15, 0.15, "#d9b25a", 0, 1.1, 1.42, 0.04); return g; }
 export function toyCar(col = "#f0c23a") { const g = G(); rb(g, 1.0, 0.45, 2, col, 0, 0.42, 0, 0.18); rb(g, 0.85, 0.4, 1.0, col, 0, 0.8, -0.1, 0.18); rb(g, 0.87, 0.28, 0.9, mat("#9fd3f2", { roughness: 0.1 }), 0, 0.82, -0.1, 0.1);

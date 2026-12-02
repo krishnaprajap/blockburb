@@ -350,6 +350,7 @@ function charShot(f) { // character review stills (970-991)
     placeChar(CH.patch, [X - 16.4, 0.5, -37.3], Math.PI / 2 - 0.4, POSES.idle(0), "smile");
     T.cam = { pos: [X - 4, 5.2, -29], look: [X - 17, 4.6, -36], fov: 50 }; return T;
   }
+  if (v === 23) { placeChar(CH.ava, [SX, 0, -10], 0.45, addPose(POSES.idle(0), POSES.wave(3)), "grin"); S.cam = { pos: [SX, 4.4, 8], look: [SX, 3.6, -10], fov: 30 }; return S; }
   const who = ["ava", "sam", "boss", "dev"][v - 18];
   placeChar(CH[who], [SX, 0, -10], 0.55, POSES.idle(0), "smile"); S.cam = close; return S;
 }
@@ -501,5 +502,20 @@ window.renderFrame = (f, qual = 0.95) => {
   pass(dofMat, null);
   renderer.autoClear = false; renderer.render(uiScene, camera); renderer.autoClear = true;
   return canvas.toDataURL("image/jpeg", qual);
+};
+window.floatCheck = () => { // every placed object in the town/room: does its bottom rest on something?
+  const sc = SHOW.scene, rc = new THREE.Raycaster(), out = [], all = [], grounds = []; sc.updateMatrixWorld(true);
+  sc.traverse((o) => { if (o.isMesh && o.visible) { all.push(o); if (o.userData.ground) grounds.push(o); } });
+  for (const g of sc.children) {
+    if (!g.isGroup || !g.visible || g.position.x > -3500 || g.position.x < -5600) continue;
+    const bb = new THREE.Box3().setFromObject(g), cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, own = new Set(); g.traverse((o) => own.add(o));
+    rc.set(new THREE.Vector3(cx, bb.min.y + 60, cz), new THREE.Vector3(0, -1, 0)); rc.far = 200;
+    const gh = rc.intersectObjects(grounds, false)[0]; const groundY = gh ? gh.point.y : 0;
+    rc.set(new THREE.Vector3(cx, bb.min.y + 0.05, cz), new THREE.Vector3(0, -1, 0)); rc.far = 30;
+    const below = rc.intersectObjects(all.filter((o) => !own.has(o)), false)[0]; const gap = below ? below.distance - 0.05 : 30;
+    const tag = (g.userData.kind || "prop") + " @(" + (cx - SHOW.SX).toFixed(1) + ", " + bb.min.y.toFixed(2) + ", " + cz.toFixed(1) + ") size " + (bb.max.x - bb.min.x).toFixed(1) + "x" + (bb.max.y - bb.min.y).toFixed(1);
+    if (bb.max.y - bb.min.y > 60) continue; if (gap > 0.12) out.push("FLOAT " + gap.toFixed(2) + "  " + tag); else if (bb.min.y < groundY - 0.15) out.push("SUNK " + (groundY - bb.min.y).toFixed(2) + "  " + tag);
+  }
+  return out.length + " problems\n" + out.join("\n");
 };
 window.ready = true;
