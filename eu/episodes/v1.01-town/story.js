@@ -68,8 +68,8 @@ export function shot(f, A) {
     } else if (f < 220) { // 3: wide: midnight, every shadow in town switches off - except Patch's
       const gone = { ava: 176, boss: 183, sam: 190 };
       placeChar(CH.patch, [PX, 0, -30], 0, addPose(POSES.idle(f), { neckY: 0.25 * Math.sin(f * 0.05) }), f > 194 ? "shock" : "smile");
-      placeChar(CH.ava, [X - 13, 0.5, -20], Math.PI / 2 - 0.3, addPose(mixPose(POSES.idle(f + 9), POSES.shock(), ss(ramp(f, gone.ava, gone.ava + 5))), { neckY: f > gone.ava ? 0.5 * Math.sin((f - gone.ava) * 0.15) : 0 }), f > gone.ava + 2 ? "shock" : "smile");
-      placeChar(CH.boss, [X + 13, 0.5, -36], -Math.PI / 2 + 0.3, addPose(mixPose(POSES.idle(f + 30), POSES.shock(), ss(ramp(f, gone.boss, gone.boss + 5))), { neckY: f > gone.boss ? 0.5 * Math.sin((f - gone.boss) * 0.15) : 0 }), f > gone.boss + 2 ? "shock" : "smile");
+      placeChar(CH.ava, [X - 11, 0.5, -40], Math.PI / 2 - 0.6, addPose(mixPose(POSES.idle(f + 9), POSES.shock(), ss(ramp(f, gone.ava, gone.ava + 5))), { neckY: f > gone.ava ? 0.5 * Math.sin((f - gone.ava) * 0.15) : 0 }), f > gone.ava + 2 ? "shock" : "smile");
+      placeChar(CH.boss, [X + 14, 0.5, -46], -Math.PI / 2 + 0.6, addPose(mixPose(POSES.idle(f + 30), POSES.shock(), ss(ramp(f, gone.boss, gone.boss + 5))), { neckY: f > gone.boss ? 0.5 * Math.sin((f - gone.boss) * 0.15) : 0 }), f > gone.boss + 2 ? "shock" : "smile");
       placeChar(CH.sam, [X + 13.5, 0.5, -18], -Math.PI / 2 + 0.5, addPose(mixPose(POSES.idle(f + 50), POSES.shock(), ss(ramp(f, gone.sam, gone.sam + 5))), { neckY: f > gone.sam ? 0.5 * Math.sin((f - gone.sam) * 0.15) : 0 }), f > gone.sam + 2 ? "shock" : "grin");
       for (const [k, g] of Object.entries(gone)) setCast(CH[k], f < g);
       const mid = f >= 168;
