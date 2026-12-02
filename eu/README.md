@@ -21,11 +21,11 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 |---|---|
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
-| v1.02 10,000 Words a Day | **SCRIPT LOCKED** (2 Dec 2026). `episodes/v1.02-words/script.md`. Waiting for the owner's voice audio. |
+| v1.02 10,000 Words a Day | **STILLS APPROVED, FULL RENDER RUNNING** (2 Dec 2026, cloud session). Voice, timings, lip sync, story.js, audio done; owner approved the test stills + 3 staging changes (Patch stands by the bench, sits behind Grandpa on the dock, leans on him in beat 11). Next: finish.sh -> owner reviews the MP4 -> post. Do NOT re-render stills. |
 | v1.03 The Night Shift | **SCRIPT LOCKED** (2 Dec 2026). `episodes/v1.03-night-shift/script.md`. Sequel to v1.01 (Grandpa's shadow). Voice after v1.02. |
 
 **Launch batch: 1 of 7 posted.** v1.02 + v1.03 scripts locked; v1.04 to v1.07 still to pick and write.
-**Next step (new chat):** tell the owner **v1.02 is next**. Owner sends the v1.02 voice audio → word timings + lip sync → `story.js` → test stills for approval → clip check → render. Then v1.03 the same way. Then pick and write v1.04 to v1.07.
+**Next step (new chat):** v1.02 is rendering in the cloud session (owner gets the MP4 there). A local session on the owner's PC: only add the `GPU=1` render switch from `hq/ROADMAP.md` and test ONE frame for speed; do not redo v1.02. Then v1.03 the same way (read `engine/STAGING.md`). Then pick and write v1.04 to v1.07.
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
