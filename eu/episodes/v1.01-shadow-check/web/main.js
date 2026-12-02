@@ -345,6 +345,11 @@ function charShot(f) { // character review stills (970-991)
   const close = { pos: [SX, 5.0, -4.0], look: [SX, 4.6, -10], fov: 30 };
   if (v <= 12) { placeChar(CH.patch, [SX, 0, -10], 0.12, POSES.idle(0), EXPRESSIONS[v - 1]); S.cam = close; return S; }
   if (v <= 17) { placeChar(CH.patch, [SX, 0, -10], 0.12, POSES.idle(0), "smile", 0, VISEMES[v - 13]); S.cam = close; return S; }
+  if (v === 22) { // scale check: Patch at the CAFE door and next to a bench
+    const X = SHOW.SX; const T = { look: "day", dof: [0, 10], ov: [], center: [X - 17, 0, -34], shadowR: 20, sunFrom: [-60, 48, 45] };
+    placeChar(CH.patch, [X - 16.4, 0.5, -37.3], Math.PI / 2 - 0.4, POSES.idle(0), "smile");
+    T.cam = { pos: [X - 4, 5.2, -29], look: [X - 17, 4.6, -36], fov: 50 }; return T;
+  }
   const who = ["ava", "sam", "boss", "dev"][v - 18];
   placeChar(CH[who], [SX, 0, -10], 0.55, POSES.idle(0), "smile"); S.cam = close; return S;
 }

@@ -27,7 +27,7 @@ function init(scene, SHOW) {
   for (const fl of M.flags) { fl.userData.geo0 = fl.geometry; fl.userData.geo1 = new THREE.PlaneGeometry(3, 1.9, 16, 4); }
   const X = SHOW.SX, CZ = SHOW.CZ;
   // passing cars: [colour, lane x or z, axis, start, end, speed]
-  for (const [col, lane, axis, a, b, sp, off] of [["#3fbf9f", 4, "z", 45, -205, -0.55, 0], ["#ff8a3d", -4, "z", -205, 45, 0.5, 190], ["#f4f4f2", CZ - 4, "x", X + 165, X - 165, -0.6, 120], ["#7b5ac9", CZ + 4, "x", X - 165, X + 165, 0.5, 100]]) {
+  for (const [col, lane, axis, a, b, sp, off] of [["#3fbf9f", 4, "z", 45, -205, -0.55, 0], ["#f4f4f2", CZ - 4, "x", X + 165, X - 165, -0.6, 120]]) {
     const c = P.car(col); scene.add(c); c.visible = false; M.cars.push({ c, lane, axis, a, b, sp, X, off }); M.spawned.push(c);
   }
   // birds: a small flock of V shapes

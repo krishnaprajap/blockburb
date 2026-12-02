@@ -112,16 +112,17 @@ export function hedge(len = 6) { const g = G(); rb(g, len, 2.2, 1.6, flat("#3e9a
 export function fountain() { // stone basin, two tiers, smooth water arcs (no spikes), foam rings
   const g = G(), stone = "#c9ccd2", water = mat("#7fd0f2", { roughness: 0.03, emissive: "#3a9fd0", emissiveIntensity: 0.25, envMapIntensity: 1.6 });
   const stream = mat("#8fd4f5", { roughness: 0.02, emissive: "#4fb4e8", emissiveIntensity: 0.3, transparent: true, opacity: 0.62, envMapIntensity: 1.8 });
-  cyl(g, 6, 6.3, 1.4, stone, 0, 0.7, 0, 32); cyl(g, 5.5, 5.5, 1.3, mat("#b9bcc2"), 0, 0.75, 0, 32); cyl(g, 5.45, 5.45, 0.1, water, 0, 1.25, 0, 32);
-  cyl(g, 1.0, 1.2, 3.0, stone, 0, 2.5, 0, 16); cyl(g, 2.6, 1.8, 0.7, stone, 0, 4.1, 0, 24); cyl(g, 2.35, 2.35, 0.1, water, 0, 4.42, 0, 24);
+  const ring = (r0, r1, y0, y1) => new THREE.LatheGeometry([new THREE.Vector2(r0, y0), new THREE.Vector2(r1, y0), new THREE.Vector2(r1, y1), new THREE.Vector2(r0, y1), new THREE.Vector2(r0, y0)], 48);
+  add(g, ring(5.5, 6.3, 0, 1.4), mat(stone)); cyl(g, 5.5, 5.5, 0.8, mat("#b9bcc2"), 0, 0.4, 0, 32); cyl(g, 5.5, 5.5, 0.1, water, 0, 0.95, 0, 32);
+  cyl(g, 1.0, 1.2, 3.0, stone, 0, 2.5, 0, 16); cyl(g, 2.3, 1.8, 0.5, stone, 0, 3.95, 0, 24); add(g, ring(2.3, 2.6, 3.95, 4.5), mat(stone)); cyl(g, 2.3, 2.3, 0.1, water, 0, 4.25, 0, 24);
   cyl(g, 0.45, 0.55, 1.4, stone, 0, 5.1, 0, 12); cyl(g, 1.1, 0.7, 0.4, stone, 0, 5.9, 0, 16);
   add(g, new THREE.CylinderGeometry(0.12, 0.3, 1.6, 12), stream, 0, 6.9, 0); sph(g, 0.45, stream, 0, 7.75, 0, [1, 0.7, 1]);
   for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, d = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
     const top = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 7.7, 0), d.clone().multiplyScalar(0.9).setY(8.0), d.clone().multiplyScalar(1.8).setY(6.6), d.clone().multiplyScalar(2.1).setY(4.45)]);
     add(g, new THREE.TubeGeometry(top, 24, 0.2, 10), stream);
-    const low = new THREE.CatmullRomCurve3([d.clone().multiplyScalar(2.55).setY(4.3), d.clone().multiplyScalar(3.3).setY(3.6), d.clone().multiplyScalar(3.9).setY(1.3)]);
+    const low = new THREE.CatmullRomCurve3([d.clone().multiplyScalar(2.6).setY(4.45), d.clone().multiplyScalar(3.35).setY(3.6), d.clone().multiplyScalar(3.9).setY(1.0)]);
     add(g, new THREE.TubeGeometry(low, 20, 0.17, 10), stream); }
-  const foam = []; for (const [r, yy] of [[2.1, 4.47], [3.9, 1.3]]) foam.push(add(g, new THREE.TorusGeometry(r, 0.1, 8, 48), mat("#ffffff", { roughness: 0.2, emissive: "#cfeeff", emissiveIntensity: 0.3 }), 0, yy, 0, Math.PI / 2));
+  const foam = []; for (const [r, yy] of [[2.0, 4.3], [3.9, 1.02]]) foam.push(add(g, new THREE.TorusGeometry(r, 0.1, 8, 48), mat("#ffffff", { roughness: 0.2, emissive: "#cfeeff", emissiveIntensity: 0.3 }), 0, yy, 0, Math.PI / 2));
   g.userData.kind = "fountain"; g.userData.stream = stream; g.userData.foam = foam; return g;
 }
 export function powerPole() {
@@ -161,35 +162,36 @@ function facadeTex(base, trim, floors, cols) {
       c.fillStyle = trim; c.fillRect(x - 8, y - 8, ww + 16, hh + 22); c.fillStyle = (f * 3 + k) % 4 === 0 ? "#ffe3a0" : "#8fc4e8"; c.fillRect(x, y, ww, hh);
       c.fillStyle = trim; c.fillRect(x + ww / 2 - 3, y, 6, hh); c.fillRect(x, y + hh / 2 - 3, ww, 6); c.fillStyle = "rgba(255,255,255,0.35)"; c.fillRect(x + 6, y + 6, 8, hh * 0.4); } });
 }
-export function shop(name = "CAFE", base = "#f2dcb3", awning = ["#3fbf5f", "#ffffff"], signCol = "#7b4a2e") {
-  const g = G(), W = 12, H = 14, D = 10;
-  add(g, new THREE.BoxGeometry(W, H - 5, D), [mat(base), mat(base), mat("#6a6f7a"), mat(base), plastic({ map: facadeTex(base, "#ffffff", 2, 3) }), mat(base)], 0, 5 + (H - 5) / 2, 0);
-  rb(g, W, 5.2, D, base, 0, 2.6, 0, 0.1); rb(g, W + 0.6, 0.8, D + 0.6, "#ffffff", 0, H + 0.4, 0, 0.15); rb(g, W + 0.4, 0.5, 0.6, "#ffffff", 0, 5.2, D / 2 + 0.1, 0.1);
-  rb(g, 7, 3.6, 0.2, mat("#a8d8f0", { roughness: 0.05, envMapIntensity: 1.3, emissive: "#ffe8b0", emissiveIntensity: 0.25 }), -1.8, 2.6, D / 2 + 0.05, 0.05);
-  for (const x of [-5.3, -1.8, 1.7]) rb(g, 0.25, 3.8, 0.3, "#ffffff", x, 2.6, D / 2 + 0.1, 0.05);
-  rb(g, 2.4, 4.4, 0.25, mat(signCol), 3.9, 2.2, D / 2 + 0.05, 0.1); sph(g, 0.15, "#d9b25a", 3.0, 2.2, D / 2 + 0.25);
+export function shop(name = "CAFE", base = "#f2dcb3", awning = ["#3fbf5f", "#ffffff"], signCol = "#7b4a2e") { // ground floor sized to the characters (door 6.8)
+  const g = G(), W = 12, H = 20, D = 10, G0 = 9;
+  add(g, new THREE.BoxGeometry(W, H - G0, D), [mat(base), mat(base), mat("#6a6f7a"), mat(base), plastic({ map: facadeTex(base, "#ffffff", 2, 3) }), mat(base)], 0, G0 + (H - G0) / 2, 0);
+  rb(g, W, G0, D, base, 0, G0 / 2, 0, 0.1); rb(g, W + 0.6, 0.8, D + 0.6, "#ffffff", 0, H + 0.4, 0, 0.15); rb(g, W + 0.4, 0.5, 0.6, "#ffffff", 0, G0, D / 2 + 0.1, 0.1);
+  rb(g, 7, 5.6, 0.2, mat("#a8d8f0", { roughness: 0.05, envMapIntensity: 1.3, emissive: "#ffe8b0", emissiveIntensity: 0.25 }), -1.8, 3.8, D / 2 + 0.05, 0.05);
+  for (const x of [-5.3, -1.8, 1.7]) rb(g, 0.25, 5.8, 0.3, "#ffffff", x, 3.8, D / 2 + 0.1, 0.05); rb(g, 7.2, 0.3, 0.4, "#ffffff", -1.8, 0.9, D / 2 + 0.12, 0.05);
+  rb(g, 2.8, 6.8, 0.25, mat(signCol), 3.9, 3.4, D / 2 + 0.05, 0.1); rb(g, 2.2, 2.6, 0.1, mat("#a8d8f0", { roughness: 0.05 }), 3.9, 5.0, D / 2 + 0.2, 0.05); sph(g, 0.15, "#d9b25a", 2.9, 3.4, D / 2 + 0.25);
   const aw = ctex(256, 64, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = awning[i % 2]; c.fillRect(i * w / 8, 0, w / 8, h); } });
-  const a = add(g, new THREE.BoxGeometry(W - 0.6, 0.15, 2.6), plastic({ map: aw }), 0, 5.6, D / 2 + 1.2, 0.35); a.castShadow = true;
-  for (let i = 0; i < 12; i++) add(g, new THREE.CylinderGeometry(0.48, 0.48, 0.12, 12, 1, false, 0, Math.PI), mat(awning[i % 2]), -W / 2 + 0.75 + i * 0.95, 5.1, D / 2 + 2.45, 0, 0, Math.PI / 2);
+  const a = add(g, new THREE.BoxGeometry(W - 0.6, 0.15, 2.6), plastic({ map: aw }), 0, 8.0, D / 2 + 1.2, 0.35); a.castShadow = true;
+  for (let i = 0; i < 12; i++) add(g, new THREE.CylinderGeometry(0.48, 0.48, 0.12, 12, 1, false, 0, Math.PI), mat(awning[i % 2]), -W / 2 + 0.75 + i * 0.95, 7.5, D / 2 + 2.45, 0, 0, Math.PI / 2);
   const sign = ctex(512, 128, (c, w, h) => { c.fillStyle = signCol; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; c.font = "bold 84px Anton, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(name, w / 2, h / 2 + 4); });
-  add(g, new THREE.BoxGeometry(6, 1.5, 0.3), [mat(signCol), mat(signCol), mat(signCol), mat(signCol), plastic({ map: sign, emissive: "#ffffff", emissiveIntensity: 0.15, emissiveMap: sign }), mat(signCol)], 0, 7.2, D / 2 + 0.2);
+  add(g, new THREE.BoxGeometry(6, 1.5, 0.3), [mat(signCol), mat(signCol), mat(signCol), mat(signCol), plastic({ map: sign, emissive: "#ffffff", emissiveIntensity: 0.15, emissiveMap: sign }), mat(signCol)], 0, 10.1, D / 2 + 0.2);
   const pl = planter(); pl.position.set(-3.5, 0, D / 2 + 3.6); g.add(pl);
   return g;
 }
-export function house(wall = "#f4e7d0", roof = "#c9483f") { // half-timbered house with a tiled gable roof and a chimney
-  const g = G(), W = 11, H = 9, D = 9, beam = woodD;
+export function house(wall = "#f4e7d0", roof = "#c9483f") { // two-storey half-timbered house; door 6.6, windows at character height
+  const g = G(), W = 11, H = 12, D = 9, beam = woodD;
   rb(g, W, H, D, wall, 0, H / 2, 0, 0.1);
-  for (const x of [-W / 2, -1.8, 1.8, W / 2]) rb(g, 0.4, H, 0.3, beam, x, H / 2, D / 2 + 0.05, 0.05); rb(g, W, 0.4, 0.3, beam, 0, 4.4, D / 2 + 0.05, 0.05);
-  for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.3, 4.4, 0.3), mat(beam), s * 3.7, 2.3, D / 2 + 0.05, 0, 0, s * 0.6);
+  for (const x of [-W / 2, -1.8, 1.8, W / 2]) rb(g, 0.4, H, 0.3, beam, x, H / 2, D / 2 + 0.05, 0.05); rb(g, W, 0.4, 0.3, beam, 0, 7.6, D / 2 + 0.05, 0.05);
+  for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.3, 4.4, 0.3), mat(beam), s * 3.7, 9.8, D / 2 + 0.05, 0, 0, s * 0.6);
   const tiles = ctex(256, 256, (c, w) => { c.fillStyle = roof; c.fillRect(0, 0, w, w); c.fillStyle = "rgba(0,0,0,0.18)"; for (let y = 0; y < w; y += 32) { c.fillRect(0, y, w, 5); for (let x = (y / 32) % 2 * 16; x < w; x += 32) c.fillRect(x, y, 4, 32); } });
   tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping; tiles.repeat.set(3, 2);
   for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(W + 1.4, 0.5, 7.4), plastic({ map: tiles }), 0, H + 2.4, s * 2.55, s * 0.72);
   const tri = new THREE.Shape([new THREE.Vector2(-D / 2, 0), new THREE.Vector2(D / 2, 0), new THREE.Vector2(0, 5)]);
   for (const s of [-1, 1]) add(g, new THREE.ExtrudeGeometry(tri, { depth: 0.3, bevelEnabled: false }), mat(wall), s * (W / 2 - 0.15), H, 0, 0, Math.PI / 2);
   rb(g, 1.3, 4, 1.3, "#b45a40", 3, H + 4, -1.5, 0.08); rb(g, 1.6, 0.4, 1.6, "#8a4430", 3, H + 6.1, -1.5, 0.08);
-  for (const x of [-3.6, 3.6]) { rb(g, 2.2, 2.4, 0.25, mat("#ffe3a0", { emissive: "#ffcf70", emissiveIntensity: 0.5 }), x, 6.4, D / 2 + 0.1, 0.05); rb(g, 2.6, 0.3, 0.6, "#ffffff", x, 5.1, D / 2 + 0.25, 0.05);
-    rb(g, 0.15, 2.4, 0.3, "#ffffff", x, 6.4, D / 2 + 0.2, 0.03); }
-  rb(g, 2.4, 4.2, 0.3, mat("#3f6fb5"), 0, 2.1, D / 2 + 0.1, 0.1); sph(g, 0.15, "#d9b25a", 0.8, 2.1, D / 2 + 0.3); rb(g, 3, 0.4, 1.2, "#c9ccd2", 0, 0.2, D / 2 + 0.6, 0.05);
+  const win = mat("#ffe3a0", { emissive: "#ffcf70", emissiveIntensity: 0.5 });
+  for (const x of [-3.6, 3.6]) { for (const [y, h] of [[4.4, 3.0], [10, 2.4]]) { rb(g, 2.2, h, 0.25, win, x, y, D / 2 + 0.1, 0.05); rb(g, 0.15, h, 0.3, "#ffffff", x, y, D / 2 + 0.2, 0.03); }
+    rb(g, 2.6, 0.3, 0.6, "#ffffff", x, 2.75, D / 2 + 0.25, 0.05); }
+  rb(g, 2.6, 6.6, 0.3, mat("#3f6fb5"), 0, 3.3, D / 2 + 0.1, 0.1); sph(g, 0.15, "#d9b25a", 0.85, 3.3, D / 2 + 0.3); rb(g, 3.2, 0.4, 1.4, "#c9ccd2", 0, 0.2, D / 2 + 0.7, 0.05);
   g.userData.kind = "house"; g.userData.chimney = [3, H + 6.4, -1.5]; return g;
 }
 
@@ -279,7 +281,7 @@ export function townHall(time = "11:59") {
   rb(g, 14, 1.2, 4, trim, 0, 12.6, 8, 0.1); const tri = new THREE.Shape([new THREE.Vector2(-7.5, 0), new THREE.Vector2(7.5, 0), new THREE.Vector2(0, 3.2)]);
   add(g, new THREE.ExtrudeGeometry(tri, { depth: 4, bevelEnabled: false }), mat(trim), 0, 13.2, 6);
   for (const x of [-10, -6.5, 6.5, 10]) for (const y of [4, 9]) { rb(g, 2, 3, 0.3, mat("#ffe3a0", { emissive: "#ffcf70", emissiveIntensity: 0.35 }), x, y, 7.05, 0.05); rb(g, 2.5, 0.4, 0.6, trim, x, y - 1.7, 7.2, 0.05); }
-  rb(g, 3, 5.5, 0.3, "#6e4a2e", 0, 2.75, 7.05, 0.1);
+  rb(g, 3.4, 7.5, 0.3, "#6e4a2e", 0, 3.75, 7.05, 0.1);
   rb(g, 6, 14, 6, stone, 0, 19, -1, 0.15); rb(g, 6.6, 0.8, 6.6, trim, 0, 26.2, -1, 0.1);
   const face = clockFace(time); for (const [x, z, ry] of [[0, 2.05, 0], [3.05, -1, Math.PI / 2], [-3.05, -1, -Math.PI / 2]]) { const d = add(g, new THREE.CircleGeometry(2.2, 32), plastic({ map: face }), x, 20.5, z, 0, ry); g.userData.clock = d; rb(g, 0.3, 0.3, 0.1, "#2e333d", x, 20.5, z, 0.05, ry); }
   add(g, new THREE.ConeGeometry(4.6, 6, 4), mat(roof), 0, 29.6, -1, 0, Math.PI / 4); sph(g, 0.4, "#d9b25a", 0, 32.8, -1);
@@ -293,8 +295,8 @@ export function gasStation() {
   rb(g, 16, 1.2, 10, "#f4f4f2", 0, 8.4, 0, 0.2); rb(g, 16.2, 0.6, 10.2, "#e2453c", 0, 7.7, 0, 0.1);
   for (let i = 0; i < 4; i++) rb(g, 3, 0.1, 1, glow("#ffffff", 1.2), -5 + i * 3.4, 7.3, 0, 0.03);
   for (const x of [-3, 3]) { rb(g, 3.6, 0.4, 2, "#a9adb5", x, 0.2, 0, 0.1); rb(g, 1.6, 3.6, 1.2, "#f4f4f2", x, 2.2, 0, 0.2); rb(g, 1.2, 0.9, 0.1, glow("#9be38b", 0.6), x, 2.9, 0.62, 0.05); rb(g, 1.7, 0.6, 1.3, "#e2453c", x, 4.2, 0, 0.15); cyl(g, 0.08, 0.08, 1.6, "#1d1e24", x + 0.9, 2.2, 0.4, 6, 0.4); }
-  rb(g, 10, 6, 7, "#f2e6d0", 0, 3, -10, 0.15); rb(g, 10.4, 0.6, 7.4, "#e2453c", 0, 6.2, -10, 0.1);
-  rb(g, 6, 3, 0.2, mat("#a8d8f0", { emissive: "#ffe8b0", emissiveIntensity: 0.3 }), -1, 2.5, -6.45, 0.05); rb(g, 1.6, 4, 0.2, "#2c3550", 3.5, 2, -6.45, 0.05);
+  rb(g, 10, 9, 7, "#f2e6d0", 0, 4.5, -10, 0.15); rb(g, 10.4, 0.6, 7.4, "#e2453c", 0, 9.2, -10, 0.1);
+  rb(g, 5, 4, 0.2, mat("#a8d8f0", { emissive: "#ffe8b0", emissiveIntensity: 0.3 }), -1.6, 3.8, -6.45, 0.05); rb(g, 2.4, 6.8, 0.2, "#2c3550", 3.4, 3.4, -6.45, 0.05);
   const s = ctex(256, 96, (c, w, h) => { c.fillStyle = "#e2453c"; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; c.font = "72px Anton, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("GAS", w / 2, h / 2 + 3); });
   cyl(g, 0.3, 0.3, 9, "#d9dde3", 9.5, 4.5, 4, 8); rb(g, 3.4, 1.6, 0.4, plastic({ map: s, emissive: "#ffffff", emissiveIntensity: 0.2, emissiveMap: s }), 9.5, 9.6, 4, 0.1);
   return g;
@@ -335,25 +337,25 @@ function bigBuilding(W, H, D, wall, floors, cols, name, signBg, signFg = "#fffff
 }
 export function school() {
   const g = bigBuilding(34, 12, 12, "#e8b98a", 2, 7, "BLOCKBURB SCHOOL", "#2c3550", "#ffd84a");
-  rb(g, 8, 6, 3, "#ffffff", 0, 3, 7.4, 0.1); rb(g, 4, 4.5, 0.2, mat("#3f6fb5"), 0, 2.25, 9.0, 0.1);
+  rb(g, 8, 9, 3, "#ffffff", 0, 4.5, 7.4, 0.1); rb(g, 3.6, 6.8, 0.2, mat("#3f6fb5"), 0, 3.4, 9.0, 0.1);
   for (let i = 0; i < 3; i++) rb(g, 10 - i * 1.4, 0.4, 1.5, "#cfc6b2", 0, 0.2 + i * 0.4, 9.6 + (2 - i) * 0.5, 0.06);
-  const f = clockFace("8:15"); add(g, new THREE.CircleGeometry(1.4, 28), plastic({ map: f }), 0, 6.6 + 0.2, 8.95);
+  const f = clockFace("8:15"); add(g, new THREE.CircleGeometry(0.85, 28), plastic({ map: f }), 0, 7.95, 8.95);
   cyl(g, 0.15, 0.15, 14, "#d9dde3", 15, 7, 12, 10); const fl = ctex(128, 80, (c, w, h) => { c.fillStyle = "#2f6fd6"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffd84a"; c.beginPath(); c.arc(w / 2, h / 2, 18, 0, 7); c.fill(); });
   g.userData.flag = add(g, new THREE.PlaneGeometry(3, 1.9), new THREE.MeshStandardMaterial({ map: fl, side: THREE.DoubleSide }), 16.6, 13, 12); g.userData.kind = "school";
   return g;
 }
 export function hospital() {
   const g = bigBuilding(26, 14, 14, "#f4f6f8", 3, 6, "HOSPITAL", "#e2453c");
-  rb(g, 12, 0.6, 6, "#e2453c", 0, 5.5, 9.5, 0.1); for (const x of [-5.5, 5.5]) rb(g, 0.6, 5.5, 0.6, "#d9dde3", x, 2.75, 12, 0.1);
-  rb(g, 8, 4.4, 0.2, mat("#a8d8f0", { roughness: 0.05, emissive: "#e8f4ff", emissiveIntensity: 0.3 }), 0, 2.2, 7.05, 0.05);
+  rb(g, 12, 0.6, 6, "#e2453c", 0, 8.4, 9.5, 0.1); for (const x of [-5.5, 5.5]) rb(g, 0.6, 8.4, 0.6, "#d9dde3", x, 4.2, 12, 0.1);
+  rb(g, 8, 6.8, 0.2, mat("#a8d8f0", { roughness: 0.05, emissive: "#e8f4ff", emissiveIntensity: 0.3 }), 0, 3.4, 7.05, 0.05);
   const cross = glow("#ff3b30", 1.4); rb(g, 3.6, 1.2, 0.4, cross, 0, 16.8, 0, 0.1); rb(g, 1.2, 3.6, 0.4, cross, 0, 16.8, 0, 0.1); rb(g, 4.2, 4.2, 0.3, "#ffffff", 0, 16.8, -0.3, 0.3);
   return g;
 }
 export function supermarket() {
-  const g = bigBuilding(26, 9, 16, "#f2f2ee", 1, 1, "MEGAMART", "#3fbf5f");
-  rb(g, 22, 5.6, 0.2, mat("#a8d8f0", { roughness: 0.05, emissive: "#fff2c8", emissiveIntensity: 0.35 }), 0, 3.2, 8.05, 0.05);
-  for (let x = -11; x <= 11; x += 2.75) rb(g, 0.25, 5.8, 0.35, "#d9dde3", x, 3.2, 8.15, 0.05);
-  rb(g, 26.6, 0.5, 3.2, "#3fbf5f", 0, 6.4, 9.4, 0.1);
+  const g = bigBuilding(26, 12, 16, "#f2f2ee", 1, 1, "MEGAMART", "#3fbf5f");
+  rb(g, 22, 7.6, 0.2, mat("#a8d8f0", { roughness: 0.05, emissive: "#fff2c8", emissiveIntensity: 0.35 }), 0, 4.0, 8.05, 0.05);
+  for (let x = -11; x <= 11; x += 2.75) rb(g, 0.25, 7.8, 0.35, "#d9dde3", x, 4.0, 8.15, 0.05);
+  rb(g, 26.6, 0.5, 3.2, "#3fbf5f", 0, 8.6, 9.4, 0.1);
   for (let i = 0; i < 3; i++) { const cg = G(); rb(cg, 1.4, 1.1, 2, mat("#c7ccd3", { metalness: 0.6, roughness: 0.3 }), 0, 1.4, 0, 0.1); rb(cg, 0.1, 1.2, 0.1, "#c7ccd3", 0, 2.1, -1, 0.03);
     for (const [x, z] of [[-0.6, -0.8], [0.6, -0.8], [-0.6, 0.8], [0.6, 0.8]]) sph(cg, 0.18, "#22232b", x, 0.2, z); cg.position.set(-9 + i * 1.6, 0, 11); g.add(cg); }
   return g;
@@ -361,9 +363,9 @@ export function supermarket() {
 export function bakery() { return shop("BAKERY", "#f6dcc8", ["#ff8a3d", "#ffffff"], "#a0522d"); }
 export function houseLot(wall, roof, carCol = null) { // house + garage + driveway (front faces +z, driveway runs to z +11)
   const g = G(); const h = house(wall, roof); h.position.x = -3; g.add(h);
-  rb(g, 7, 6, 8, wall, 6.5, 3, 0.5, 0.1); rb(g, 7.6, 0.6, 8.6, roof, 6.5, 6.3, 0.5, 0.1);
+  rb(g, 7, 7.5, 8, wall, 6.5, 3.75, 0.5, 0.1); rb(g, 7.6, 0.6, 8.6, roof, 6.5, 7.8, 0.5, 0.1);
   const door = ctex(128, 128, (c, w) => { c.fillStyle = "#e8e4dc"; c.fillRect(0, 0, w, w); c.fillStyle = "#c9c4ba"; for (let y = 0; y < w; y += 16) c.fillRect(0, y, w, 4); });
-  add(g, new THREE.PlaneGeometry(5.4, 4.6), plastic({ map: door }), 6.5, 2.3, 4.55);
+  add(g, new THREE.PlaneGeometry(5.8, 5.6), plastic({ map: door }), 6.5, 2.8, 4.55);
   rb(g, 6, 0.12, 11, "#c9ccd2", 6.5, 0.06, 10, 0.03);
   rb(g, 1.4, 0.1, 6, "#d8c9a6", -3, 0.05, 7.5, 0.03);
   if (carCol) { const c = car(carCol); c.scale.setScalar(0.82); c.position.set(6.5, 0.12, 11); c.rotation.y = Math.PI; g.add(c); }
@@ -407,8 +409,8 @@ export function gazebo() { const g = G(), w = "#f4f1ea";
   add(g, new THREE.ConeGeometry(7.4, 4, 8), mat("#3f8f5a"), 0, 9.2, 0, 0, Math.PI / 8); sph(g, 0.4, "#d9b25a", 0, 11.4, 0);
   rb(g, 1.6, 0.8, 0.5, "#cfc6b2", Math.cos(2 / 8 * Math.PI * 2 + Math.PI / 4) * 6.6, 0.4, Math.sin(2 / 8 * Math.PI * 2 + Math.PI / 4) * 6.6, 0.05); return g; }
 export function policeStation() { const g = bigBuilding(24, 11, 14, "#dfe6f0", 2, 6, "POLICE", "#2c3e8a");
-  rb(g, 6, 5, 2.5, "#2c3e8a", 0, 2.5, 8.2, 0.1); rb(g, 3, 4, 0.2, mat("#a8d8f0", { roughness: 0.05 }), 0, 2, 9.5, 0.05);
-  for (const s of [-1, 1]) { rb(g, 0.6, 0.4, 0.4, glow(s < 0 ? "#2f6fd6" : "#ff3b30", 1.5), s * 2.6, 5.6, 9.2, 0.1); }
+  rb(g, 6, 8.5, 2.5, "#2c3e8a", 0, 4.25, 8.2, 0.1); rb(g, 3, 6.8, 0.2, mat("#a8d8f0", { roughness: 0.05 }), 0, 3.4, 9.5, 0.05);
+  for (const s of [-1, 1]) { rb(g, 0.6, 0.4, 0.4, glow(s < 0 ? "#2f6fd6" : "#ff3b30", 1.5), s * 2.6, 8.9, 9.5, 0.1); }
   const c = car("#f4f4f2"); c.scale.setScalar(0.85); rb(c, 3.6, 0.5, 1, glow("#2f6fd6", 1.0), -0.9, 4.75, -0.6, 0.1); rb(c, 3.6, 0.5, 1, glow("#ff3b30", 1.0), 0.9, 4.75, -0.6, 0.1);
   rb(c, 6.1, 0.6, 6, "#1d2a5a", 0, 2.2, -0.6, 0.1); c.position.set(-9, 0, 13); c.rotation.y = Math.PI / 2; g.add(c); return g; }
 export function fireStation() { const g = bigBuilding(26, 12, 14, "#c9483f", 2, 3, "FIRE STATION", "#2a2d36", "#ffd84a");
@@ -420,3 +422,7 @@ export function fireStation() { const g = bigBuilding(26, 12, 14, "#c9483f", 2, 
 export function apartments(col = "#e9d6c0", floors = 5) { const H = floors * 3.6 + 1; const g = bigBuilding(18, H, 14, col, floors, 4, "BLOCKBURB FLATS", "#5a4a3a");
   for (let f = 1; f < floors; f++) for (const x of [-5, 5]) { rb(g, 4.2, 0.3, 1.6, "#ffffff", x, f * 3.6 + 0.4, 7.7, 0.05); rb(g, 4.2, 1.0, 0.12, "#ffffff", x, f * 3.6 + 1.0, 8.45, 0.04); }
   rb(g, 4, 4, 0.3, mat("#6e4a2e"), 0, 2, 7.1, 0.1); return g; }
+
+// ---- scale wrappers: furniture sized to the characters (seat ~1.9, desk top ~3.0)
+function scaled(fn, k) { return (...a) => { const o = G(), g = fn(...a); g.scale.setScalar(k); o.add(g); o.userData = g.userData; return o; }; }
+export const benchS = scaled(bench, 0.82), deskS = scaled(desk, 0.72), chairS = scaled(chair, 0.7), sofaS = scaled(sofa, 0.8), coffeeTableS = scaled(coffeeTable, 0.75), nightstandS = scaled(nightstand, 0.8), bedS = scaled(bed, 0.85), tvUnitS = scaled(tvUnit, 0.9);

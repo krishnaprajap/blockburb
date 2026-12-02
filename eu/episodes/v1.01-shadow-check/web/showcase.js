@@ -49,19 +49,18 @@ export function buildShowcase(scene) {
   put(scene, P.houseLot(...hc[2], "#3fbf5f"), X + 30, 0, 36, -Math.PI / 2); put(scene, P.houseLot(...hc[0]), X - 30, 0, 40, Math.PI / 2);
   for (const z of [-26, 4, 34]) lamps.push(put(scene, P.lampPost(), X - 9.5, y, z)); for (const z of [-40, -10, 26]) lamps.push(put(scene, P.lampPost(), X + 9.5, y, z));
   put(scene, P.vendingMachine(), X - 15, y, -11, Math.PI / 2); put(scene, P.hydrant(), X - 9.8, y, 18); put(scene, P.trashBin(), X + 9.8, y, -3);
-  put(scene, P.bike("#3fbf9f"), X - 14, y, 3.5, 0.3); put(scene, P.busStop(), X + 13, y, 9, -Math.PI / 2); put(scene, P.bench(), X - 14, y, 17, Math.PI / 2);
-  put(scene, P.car("#e2453c"), X + 4, 0, -2, Math.PI); put(scene, P.car("#2f6fd6"), X - 4, 0, 24);
+  put(scene, P.bike("#3fbf9f"), X - 14, y, 3.5, 0.3); put(scene, P.busStop(), X + 13, y, 9, -Math.PI / 2); put(scene, P.benchS(), X - 14, y, 17, Math.PI / 2);
+  put(scene, P.car("#2f6fd6"), X - 4, 0, 24);
   // ---- NORTH: houses with garages + driveways
   [-88, -112, -136, -160, -184].forEach((z, i) => { for (const s2 of [-1, 1]) { if (s2 > 0 && (z === -136 || z === -160)) continue; const k = (i * 2 + (s2 > 0 ? 1 : 0));
     put(scene, P.houseLot(...hc[k % 5], cars[k % 6]), X + s2 * 30, 0, z, -s2 * Math.PI / 2);
     put(scene, P.mailbox(), X + s2 * 16.4, y, z - 6, -s2 * Math.PI / 2); put(scene, P.tree(0.85), X + s2 * 44, 0, z + 9); } });
   for (const z of [-100, -148, -196]) { lamps.push(put(scene, P.lampPost(), X - 9.5, y, z)); lamps.push(put(scene, P.lampPost(), X + 9.5, y, z + 24)); }
-  put(scene, P.car("#f4f4f2"), X - 4, 0, -150);
   // ---- WEST (north side): the park. Fountain plaza set back from the road, a stone path leads in from the sidewalk.
   const FX = X - 55, FZ = CZ - 48;
   const plaza = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 0.3, 40), plastic({ map: cobble, roughness: 0.85 })); plaza.position.set(FX, 0.15, FZ); plaza.receiveShadow = true; plaza.userData.nd = "world"; scene.add(plaza);
   put(scene, P.fountain(), FX, 0.3, FZ, 0, 0.85);
-  for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; put(scene, P.bench(), FX + Math.cos(a) * 9.5, 0.3, FZ + Math.sin(a) * 9.5, -a - Math.PI / 2); lamps.push(put(scene, P.lampPost(), FX + Math.cos(a + 0.4) * 11.5, 0.3, FZ + Math.sin(a + 0.4) * 11.5)); }
+  for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; put(scene, P.benchS(), FX + Math.cos(a) * 9.5, 0.3, FZ + Math.sin(a) * 9.5, -a - Math.PI / 2); lamps.push(put(scene, P.lampPost(), FX + Math.cos(a + 0.4) * 11.5, 0.3, FZ + Math.sin(a + 0.4) * 11.5)); }
   put(scene, P.stonePath(19, 3.2), FX, 0, CZ - 26.5);
   put(scene, P.stonePath(26, 2.6), FX - 26, 0, FZ, Math.PI / 2);
   for (const [x0, x1] of [[X - 16, FX + 2.5], [FX - 2.5, X - 160]]) { const len = Math.abs(x1 - x0); put(scene, P.hedge(len), (x0 + x1) / 2, 0, CZ - 18.2); }
@@ -80,7 +79,6 @@ export function buildShowcase(scene) {
   put(scene, P.houseLot(...hc[4], "#e2453c"), X + 128, 0, CZ - 32); put(scene, P.houseLot(...hc[1]), X + 152, 0, CZ - 32);
   put(scene, P.gasStation(), X + 44, 0, CZ + 26, Math.PI); put(scene, P.car("#f0c23a"), X + 41, 0, CZ + 26, Math.PI / 2);
   [84, 108, 132, 156].forEach((x, i) => put(scene, P.houseLot(...hc[i % 5], cars[(i + 3) % 6]), X + x, 0, CZ + 32, Math.PI));
-  const amb = P.car("#f4f4f2"); put(scene, amb, X + 100, 0, CZ - 4, -Math.PI / 2);
   for (const x of [30, 70, 110, 150]) lamps.push(put(scene, P.lampPost(), X + x, y, CZ - 9.5));
   put(scene, P.powerPole(), X + 64, y, CZ + 9.6); put(scene, P.powerPole(), X + 120, y, CZ + 9.6);
   // ---- parking lots, sports field, water tower, lake
@@ -108,7 +106,6 @@ export function buildShowcase(scene) {
     put(scene, P.houseLot(...hc[(i + (s2 > 0 ? 4 : 2)) % 5], cars[(i + (s2 > 0 ? 5 : 1)) % 6]), X + s2 * x, 0, S2 + 32, Math.PI); } });
   for (const z of [130, 154]) for (const s2 of [-1, 1]) put(scene, P.houseLot(...hc[(z / 2 + s2 + 5) % 5 | 0], cars[(z + s2 + 6) % 6]), X + s2 * 30, 0, z, -s2 * Math.PI / 2);
   for (const x of [-140, -100, -60, 60, 100, 140]) lamps.push(put(scene, P.lampPost(), X + x, y, S2 - 9.5)); for (const z of [70, 130, 160]) lamps.push(put(scene, P.lampPost(), X - 9.5, y, z));
-  put(scene, P.car("#e2453c"), X - 4, 0, 120); put(scene, P.car("#3fbf5f"), X + 60, 0, S2 + 4, -Math.PI / 2);
   for (const [dx, dz] of [[-150, 40], [-120, 50], [150, 40], [125, 60], [-80, 140], [90, 145], [-150, 150], [150, 155]]) put(scene, P.tree(1.0 + (dx % 3) * 0.1), X + dx, 0, dz);
   // groves filling the open land between the town and the forest ring
   for (let i = 0; i < 90; i++) { const a = i * 2.399, r = 195 + (i * 37) % 90, gx = Math.cos(a) * r, gz = CZ + Math.sin(a) * r + 40;
@@ -133,14 +130,14 @@ export function buildShowcase(scene) {
   const vm = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), new THREE.MeshBasicMaterial({ map: view })); vm.position.set(RX - 7, 10, -13.95); vm.userData.nd = "world"; scene.add(vm);
   for (const [w2, h2, dx, dy] of [[8.8, 0.5, 0, 3.2], [8.8, 0.5, 0, -3.2], [0.5, 6.8, -4.2, 0], [0.5, 6.8, 4.2, 0], [0.3, 6, 0, 0]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w2, h2, 0.5), plastic({ color: "#ffffff" })); b.position.set(RX - 7 + dx, 10 + dy, -13.7); b.castShadow = true; b.userData.nd = "world"; scene.add(b); }
   put(scene, P.curtains("#d9b48a", 10, 7.6), RX - 7, 6.6, -13.3);
-  put(scene, P.bed("#2f6fd6"), RX + 9.5, 0, -6.2);
-  put(scene, P.nightstand(), RX + 3.4, 0, -11.6);
+  put(scene, P.bedS("#2f6fd6"), RX + 9.5, 0, -6.2);
+  put(scene, P.nightstandS(), RX + 3.4, 0, -11.6);
   put(scene, P.wardrobe(), RX + 13.4, 0, 10, -Math.PI / 2);
-  put(scene, P.desk(), RX - 12.5, 0, -3, Math.PI / 2); put(scene, P.chair(), RX - 9.6, 0, -2.6, -Math.PI / 2 + 0.3);
+  put(scene, P.deskS(), RX - 12.5, 0, -3, Math.PI / 2); put(scene, P.chairS(), RX - 9.6, 0, -2.6, -Math.PI / 2 + 0.3);
   put(scene, P.bookshelf(), RX - 1.6, 0, -12.8);
   put(scene, P.rug("#e2453c"), RX - 2, 0, 1);
-  put(scene, P.sofa("#4a5a6a"), RX - 2, 0, 10, Math.PI); put(scene, P.coffeeTable(), RX - 2, 0, 3.6);
-  put(scene, P.tvUnit(), RX - 15, 0, 9, Math.PI / 2);
+  put(scene, P.sofaS("#4a5a6a"), RX - 2, 0, 10, Math.PI); put(scene, P.coffeeTableS(), RX - 2, 0, 3.6);
+  put(scene, P.tvUnitS(), RX - 15, 0, 9, Math.PI / 2);
   put(scene, P.plant(true), RX + 3.4, 0, 1.5); put(scene, P.plant(false), RX - 13.5, 4.4, -7);
   for (const [dx, dy, c] of [[2.5, 11, "#3f8fd8"], [6.0, 10.6, "#ff8a3d"]]) put(scene, P.frame(c), RX + dx, dy, -13.85);
   put(scene, P.ceilingLight(), RX - 1, 18, -1);
