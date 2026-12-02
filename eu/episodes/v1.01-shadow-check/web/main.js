@@ -3,6 +3,7 @@ import * as THREE from "./three.module.js";
 import { makeChar, makeShadow, OUTFITS, POSES, addPose, mixPose } from "./blocky.js";
 import { buildWorld, W, drawSkyPanel, drawRoomPanel } from "./world.js";
 import { paintPanel, rr } from "./ui.js";
+import { buildShowcase, SHOW } from "./showcase.js";
 await document.fonts.load("80px Anton");
 
 const q = new URLSearchParams(location.search);
@@ -51,6 +52,7 @@ sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0003; sun.shadow.normal
 scene.add(sun); scene.add(sun.target);
 
 buildWorld(scene, uiScene);
+buildShowcase(scene);
 { const g = W.clock.g; g.fillStyle = "#111"; g.fillRect(0, 0, 400, 200); g.fillStyle = "#ff4040"; g.font = "bold 150px 'DejaVu Sans Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("12:07", 200, 106); W.clock.tex.needsUpdate = true; }
 // ---- photo studio (x = -2000): warm seamless backdrop for character sheets
 const SX = -2000;
@@ -296,7 +298,23 @@ const bedSit = { hipLX: -1.55, hipRX: -1.55, knL: 0, knR: 0, shLX: -0.5, shRX: -
 const edgeSit = () => POSES.sit();
 const lerp = (a, b, t) => a + (b - a) * t;
 
+function showShot(f) { // prop showcase stills (950-954)
+  for (const c of Object.values(CH)) c.root.visible = false;
+  W.skyPanel.visible = false; W.roomPanel.visible = false; for (const m of Object.values(W.ov)) m.visible = false;
+  const X = SHOW.SX, RX = SHOW.RX, v = f - 950;
+  const S = { look: "day", dof: [0, 10], ov: [], center: [X, 0, -30], shadowR: 55, sunFrom: [-60, 48, 35] };
+  const night = v === 2, room = v >= 3;
+  for (const l of SHOW.lamps) l.intensity = night ? 160 : 0;
+  for (const l of SHOW.room) l.intensity = room ? l.userData.on : 0;
+  if (v === 0) S.cam = { pos: [X + 4, 6.5, 20], look: [X - 5, 6, -35], fov: 62 };
+  if (v === 1) { S.cam = { pos: [X + 42, 58, 14], look: [X - 4, 0, -62], fov: 60 }; S.center = [X, 0, -60]; S.shadowR = 95; }
+  if (v === 2) { S.look = "night"; S.sunFrom = [25, 40, -90]; S.cam = { pos: [X + 4.5, 5, 13], look: [X - 1, 5.5, -40], fov: 60 }; }
+  if (room) { S.look = "room"; S.sunFrom = [20, 30, 40]; S.sunI = 0.35; S.center = [RX, 0, -1]; S.shadowR = 24;
+    S.cam = v === 3 ? { pos: [RX + 13.5, 11, 4.5], look: [RX - 4, 4, -6], fov: 64 } : { pos: [RX - 12.5, 8.5, 12.5], look: [RX + 5, 3.5, -8], fov: 62 }; }
+  return S;
+}
 function shot(f) {
+  if (f >= 950 && f < 960) return showShot(f);
   if (f >= 900) { const S = studioShot(f); S.look = "day"; return S; }
   for (const c of Object.values(CH)) c.root.visible = false;
   for (const k of ["ava", "boss", "sam", "patch", "kid", "grandpa", "dev"]) setCast(CH[k], true);
@@ -404,7 +422,7 @@ let lastSunKey = "";
 window.renderFrame = (f, qual = 0.95) => {
   const S = shot(f);
   applyLook(S); if (S.studio) { sun.color.setHex(0xfff2e0); }
-  camera.position.set(...S.cam.pos); camera.lookAt(...S.cam.look); camera.fov = S.cam.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  camera.position.set(...S.cam.pos); sky.position.copy(camera.position); camera.lookAt(...S.cam.look); camera.fov = S.cam.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const key = JSON.stringify([S.center, S.shadowR, S.sunFrom]);
   if (key !== lastSunKey) {
     const c = new THREE.Vector3(...S.center); sun.target.position.copy(c); sun.position.copy(c).add(new THREE.Vector3(...S.sunFrom)); sun.target.updateMatrixWorld();
