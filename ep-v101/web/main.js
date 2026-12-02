@@ -1,0 +1,436 @@
+// Blocky look test: PBR "smooth plastic" world, soft shadows, screen-space AO, ACES grade, optional depth of field, UI overlay.
+import * as THREE from "./three.module.js";
+import { makeChar, makeShadow, OUTFITS, POSES, addPose, mixPose } from "./blocky.js";
+import { buildWorld, W, drawSkyPanel, drawRoomPanel } from "./world.js";
+import { paintPanel, rr } from "./ui.js";
+await document.fonts.load("80px Anton");
+
+const q = new URLSearchParams(location.search);
+const SC = Number(q.get("scale") || 1);
+const WIDTH = Math.round(1080 * SC), HEIGHT = Math.round(1920 * SC);
+const canvas = document.createElement("canvas"); document.body.appendChild(canvas);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(WIDTH, HEIGHT, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(), uiScene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xdfeaf6, 220, 900);
+const camera = new THREE.PerspectiveCamera(50, WIDTH / HEIGHT, 0.2, 3000); scene.add(camera);
+
+// sky + environment
+const SKY = { top: new THREE.Color("#3f86e0"), hor: new THREE.Color("#dfeaf6"), ground: new THREE.Color("#9aa38f") };
+const skyMat = new THREE.ShaderMaterial({
+  uniforms: { top: { value: SKY.top }, hor: { value: SKY.hor }, ground: { value: SKY.ground }, sunDir: { value: new THREE.Vector3(0.4, 0.7, 0.5).normalize() } },
+  vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz - cameraPosition; gl_Position = projectionMatrix*viewMatrix*w; gl_Position.z = gl_Position.w*0.99999; }`,
+  fragmentShader: `uniform vec3 top, hor, ground, sunDir; varying vec3 vW;
+    void main(){ vec3 d = normalize(vW); vec3 c = d.y > 0. ? mix(hor, top, pow(d.y, 0.5)) : mix(hor, ground, pow(-d.y, 0.4));
+      float s = max(dot(d, sunDir), 0.); c += vec3(1.,0.95,0.85)*(smoothstep(0.9992,0.9996,s)*2.0 + pow(s, 80.)*0.25);
+      gl_FragColor = linearToOutputTexel(vec4(c,1.)); }`,
+  side: THREE.BackSide, depthWrite: false, fog: false,
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(2500, 32, 16), skyMat); sky.userData.nd = "hide"; sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
+{ // PMREM environment from a soft gradient dome (no sun disc) -> plastic highlights + ambient
+  const envScene = new THREE.Scene();
+  const envMat = skyMat.clone(); envMat.fragmentShader = envMat.fragmentShader.replace("gl_FragColor = linearToOutputTexel(vec4(c,1.));", "gl_FragColor = vec4(c,1.);");
+  envMat.uniforms = { top: { value: SKY.top }, hor: { value: new THREE.Color("#f2f6fb") }, ground: { value: new THREE.Color("#7d8a6f") }, sunDir: { value: new THREE.Vector3(0.4, 0.7, 0.5).normalize() } };
+  envScene.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), envMat));
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(envScene, 0.04).texture;
+}
+const envDay = scene.environment;
+function makeEnv(top, hor, ground) {
+  const es = new THREE.Scene(), m = skyMat.clone();
+  m.fragmentShader = m.fragmentShader.replace("gl_FragColor = linearToOutputTexel(vec4(c,1.));", "gl_FragColor = vec4(c,1.);");
+  m.uniforms = { top: { value: new THREE.Color(top) }, hor: { value: new THREE.Color(hor) }, ground: { value: new THREE.Color(ground) }, sunDir: { value: new THREE.Vector3(0, -1, 0) } };
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), m));
+  return new THREE.PMREMGenerator(renderer).fromScene(es, 0.04).texture;
+}
+const envNight = makeEnv("#1a2550", "#2a3766", "#0c0e16"), envDusk = makeEnv("#d98a62", "#ffd6a0", "#5a4a3a"), envDev = makeEnv("#2a1d4a", "#3a3060", "#101018");
+const hemi = new THREE.HemisphereLight(0xdfeeff, 0x8a7d66, 0.35); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff2e0, 3.0); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
+scene.add(sun); scene.add(sun.target);
+
+buildWorld(scene, uiScene);
+{ const g = W.clock.g; g.fillStyle = "#111"; g.fillRect(0, 0, 400, 200); g.fillStyle = "#ff4040"; g.font = "bold 150px 'DejaVu Sans Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("12:07", 200, 106); W.clock.tex.needsUpdate = true; }
+// ---- photo studio (x = -2000): warm seamless backdrop for character sheets
+const SX = -2000;
+{
+  const bg = new THREE.CanvasTexture((() => { const c = document.createElement("canvas"); c.width = 8; c.height = 256; const g = c.getContext("2d"); const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#f7ead2"); gr.addColorStop(1, "#e3cfac"); g.fillStyle = gr; g.fillRect(0, 0, 8, 256); return c; })());
+  bg.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.MeshStandardMaterial({ map: bg, roughness: 0.95, envMapIntensity: 0.3 });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), m); floor.rotation.x = -Math.PI / 2; floor.position.set(SX, 0.02, -10); floor.receiveShadow = true; scene.add(floor);
+  // curved cyclorama wall (quarter pipe) so there is no visible floor/wall seam
+  const cyc = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 200, 32, 1, true, Math.PI, Math.PI / 2), m.clone()); cyc.material.side = THREE.BackSide;
+  cyc.rotation.z = Math.PI / 2; cyc.position.set(SX, 14, -26); cyc.receiveShadow = true; scene.add(cyc);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), m); wall.position.set(SX, 114, -40); scene.add(wall);
+}
+// extra lights used per shot: rim (back light) and fill (soft front light, no shadows)
+const rim = new THREE.DirectionalLight(0xdfe9ff, 0); scene.add(rim); scene.add(rim.target);
+const fill = new THREE.DirectionalLight(0xffeedd, 0); scene.add(fill); scene.add(fill.target);
+const CH = { grandpa: makeChar(OUTFITS.grandpa), dev: makeChar(OUTFITS.dev), shadow: makeShadow(OUTFITS.grandpa), kid: makeChar(OUTFITS.patch), patch: makeChar(OUTFITS.patch), max: makeChar(OUTFITS.max), ava: makeChar(OUTFITS.ava), boss: makeChar(OUTFITS.boss), sam: makeChar(OUTFITS.sam) };
+for (const c of Object.values(CH)) scene.add(c.root);
+CH.kid.root.scale.setScalar(0.72); window.CH = CH;
+
+// ---------------- render targets + passes
+const rtColor = new THREE.WebGLRenderTarget(WIDTH, HEIGHT, { type: THREE.HalfFloatType, samples: 4 });
+const rtND = new THREE.WebGLRenderTarget(WIDTH, HEIGHT, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+const rtPost = new THREE.WebGLRenderTarget(WIDTH, HEIGHT, { type: THREE.HalfFloatType });
+const fsScene = new THREE.Scene(), fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const fsQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); fsQuad.frustumCulled = false; fsScene.add(fsQuad);
+const VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
+const ndWorld = new THREE.ShaderMaterial({
+  vertexShader: `varying vec3 vN; varying float vZ; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vZ = -mv.z; gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `varying vec3 vN; varying float vZ; void main(){ vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; gl_FragColor = vec4(n*0.5+0.5, vZ); }`,
+  side: THREE.DoubleSide,
+});
+const compMat = new THREE.ShaderMaterial({
+  uniforms: { tCol: { value: rtColor.texture }, tND: { value: rtND.texture }, res: { value: new THREE.Vector2(WIDTH, HEIGHT) }, tanHalf: { value: 0.4 }, aspect: { value: WIDTH / HEIGHT },
+    aoR: { value: 1.6 }, aoK: { value: 1.0 }, expo: { value: 1.0 }, sat: { value: 1.08 }, vig: { value: 0.18 }, tint: { value: new THREE.Vector3(1, 1, 1) } },
+  vertexShader: VS,
+  fragmentShader: `uniform sampler2D tCol, tND; uniform vec2 res; uniform float tanHalf, aspect, aoR, aoK, expo, sat, vig; uniform vec3 tint; varying vec2 vUv;
+    vec3 posAt(vec2 uv, float d){ vec2 n = uv*2.-1.; return vec3(n.x*tanHalf*aspect*d, n.y*tanHalf*d, -d); }
+    vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0., 1.); }
+    void main(){
+      vec3 col = texture2D(tCol, vUv).rgb;
+      vec4 c = texture2D(tND, vUv); float ao = 1.;
+      if (dot(c.rgb, c.rgb) > 0.01 && c.a < 1500.) {
+        float d = c.a; vec3 P = posAt(vUv, d); vec3 N = normalize(c.rgb*2.-1.);
+        float rad = aoR / (2.*d*tanHalf); float occ = 0.;
+        float rot = fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))*6.2831;
+        for (int i = 0; i < 20; i++) {
+          float fi = float(i)+0.5; float r = sqrt(fi/20.)*rad; float a = fi*2.39996 + rot;
+          vec2 suv = vUv + vec2(cos(a)/aspect, sin(a))*r;
+          vec4 s = texture2D(tND, suv); if (dot(s.rgb, s.rgb) < 0.01) continue;
+          vec3 v = posAt(suv, s.a) - P; float vv = dot(v, v);
+          occ += max(0., dot(N, v) - 0.015*d) / (vv + 0.05) * (1. - smoothstep(aoR*0.6, aoR*1.6, sqrt(vv)));
+        }
+        ao = clamp(1. - aoK*occ/20.*1.6, 0.35, 1.);
+      }
+      col *= ao * expo;
+      col = aces(col) * tint;
+      float l = dot(col, vec3(0.2126, 0.7152, 0.0722)); col = mix(vec3(l), col, sat);
+      vec2 qv = (vUv-0.5)*vec2(1.0, 0.7); col *= 1. - vig*dot(qv, qv)*2.2;
+      gl_FragColor = vec4(col, 1.);
+    }`,
+  depthTest: false, depthWrite: false,
+});
+const dofMat = new THREE.ShaderMaterial({
+  uniforms: { tCol: { value: rtPost.texture }, tND: { value: rtND.texture }, res: { value: new THREE.Vector2(WIDTH, HEIGHT) }, cInf: { value: 0 }, focus: { value: 10 }, maxR: { value: 12 } },
+  vertexShader: VS,
+  fragmentShader: `uniform sampler2D tCol, tND; uniform vec2 res; uniform float cInf, focus, maxR; varying vec2 vUv;
+    float coc(float z){ return min(cInf*abs(z-focus)/max(z, 0.05), maxR); }
+    void main(){
+      float zc = texture2D(tND, vUv).a; float cc = coc(zc);
+      vec3 acc = texture2D(tCol, vUv).rgb; float ws = 1.;
+      if (cInf > 0.3) for (int i = 0; i < 44; i++) {
+        float fi = float(i) + 0.5; float r = sqrt(fi/44.)*maxR; float a = fi*2.39996;
+        vec2 uv = vUv + vec2(cos(a), sin(a))*r/res;
+        float zt = texture2D(tND, uv).a; float ct = coc(zt);
+        float w = smoothstep(r-1., r+0.5, ct);
+        if (zt > zc + 0.05) w *= smoothstep(r-1., r+0.5, cc);
+        acc += texture2D(tCol, uv).rgb*w; ws += w;
+      }
+      gl_FragColor = linearToOutputTexel(vec4(acc/ws, 1.));
+    }`,
+  depthTest: false, depthWrite: false,
+});
+// the composite already applied ACES in display space: treat it as linear for the sRGB encode
+function pass(mat, target) { fsQuad.material = mat; renderer.setRenderTarget(target); renderer.render(fsScene, fsCam); }
+
+// ---------------- shots
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ss = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+const ramp = (f, a, b) => clamp((f - a) / (b - a));
+const L3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const BX = 1000;
+function placeChar(c, pos, ry, pose, face, blink = 0) { c.root.visible = true; c.root.position.set(...pos); c.root.rotation.y = ry; c.pose(pose); c.setFace(face, blink); }
+
+function studioShot(f) {
+  for (const c of Object.values(CH)) c.root.visible = false;
+  W.skyPanel.visible = false; W.roomPanel.visible = false;
+  const S = { sunFrom: [-70, 95, 60], center: [0, 0, -20], shadowR: 45, dof: [0, 10] };
+  if (f >= 910 && f < 920) { // lineup: grandpa, dev, shadow, kid + patch
+    const v = f - 910; S.cam = null;
+    placeChar(CH.grandpa, [SX - 9, 0, -10], 0.15, POSES.idle(0), "smile");
+    placeChar(CH.dev, [SX - 3, 0, -10], 0.05, POSES.idle(0), "smug");
+    placeChar(CH.shadow, [SX + 3, 0, -10], -0.05, POSES.idle(0), "smile");
+    placeChar(CH.patch, [SX + 8.5, 0, -10], -0.15, POSES.idle(0), "smile");
+    placeChar(CH.kid, [SX + 11.8, 0, -10], -0.2, POSES.idle(0), "grin");
+    S.cam = v === 0 ? { pos: [SX + 1.5, 6, 40], look: [SX + 1.5, 3.6, -10], fov: 34 } : { pos: [SX - 7.5, 5.8, -3.5], look: [SX - 8.4, 5.2, -10], fov: 34 };
+    S.dof = [0, 10]; S.studio = true; S.center = [SX, 0, -10]; S.shadowR = 22; S.sunFrom = [-35, 50, 40]; S.hemiI = 0.22;
+  } else if (f >= 900 && f < 910) { // Patch turnaround in the studio
+    const v = f - 900, ry = [0.0, 0.6, Math.PI, 0.12, 0.75][v];
+    const pz = v === 1 ? addPose(POSES.idle(0), POSES.wave(3)) : POSES.idle(0);
+    placeChar(CH.patch, [SX, 0, -10], ry, pz, v === 1 ? "grin" : "smile");
+    S.cam = v >= 3 ? { pos: [SX, 5.0, -4.0], look: [SX, 4.6, -10], fov: 30 } : { pos: [SX, 4.4, 8], look: [SX, 3.6, -10], fov: 30 };
+    S.dof = [0, 10]; S.studio = true; S.center = [SX, 0, -10]; S.shadowR = 14; S.sunFrom = [-35, 50, 40]; S.hemiI = 0.22;
+  } else if (f === 0) { // street wide
+    placeChar(CH.max, [15.2, 0.5, -1], -0.12, { walk: 1.2, walkAmt: 1 }, "smile");
+    placeChar(CH.ava, [-16.5, 0.5, -30], 0.2, { walk: 2.6, walkAmt: 1, phone: true, headPitch: 0.35 }, "smug");
+    placeChar(CH.boss, [18.5, 0.5, -44], Math.PI, { walk: 0.4, walkAmt: 1 }, "smile");
+    placeChar(CH.sam, [19.5, 0.7, -16], 0, { sit: true, armL: { x: -0.2 }, phone: true, headPitch: 0.3 }, "grin");
+    W.skyPanel.visible = true; drawSkyPanel("install", 0.64);
+    S.cam = { pos: [13.5, 4.6, 14.5], look: [12, 30, -120], fov: 58 }; S.center = [8, 0, -10]; S.shadowR = 40;
+  } else if (f === 1) { // bedroom
+    placeChar(CH.max, [BX + 6.2, 2.35, -4.2], -0.2, { sit: true, phone: true, headPitch: 0.12, armL: { x: -0.4, z: -0.35 } }, "shock");
+    W.roomPanel.visible = true; drawRoomPanel(); W.roomPanel.position.set(BX + 5.0, 11.7, -4); W.roomPanel.scale.setScalar(0.55);
+    S.cam = { pos: [BX + 2.5, 7.6, 11.5], look: [BX + 4.6, 6.6, -6], fov: 50 }; S.center = [BX + 2, 0, -6]; S.shadowR = 20; S.sunFrom = [-40, 70, 60];
+  } else if (f >= 5 && f <= 8) { // cast portraits
+    const [k, fc] = [["max", "grin"], ["ava", "smug"], ["boss", "smile"], ["sam", "grin"]][f - 5];
+    placeChar(CH[k], [6, 0.5, -10], 0.2, { armR: { x: -0.15, z: 0.25 }, armL: { x: 0.1 } }, fc);
+    S.cam = { pos: [4.6, 4.6, 4.5], look: [6, 3.6, -10], fov: 34 }; S.dof = [6, 14.6];
+  } else if (f >= 2 && f <= 4) { // face close-ups
+    const ex = ["smile", "smug", "shock"][f - 2];
+    placeChar(CH.max, [6, 0.5, -10], 0.15, { headPitch: 0, headYaw: -0.1, armL: { x: 0.0 }, armR: f === 4 ? { x: -0.4, z: 0.8 } : {} }, ex);
+    S.cam = { pos: [5.1, 5.0, 1.8], look: [6, 4.4, -10], fov: 38 }; S.dof = [7, 11.9];
+  } else { // clip 100..249: Max walks toward camera, phone buzzes, shock
+    const t = f - 100, stop = 62;
+    const z = -34 + Math.min(t, stop) * 0.42, walkAmt = t < stop - 4 ? 1 : 1 - ramp(t, stop - 4, stop + 3);
+    const phoneUp = t >= 70, look = ss(ramp(t, 70, 80));
+    const face = t < 72 ? "smile" : t < 92 ? "smile" : t < 120 ? "shock" : "horror";
+    placeChar(CH.max, [16, 0.5, z], 0, { walk: Math.min(t, stop) * 0.42 / 1.5, walkAmt, phone: phoneUp, phoneShake: t >= 92 ? 0.05 * Math.sin(t * 2.1) : 0, headPitch: 0.32 * look - (t >= 92 ? 0.12 : 0),
+      armL: t >= 92 ? { x: -0.3, z: -0.7 * ss(ramp(t, 92, 98)) } : {}, shake: t >= 92 && t < 104 ? 1 : 0, t }, face);
+    placeChar(CH.ava, [-16.5, 0.5, -46 + t * 0.35], 0, { walk: t * 0.35 / 1.5, walkAmt: 1 }, "smile");
+    placeChar(CH.boss, [18.5, 0.5, -60 - t * 0.3], Math.PI, { walk: t * 0.3 / 1.5, walkAmt: 1 }, "smile");
+    placeChar(CH.sam, [19.5, 0.7, -16], 0, { sit: true, phone: true, headPitch: 0.3, armL: { x: -0.2 } }, "grin");
+    W.skyPanel.visible = t >= 66 && t < 114; if (W.skyPanel.visible) { const k = t < 72 ? 0.4 + 0.6 * ss(ramp(t, 66, 72)) * 1.08 : t >= 106 ? 1 - ss(ramp(t, 106, 113)) : 1; W.skyPanel.scale.setScalar(Math.max(0.001, k)); drawSkyPanel(t < 96 ? "install" : "new", ramp(t, 70, 96)); }
+    const c0 = { pos: [12.5, 5.0, 14], look: [15, 5.5, -30], fov: 50 }, c1 = { pos: [13.6, 5.6, 4.5], look: [16, 5.2, -8], fov: 46 };
+    const k = ss(ramp(t, 92, 140));
+    S.cam = { pos: L3(c0.pos, c1.pos, k), look: L3(c0.look, c1.look, k), fov: c0.fov + (c1.fov - c0.fov) * k };
+    S.dof = [k * 4, 14 - 5.5 * k];
+    if (t >= 66 && t < 96) S.cam.look = L3(S.cam.look, [6, 40, -120], 0.35 * ss(ramp(t, 66, 74)) * (1 - ss(ramp(t, 86, 96))));
+  }
+  return S;
+}
+
+// ================================================================ EPISODE: Earth Update v1.01 "Shadow Check" (840 frames @ 30 fps)
+// Voice (25.4 s): 0.0 Never look | 1.8 Earth update 1.01 | 3.5 shadows log off at 12 | 5.3 At midnight every shadow vanished
+// 7.5 Except Patch's | 8.6 followed him home | 9.8 waited outside the bathroom | 11.4 sat on the end of his bed | 12.9 checked the patch notes
+// 14.4 Known issue | 16.8 wearing Grandpa's hat | 18.6 same hat Grandpa wore... | 21.3 promised he'd keep watching | 23.6 The Developer left that bug in
+// No-clipping rules used below: walkers stay on the empty road (x within +-4 of 0, cars avoided), sitters use seat heights measured
+// from the rig (hip = root + 2), the hallway peek stays behind the wall plane and in front of the open door, the dev steps back before turning.
+const N_EP = 840, HX = 2000, DX = 3000;
+const LOOKS = {
+  day:   { top: "#3f86e0", hor: "#dfeaf6", ground: "#9aa38f", fog: [0xdfeaf6, 220, 900], env: () => envDay, hemi: [0xdfeeff, 0x8a7d66, 0.35], sun: [0xfff2e0, 3.0], expo: 1.0, sat: 1.08, tint: [1, 1, 1] },
+  night: { top: "#050918", hor: "#1b2650", ground: "#05070c", fog: [0x0f1734, 70, 560], env: () => envNight, hemi: [0x5a6ab0, 0x120e1a, 0.32], sun: [0xa9bdff, 1.7], expo: 1.3, sat: 1.0, tint: [0.94, 0.98, 1.1], lamps: 140 },
+  room:  { top: "#050918", hor: "#1b2650", ground: "#05070c", fog: [0x0f1734, 400, 900], env: () => envNight, hemi: [0x5a6ab0, 0x1a1420, 0.22], sun: [0x9fb6ff, 1.1], expo: 1.35, sat: 1.0, tint: [0.97, 0.98, 1.06], room: 45 },
+  hall:  { top: "#050918", hor: "#1b2650", ground: "#05070c", fog: [0x0f1734, 400, 900], env: () => envNight, hemi: [0x5a6ab0, 0x1a1420, 0.16], sun: [0x9fb6ff, 0.35], expo: 1.3, sat: 1.0, tint: [0.98, 0.97, 1.04], hall: 70 },
+  dusk:  { top: "#e0805c", hor: "#ffd39a", ground: "#5a4a3a", fog: [0xffcf9a, 120, 700], env: () => envDusk, hemi: [0xffd9b0, 0x6a4a3a, 0.5], sun: [0xffb070, 2.6], expo: 1.08, sat: 0.62, tint: [1.1, 1.0, 0.82], lamps: 60 },
+  dev:   { top: "#050918", hor: "#1b2650", ground: "#05070c", fog: [0x0f1734, 400, 900], env: () => envDev, hemi: [0x6a5ab0, 0x120e1a, 0.2], sun: [0xb0a0ff, 0.5], expo: 1.25, sat: 1.05, tint: [1.0, 0.97, 1.08], dev: 55 },
+};
+function applyLook(S) {
+  const L = LOOKS[S.look || "day"];
+  skyMat.uniforms.top.value.set(L.top); skyMat.uniforms.hor.value.set(L.hor); skyMat.uniforms.ground.value.set(L.ground);
+  scene.fog.color.setHex(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2];
+  scene.environment = L.env();
+  hemi.color.setHex(L.hemi[0]); hemi.groundColor.setHex(L.hemi[1]); hemi.intensity = S.hemiI ?? L.hemi[2];
+  sun.color.setHex(L.sun[0]); sun.intensity = S.sunI ?? L.sun[1];
+  compMat.uniforms.expo.value = L.expo; compMat.uniforms.sat.value = L.sat; compMat.uniforms.tint.value.set(...L.tint);
+  for (const lp of W.lamps) { lp.L.intensity = (L.lamps || 0) * (S.lampMul ? S.lampMul(lp) : 1); lp.head.material.emissiveIntensity = L.lamps ? 2.2 * (S.lampMul ? S.lampMul(lp) : 1) : 0.4; }
+  W.roomLamp.intensity = L.room || 0; W.lampShade.material.emissiveIntensity = L.room ? 1.4 : 0.35;
+  W.hallLight.intensity = L.hall || 0; W.bathLight.intensity = L.hall ? 55 : 0;
+  W.devLight.intensity = L.dev || 0; W.devRgb.intensity = L.dev ? 70 : 0;
+}
+function setCast(c, on) { c.root.traverse((m) => { if (m.isMesh && m.material.type !== "MeshBasicMaterial") m.castShadow = on; }); }
+function hatOpacity(a) { const m = CH.shadow.hatMat; m.transparent = a < 0.999; m.opacity = a; m.depthWrite = a > 0.5; }
+// screen-space overlay: cx, cy in -1..1 (centre of the panel), h = fraction of the screen height
+function overlay(m, cx, cy, h) {
+  const d = 5, H = 2 * d * Math.tan((camera.fov * Math.PI) / 360), Wd = H * camera.aspect;
+  m.scale.setScalar((h * H) / m.geometry.parameters.height);
+  m.position.copy(camera.position).add(new THREE.Vector3((cx * Wd) / 2, (cy * H) / 2, -d).applyQuaternion(camera.quaternion));
+  m.quaternion.copy(camera.quaternion); m.visible = true;
+}
+const HEADF = "Anton, 'Inter', sans-serif", BODYF = "'Inter', 'DejaVu Sans', sans-serif";
+function paintChip(text, red, flash) {
+  const P = W.ov.chip.userData.P, g = P.g; g.clearRect(0, 0, 1024, 300);
+  g.fillStyle = "rgba(10,12,24,0.82)"; rr(g, 212, 40, 600, 220, 60); g.fill();
+  g.lineWidth = 10; g.strokeStyle = red ? "#ff4a3d" : "#7f93ff"; rr(g, 212, 40, 600, 220, 60); g.stroke();
+  g.fillStyle = red ? (flash ? "#ffffff" : "#ff4a3d") : "#e8ecff"; g.font = `150px ${HEADF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 512, 158);
+  P.tex.needsUpdate = true;
+}
+function paintPhone(t) { // t = frames since the phone came up
+  const P = W.ov.phone.userData.P, g = P.g, w = 720, h = 1280; g.clearRect(0, 0, w, h);
+  g.fillStyle = "#17181f"; rr(g, 20, 20, w - 40, h - 40, 90); g.fill();
+  g.fillStyle = "#0d1020"; rr(g, 48, 48, w - 96, h - 96, 66); g.fill();
+  g.fillStyle = "#17181f"; rr(g, w / 2 - 90, 62, 180, 36, 18); g.fill();
+  g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 3; g.beginPath(); g.moveTo(560, 48); g.lineTo(470, 260); g.lineTo(520, 330); g.lineTo(410, 520); g.moveTo(470, 260); g.lineTo(380, 290); g.stroke();
+  g.fillStyle = "#2f6fd6"; rr(g, 80, 140, w - 160, 150, 30); g.fill();
+  g.fillStyle = "#ffffff"; g.textAlign = "left"; g.textBaseline = "middle"; g.font = `64px ${HEADF}`; g.fillText("EARTH v1.01", 116, 196);
+  g.font = `600 34px ${BODYF}`; g.fillStyle = "#cfe0ff"; g.fillText("PATCH NOTES", 118, 252);
+  const rows = [["✓", "Shadows now log off", "at 12:00 AM", "#3fbf5f"], ["✓", "Fixed: mirrors lagging", "by one second", "#3fbf5f"], ["⚠", "Known issue: some", "shadows refuse to log off", "#ff4a3d"]];
+  rows.forEach((r, i) => {
+    const k = ss(ramp(t, 4 + i * 9, 10 + i * 9)); if (k <= 0) return; const y = 360 + i * 230;
+    g.globalAlpha = k; const hot = i === 2 && t > 30;
+    g.fillStyle = hot ? "rgba(255,74,61,0.18)" : "rgba(255,255,255,0.06)"; rr(g, 80, y, w - 160, 200, 28); g.fill();
+    if (hot) { g.lineWidth = 6; g.strokeStyle = "#ff4a3d"; rr(g, 80, y, w - 160, 200, 28); g.stroke(); }
+    g.fillStyle = r[3]; g.font = `bold 64px ${BODYF}`; g.fillText(r[0], 110, y + 100);
+    g.fillStyle = "#ffffff"; g.font = `700 40px ${BODYF}`; g.fillText(r[1], 190, y + 72); g.fillStyle = hot ? "#ffb4ad" : "#b9c2dc"; g.fillText(r[2], 190, y + 128);
+    g.globalAlpha = 1;
+  });
+  P.tex.needsUpdate = true;
+}
+function paintIssue() { const P = W.ov.issue.userData.P; paintPanel(P.g, 1024, 600, { phase: "issue", ver: "v1.01", label: "KNOWN ISSUE · WON'T FIX", body: "Some shadows refuse to log off." }); P.tex.needsUpdate = true; }
+function paintSky(phase, pct) { const P = W.skyPanel.userData.P; paintPanel(P.g, 1024, 600, { phase, pct, ver: "v1.01", body: "Shadows now log off at 12:00 AM." }); P.tex.needsUpdate = true; }
+function paintCard(k) {
+  const P = W.ov.card.userData.P, g = P.g; g.clearRect(0, 0, 1024, 512);
+  g.globalAlpha = k; g.fillStyle = "rgba(8,10,22,0.78)"; rr(g, 40, 40, 944, 432, 70); g.fill();
+  g.lineWidth = 10; g.strokeStyle = "#ffd84a"; rr(g, 40, 40, 944, 432, 70); g.stroke();
+  g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `120px ${HEADF}`; g.fillText("WOULD YOU LET", 512, 160); g.fillStyle = "#ffd84a"; g.fillText("IT STAY?", 512, 290);
+  g.fillStyle = "#ffffff"; g.beginPath(); g.moveTo(512 - 46, 380); g.lineTo(512 + 46, 380); g.lineTo(512, 440); g.closePath(); g.fill();
+  g.globalAlpha = 1; P.tex.needsUpdate = true;
+}
+function paintDev(stamp) {
+  const P = W.devScreen, g = P.g, w = 1024, h = 640; g.fillStyle = "#0e1424"; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#1c2440"; g.fillRect(0, 0, w, 70); g.fillStyle = "#c78bff"; g.font = `40px ${HEADF}`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("EARTH · BUG TRACKER", 30, 36);
+  g.fillStyle = "#ffffff"; g.font = `64px ${HEADF}`; g.fillText("BUG #0101", 40, 140);
+  g.font = `600 34px ${BODYF}`; g.fillStyle = "#9fb0d8";
+  [["Title", "One shadow won't log off"], ["Reported by", "Patch"], ["Shadow owner", "Grandpa"], ["Priority", "—"]].forEach(([a, b], i) => { g.fillStyle = "#7f8db3"; g.fillText(a, 40, 230 + i * 62); g.fillStyle = "#ffffff"; g.fillText(b, 300, 230 + i * 62); });
+  if (stamp > 0) {
+    g.save(); g.translate(760, 470); g.rotate(-0.18); const s = 1 + 0.6 * (1 - ss(stamp)); g.scale(s, s); g.globalAlpha = Math.min(1, stamp * 2);
+    g.strokeStyle = "#3fbf5f"; g.lineWidth = 12; rr(g, -230, -80, 460, 160, 24); g.stroke(); g.fillStyle = "#3fbf5f"; g.font = `82px ${HEADF}`; g.textAlign = "center"; g.fillText("WON'T FIX ♥", 0, 6); g.restore();
+  }
+  P.tex.needsUpdate = true;
+}
+const walkP = (dist, amt = 1) => POSES.walk(dist * 1.3, amt);
+const bedSit = { hipLX: -1.55, hipRX: -1.55, knL: 0, knR: 0, shLX: -0.5, shRX: -0.5, elL: -0.75, elR: -0.75, shLZ: -0.08, shRZ: 0.08 };
+const edgeSit = () => POSES.sit();
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function shot(f) {
+  if (f >= 900) { const S = studioShot(f); S.look = "day"; return S; }
+  for (const c of Object.values(CH)) c.root.visible = false;
+  for (const k of ["ava", "boss", "sam", "patch", "kid", "grandpa", "dev"]) setCast(CH[k], true);
+  W.skyPanel.visible = false; W.roomPanel.visible = false; for (const m of Object.values(W.ov)) m.visible = false;
+  CH.shadow.hat.visible = true; hatOpacity(1); W.door.rotation.y = -1.0;
+  const S = { look: "night", sunFrom: [18, 42, -90], center: [0, 0, -44], shadowR: 30, dof: [0, 10], ov: [] };
+  const blink = (k) => ((f + k) % 97 < 4 ? 1 : 0);
+  if (f < 52) { // 1: Patch walks down the empty road at night, long moon shadow in front of him
+    const d = f * 0.2, z = -54 + d;
+    placeChar(CH.patch, [0, 0, z], 0, POSES.walk(d * 1.3), "smile");
+    S.cam = { pos: [3.4, 2.3, -29.5 + f * 0.02], look: [0, 3.6, -50], fov: 50 }; S.dof = [2.2, (-29.5 + f * 0.02) - z];
+  } else if (f < 150) { // 2: he stops, looks up: the Earth Update pop-up in the sky
+    const k = ss(ramp(f, 52, 64)), up = ss(ramp(f, 56, 72));
+    placeChar(CH.patch, [0, 0, -43.6], 0, addPose(mixPose(POSES.walk(10.4 * 1.3), POSES.idle(f), k), { neckX: -0.5 * up }), f > 112 ? "shock" : "smile");
+    W.skyPanel.visible = true; W.skyPanel.position.set(0, 112, 260);
+    W.skyPanel.scale.setScalar(Math.max(0.001, ss(ramp(f, 54, 64)) * 1.25));
+    if (f < 96) paintSky("install", ramp(f, 60, 94)); else paintSky("new");
+    S.cam = { pos: [0.25, 6.8, -52.5], look: [0, 34 + 24 * up, 260], fov: 58 }; S.center = [0, 0, -40];
+  } else if (f < 220) { // 3: wide: the clock hits midnight and every shadow in town switches off - except Patch's
+    const gone = { ava: 176, boss: 183, sam: 190 };
+    placeChar(CH.patch, [0, 0, -43.6], 0, addPose(POSES.idle(f), { neckY: 0.25 * Math.sin(f * 0.05) }), f > 194 ? "shock" : "smile");
+    placeChar(CH.ava, [-15.5, 0.5, -40], Math.PI / 2 - 0.3, addPose(POSES.idle(f + 9), { neckX: f > gone.ava ? 0.4 : 0 }), f > gone.ava + 2 ? "shock" : "smile");
+    placeChar(CH.boss, [15.5, 0.5, -50], -Math.PI / 2 + 0.3, addPose(POSES.idle(f + 30), { neckX: f > gone.boss ? 0.4 : 0 }), f > gone.boss + 2 ? "shock" : "smile");
+    placeChar(CH.sam, [16, 0.5, -34], -Math.PI / 2 + 0.5, addPose(POSES.idle(f + 50), { neckX: f > gone.sam ? 0.4 : 0 }), f > gone.sam + 2 ? "shock" : "grin");
+    for (const [k, g] of Object.entries(gone)) setCast(CH[k], f < g);
+    const mid = f >= 168;
+    S.ov.push(() => { paintChip(mid ? "12:00 AM" : "11:59 PM", mid, mid && f < 176 && f % 4 < 2); overlay(W.ov.chip, 0, 0.62, 0.075); });
+    const k = ss(ramp(f, 150, 220));
+    S.cam = { pos: [5, 25 - 2 * k, -12 - 2 * k], look: [0, 0, -44], fov: 74 }; S.center = [0, 0, -42]; S.shadowR = 32;
+  } else if (f < 258) { // 4: close: his shadow is still there. The streetlamp flickers.
+    const sh = ss(ramp(f, 228, 236));
+    placeChar(CH.patch, [0, 0, -43.6], 0, addPose(mixPose(POSES.idle(f), POSES.shock(), 0.6 * sh), { neckX: 0.42 }), f < 228 ? "smile" : "horror");
+    S.lampMul = (lp) => (Math.abs(lp.L.position.z + 42) < 2 && f > 238 && (f % 7 < 2 || f % 11 === 0) ? 0.08 : 1);
+    S.cam = { pos: [2.4, 6.4 - (f - 220) * 0.01, -35.8], look: [0, 2.6, -42.6], fov: 52 }; S.dof = [2.5, 9.0]; S.center = [0, 0, -42]; S.shadowR = 16;
+  } else if (f < 286) { // 5: it followed him home
+    const t = f - 258, d = 10 + t * 0.34, z = -66 + t * 0.34;
+    const back = Math.sin(Math.PI * ramp(t, 6, 20));
+    placeChar(CH.patch, [0, 0, z], 0, addPose(POSES.walk(d * 1.3), { neckY: 0.75 * back }), "horror");
+    placeChar(CH.shadow, [-0.4, 0, z - 8.5], 0, POSES.walk((d - 3) * 1.3), "smile"); CH.shadow.hat.visible = false;
+    S.cam = { pos: [5.2, 4.3, z + 13.5], look: [0.4, 4.2, z - 6], fov: 50 }; S.dof = [1.8, 14.2]; S.center = [0, 0, z - 3]; S.shadowR = 20;
+  } else if (f < 336) { // 6: it waited outside the bathroom
+    S.look = "hall";
+    placeChar(CH.patch, [HX - 1.6, 0, -7.6], 0, addPose(POSES.idle(f), { neckY: 0.62, shLZ: 0.02, shRZ: -0.02, waistY: 0.12 }), "horror");
+    placeChar(CH.shadow, [HX + 5, 0, -3.6], -Math.PI / 2 + 0.35, POSES.idle(0), "smile"); CH.shadow.hat.visible = false;
+    S.cam = { pos: [HX + 2.2, 6.4, 13.5 - (f - 286) * 0.03], look: [HX + 2.4, 5.0, -5], fov: 56 }; S.center = [HX, 0, -4]; S.shadowR = 16; S.sunFrom = [10, 30, 40];
+  } else if (f < 426) { // 7-8: in bed. It sits on the end of his bed. He checks the patch notes.
+    S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [BX + 4, 0, -6]; S.shadowR = 20;
+    const phone = f >= 381;
+    placeChar(CH.patch, [BX + 7, 0.5, -10], 0, phone ? addPose(bedSit, { shRX: -0.95, shRZ: -0.3, elR: -1.35, wrR: 0.15, neckX: 0.3, phone: true }) : addPose(bedSit, { neckX: 0.1 }), phone ? "shock" : "horror", blink(3));
+    placeChar(CH.shadow, [BX + 7, 1.75, 0.6], 0, edgeSit(), "smile"); CH.shadow.hat.visible = false;
+    if (!phone) { const u = f - 336; S.cam = { pos: [BX + 0.5 + u * 0.03, 6.6 - u * 0.006, 9.5 - u * 0.05], look: [BX + 7, 4.4, -4.5], fov: 54 }; S.dof = [1.2, 16 - u * 0.04]; }
+    else {
+      const u = f - 381; S.cam = { pos: [BX + 3.4 + u * 0.02, 6.9 - u * 0.01, -3.2 - u * 0.025], look: [BX + 7, 4.7, -10], fov: 42 }; S.dof = [7, 3.0];
+      S.ov.push(() => { paintPhone(f - 381); overlay(W.ov.phone, 0, 0.12 - 0.15 * (1 - ss(ramp(f, 381, 389))), 0.6); });
+    }
+  } else if (f < 498) { // 9: KNOWN ISSUE, over his shoulder at the thing on his bed
+    S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [BX + 4, 0, -6]; S.shadowR = 20;
+    placeChar(CH.patch, [BX + 7, 0.5, -10], 0, addPose(bedSit, { neckX: 0.05 }), "horror");
+    placeChar(CH.shadow, [BX + 7, 1.75, 0.6], 0, edgeSit(), "smile"); CH.shadow.hat.visible = false;
+    const k = ss(ramp(f, 428, 436));
+    S.ov.push(() => { paintIssue(); overlay(W.ov.issue, 0, 0.5, 0.25 * Math.max(0.02, k)); });
+    S.cam = { pos: [BX + 5.4 + (f - 426) * 0.012, 7.6 - (f - 426) * 0.012, -12.4], look: [BX + 7.3, 4.0, 1], fov: 52 - (f - 426) * 0.06 }; S.dof = [1.5, 13];
+  } else if (f < 530) { // 10: the reveal: Grandpa's hat on the shadow
+    S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [BX + 6, 0, -4]; S.shadowR = 16;
+    placeChar(CH.patch, [BX + 7, 0.5, -10], 0, bedSit, "shock");
+    placeChar(CH.shadow, [BX + 7, 1.75, 0.6], 0, edgeSit(), "smile"); hatOpacity(ss(ramp(f, 500, 518)));
+    const k = ss(ramp(f, 498, 530));
+    S.cam = { pos: [BX + 7.5, 6.7, 7.6 - 1.2 * k], look: [BX + 7.0, 6.6, 0.6], fov: 34 - 6 * k }; S.dof = [3, 7.0 - 1.2 * k];
+    S.fill = 0.6; S.fillFrom = [-6, 6, 14]; S.rim = 1.4; S.rimFrom = [-12, 10, -20];
+  } else if (f < 555) { // 10b: the same hat in Grandpa's photo on the nightstand
+    S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [BX + 12, 0, -9]; S.shadowR = 10;
+    const k = ss(ramp(f, 530, 555));
+    S.cam = { pos: [BX + 11.65 + 0.3 * k, 4.2, -6.36 - 0.6 * k], look: [BX + 13.2, 3.55, -9.6], fov: 30 }; S.dof = [3, 3.6 - 0.6 * k]; S.fill = 0.8; S.fillFrom = [-14, 8, 18];
+  } else if (f < 638) { // 11: flashback, warm and faded: Grandpa walks little Patch home, holding hands
+    S.look = "dusk"; S.sunFrom = [30, 24, -90];
+    const t = f - 555, d = t * 0.13, z = -80 + d;
+    const gw = addPose(POSES.walk(d * 1.3, 0.8), { shLX: 0, shLZ: -0.2, elL: -0.05, waistY: 0 }), kw = addPose(POSES.walk(d * 1.3 + 1.6, 0.9), { shRX: 0, shRZ: 1.06, elR: 0, waistY: 0 });
+    gw.shLX = 0; gw.shLZ = -0.2; gw.elL = -0.05; gw.waistY = 0; kw.shRX = 0; kw.shRZ = 1.06; kw.elR = 0; kw.waistY = 0;
+    placeChar(CH.grandpa, [0.46, 0, z], 0, gw, "smile", blink(11));
+    placeChar(CH.kid, [-3.5, 0, z], 0, kw, "grin", blink(40));
+    S.cam = { pos: [-3.0, 4.8, z + 17.5], look: [-0.9, 3.4, z - 2], fov: 44 }; S.dof = [1.6, 17]; S.center = [0, 0, z]; S.shadowR = 20;
+  } else { // 12-14: he sleeps. The shadow keeps watching. (13: the Developer, 704-764)
+    if (f >= 704 && f < 764) {
+      S.look = "dev"; S.sunFrom = [10, 30, 30]; S.center = [DX, 0, -8]; S.shadowR = 16;
+      const t = f - 704, back = ss(ramp(t, 36, 44)), turn = ss(ramp(t, 44, 56)), drop = ss(ramp(t, 32, 38));
+      const typing = { shLX: -1.45, shRX: -1.45, elL: -0.15, elR: -0.15, shLZ: 0.05, shRZ: -0.05, wrL: 0.1 * Math.sin(t * 1.9), wrR: 0.1 * Math.sin(t * 2.3 + 1) };
+      const pz = mixPose(addPose(POSES.idle(f), typing), POSES.idle(f), drop);
+      placeChar(CH.dev, [DX, 0, lerp(-7.4, -6.0, back)], lerp(Math.PI, 0.35, turn), pz, turn > 0.5 ? "smug" : "smile", blink(5));
+      paintDev(ramp(t, 22, 30));
+      S.cam = { pos: [DX - 3.6 + t * 0.03, 6.2 - t * 0.008, 2.6 - t * 0.04], look: [DX - 0.2, 5.4, -10.5], fov: 46 }; S.dof = [1.2, 9];
+    } else {
+      S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [BX + 6, 0, -5]; S.shadowR = 20;
+      const turnH = ss(ramp(f, 650, 680));
+      placeChar(CH.patch, [BX + 7, 0.5, -10], 0, addPose(bedSit, { shLX: 0.15, shRX: 0.15, elL: -0.9, elR: -0.9, neckX: 0.3, neckZ: 0.22 }), "sleep");
+      placeChar(CH.shadow, [BX + 7, 1.75, 0.6], 0, addPose(edgeSit(), { neckY: -0.75 * turnH, waistY: -0.2 * turnH }), "smile");
+      const end = f >= 764, k = ss(ramp(f, 638, 840));
+      S.cam = { pos: [BX + 12.6 - 0.6 * k, 7.2 + 0.8 * k, 10.5 + 1.5 * k], look: [BX + 6.8, 4.3, -4], fov: 52 }; S.dof = [1.0, 15];
+      if (end) S.ov.push(() => { paintCard(ss(ramp(f, 768, 778))); overlay(W.ov.card, 0, 0.34, 0.2 * (0.8 + 0.2 * ss(ramp(f, 768, 778)))); });
+    }
+  }
+  return S;
+}
+
+let lastSunKey = "";
+window.renderFrame = (f, qual = 0.95) => {
+  const S = shot(f);
+  applyLook(S); if (S.studio) { sun.color.setHex(0xfff2e0); }
+  camera.position.set(...S.cam.pos); camera.lookAt(...S.cam.look); camera.fov = S.cam.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const key = JSON.stringify([S.center, S.shadowR, S.sunFrom]);
+  if (key !== lastSunKey) {
+    const c = new THREE.Vector3(...S.center); sun.target.position.copy(c); sun.position.copy(c).add(new THREE.Vector3(...S.sunFrom)); sun.target.updateMatrixWorld();
+    const sc = sun.shadow.camera, r = S.shadowR; sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 1; sc.far = 400; sc.updateProjectionMatrix();
+    skyMat.uniforms.sunDir.value.set(...S.sunFrom).normalize(); lastSunKey = key;
+  }
+  { const c = new THREE.Vector3(...S.center);
+    rim.intensity = S.rim ?? (S.studio ? 3.4 : 0); rim.position.copy(c).add(new THREE.Vector3(...(S.rimFrom || [25, 30, -40]))); rim.target.position.copy(c); rim.target.updateMatrixWorld();
+    fill.intensity = S.fill ?? (S.studio ? 0.45 : 0); fill.position.copy(c).add(new THREE.Vector3(...(S.fillFrom || [40, 15, 40]))); fill.target.position.copy(c); fill.target.updateMatrixWorld();
+    if (S.studio) { sun.intensity = S.sunI ?? 3.4; hemi.intensity = S.hemiI ?? 0.35; } }
+  for (const p of [W.skyPanel, W.roomPanel]) p.quaternion.copy(camera.quaternion);
+  for (const fn of S.ov || []) fn();
+  // colour
+  renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
+  // normal / depth
+  const saved = [], fog = scene.fog; scene.fog = null;
+  scene.traverse((o) => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); const nd = o.userData.nd || "world"; if (nd === "hide" || nd === "skip") o.visible = false; else o.material = ndWorld; });
+  renderer.setRenderTarget(rtND); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
+  for (const [o, m, v] of saved) { o.material = m; o.visible = v; }
+  scene.fog = fog;
+  // composite + dof + UI
+  compMat.uniforms.tanHalf.value = Math.tan((camera.fov * Math.PI) / 360);
+  pass(compMat, rtPost);
+  dofMat.uniforms.cInf.value = S.dof[0] * SC; dofMat.uniforms.focus.value = S.dof[1]; dofMat.uniforms.maxR.value = Math.max(1, S.dof[0] * SC * 1.5);
+  pass(dofMat, null);
+  renderer.autoClear = false; renderer.render(uiScene, camera); renderer.autoClear = true;
+  return canvas.toDataURL("image/jpeg", qual);
+};
+window.ready = true;
