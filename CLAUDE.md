@@ -28,7 +28,7 @@ Tests are named EU-TEST 1, TOWN-TEST 1… with no version numbers.
 
 ## Current phase (2 Dec 2026)
 1. ~~Lock quality~~ DONE: town, props (real scale), characters (incl. Ava glow-up) and motion pack are all locked.
-2. NEXT: refine scripts (phase 2). Physics add-on DONE and locked.  3. Make the real series, then TOWN, LAB, GAME.
+2. v1.01 re-shot in the town, posted and locked. NEXT: the next EU episode, ONLY when the owner asks. Physics add-on DONE and locked.  3. Make the real series, then TOWN, LAB, GAME.
 Shadow Check stays as it is (no re-shoot).
 
 ## Layout
@@ -38,7 +38,8 @@ Shadow Check stays as it is (no re-shoot).
 - `engine/`: the SHARED engine (never copy it into an episode)
   - `web/blocky.js` characters, `web/props.js` prop library, `web/showcase.js` **the locked town** (x=-4000) + room (x=-5000),
     `web/motion.js`, `web/physics.js`, `web/main.js` renderer + looks + built-in v1.01 story. `web/world.js` = the OLD test street (v1.01 only).
-  - tools: `render.mjs`, `verify.mjs` (no-render check), `floatcheck.mjs`, `lipsync.py`, `timing.py`, `mix.py`, `finish.sh`, `captions.py`, `dsp.py`
+  - `web/sets.js` LOCKED indoor sets: Patch's hallway + bathroom (x=-6000), the Developer's office (x=-7000)
+  - tools: `render.mjs`, `verify.mjs` (no-render check), `clipcheck.mjs` (no-render clipping check), `floatcheck.mjs`, `lipsync.py`, `timing.py`, `mix.py`, `finish.sh`, `captions.py`, `dsp.py`
 - `eu/episodes/<id>/`: ONE episode's own files only: `script.md`, `post.md`, `voice.wav`, `story.js` (its shots), audio cue script, `work/`, `frames/`, `out/`.
   `v1.01-shadow-check/` = the first episode (kept as is; its story is built into the engine, so it has no story.js).
 - `reference/`: the old flat-cartoon Earth Update package (v1.01/v1.02) and the old "Max" voice take
@@ -102,8 +103,26 @@ traffic-light arms, rocks/bushes/flower stems/grass set into the ground.
 - Word timings: `pip install faster-whisper` (only when needed) and run with `HF_HUB_DISABLE_XET=1` or the model download fails.
   Decode audio with ffmpeg into numpy first (the bundled `av` version errors on `metadata_errors`).
 
+## v1.01 TOWN LOCKED + POSTED (2 Dec 2026)
+`eu/episodes/v1.01-town/` (re-shoot of Shadow Check in the locked town, new hallway + dev office) is approved, posted on YouTube + Instagram and LOCKED.
+- **Quality bar:** this render is the minimum standard. Every new episode must match or beat it (sets dressed, lighting, framing, motion).
+- Indoor sets in `web/sets.js` (hallway/bathroom, dev office) are locked like the town. Fewer parked cars + cars kept off sidewalks (owner's OK) are part of the locked town.
+- Post pack format (title, description, tags, settings, cover) = `eu/episodes/v1.01-town/post.md`.
+
+## Clipping watch (owner, 2 Dec 2026): ALWAYS
+Characters and objects must never go through each other. For every episode, before the full render:
+1. `node $E/clipcheck.mjs .` (FRAMES="0-839:6" default, MIN=0.25). It lists every frame where a character part goes into a prop/set or another character.
+2. Fix every hit. Only allowed contacts: sitting/lying on the seat/bed they use, hand-holding. Write them in the episode notes.
+3. Also look for clipping in the test stills (hands into desks while arms move, doors, cars on driveways, blankets over a sitter).
+Found in v1.01 (left as is, it's posted): hands dropping through the dev desk while stepping back (step back first, then drop arms), Patch brushing the open bathroom door.
+
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
 - Shadow figure must be fully opaque (any transparency turns it brown in linear light).
 - Medium/wide shots with the town in frame beat face-filling close-ups; in-world props and small UI cards; end question in a bubble.
 - Patch's hair: short black cut tucked under a snug beanie. Spikes, long shaggy hair and blob fringes were all rejected.
+- High top-down wide shots make standing people look like they are lying in the road: keep wide cameras low (about 10 up).
+- A low moon/sun throws long body shadows that read as a person lying on the road: keep night light high (sunFrom about [8, 70, -34]).
+- Townspeople react with a pose (shock, look around), never a bowed head (reads as sleeping while standing).
+- Sleeping = lying down under a blanket, never sitting with eyes closed. Blankets must not cover anyone sitting on the bed.
+- Phone/UI text must fit its screen (fillText max width). Walk paths stay clear of driveway cars.

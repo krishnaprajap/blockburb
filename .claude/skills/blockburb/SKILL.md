@@ -37,6 +37,7 @@ here all along, without wasting time or tokens.
 
 ## Working rules
 - Owner preferences: see "Owner preferences" in `CLAUDE.md`.
-- Locked work (town, props, characters, motion, physics) never changes without the owner's OK.
+- Locked work (town, props, characters, motion, physics, indoor sets, v1.01 Town) never changes without the owner's OK.
+- Every new render: match or beat v1.01 (Town) quality; run `engine/clipcheck.mjs` and fix every clip before the full render.
 - **Save to GitHub** after anything important (approved script, code change, new look, final video, voice):
   commit and push to `main`. Update the series README's Status and Next step when things change.

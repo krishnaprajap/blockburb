@@ -40,7 +40,7 @@ export function buildShowcase(scene) {
   put(scene, P.streetSign("MAIN ST", "PARK AVE"), X - 10.5, y, CZ + 10.5);
   const lamps = [];
   const hc = [["#f4e7d0", "#c9483f"], ["#e8f0d8", "#3f6fb5"], ["#f6d9e0", "#7b4a2e"], ["#dfe8f4", "#c9483f"], ["#f6ecc0", "#3f8f5a"]];
-  const cars = ["#e2453c", null, "#2f6fd6", null, "#f0c23a", "#7b5ac9"];
+  const cars = ["#e2453c", null, null, "#2f6fd6", null, null];   // owner 2 Dec 2026: fewer parked cars outside houses
   // ---- SOUTH: shop street
   [["CAFE", "#f2dcb3", ["#3fbf5f", "#ffffff"], "#7b4a2e", -32], ["PIZZA", "#f4c9b0", ["#e2453c", "#ffffff"], "#c0392b", -18], ["BOOKS", "#c9d8ea", ["#2f6fd6", "#ffffff"], "#2c3550", 10], ["TOYS", "#f6e3a8", ["#7b5ac9", "#ffffff"], "#5a3f9a", 24]]
     .forEach(([nm, b2, aw, sc, z]) => put(scene, P.shop(nm, b2, aw, sc), X - 23, 0, z, Math.PI / 2));

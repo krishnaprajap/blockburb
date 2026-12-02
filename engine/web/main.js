@@ -7,6 +7,7 @@ import { buildShowcase, SHOW } from "./showcase.js";
 import { motion } from "./motion.js";
 import { physics, CHAR_BOX } from "./physics.js";
 import * as PR from "./props.js";
+import { buildSets, SETS } from "./sets.js";
 await document.fonts.load("80px Anton");
 let EP = null; try { EP = await import("/ep/story.js"); } catch { EP = null; }   // an episode's own shots (optional; v1.01 uses the built-in story)
 
@@ -57,6 +58,7 @@ scene.add(sun); scene.add(sun.target);
 
 buildWorld(scene, uiScene);
 buildShowcase(scene);
+buildSets(scene, W);
 { const g = W.clock.g; g.fillStyle = "#111"; g.fillRect(0, 0, 400, 200); g.fillStyle = "#ff4040"; g.font = "bold 150px 'DejaVu Sans Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("12:07", 200, 106); W.clock.tex.needsUpdate = true; }
 // ---- photo studio (x = -2000): warm seamless backdrop for character sheets
 const SX = -2000;
@@ -272,7 +274,7 @@ function paintPhone(t) { // t = frames since the phone came up
     g.fillStyle = hot ? "rgba(255,74,61,0.18)" : "rgba(255,255,255,0.06)"; rr(g, 80, y, w - 160, 200, 28); g.fill();
     if (hot) { g.lineWidth = 6; g.strokeStyle = "#ff4a3d"; rr(g, 80, y, w - 160, 200, 28); g.stroke(); }
     g.fillStyle = r[3]; g.font = `bold 64px ${BODYF}`; g.fillText(r[0], 110, y + 100);
-    g.fillStyle = "#ffffff"; g.font = `700 40px ${BODYF}`; g.fillText(r[1], 190, y + 72); g.fillStyle = hot ? "#ffb4ad" : "#b9c2dc"; g.fillText(r[2], 190, y + 128);
+    g.fillStyle = "#ffffff"; g.font = `700 40px ${BODYF}`; g.fillText(r[1], 190, y + 72, w - 300); g.fillStyle = hot ? "#ffb4ad" : "#b9c2dc"; g.fillText(r[2], 190, y + 128, w - 300);
     g.globalAlpha = 1;
   });
   P.tex.needsUpdate = true;
@@ -534,7 +536,8 @@ window.renderFrame = (f, qual = 0.95) => {
   renderer.autoClear = false; renderer.render(uiScene, camera); renderer.autoClear = true;
   return canvas.toDataURL("image/jpeg", qual);
 };
-const EPAPI = { THREE, CH, W, SHOW, PR, POSES, addPose, mixPose, EXPRESSIONS, VISEMES, blinkAt, placeChar, showShot, overlay, CHAR_BOX, camera };
+const EPAPI = { THREE, CH, W, SHOW, PR, POSES, addPose, mixPose, EXPRESSIONS, VISEMES, blinkAt, placeChar, showShot, overlay, CHAR_BOX, camera,
+  SETS, ss, ramp, lerp, hatOpacity, setCast, bedSit, edgeSit, paint: { sky: paintSky, chip: paintChip, phone: paintPhone, issue: paintIssue, card: paintCard, dev: paintDev } };
 window.shotDigest = (frames) => frames.map((f) => { // test helper (no rendering): where the camera and every visible character are
   const S = shot(f), r = (v) => Math.round(v * 1000) / 1000, chars = {};
   for (const [k, c] of Object.entries(CH)) if (c.root.visible) chars[k] = [c.root.position.x, c.root.position.y, c.root.position.z, c.root.rotation.y].map(r);
@@ -554,5 +557,28 @@ window.floatCheck = () => { // every placed object in the town/room: does its bo
     if (bb.max.y - bb.min.y > 60) continue; if (gap > 0.12) out.push("FLOAT " + gap.toFixed(2) + "  " + tag); else if (bb.min.y < groundY - 0.15) out.push("SUNK " + (groundY - bb.min.y).toFixed(2) + "  " + tag);
   }
   return out.length + " problems\n" + out.join("\n");
+};
+window.clipCheck = (frames, minDepth = 0.25) => { // no-render clipping check: character parts vs props/sets and vs each other
+  const B = THREE.Box3, chars = Object.entries(CH), own = new Set(); for (const [, c] of chars) c.root.traverse((o) => own.add(o));
+  const props = []; scene.updateMatrixWorld(true);
+  scene.traverse((o) => { if (!o.isMesh || own.has(o) || !o.geometry) return; if (o.userData.ground || o.userData.nd === "hide") return;
+    const b = new B().setFromObject(o), s = b.getSize(new THREE.Vector3()); if (s.x > 30 || s.y > 30 || s.z > 30 || s.y < 0.15) return; props.push([o, b]); });
+  const depth = (a, b) => Math.min(a.max.x - b.min.x, b.max.x - a.min.x, a.max.y - b.min.y, b.max.y - a.min.y, a.max.z - b.min.z, b.max.z - a.min.z);
+  const out = [];
+  for (const f of frames) {
+    shot(f); scene.updateMatrixWorld(true);
+    const vis = chars.filter(([, c]) => c.root.visible).map(([k, c]) => { const parts = []; c.root.traverse((o) => { if (o.isMesh && o.visible) parts.push(new B().setFromObject(o).expandByScalar(-0.08)); }); return [k, c, parts, new B().setFromObject(c.root)]; });
+    const isVis = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    for (const [k, c, parts, all] of vis) {
+      const near = props.filter(([o, b]) => b.intersectsBox(all) && isVis(o));
+      let worst = 0, what = "";
+      for (const pb of parts) for (const [o, b] of near) if (pb.intersectsBox(b)) { const d = depth(pb, b); if (d > worst) { worst = d; let g = o; while (g.parent && g.parent !== scene) g = g.parent; what = (g.userData.kind || o.parent?.userData?.kind || "prop") + "@" + g.position.toArray().map((v) => v.toFixed(1)).join(","); } }
+      if (worst > minDepth) out.push(`f${f} ${k} into ${what} depth ${worst.toFixed(2)}`);
+    }
+    for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) { let worst = 0;
+      for (const a of vis[i][2]) for (const b of vis[j][2]) if (a.intersectsBox(b)) worst = Math.max(worst, depth(a, b));
+      if (worst > minDepth) out.push(`f${f} ${vis[i][0]} into ${vis[j][0]} depth ${worst.toFixed(2)}`); }
+  }
+  return out.length + " clips\n" + out.join("\n");
 };
 window.ready = true;
