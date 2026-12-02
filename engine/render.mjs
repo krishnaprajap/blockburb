@@ -34,8 +34,10 @@ await new Promise((r) => server.listen(0, r));
 const port = server.address().port;
 const browser = await chromium.launch({
   headless: true,
-  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-sandbox",
-    "--enable-webgl", "--disable-dev-shm-usage"],
+  // GPU=1: use the real graphics card (owner's PC). Default = CPU software rendering (cloud machine has no GPU).
+  args: process.env.GPU === "1"
+    ? ["--use-angle=" + (process.platform === "win32" ? "d3d11" : "default"), "--enable-gpu", "--ignore-gpu-blocklist", "--enable-webgl", "--disable-dev-shm-usage"]
+    : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-sandbox", "--enable-webgl", "--disable-dev-shm-usage"],
 });
 const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
 page.on("console", (m) => { const t = m.text(); if (!/GPU stall|swiftshader/i.test(t)) console.log("[page]", t); });
