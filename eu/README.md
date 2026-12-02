@@ -19,7 +19,7 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 ## Status
 | Episode | State |
 |---|---|
-| v1.01 Shadow Check | Rendered with the owner's Patch voice. **Current quality baseline: under review (phase 1).** Owner approved the script. |
+| v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 
 ## Make a new episode
 1. `cp -r eu/episodes/v1.01-shadow-check eu/episodes/v1.0X-name` (then delete its `frames/` and `work/` contents).

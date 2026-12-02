@@ -17,7 +17,9 @@ Keep this separate from the owner's GTA channel: nothing from it goes in here.
 Tests are named EU-TEST 1, TOWN-TEST 1… with no version numbers.
 
 ## Current phase (2 Dec 2026)
-1. Lock video QUALITY using EU v1.01 "Shadow Check" as the test video (owner reviewing).  2. Refine scripts.  3. Make the real series, then TOWN, LAB, GAME.
+1. ~~Lock quality~~ DONE: town, props (real scale), characters (incl. Ava glow-up) and motion pack are all locked.
+2. NEXT: physics add-on (optional, safe) or refine scripts.  3. Make the real series, then TOWN, LAB, GAME.
+Shadow Check stays as it is (no re-shoot).
 
 ## Layout
 - `setup.sh`: one-time machine setup + a test render
