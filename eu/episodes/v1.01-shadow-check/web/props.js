@@ -426,3 +426,11 @@ export function apartments(col = "#e9d6c0", floors = 5) { const H = floors * 3.6
 // ---- scale wrappers: furniture sized to the characters (seat ~1.9, desk top ~3.0)
 function scaled(fn, k) { return (...a) => { const o = G(), g = fn(...a); g.scale.setScalar(k); o.add(g); o.userData = g.userData; return o; }; }
 export const benchS = scaled(bench, 0.82), deskS = scaled(desk, 0.72), chairS = scaled(chair, 0.7), sofaS = scaled(sofa, 0.8), coffeeTableS = scaled(coffeeTable, 0.75), nightstandS = scaled(nightstand, 0.8), bedS = scaled(bed, 0.85), tvUnitS = scaled(tvUnit, 0.9);
+
+// ================================================================ PHYSICS DEMO PROPS (new, small)
+export function crate(s = 1.6) { const g = G(); rb(g, s, s, s, "#c99a62", 0, s / 2, 0, 0.06);
+  rb(g, s * 1.01, s * 0.18, s * 1.01, "#d8b27a", 0, s * 0.92, 0, 0.03); rb(g, s * 0.2, s * 1.005, s * 1.01, "#b88a52", 0, s / 2, 0, 0.02);
+  return g; }
+export function ball(r = 0.75) { const g = G(); const tex = ctex(256, 128, (c, w, h) => { c.fillStyle = "#ffffff"; c.fillRect(0, 0, w, h); c.fillStyle = "#1d1e24"; for (let i = 0; i < 10; i++) { const x = (i % 5) * w / 5 + (Math.floor(i / 5) ? w / 10 : 0), y = Math.floor(i / 5) * h / 2 + h / 4; c.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; c.lineTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14); } c.fill(); } });
+  add(g, new THREE.SphereGeometry(r, 28, 18), plastic({ map: tex, roughness: 0.4 }), 0, r, 0); return g; }
+export function phoneProp() { const g = G(); rb(g, 0.42, 0.08, 0.74, "#22232b", 0, 0.04, 0, 0.03); add(g, new THREE.PlaneGeometry(0.36, 0.66), new THREE.MeshBasicMaterial({ color: "#8fd0ff" }), 0, 0.085, 0, -Math.PI / 2); return g; }

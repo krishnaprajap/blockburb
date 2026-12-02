@@ -5,6 +5,8 @@ import { buildWorld, W, drawSkyPanel, drawRoomPanel } from "./world.js";
 import { paintPanel, rr } from "./ui.js";
 import { buildShowcase, SHOW } from "./showcase.js";
 import { motion } from "./motion.js";
+import { physics, CHAR_BOX } from "./physics.js";
+import * as PR from "./props.js";
 await document.fonts.load("80px Anton");
 
 const q = new URLSearchParams(location.search);
@@ -363,7 +365,32 @@ function clipShot(f) { // motion-pack test clips: 1000-1119 park, 1200-1319 shop
   else { S.cam = { pos: [X - 12, 7, 62 - 8 * k], look: [X - 1, 6.5, CZ], fov: 60 }; S.center = [X, 0, 10]; S.shadowR = 70; S.fog = null; }
   return S;
 }
+const PX = { built: false };
+function physShot(f) { // physics demos: 1500 phone drop, 1600 ball hits boxes, 1700 Patch slips
+  const X = SHOW.SX, d = Math.floor((f - 1500) / 100), t = ((f - 1500) % 100) / 30;
+  if (!PX.built) { PX.phone = PR.phoneProp(); PX.ball = PR.ball(); PX.crates = []; for (let i = 0; i < 6; i++) PX.crates.push(PR.crate()); for (const o of [PX.phone, PX.ball, ...PX.crates]) { o.visible = false; scene.add(o); } PX.built = true; }
+  for (const o of [PX.phone, PX.ball, ...PX.crates]) o.visible = false;
+  const S = showShot(950); S.fog = null; S.pt = t; for (const l of SHOW.lamps) l.visible = false;
+  if (d === 0) {
+    placeChar(CH.patch, [X - 13, 0.5, 8], Math.PI / 2, addPose(POSES.idle(0), POSES.shock()), t > 0.15 ? "shock" : "smile");
+    PX.phone.visible = true; PX.phone.position.set(X - 11.2, 3.3, 8.6); PX.phone.rotation.set(0.3, 0.4, 0);
+    S.physics = { id: "phone", ground: 0.5, bodies: [{ obj: PX.phone, mass: 0.2, vel: [1.5, 3, 0.6], spin: [7, 2, 5], bounce: 0.35 }] };
+    S.cam = { pos: [X - 4, 4.2, 16], look: [X - 11.5, 2.2, 8.5], fov: 44 }; S.center = [X - 11, 0, 8]; S.shadowR = 15;
+  } else if (d === 1) {
+    const base = [X + 13.5, 0.5, 33]; let k = 0;
+    for (const [dx, dy, dz] of [[-1.7, 0, 0], [0, 0, 0], [1.7, 0, 0], [-0.85, 1.6, 0], [0.85, 1.6, 0], [0, 3.2, 0]]) { const c = PX.crates[k++]; c.visible = true; c.position.set(base[0] + dz, base[1] + dy, base[2] + dx); c.rotation.set(0, 0, 0); }
+    PX.ball.visible = true; PX.ball.position.set(X + 9.2, 0.5, 33.6); PX.ball.rotation.set(0, 0, 0);
+    S.physics = { id: "crates", ground: 0.5, bodies: [{ obj: PX.ball, mass: 3, shape: "sphere", vel: [26, 3, 0], spin: [0, 0, -20], bounce: 0.5 }, ...PX.crates.map((c) => ({ obj: c, mass: 0.6, bounce: 0.15, friction: 0.5 }))] };
+    S.cam = { pos: [X - 1, 6, 48], look: [X + 13, 2.5, 32], fov: 46 }; S.center = [X + 13, 0, 32]; S.shadowR = 15;
+  } else {
+    placeChar(CH.patch, [X - 12.5, 1.0, 26], 0, t > 0.05 ? POSES.shock() : POSES.walk(0.8), t > 0.05 ? "shock" : "smile");
+    S.physics = { id: "slip4", ground: 0.5, bodies: [{ obj: CH.patch.root, mass: 5, size: CHAR_BOX, vel: [0, 4, 3.5], spin: [-4.4, 0, 0.25], bounce: 0.02, friction: 0.8 }] };
+    S.cam = { pos: [X - 1, 4.6, 40], look: [X - 12.5, 2.2, 25], fov: 46 }; S.center = [X - 12.5, 0, 25]; S.shadowR = 15;
+  }
+  return S;
+}
 function shot(f) {
+  if (f >= 1500 && f < 1800) return physShot(f);
   if (f >= 1000 && f < 1400) return clipShot(f);
   if (f >= 970 && f < 1000) return charShot(f);
   if (f >= 950 && f < 970) return showShot(f);
@@ -474,6 +501,7 @@ let lastSunKey = "";
 window.renderFrame = (f, qual = 0.95) => {
   const S = shot(f);
   motion(scene, SHOW, !!S.motion, S.t ?? f / 30);
+  physics(scene, S.physics || null, S.pt ?? 0);
   applyLook(S); if (S.studio) { sun.color.setHex(0xfff2e0); }
   camera.position.set(...S.cam.pos); sky.position.copy(camera.position); camera.lookAt(...S.cam.look); camera.fov = S.cam.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const key = JSON.stringify([S.center, S.shadowR, S.sunFrom]);

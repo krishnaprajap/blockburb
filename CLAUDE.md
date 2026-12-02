@@ -18,7 +18,7 @@ Tests are named EU-TEST 1, TOWN-TEST 1… with no version numbers.
 
 ## Current phase (2 Dec 2026)
 1. ~~Lock quality~~ DONE: town, props (real scale), characters (incl. Ava glow-up) and motion pack are all locked.
-2. NEXT: physics add-on (optional, safe) or refine scripts.  3. Make the real series, then TOWN, LAB, GAME.
+2. NEXT: refine scripts (phase 2). Physics add-on DONE and locked.  3. Make the real series, then TOWN, LAB, GAME.
 Shadow Check stays as it is (no re-shoot).
 
 ## Layout
@@ -75,7 +75,10 @@ Reference: `hq/characters/` (cast lineup, 12 expressions, lip-sync mouths, hair)
   flag waves, birds, clouds, chimney smoke, traffic lights cycle, 2 passing cars (parked cars in driving lanes hide while motion is on).
   Test clips: `hq/motion/`. Keep cameras off the driving lanes when motion is on.
 - Do NOT re-shoot Shadow Check or any existing video unless the owner asks.
-- Still to come: real physics add-on (`web/physics.js`, same safety rules as the motion pack).
+- Physics add-on (`web/physics.js`, cannon-es, MIT) is LOCKED and ready. **Auto-use rule:** when a script has something fall, bounce,
+  tumble, get knocked over or a character slip/fall, give THAT shot `S.physics = { id, ground, bodies: [...] }` for only those props/characters.
+  Everything else in the shot stays animated by hand. Characters use `size: CHAR_BOX`. Demos: `hq/physics/` (phone drop, ball into boxes, Patch slips).
+  Physics props for scripts: `crate()`, `ball()`, `phoneProp()` in props.js; any other prop works too (its box is taken from its shape).
 
 ## EVERYTHING LOCKED (2 Dec 2026)
 Town, props (real scale), characters and motion pack are all locked. Float check: `node floatcheck.mjs` (from the episode folder)
