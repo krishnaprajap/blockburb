@@ -66,6 +66,15 @@ Reference: `hq/characters/` (cast lineup, 12 expressions, lip-sync mouths, hair)
 - Lip sync: `python3 lipsync.py voice.wav work/mouth.json` -> one mouth per frame; pass it as the 3rd setFace argument while a character talks.
 - Do not change a locked look without the owner's OK. New characters (Mom, sibling, best friend, neighbour) are designed only when a script needs them.
 
+## PROPS + MOTION LOCKED (2 Dec 2026)
+- Prop library (`web/props.js`) and town are locked at **realistic scale**: 1 m is about 3.1 units, Patch is 5.3 tall, doors 6.6-6.8, shop ground floors 9,
+  seats about 1.9, desk tops about 3. Furniture in rooms uses the scaled versions (`benchS`, `deskS`, `chairS`, `sofaS`, `coffeeTableS`, `nightstandS`, `bedS`, `tvUnitS`).
+- Motion pack (`web/motion.js`) is locked: OFF by default, a shot turns it on with `S.motion = true` (`S.t` = seconds). Trees sway, fountain flows,
+  flag waves, birds, clouds, chimney smoke, traffic lights cycle, 2 passing cars (parked cars in driving lanes hide while motion is on).
+  Test clips: `hq/motion/`. Keep cameras off the driving lanes when motion is on.
+- Do NOT re-shoot Shadow Check or any existing video unless the owner asks.
+- Still to come: real physics add-on (`web/physics.js`, same safety rules as the motion pack).
+
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
 - Shadow figure must be fully opaque (any transparency turns it brown in linear light).
