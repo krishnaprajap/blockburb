@@ -4,6 +4,7 @@ import { makeChar, makeShadow, OUTFITS, POSES, addPose, mixPose, EXPRESSIONS, VI
 import { buildWorld, W, drawSkyPanel, drawRoomPanel } from "./world.js";
 import { paintPanel, rr } from "./ui.js";
 import { buildShowcase, SHOW } from "./showcase.js";
+import { motion } from "./motion.js";
 await document.fonts.load("80px Anton");
 
 const q = new URLSearchParams(location.search);
@@ -347,7 +348,16 @@ function charShot(f) { // character review stills (970-991)
   const who = ["ava", "sam", "boss", "dev"][v - 18];
   placeChar(CH[who], [SX, 0, -10], 0.55, POSES.idle(0), "smile"); S.cam = close; return S;
 }
+function clipShot(f) { // motion-pack test clips: 1000-1119 park, 1200-1319 shop street
+  const A = f < 1200, t = A ? f - 1000 : f - 1200, k = t / 119;
+  const S = showShot(950); S.motion = true; S.t = t / 30; for (const l of SHOW.lamps) l.visible = false;
+  const X = SHOW.SX, CZ = SHOW.CZ;
+  if (A) { S.cam = { pos: [X - 55 + 6 * k, 8.5 - 1.2 * k, CZ - 13 - 12 * k], look: [X - 55, 5.5, CZ - 50], fov: 62 }; S.center = [X - 55, 0, CZ - 40]; S.shadowR = 50; S.fog = null; }
+  else { S.cam = { pos: [X - 3, 7, 62 - 8 * k], look: [X + 1, 6.5, CZ], fov: 60 }; S.center = [X, 0, 10]; S.shadowR = 70; S.fog = null; }
+  return S;
+}
 function shot(f) {
+  if (f >= 1000 && f < 1400) return clipShot(f);
   if (f >= 970 && f < 1000) return charShot(f);
   if (f >= 950 && f < 970) return showShot(f);
   if (f >= 900) { const S = studioShot(f); S.look = "day"; return S; }
@@ -456,6 +466,7 @@ function shot(f) {
 let lastSunKey = "";
 window.renderFrame = (f, qual = 0.95) => {
   const S = shot(f);
+  motion(scene, SHOW, !!S.motion, S.t ?? f / 30);
   applyLook(S); if (S.studio) { sun.color.setHex(0xfff2e0); }
   camera.position.set(...S.cam.pos); sky.position.copy(camera.position); camera.lookAt(...S.cam.look); camera.fov = S.cam.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const key = JSON.stringify([S.center, S.shadowR, S.sunFrom]);

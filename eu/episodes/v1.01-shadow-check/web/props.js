@@ -46,13 +46,14 @@ export function car(body = "#e2453c") { // rounded city car: wheels with hubcaps
   }
   for (const x of [-1.9, 1.9]) { rb(g, 1.2, 0.55, 0.2, glow("#fff3c4", 0.8), x, 2.2, 5.8, 0.15); rb(g, 1.0, 0.45, 0.2, glow("#ff3b30", 0.6), x, 2.2, -5.8, 0.12); rb(g, 0.6, 0.35, 0.5, body, x * 1.62, 3.4, 1.9, 0.12); }
   rb(g, 2.6, 0.35, 0.15, "#c7ccd3", 0, 1.5, 5.85, 0.1); rb(g, 1.6, 0.5, 0.1, "#f4f4f2", 0, 1.5, -5.85, 0.05);
-  return g;
+  g.userData.kind = "car"; return g;
 }
 export function trafficLight() {
   const g = G();
   cyl(g, 0.28, 0.35, 12, "#8c929c", 0, 6, 0, 12); rb(g, 4.5, 0.3, 0.3, "#8c929c", 2.2, 11.5, 0, 0.1);
   rb(g, 1.3, 3.6, 1.1, "#2a2d36", 4.2, 10.0, 0.1, 0.25);
-  [["#ff3b30", 1.5], ["#ffcc00", 0.15], ["#2fd36b", 0.15]].forEach(([c, i], k) => { cyl(g, 0.42, 0.42, 0.2, glow(c, i), 4.2, 11.1 - k * 1.1, 0.7, 20, Math.PI / 2); rb(g, 1.1, 0.12, 0.5, "#2a2d36", 4.2, 11.6 - k * 1.1, 0.85, 0.04); });
+  const lampM = []; g.userData.kind = "traffic"; g.userData.lamps = lampM;
+  [["#ff3b30", 1.5], ["#ffcc00", 0.15], ["#2fd36b", 0.15]].forEach(([c, i], k) => { const lm = plastic({ color: c, emissive: c, emissiveIntensity: i, roughness: 0.4 }); lampM.push(lm); cyl(g, 0.42, 0.42, 0.2, lm, 4.2, 11.1 - k * 1.1, 0.7, 20, Math.PI / 2); rb(g, 1.1, 0.12, 0.5, "#2a2d36", 4.2, 11.6 - k * 1.1, 0.85, 0.04); });
   rb(g, 0.9, 1.6, 0.7, "#2a2d36", 0, 4.5, 0.45, 0.15); cyl(g, 0.25, 0.25, 0.1, glow("#ffffff", 0.9), 0, 4.9, 0.83, 16, Math.PI / 2);
   return g;
 }
@@ -120,8 +121,8 @@ export function fountain() { // stone basin, two tiers, smooth water arcs (no sp
     add(g, new THREE.TubeGeometry(top, 24, 0.2, 10), stream);
     const low = new THREE.CatmullRomCurve3([d.clone().multiplyScalar(2.55).setY(4.3), d.clone().multiplyScalar(3.3).setY(3.6), d.clone().multiplyScalar(3.9).setY(1.3)]);
     add(g, new THREE.TubeGeometry(low, 20, 0.17, 10), stream); }
-  for (const [r, yy] of [[2.1, 4.47], [3.9, 1.3]]) add(g, new THREE.TorusGeometry(r, 0.1, 8, 48), mat("#ffffff", { roughness: 0.2, emissive: "#cfeeff", emissiveIntensity: 0.3 }), 0, yy, 0, Math.PI / 2);
-  return g;
+  const foam = []; for (const [r, yy] of [[2.1, 4.47], [3.9, 1.3]]) foam.push(add(g, new THREE.TorusGeometry(r, 0.1, 8, 48), mat("#ffffff", { roughness: 0.2, emissive: "#cfeeff", emissiveIntensity: 0.3 }), 0, yy, 0, Math.PI / 2));
+  g.userData.kind = "fountain"; g.userData.stream = stream; g.userData.foam = foam; return g;
 }
 export function powerPole() {
   const g = G();
@@ -138,10 +139,10 @@ export function tree(s = 1, greens = ["#4caf50", "#3e9a4a", "#5cbf5c"]) { // low
   add(g, new THREE.CylinderGeometry(0.25 * s, 0.45 * s, 3 * s, 6), bark, -0.8 * s, 6.5 * s, 0.3 * s, 0.2, 0, 0.55);
   [[0, 8.8, 0, 3.1], [2.2, 7.9, 0.6, 2.3], [-2.1, 7.8, 0.4, 2.2], [0.4, 10.6, -0.4, 2.0], [-0.6, 8.2, -1.8, 2.0], [1.2, 8.6, 1.9, 1.8]]
     .forEach(([x, y, z, r], i) => blob(g, r * s, greens[i % 3], x * s, y * s, z * s, [1, 0.85, 1]));
-  return g;
+  g.userData.kind = "tree"; return g;
 }
 export function pine(s = 1, col = "#2f7d4a") { const g = G(); add(g, new THREE.CylinderGeometry(0.35 * s, 0.5 * s, 3 * s, 6), flat("#6e4a2e"), 0, 1.5 * s, 0);
-  for (let i = 0; i < 4; i++) add(g, new THREE.ConeGeometry((3 - i * 0.6) * s, 3.2 * s, 7), flat(i % 2 ? col : "#38924f"), 0, (3.6 + i * 2.0) * s, 0, 0, i * 0.4); return g; }
+  for (let i = 0; i < 4; i++) add(g, new THREE.ConeGeometry((3 - i * 0.6) * s, 3.2 * s, 7), flat(i % 2 ? col : "#38924f"), 0, (3.6 + i * 2.0) * s, 0, 0, i * 0.4); g.userData.kind = "tree"; return g; }
 export function bush(s = 1) { const g = G(); [[0, 1, 0, 1.4], [1.2, 0.8, 0.3, 1.0], [-1.1, 0.85, -0.2, 1.1], [0.2, 1.7, -0.3, 0.9]].forEach(([x, y, z, r], i) => blob(g, r * s, i % 2 ? "#3e9a4a" : "#4caf50", x * s, y * s, z * s, [1, 0.85, 1])); return g; }
 export function rock(s = 1) { const g = G(); blob(g, 1.4 * s, "#8a8f99", 0, 0.7 * s, 0, [1.3, 0.75, 1]); blob(g, 0.8 * s, "#9aa0aa", 1.3 * s, 0.4 * s, 0.5 * s, [1, 0.7, 1]); return g; }
 export function flowers(n = 9) { const g = G(), cols = ["#ff6b8a", "#ffd84a", "#ffffff", "#9b7bff", "#ff8a3d"];
@@ -189,7 +190,7 @@ export function house(wall = "#f4e7d0", roof = "#c9483f") { // half-timbered hou
   for (const x of [-3.6, 3.6]) { rb(g, 2.2, 2.4, 0.25, mat("#ffe3a0", { emissive: "#ffcf70", emissiveIntensity: 0.5 }), x, 6.4, D / 2 + 0.1, 0.05); rb(g, 2.6, 0.3, 0.6, "#ffffff", x, 5.1, D / 2 + 0.25, 0.05);
     rb(g, 0.15, 2.4, 0.3, "#ffffff", x, 6.4, D / 2 + 0.2, 0.03); }
   rb(g, 2.4, 4.2, 0.3, mat("#3f6fb5"), 0, 2.1, D / 2 + 0.1, 0.1); sph(g, 0.15, "#d9b25a", 0.8, 2.1, D / 2 + 0.3); rb(g, 3, 0.4, 1.2, "#c9ccd2", 0, 0.2, D / 2 + 0.6, 0.05);
-  return g;
+  g.userData.kind = "house"; g.userData.chimney = [3, H + 6.4, -1.5]; return g;
 }
 
 // ================================================================ INTERIOR
@@ -338,7 +339,7 @@ export function school() {
   for (let i = 0; i < 3; i++) rb(g, 10 - i * 1.4, 0.4, 1.5, "#cfc6b2", 0, 0.2 + i * 0.4, 9.6 + (2 - i) * 0.5, 0.06);
   const f = clockFace("8:15"); add(g, new THREE.CircleGeometry(1.4, 28), plastic({ map: f }), 0, 6.6 + 0.2, 8.95);
   cyl(g, 0.15, 0.15, 14, "#d9dde3", 15, 7, 12, 10); const fl = ctex(128, 80, (c, w, h) => { c.fillStyle = "#2f6fd6"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffd84a"; c.beginPath(); c.arc(w / 2, h / 2, 18, 0, 7); c.fill(); });
-  add(g, new THREE.PlaneGeometry(3, 1.9), new THREE.MeshStandardMaterial({ map: fl, side: THREE.DoubleSide }), 16.6, 13, 12);
+  g.userData.flag = add(g, new THREE.PlaneGeometry(3, 1.9), new THREE.MeshStandardMaterial({ map: fl, side: THREE.DoubleSide }), 16.6, 13, 12); g.userData.kind = "school";
   return g;
 }
 export function hospital() {
