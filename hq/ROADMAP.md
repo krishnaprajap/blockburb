@@ -32,3 +32,10 @@ instead of rebuilding.
 - Switched off by default; an episode turns it on only where wanted.
 - Tested first on a copy (EU-TEST), with before/after stills for the owner. Nothing is merged until the owner approves.
 - Everything is in git, so any change can be undone instantly.
+
+## Faster renders on the owner's graphics card (noted 2 Dec 2026, decide later)
+- Now: CPU-only cloud render (render.mjs forces swiftshader), about 7 s/frame with 4 parallel ranges = about 1.5 h per episode.
+- Idea: add a `GPU=1` switch to `engine/render.mjs` (CPU stays default) and render on the owner's PC, guessed about 1 s/frame = about 15 min.
+- Two ways: (1) owner adds the blockburb folder in Claude desktop -> Settings -> Claude Code -> Remote Control and Claude renders there;
+  (2) owner runs `git pull`, `bash setup.sh`, then `GPU=1 node ../../../engine/render.mjs frames "0-845"` in the episode folder.
+- Open questions for the owner: Windows/Mac/Linux + which graphics card; option 1 or 2.
