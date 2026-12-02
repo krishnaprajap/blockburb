@@ -558,4 +558,27 @@ window.floatCheck = () => { // every placed object in the town/room: does its bo
   }
   return out.length + " problems\n" + out.join("\n");
 };
+window.clipCheck = (frames, minDepth = 0.25) => { // no-render clipping check: character parts vs props/sets and vs each other
+  const B = THREE.Box3, chars = Object.entries(CH), own = new Set(); for (const [, c] of chars) c.root.traverse((o) => own.add(o));
+  const props = []; scene.updateMatrixWorld(true);
+  scene.traverse((o) => { if (!o.isMesh || own.has(o) || !o.geometry) return; if (o.userData.ground || o.userData.nd === "hide") return;
+    const b = new B().setFromObject(o), s = b.getSize(new THREE.Vector3()); if (s.x > 30 || s.y > 30 || s.z > 30 || s.y < 0.15) return; props.push([o, b]); });
+  const depth = (a, b) => Math.min(a.max.x - b.min.x, b.max.x - a.min.x, a.max.y - b.min.y, b.max.y - a.min.y, a.max.z - b.min.z, b.max.z - a.min.z);
+  const out = [];
+  for (const f of frames) {
+    shot(f); scene.updateMatrixWorld(true);
+    const vis = chars.filter(([, c]) => c.root.visible).map(([k, c]) => { const parts = []; c.root.traverse((o) => { if (o.isMesh && o.visible) parts.push(new B().setFromObject(o).expandByScalar(-0.08)); }); return [k, c, parts, new B().setFromObject(c.root)]; });
+    const isVis = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    for (const [k, c, parts, all] of vis) {
+      const near = props.filter(([o, b]) => b.intersectsBox(all) && isVis(o));
+      let worst = 0, what = "";
+      for (const pb of parts) for (const [o, b] of near) if (pb.intersectsBox(b)) { const d = depth(pb, b); if (d > worst) { worst = d; let g = o; while (g.parent && g.parent !== scene) g = g.parent; what = (g.userData.kind || o.parent?.userData?.kind || "prop") + "@" + g.position.toArray().map((v) => v.toFixed(1)).join(","); } }
+      if (worst > minDepth) out.push(`f${f} ${k} into ${what} depth ${worst.toFixed(2)}`);
+    }
+    for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) { let worst = 0;
+      for (const a of vis[i][2]) for (const b of vis[j][2]) if (a.intersectsBox(b)) worst = Math.max(worst, depth(a, b));
+      if (worst > minDepth) out.push(`f${f} ${vis[i][0]} into ${vis[j][0]} depth ${worst.toFixed(2)}`); }
+  }
+  return out.length + " clips\n" + out.join("\n");
+};
 window.ready = true;
