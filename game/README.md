@@ -11,6 +11,11 @@ Pitched 1 Dec 2026:
 1. **Blockburb Rules** (Claude's pick): each episode = one town warning rule = one level. Co-op survive-the-night, 1–4 players, 10–15 min runs. Chapter 1 "The Shadow Rule" ties to EU v1.01.
 2. **Blockburb From Zero**: Patch rebuilds a wiped town; town-building tycoon.
 3. **Night Shift**: Patch works nights somewhere slightly wrong; survive-the-shift.
+4. **Blockburb: Patch Notes** (pitched 2 Dec 2026, NOT approved, owner is thinking about it): tycoon + simulator + story.
+   - Tycoon: rebuild and run your part of Blockburb (shops, houses, streetlights) to earn coins.
+   - Simulator: collect and upgrade things from the episodes (shadows, pets, gadgets).
+   - Story: every Earth Update Short becomes a live in-game update event the same week (v1.01: shadows log off at midnight in every player's town, quest with Patch to find out why).
+   - Money: 2x coins pass, Patch's beanie, early access to the next update, private servers.
 Later note from the owner: a tycoon + simulator + story mix.
 
 ## Money (no pay-to-win)

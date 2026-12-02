@@ -12,8 +12,8 @@ Future work. Nothing here is built yet.
 | 6 | "Comment the next update", make a viewer's idea and credit them on screen | **Yes.** |
 | 7 | Also post to TikTok | **Later.** |
 | 8 | One-command episode builder (script + voice → finished video) | **Yes, if it works well.** |
-| 9 | Batch production | **No for now.** Reconsider only if it saves a lot of tokens (see below). |
-| 10 | Pick the GAME concept early | Owner is working on it; Claude adds suggestions. |
+| 9 | Batch production | **As needed**, decided case by case. |
+| 10 | Pick the GAME concept early | Owner is working on it. "Blockburb: Patch Notes" added to `game/README.md` as pitch 4 (not approved). |
 
 ## Batch production and tokens
 Rendering runs on the machine and costs no tokens. Tokens go into writing scripts and building each episode's scenes.
