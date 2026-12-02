@@ -7,6 +7,7 @@ import { buildShowcase, SHOW } from "./showcase.js";
 import { motion } from "./motion.js";
 import { physics, CHAR_BOX } from "./physics.js";
 import * as PR from "./props.js";
+import { buildSets, SETS } from "./sets.js";
 await document.fonts.load("80px Anton");
 let EP = null; try { EP = await import("/ep/story.js"); } catch { EP = null; }   // an episode's own shots (optional; v1.01 uses the built-in story)
 
@@ -57,6 +58,7 @@ scene.add(sun); scene.add(sun.target);
 
 buildWorld(scene, uiScene);
 buildShowcase(scene);
+buildSets(scene, W);
 { const g = W.clock.g; g.fillStyle = "#111"; g.fillRect(0, 0, 400, 200); g.fillStyle = "#ff4040"; g.font = "bold 150px 'DejaVu Sans Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("12:07", 200, 106); W.clock.tex.needsUpdate = true; }
 // ---- photo studio (x = -2000): warm seamless backdrop for character sheets
 const SX = -2000;
@@ -535,7 +537,7 @@ window.renderFrame = (f, qual = 0.95) => {
   return canvas.toDataURL("image/jpeg", qual);
 };
 const EPAPI = { THREE, CH, W, SHOW, PR, POSES, addPose, mixPose, EXPRESSIONS, VISEMES, blinkAt, placeChar, showShot, overlay, CHAR_BOX, camera,
-  ss, ramp, lerp, hatOpacity, setCast, bedSit, edgeSit, paint: { sky: paintSky, chip: paintChip, phone: paintPhone, issue: paintIssue, card: paintCard, dev: paintDev } };
+  SETS, ss, ramp, lerp, hatOpacity, setCast, bedSit, edgeSit, paint: { sky: paintSky, chip: paintChip, phone: paintPhone, issue: paintIssue, card: paintCard, dev: paintDev } };
 window.shotDigest = (frames) => frames.map((f) => { // test helper (no rendering): where the camera and every visible character are
   const S = shot(f), r = (v) => Math.round(v * 1000) / 1000, chars = {};
   for (const [k, c] of Object.entries(CH)) if (c.root.visible) chars[k] = [c.root.position.x, c.root.position.y, c.root.position.z, c.root.rotation.y].map(r);

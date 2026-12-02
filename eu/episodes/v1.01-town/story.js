@@ -1,6 +1,6 @@
 // Earth Update v1.01 "Shadow Check", re-shot in the LOCKED town (x=-4000) and room (x=-5000).
-// Same voice + frame timing as the original (840 frames @ 30 fps). The hallway (286-336) and the Developer (704-764)
-// fall through to the built-in shots (there is no hallway or dev office in the locked town).
+// Same voice + frame timing as the original (840 frames @ 30 fps). Hallway (286-336) and the Developer (704-764) use the new
+// indoor sets in engine/web/sets.js (x = -6000 / -7000).
 // Night street: motion OFF (empty, silent town). Dusk flashback: motion ON (trees, smoke, passing cars on the far lane).
 let PH0 = null;
 export function shot(f, A) {
@@ -12,9 +12,9 @@ export function shot(f, A) {
     const ls = SHOW.lamps.map((l) => [l, Math.hypot(l.position.x - at[0], l.position.z - at[2])]).sort((a, b) => a[1] - b[1]);
     ls.forEach(([l], k) => { l.visible = k < n; l.intensity = I; l.distance = 40; });
   };
+  const sets = (hall, dev) => { for (const l of A.SETS.hall) l.intensity = hall ? l.userData.on : 0; for (const l of A.SETS.dev) l.intensity = dev ? l.userData.on : 0; };
   const room = (on) => { for (const l of SHOW.room) l.intensity = on ? ({ 55: 0, 22: 26, 10: 14 })[l.userData.on] ?? 0 : 0; };
-  // the hallway + developer shots stay built-in
-  if ((f >= 286 && f < 336) || (f >= 704 && f < 764) || f >= 840) { lamps(false); room(false); W.photo.position.copy(PH0.p); W.photo.rotation.y = PH0.r; return null; }
+  if (f >= 840) { lamps(false); room(false); sets(false, false); W.photo.position.copy(PH0.p); W.photo.rotation.y = PH0.r; return null; }
 
   for (const c of Object.values(CH)) c.root.visible = false;
   for (const k of ["ava", "boss", "sam", "patch", "kid", "grandpa", "dev"]) setCast(CH[k], true);
@@ -23,7 +23,25 @@ export function shot(f, A) {
   W.photo.position.set(RX + 2.75, 2.58, -11.15); W.photo.rotation.y = 0.45;
   const S = { look: "night", sunFrom: [18, 42, -90], center: [PX, 0, -28], shadowR: 30, dof: [0, 10], ov: [] };
   const blink = (k) => ((f + k) % 97 < 4 ? 1 : 0);
-  room(false);
+  room(false); sets(false, false);
+  const HX = A.SETS.HX, DX = A.SETS.DX;
+  if (f >= 286 && f < 336) { // 6: it waited outside the bathroom (new hallway set)
+    lamps(false); sets(true, false); S.look = "hall"; S.sunFrom = [10, 30, 40]; S.sunI = 0.15; S.center = [HX + 1, 0, -4]; S.shadowR = 16;
+    placeChar(CH.patch, [HX - 0.6, 0, -7.4], 0, addPose(POSES.idle(f), { neckY: 0.62, shLZ: 0.02, shRZ: -0.02, waistY: 0.12 }), "horror");
+    placeChar(CH.shadow, [HX + 4.0, 0, -2.6], -Math.PI / 2 + 0.35, POSES.idle(0), "smile"); CH.shadow.hat.visible = false;
+    S.cam = { pos: [HX + 2.2, 5.4, 9.5 - (f - 286) * 0.03], look: [HX + 2.0, 4.0, -5], fov: 52 }; S.dof = [0.8, 15];
+    return S;
+  }
+  if (f >= 704 && f < 764) { // 13: the Developer stamps the bug WON'T FIX and turns to us (new office set)
+    lamps(false); sets(false, true); S.look = "dev"; S.sunFrom = [10, 30, 30]; S.sunI = 0.1; S.center = [DX, 0, -8]; S.shadowR = 16;
+    const t = f - 704, back = ss(ramp(t, 36, 44)), turn = ss(ramp(t, 44, 56)), drop = ss(ramp(t, 32, 38));
+    const typing = { shLX: -1.45, shRX: -1.45, elL: -0.15, elR: -0.15, shLZ: 0.05, shRZ: -0.05, wrL: 0.1 * Math.sin(t * 1.9), wrR: 0.1 * Math.sin(t * 2.3 + 1) };
+    placeChar(CH.dev, [DX - 1.7, 0, lerp(-7.75, -5.9, back)], lerp(Math.PI, 0.45, turn), mixPose(addPose(POSES.idle(f), typing), POSES.idle(f), drop), turn > 0.5 ? "smug" : "smile", blink(5));
+    paint.dev(ramp(t, 22, 30));
+    A.SETS.leds.forEach((o, i) => { o.material.emissiveIntensity = (f + i * 7) % 23 < 3 ? 0.1 : 1.5; });
+    S.cam = { pos: [DX + 3.2 - t * 0.015, 6.4 - t * 0.008, 6.5 - t * 0.03], look: [DX - 0.4, 4.7, -8.5], fov: 50 }; S.dof = [1.0, 13];
+    return S;
+  }
 
   // ---------------- night street (Main St, shop end, looking north to the intersection + clock tower)
   if (f < 258) {
