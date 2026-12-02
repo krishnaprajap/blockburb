@@ -25,12 +25,11 @@ Shadow Check stays as it is (no re-shoot).
 - `setup.sh`: one-time machine setup + a test render
 - `hq/`: channel bible (`CHANNEL.md`), Patch's locked look (`hq/patch/patch_v3_APPROVED.jpg`)
 - `eu/`, `town/`, `lab/`, `game/`: each has a `README.md` with format, rules, status and the next step
-- `eu/episodes/v1.01-shadow-check/`: the reference episode project; copy it to start a new episode
-  - `script.md`, `post.md`, `voice.wav`, `FINAL_*.mp4`
-  - `web/blocky.js`: character rig + outfits (patch, grandpa, dev, shadow, kid = patch scaled 0.72)
-  - `web/world.js`: sets: street, bedroom (x=1000), hallway (x=2000), dev room (x=3000), studio (x=-2000)
-  - `web/main.js`: renderer + looks (night/room/hall/dusk/dev) + the episode's shots (`shot(f)`)
-  - `audio_v101.py`: synthesised score + SFX; `mix.py`, `finish.sh`, `captions.py` finish the video
+- `eu/episodes/v1.01-shadow-check/`: the first episode (kept as is) + currently also the shared engine:
+  - `script.md`, `post.md`, `voice.wav`, `FINAL_*.mp4`, `audio_v101.py` (its score + SFX)
+  - `web/blocky.js` characters, `web/props.js` prop library, `web/showcase.js` **the locked town** (x=-4000) + room (x=-5000),
+    `web/motion.js`, `web/physics.js`, `web/main.js` renderer + looks + shots. `web/world.js` = the OLD test street (v1.01 only; new episodes use the town).
+  - tools: `render.mjs`, `floatcheck.mjs`, `lipsync.py`, `mix.py`, `finish.sh`, `captions.py`
 - `reference/`: the old flat-cartoon Earth Update package (v1.01/v1.02) and the old "Max" voice take
 - `.claude/skills/`: `/blockburb` + the YouTube agent skills (`/yt-script`, `/yt-viral`, `/yt-package`…)
 

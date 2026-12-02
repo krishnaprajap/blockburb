@@ -14,6 +14,6 @@
 - **Recurring side cast (approved, NOT designed yet)**: Patch's **Mom**, a **sibling**, a **best friend**, a **neighbour**.
   Design each one only when the first script that needs them is approved, show the owner a turnaround, lock the look, then reuse forever.
 - **Guests**: one per episode only when the story needs it (e.g. Grandpa in v1.01); they can return.
-- **Townspeople extras**: Ava, Sam, the Boss (+ more later), upgraded to Patch's quality before reuse.
+- **Townspeople (locked 2 Dec 2026)**: Ava (girl: long chestnut hair, white headband, pink heart tee, baggy jeans), Sam (tight curls), the Boss (neat grey hair + moustache). Already at Patch's quality. Looks: `hq/characters/`.
 - **Max**: the old main character. **Kept secret for a huge twist later.** Do not use, show or mention him in any video until the owner decides the twist.
 - No new characters unless an approved script needs one.

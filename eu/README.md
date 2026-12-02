@@ -22,10 +22,11 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 
 ## Make a new episode
-1. `cp -r eu/episodes/v1.01-shadow-check eu/episodes/v1.0X-name` (then delete its `frames/` and `work/` contents).
+0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
+1. Make a new episode folder with only its own files (script, post, voice, story, audio cues); the engine is shared, never copied.
 2. Write `script.md` (voice script + on-screen notes) → owner approves → owner records `voice.wav` (Kokoro/ElevenLabs).
 3. Word timings: faster-whisper (see `work/words_whisper.json` in v1.01), fix mishearings to match the script → `work/words.json`.
-4. Picture: `web/main.js` → the `shot(f)` function (everything between `// EPISODE` and `return S;`). Sets live in `web/world.js`, characters in `web/blocky.js`.
+4. Picture: the episode's shots (camera, characters, poses) in the town. Use motion (`S.motion`) and physics (`S.physics`) only where the script needs them.
 5. Sound: copy `audio_v101.py`, change the cue list. Then mix + `finish.sh` (see the root CLAUDE.md).
 6. Test stills first (`node render.mjs work/test "f1,f2,..."`), check for clipping, then the full render.
 
