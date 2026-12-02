@@ -3,7 +3,8 @@
 Audience: mainly US. Owner is in India (IST). Cadence: **daily**.
 
 ## Launch rule
-- Start posting only when **7 episodes are finished** (Shadow Check + 6 new).
+- **Launch batch = 7 episodes. 1 of 7 posted** (v1.01 Shadow Check (Town), 2 Dec 2026). Make the other **6** next (v1.02 to v1.07),
+  then post them daily at 6 PM ET.
 - After launch, always keep **at least 5 finished** in reserve.
 
 ## Weekly mix (7 a week)

@@ -22,7 +22,8 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
 
-**Next step:** wait. Make the next episode (v1.02) only when the owner asks. Then: pick from the backlog, write the script, owner approves, owner records the voice.
+**Launch batch: 1 of 7 posted.** 6 to make (v1.02 to v1.07).
+**Next step:** write the 6 scripts (from the backlog + new ideas), owner approves them in one go, owner records all 6 voices, then render each one.
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
