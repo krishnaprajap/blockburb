@@ -8,8 +8,9 @@
 - Money: YouTube Partner Program (1,000 subs + 10M Shorts views in 90 days), Instagram for reach, the Roblox game (see `game/README.md`).
 - Done (2 Dec 2026): town, props, characters, motion pack and physics are all locked (see CLAUDE.md).
 - Logo LOCKED (2 Dec 2026): option K, split face. Patch (sunset) | Max as a dark silhouette with one glowing eye (night), golden glitch crack between. `hq/logo/blockburb_logo_APPROVED.png` (1080), `blockburb_logo_800.png` (upload size); built by `hq/logo/split.py`. Old logo C kept as `blockburb_logo_C_old*.png`.
-- Banner LOCKED (2 Dec 2026): cast at sunset in the park, Max silhouette (glowing eyes) behind the BLOCKBURB title, "NEW STORIES EVERY WEEK". `hq/banner/blockburb_banner_APPROVED.png` (2560x1440); built by `hq/banner/story.js` + `banner.py`.
-- Still to do: bio, posting plan.
+- Banner LOCKED (2 Dec 2026): cast at sunset in the park, Max silhouette (glowing eyes) behind the BLOCKBURB title, "NEW STORIES EVERY DAY". `hq/banner/blockburb_banner_APPROVED.png` (2560x1440); built by `hq/banner/story.js` + `banner.py`.
+- Bio: `hq/BIO.md` (daily wording).
+- Still to do: posting plan.
 - **Next step (HQ):** bio (YouTube + Instagram), then posting plan.
 - Future work and the owner's decisions on suggestions: `ROADMAP.md`.
 

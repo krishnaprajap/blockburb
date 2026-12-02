@@ -28,7 +28,7 @@ def text(t,size,cy,fill,stroke):
     f=ImageFont.truetype(F,size); w=d.textlength(t,font=f); x=1280-w/2
     d.text((x+6,cy+6),t,font=f,fill=(40,20,30),anchor='lm',stroke_width=stroke,stroke_fill=(40,20,30))
     d.text((x,cy),t,font=f,fill=fill,anchor='lm',stroke_width=stroke,stroke_fill=(30,22,40))
-text('BLOCKBURB',112,TY:=int(__import__('os').environ.get('TY','775')),(240,184,40),8); text('NEW STORIES EVERY WEEK',40,TY+100,(255,255,255),5)
+text('BLOCKBURB',112,TY:=int(__import__('os').environ.get('TY','775')),(240,184,40),8); text('NEW STORIES EVERY DAY',40,TY+100,(255,255,255),5)
 b.save('blockburb_banner_2560.png')
 c=b.copy(); dc=ImageDraw.Draw(c)
 dc.rectangle((0,509,2559,931),outline=(0,255,255),width=6); dc.rectangle((507,509,2053,931),outline=(255,0,255),width=6)
