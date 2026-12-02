@@ -20,6 +20,7 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 | Episode | State |
 |---|---|
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
+| v1.01 Shadow Check (Town) | Re-shot 2 Dec 2026 in the locked town + room, new hallway/bathroom and dev office (`engine/web/sets.js`). Same voice. Final: `eu/episodes/v1.01-town/out/`. Waiting for the owner's review. |
 
 **Next step:** phase 2: write and approve the next EU script (backlog below), then the owner records the voice.
 
