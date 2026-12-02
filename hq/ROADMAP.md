@@ -20,3 +20,15 @@ Rendering runs on the machine and costs no tokens. Tokens go into writing script
 Batching saves only a little (the rules and files get loaded once instead of per episode).
 The big token savers are #2 (prop library) and #8 (one-command builder), because each new episode then reuses
 instead of rebuilding.
+
+## Motion + physics (added 2 Dec 2026, owner not 100% sure yet)
+| # | Item | Plan |
+|---|---|---|
+| 11 | Ambient motion pack: flowing fountain water, swaying trees, waving flags, birds, steam, flickering lamps, passing cars | After the town is approved. One-time build, reused by every episode. |
+| 12 | Real physics engine (free, in the renderer): falling, bouncing, crashing, rolling | One-time setup; used only when a script needs it. |
+
+**Safety rules (owner's condition: nothing existing gets ruined):**
+- Built as separate add-on files (`web/motion.js`, `web/physics.js`). Existing props, sets and characters are not edited.
+- Switched off by default; an episode turns it on only where wanted.
+- Tested first on a copy (EU-TEST), with before/after stills for the owner. Nothing is merged until the owner approves.
+- Everything is in git, so any change can be undone instantly.
