@@ -4,7 +4,10 @@ import { createRequire } from "module";
 import http from "http";
 import fs from "fs";
 import path from "path";
-const require = createRequire("/opt/node22/lib/node_modules/");
+import { execSync } from "child_process";
+// Playwright: local node_modules first, else the global install (cloud sessions have it preinstalled)
+let require = createRequire(import.meta.url);
+try { require.resolve("playwright"); } catch { require = createRequire(execSync("npm root -g").toString().trim() + "/"); }
 const { chromium } = require("playwright");
 
 const outDir = process.argv[2] || "frames";

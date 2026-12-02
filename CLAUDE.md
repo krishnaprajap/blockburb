@@ -1,36 +1,50 @@
 # Blockburb
 
-Blocky-style story Shorts channel (YouTube Shorts + Instagram Reels). Owner posts; Claude makes everything else.
-Everything free and local (ElevenLabs is the one approved exception). Owner approves every script and look.
+Blocky-style story Shorts channel (YouTube Shorts + Instagram Reels). The owner posts; Claude makes everything else.
+Everything free and local (ElevenLabs is the one approved exception). The owner approves every script and look.
 Keep this separate from the owner's GTA channel: nothing from it goes in here.
 
+**New chat? The owner types `/blockburb` (or `/blockburb EU`).** That runs `setup.sh`, loads the rules and the series status.
+
 ## Codewords (one idea per message, never mix; ask if none is given)
-EU = Earth Update (Patch) · TOWN = In This Town · LAB = More Concepts · GAME = game series + Roblox game · HQ = channel-level.
-Tests are named EU-TEST 1, TOWN-TEST 1... with no version numbers.
+| Code | Idea | Folder |
+|---|---|---|
+| EU | Earth Update (Patch): main series | `eu/` |
+| TOWN | In This Town | `town/` |
+| LAB | More Concepts (new formats being tested) | `lab/` |
+| GAME | Game series + the Blockburb Roblox game | `game/` |
+| HQ | Channel-level: name, logo, banner, bio, posting plan, Patch's look | `hq/` |
+Tests are named EU-TEST 1, TOWN-TEST 1… with no version numbers.
 
 ## Current phase (2 Dec 2026)
-1. Lock video QUALITY using EU v1.01 "Shadow Check" as the test video.  2. Refine scripts.  3. Make the real series, then TOWN, LAB, GAME.
+1. Lock video QUALITY using EU v1.01 "Shadow Check" as the test video (owner reviewing).  2. Refine scripts.  3. Make the real series, then TOWN, LAB, GAME.
 
 ## Layout
-- CHANNEL.md                 channel bible: Patch's look, the 4 series, backlog, script rules
-- scripts/earth-update/      v1.01 script + post copy
-- voice/v1.01/               owner's recorded voice (Patch take) + word timings
-- ep-v101/                   the v1.01 episode project (render pipeline)
-  - web/blocky.js            character rig + outfits (patch, grandpa, dev, shadow, kid = patch scaled 0.72)
-  - web/world.js             sets: street, bedroom (x=1000), hallway (x=2000), dev room (x=3000), studio (x=-2000)
-  - web/main.js              renderer + looks (night/room/hall/dusk/dev) + the episode's 14 shots (shot(f))
-  - audio_v101.py            synthesised score + SFX;  mix.py, finish.sh, captions.py from the earlier pipeline
-- patch_turnaround_v3.jpg    the approved Patch look (v3: short black hair, snug mustard beanie with the red warning badge)
-- Earth_Update_v1.01_-_Shadow_Check.mp4   current render
+- `setup.sh`: one-time machine setup + a test render
+- `hq/`: channel bible (`CHANNEL.md`), Patch's locked look (`hq/patch/patch_v3_APPROVED.jpg`)
+- `eu/`, `town/`, `lab/`, `game/`: each has a `README.md` with format, rules, status and the next step
+- `eu/episodes/v1.01-shadow-check/`: the reference episode project; copy it to start a new episode
+  - `script.md`, `post.md`, `voice.wav`, `FINAL_*.mp4`
+  - `web/blocky.js`: character rig + outfits (patch, grandpa, dev, shadow, kid = patch scaled 0.72)
+  - `web/world.js`: sets: street, bedroom (x=1000), hallway (x=2000), dev room (x=3000), studio (x=-2000)
+  - `web/main.js`: renderer + looks (night/room/hall/dusk/dev) + the episode's shots (`shot(f)`)
+  - `audio_v101.py`: synthesised score + SFX; `mix.py`, `finish.sh`, `captions.py` finish the video
+- `reference/`: the old flat-cartoon Earth Update package (v1.01/v1.02) and the old "Max" voice take
+- `.claude/skills/`: `/blockburb` + the YouTube agent skills (`/yt-script`, `/yt-viral`, `/yt-package`…)
 
-## Render v1.01
-cd ep-v101
-node render.mjs frames "0-839"          # ~3.5 s/frame, RESUME=1 skips done frames; stills: node render.mjs work/test "100,240"
+## Render an episode (from its folder)
+```
+node render.mjs frames "0-839"        # ~3.5 s/frame; RESUME=1 skips done frames; stills: node render.mjs work/test "100,240"
 python3 audio_v101.py && ffmpeg -y -i voice.wav -af apad=whole_dur=28 -ar 48000 -ac 1 work/voice28.wav && python3 mix.py work/voice28.wav work/music.wav work/sfx.wav
 bash finish.sh "Earth Update v1.01 - Shadow Check"
-Needs: Node 22 + Playwright (render.mjs loads it from the global node_modules), Python 3 with numpy scipy pillow, ffmpeg with libass, Anton font installed.
+```
+
+## Saving
+Commit + push to `main` after anything important (approved script, code change, new look, final video, voice).
+Not re-rendered frames or temp files unless asked.
 
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
 - Shadow figure must be fully opaque (any transparency turns it brown in linear light).
 - Medium/wide shots with the town in frame beat face-filling close-ups; in-world props and small UI cards; end question in a bubble.
+- Patch's hair: short black cut tucked under a snug beanie. Spikes, long shaggy hair and blob fringes were all rejected.

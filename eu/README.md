@@ -1,0 +1,41 @@
+# EU: Earth Update (main series, the channel's identity)
+
+## Format
+Earth gets a software update → Patch notices or uses it → a **"Known issue"** backfires → the **Developer** closes it.
+- Tone: eerie / mystery / paranormal / apocalyptic hook, then a twist with heart or a dark joke.
+- Length: voice under 30 s (≈ 85–90 words at the owner's pace; 65 words took 20.5 s). Video = voice + ~2.5 s end card.
+- Hook in the first 2 s. Warning-rule hooks ("Never look at your shadow after midnight") were the only spooky format that went viral in the niche research (7–8x channel median). Mystery + someone you love beats scary-for-its-own-sake.
+- Numbers written as words for the voice ("one point zero one"). Captions show "1.01".
+- End with a question in a bubble ("Would you let it stay?").
+
+## Characters
+- **Patch** (locked 1 Dec 2026): `hq/patch/patch_v3_APPROVED.jpg`. Mustard ribbed beanie with a red stitched warning badge, short black hair, freckles, burnt-orange bomber with black ribbed cuffs/hem, black tee, red lanyard with a cracked blue phone, charcoal joggers, white sneakers. Outfit key `patch` in `web/blocky.js`.
+- **The Developer**: purple hoodie, red headphones, works at a standing desk with a bug tracker. Outfit `dev`.
+- **Grandpa** (v1.01): cardigan, round glasses, grey moustache, brown fedora. Outfit `grandpa`. **Shadow figure** = `makeShadow(OUTFITS.grandpa)`.
+
+## Status
+| Episode | State |
+|---|---|
+| v1.01 Shadow Check | Rendered with the owner's Patch voice. **Current quality baseline: under review (phase 1).** Owner approved the script. |
+
+## Make a new episode
+1. `cp -r eu/episodes/v1.01-shadow-check eu/episodes/v1.0X-name` (then delete its `frames/` and `work/` contents).
+2. Write `script.md` (voice script + on-screen notes) → owner approves → owner records `voice.wav` (Kokoro/ElevenLabs).
+3. Word timings: faster-whisper (see `work/words_whisper.json` in v1.01), fix mishearings to match the script → `work/words.json`.
+4. Picture: `web/main.js` → the `shot(f)` function (everything between `// EPISODE` and `return S;`). Sets live in `web/world.js`, characters in `web/blocky.js`.
+5. Sound: copy `audio_v101.py`, change the cue list. Then mix + `finish.sh` (see the root CLAUDE.md).
+6. Test stills first (`node render.mjs work/test "f1,f2,..."`), check for clipping, then the full render.
+
+## Quality checklist (every episode)
+- No clipping (walk paths, seats, hands, hats, doors). Check close-ups.
+- Medium and wide shots with the town in frame; few face-filling close-ups.
+- Every shot moves a little (no still frame longer than 0.4 s except the end card).
+- In-world props carry the story (clocks, phone patch notes, the bug tracker); small clean UI cards.
+- Captions never covered by a panel (`work/caption_pos.json` moves them).
+- Music + SFX exactly 6 dB under the voice, voice untouched, -14 LUFS.
+
+## Backlog (pitches, not approved)
+- The Last Person Awake Gets DELETED (sibling; known issue: only from the group chat)
+- The Moon Was a FREE TRIAL (known issue: 8 billion new emails, 8 billion moons)
+- Your Reflection Is Now 1 Second Ahead (known issue: today it shook its head)
+- Mom Can See Your Search History Over Your Head (family comedy, "send this to your sibling")
