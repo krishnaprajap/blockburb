@@ -12,7 +12,7 @@
 - Bio: `hq/BIO.md` (daily wording).
 - Posting plan: `POSTING.md` (approved 2 Dec 2026). HQ setup is done.
 - Analytics log: `ANALYTICS.md` (target stayed-to-watch 75-80%).
-- Fan casting (APPROVED 2 Dec 2026): `CASTING.md`. Fans follow + comment a story (or DM a Roblox avatar look); one fan episode a week; ask only in pinned comment + caption/description, never in the video. Starts after v1.03.
+- Fan casting (APPROVED 2 Dec 2026): `CASTING.md`. Fans follow + comment a story (or DM a Roblox avatar look); one fan episode a week; ask only in pinned comment + caption/description, never in the video. **Live from 2 Dec 2026** (pin on v1.01 now).
 - **Next step (HQ):** none. The real work is EU: make the other 6 of the 7 launch episodes (1 of 7 posted) (codeword EU).
 - Future work and the owner's decisions on suggestions: `ROADMAP.md`.
 

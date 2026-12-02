@@ -20,7 +20,7 @@ Fans send a short story (and optionally their look). Once a week we turn one int
 - **Credit:** "Story by @username" in the caption / description + pinned comment.
 - **Terms line (always):** "By commenting, you let Blockburb use and change your idea."
 - Fan characters are guests: no Max, nothing from the GTA channel, locked cast stays as is.
-- Start after v1.03 is posted (more episodes out = more entries).
+- **Started 2 Dec 2026 (owner).** Add the pinned comment + caption/description to v1.01 now and to every new post.
 
 ## Weekly flow
 1. Mon-Sun: ask in every daily post (pinned comment + caption/description).
