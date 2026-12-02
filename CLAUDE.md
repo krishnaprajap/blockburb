@@ -48,6 +48,16 @@ Everything must look nice: improve the detail of every prop, every set and every
 No plain boxes where a real object should be (benches with slats, cars with wheels and hubcaps, shopfronts, furniture with
 real shapes, lamps, plants, clutter that makes a room feel lived in). Part of phase 1 (quality lock).
 
+## TOWN LOCKED (2 Dec 2026)
+The Blockburb town layout and prop library are **approved and locked**. Reference stills: `hq/town-locked/` (day, sunset, night).
+- Code: `eu/episodes/v1.01-shadow-check/web/props.js` (prop library) + `web/showcase.js` (town at x = -4000, room at x = -5000).
+- Layout: Main St (N-S) crosses Park Ave (E-W) at a real intersection; Oak Ave further south; a side street east in the north.
+  South = shop street (CAFE, PIZZA, BAKERY, BOOKS, TOYS, ARCADE, FLOWERS, MEGAMART + parking). North = houses with garages and driveways.
+  West = park (fountain plaza with a stone path from the sidewalk, gazebo, playground, water tower, lake with dock) + school with sports field.
+  East = town hall with clock tower (11:59), hospital + parking, gas station, houses. Oak Ave = fire station, police station, flats, houses.
+- **Do not move or remove anything in the locked town without the owner's OK.** New places are added on empty land only.
+- Episodes shoot in this town (camera + characters), not in the old `world.js` street.
+
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
 - Shadow figure must be fully opaque (any transparency turns it brown in linear light).

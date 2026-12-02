@@ -218,6 +218,7 @@ const LOOKS = {
   room:  { top: "#050918", hor: "#1b2650", ground: "#05070c", fog: [0x0f1734, 400, 900], env: () => envNight, hemi: [0x5a6ab0, 0x1a1420, 0.22], sun: [0x9fb6ff, 1.1], expo: 1.35, sat: 1.0, tint: [0.97, 0.98, 1.06], room: 45 },
   hall:  { top: "#050918", hor: "#1b2650", ground: "#05070c", fog: [0x0f1734, 400, 900], env: () => envNight, hemi: [0x5a6ab0, 0x1a1420, 0.16], sun: [0x9fb6ff, 0.35], expo: 1.3, sat: 1.0, tint: [0.98, 0.97, 1.04], hall: 70 },
   dusk:  { top: "#e0805c", hor: "#ffd39a", ground: "#5a4a3a", fog: [0xffcf9a, 120, 700], env: () => envDusk, hemi: [0xffd9b0, 0x6a4a3a, 0.5], sun: [0xffb070, 2.6], expo: 1.08, sat: 0.62, tint: [1.1, 1.0, 0.82], lamps: 60 },
+  sunset:{ top: "#5a78c8", hor: "#ffb37a", ground: "#6a5a4a", fog: [0xffc49a, 300, 1400], env: () => envDusk, hemi: [0xffd2a8, 0x5a4a5a, 0.45], sun: [0xff9a50, 2.8], expo: 1.05, sat: 1.12, tint: [1.04, 0.98, 0.94] },
   dev:   { top: "#050918", hor: "#1b2650", ground: "#05070c", fog: [0x0f1734, 400, 900], env: () => envDev, hemi: [0x6a5ab0, 0x120e1a, 0.2], sun: [0xb0a0ff, 0.5], expo: 1.25, sat: 1.05, tint: [1.0, 0.97, 1.08], dev: 55 },
 };
 function applyLook(S) {
@@ -304,7 +305,7 @@ function showShot(f) { // prop showcase stills (950-954)
   W.skyPanel.visible = false; W.roomPanel.visible = false; for (const m of Object.values(W.ov)) m.visible = false;
   const X = SHOW.SX, RX = SHOW.RX, v = f - 950;
   const S = { look: "day", dof: [0, 10], ov: [], center: [X, 0, -30], shadowR: 55, sunFrom: [-60, 48, 35] };
-  const night = false, room = v >= 6;
+  const night = false, room = v === 6 || v === 7;
   for (const l of SHOW.lamps) l.intensity = night ? 160 : 0;
   for (const l of SHOW.room) l.intensity = room ? l.userData.on : 0;
   const CZ = SHOW.CZ, S2c = 100;
@@ -314,12 +315,23 @@ function showShot(f) { // prop showcase stills (950-954)
   if (v === 3) { S.cam = { pos: [X - 46, 3.2, CZ - 52], look: [X - 55, 5, CZ - 48], fov: 52 }; S.center = [X - 55, 0, CZ - 48]; S.shadowR = 20; }
   if (v === 4) { S.cam = { pos: [X - 30, 6, S2c + 13], look: [X - 36, 7, S2c - 33], fov: 66 }; S.center = [X, 0, S2c]; S.shadowR = 70; }
   if (v === 5) { S.cam = { pos: [X - 95, 8, CZ - 12], look: [X - 100, 4, CZ - 50], fov: 60 }; S.center = [X - 100, 0, CZ - 50]; S.shadowR = 40; }
+  const views = { shop: { pos: [X + 4, 6.5, 48], look: [X - 4, 6, -20], fov: 62 }, houses: { pos: [X + 3, 6, -76], look: [X - 6, 3, -150], fov: 60 } };
+  const ext = { 8: ["day", "shop"], 9: ["night", 0], 10: ["night", "shop"], 11: ["night", 2], 12: ["night", "houses"], 13: ["sunset", 1], 14: ["day", "houses"], 15: ["sunset", 0] };
+  if (ext[v]) { const [lk, src] = ext[v]; S.look = lk;
+    if (typeof src === "string") { S.cam = views[src]; S.center = [X, 0, src === "shop" ? 15 : -115]; S.shadowR = 70; }
+    else { const B = showShot(950 + src); S.cam = B.cam; S.center = B.center; S.shadowR = B.shadowR; S.fog = lk === "night" ? null : B.fog; }
+    if (lk === "night") { S.sunFrom = [30, 45, -90]; const t = new THREE.Vector3(...S.cam.look), far = src === 0;
+      const ls = SHOW.lamps.map((l) => [l, l.position.distanceTo(t)]).sort((a2, b2) => a2[1] - b2[1]);
+      ls.forEach(([l], k) => { l.visible = far || k < 14; l.intensity = far ? 900 : 170; l.distance = far ? 60 : 40; }); }
+    if (lk === "sunset") S.sunFrom = [-90, 22, 30];
+    return S; }
+  for (const l of SHOW.lamps) l.visible = false;
   if (room) { S.look = "room"; S.sunFrom = [20, 30, 40]; S.sunI = 0.35; S.center = [RX, 0, -1]; S.shadowR = 24;
     S.cam = v === 6 ? { pos: [RX + 13.5, 11, 4.5], look: [RX - 4, 4, -6], fov: 64 } : { pos: [RX - 12.5, 8.5, 12.5], look: [RX + 5, 3.5, -8], fov: 62 }; }
   return S;
 }
 function shot(f) {
-  if (f >= 950 && f < 960) return showShot(f);
+  if (f >= 950 && f < 970) return showShot(f);
   if (f >= 900) { const S = studioShot(f); S.look = "day"; return S; }
   for (const c of Object.values(CH)) c.root.visible = false;
   for (const k of ["ava", "boss", "sam", "patch", "kid", "grandpa", "dev"]) setCast(CH[k], true);

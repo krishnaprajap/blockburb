@@ -32,8 +32,8 @@ export function buildShowcase(scene) {
   for (const d of [-0.35, 0.35]) { box(0.25, 0.04, 36, yel, X + d, 0.03, CZ + 32); box(0.25, 0.04, 136, yel, X + d, 0.03, -142);
     box(156, 0.04, 0.25, yel, X + 92, 0.03, CZ + d); box(156, 0.04, 0.25, yel, X - 92, 0.03, CZ + d); }
   const walk = (x0, x1, z0, z1) => { const w = Math.abs(x1 - x0), d = Math.abs(z1 - z0); slab(scene, w, 0.5, d, tileT(w / 9, d / 9), (x0 + x1) / 2, 0.25, (z0 + z1) / 2); };
-  for (const s2 of [-1, 1]) { walk(X + s2 * 8, X + s2 * 17, CZ + 8, 50); walk(X + s2 * 8, X + s2 * 17, -210, CZ - 8); walk(X + 8, X + 170, CZ + s2 * 8, CZ + s2 * 17); walk(X - 170, X - 8, CZ + s2 * 8, CZ + s2 * 17);
-    box(0.6, 0.6, 42, "#a9adb5", X + s2 * 8.1, 0.3, CZ + 29); box(0.6, 0.6, 142, "#a9adb5", X + s2 * 8.1, 0.3, -139); box(162, 0.6, 0.6, "#a9adb5", X + 89, 0.3, CZ + s2 * 8.1); box(162, 0.6, 0.6, "#a9adb5", X - 89, 0.3, CZ + s2 * 8.1); }
+  for (const s2 of [-1, 1]) { walk(X + s2 * 8, X + s2 * 17, CZ + 8, 50); if (s2 < 0) walk(X - 8, X - 17, -210, CZ - 8); else { walk(X + 8, X + 17, -210, -156); walk(X + 8, X + 17, -140, CZ - 8); } walk(X + 8, X + 170, CZ + s2 * 8, CZ + s2 * 17); walk(X - 170, X - 8, CZ + s2 * 8, CZ + s2 * 17);
+    box(0.6, 0.6, 42, "#a9adb5", X + s2 * 8.1, 0.3, CZ + 29); if (s2 < 0) box(0.6, 0.6, 142, "#a9adb5", X - 8.1, 0.3, -139); else { box(0.6, 0.6, 54, "#a9adb5", X + 8.1, 0.3, -183); box(0.6, 0.6, 72, "#a9adb5", X + 8.1, 0.3, -104); } box(162, 0.6, 0.6, "#a9adb5", X + 89, 0.3, CZ + s2 * 8.1); box(162, 0.6, 0.6, "#a9adb5", X - 89, 0.3, CZ + s2 * 8.1); }
   for (let i = 0; i < 7; i++) { box(1.4, 0.05, 4.5, "#f4f1e4", X - 6 + i * 2, 0.03, CZ + 11.5); box(1.4, 0.05, 4.5, "#f4f1e4", X - 6 + i * 2, 0.03, CZ - 11.5); box(4.5, 0.05, 1.4, "#f4f1e4", X + 11.5, 0.03, CZ - 6 + i * 2); box(4.5, 0.05, 1.4, "#f4f1e4", X - 11.5, 0.03, CZ - 6 + i * 2); }
   for (const s2 of [-1, 1]) { box(16, 0.05, 0.6, "#f4f1e4", X, 0.03, CZ + s2 * 14.2); box(0.6, 0.05, 16, "#f4f1e4", X + s2 * 14.2, 0.03, CZ); }
   put(scene, P.trafficLight(), X + 10, y, CZ + 10, Math.PI); put(scene, P.trafficLight(), X - 10, y, CZ - 10, 0);
@@ -91,6 +91,7 @@ export function buildShowcase(scene) {
   const ES = -148; plane(scene, 152, 16, asphalt(10, 1), X + 84, 0.011, ES);
   for (const d of [-0.35, 0.35]) box(150, 0.04, 0.25, yel, X + 86, 0.03, ES + d);
   for (const s2 of [-1, 1]) { walk(X + 8, X + 160, ES + s2 * 8, ES + s2 * 17); box(152, 0.6, 0.6, "#a9adb5", X + 84, 0.3, ES + s2 * 8.1); }
+  for (let i = 0; i < 7; i++) box(4.5, 0.05, 1.4, "#f4f1e4", X + 12.5, 0.03, ES - 6 + i * 2); box(0.6, 0.05, 8, "#f4f1e4", X + 15.5, 0.03, ES + 4);
   [44, 68, 92, 116, 140].forEach((x, i) => put(scene, P.houseLot(...hc[i % 5], cars[(i + 1) % 6]), X + x, 0, ES - 32));
   [44, 116, 140].forEach((x, i) => put(scene, P.houseLot(...hc[(i + 2) % 5], cars[(i + 4) % 6]), X + x, 0, ES + 32, Math.PI));
   for (const x of [30, 80, 130]) lamps.push(put(scene, P.lampPost(), X + x, y, ES - 9.5));
