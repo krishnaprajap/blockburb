@@ -2,6 +2,7 @@
 """Score + SFX stems for Earth Update v1.01 "Shadow Check" (840 frames = 28 s). Writes work/music.wav and work/sfx.wav (48 kHz stereo).
 Eerie D-minor drone + music box until the hat reveal (f498), then the same music-box tune turns warm (F major) for Grandpa.
 All sound is synthesised here (numpy/scipy), no samples. Cue times are video frames (30 fps)."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engine"))   # shared dsp.py
 import numpy as np
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, colored, fades, phase, modal, pan, place, make_ir, convolve_st, write_wav
 

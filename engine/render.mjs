@@ -23,7 +23,8 @@ for (const part of spec.split(",")) {
 }
 const MIME = { ".ttf": "font/ttf", ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
 const server = http.createServer((req, res) => {
-  const p = path.join(root, decodeURIComponent(req.url.split("?")[0]));
+  const u = decodeURIComponent(req.url.split("?")[0]);
+  const p = u.startsWith("/ep/") ? path.join(process.cwd(), u.slice(4)) : path.join(root, u);   // /ep/ = the episode folder you run from
   fs.readFile(p, (e, d) => {
     if (e) { res.writeHead(404); res.end(); return; }
     res.writeHead(200, { "Content-Type": MIME[path.extname(p)] || "application/octet-stream" }); res.end(d);

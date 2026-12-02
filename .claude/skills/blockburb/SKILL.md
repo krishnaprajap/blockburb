@@ -32,7 +32,7 @@ here all along, without wasting time or tokens.
 ## Reading budget
 - Read each file at most once per session. Use `grep` to look something up instead of reading whole files.
 - Never read: `**/frames/`, `**/work/`, `reference/`, `hq/style-references/`, images or videos, unless the owner asks.
-- Read big code files (`main.js`, `props.js`, `blocky.js`, `showcase.js`) only for a task that changes or uses them,
+- Read big engine files (`engine/web/main.js`, `props.js`, `blocky.js`, `showcase.js`) only for a task that changes or uses them,
   and then only the part you need.
 
 ## Working rules

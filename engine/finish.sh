@@ -3,12 +3,13 @@
 # burned in (default; CAPTIONS=0 bash finish.sh "Title" for a clean version), encode H.264 + AAC, QA (freeze / black / loudness), QA sheet
 set -e
 TITLE="${1:-short}"
-python3 finish_audio.py
+E="$(cd "$(dirname "$0")" && pwd)"   # engine folder (helpers live next to this script)
+python3 "$E/finish_audio.py"
 NF=$(ls frames/f*.jpg | wc -l)
 OUT="out/${TITLE// /_}.mp4"
 VF=()
 if [ "${CAPTIONS:-1}" != "0" ] && [ -f work/words.json ]; then
-  python3 captions.py work/words.json work/captions.ass
+  python3 "$E/captions.py" work/words.json work/captions.ass
   VF=(-vf "ass=work/captions.ass")
 else
   OUT="out/${TITLE// /_}-clean.mp4"; echo "captions: off"

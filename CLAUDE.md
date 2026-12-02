@@ -35,20 +35,24 @@ Shadow Check stays as it is (no re-shoot).
 - `setup.sh`: one-time machine setup + a test render
 - `hq/`: channel bible (`CHANNEL.md`), Patch's locked look (`hq/patch/patch_v3_APPROVED.jpg`)
 - `eu/`, `town/`, `lab/`, `game/`: each has a `README.md` with format, rules, status and the next step
-- `eu/episodes/v1.01-shadow-check/`: the first episode (kept as is) + currently also the shared engine:
-  - `script.md`, `post.md`, `voice.wav`, `FINAL_*.mp4`, `audio_v101.py` (its score + SFX)
+- `engine/`: the SHARED engine (never copy it into an episode)
   - `web/blocky.js` characters, `web/props.js` prop library, `web/showcase.js` **the locked town** (x=-4000) + room (x=-5000),
-    `web/motion.js`, `web/physics.js`, `web/main.js` renderer + looks + shots. `web/world.js` = the OLD test street (v1.01 only; new episodes use the town).
-  - tools: `render.mjs`, `floatcheck.mjs`, `lipsync.py`, `mix.py`, `finish.sh`, `captions.py`
+    `web/motion.js`, `web/physics.js`, `web/main.js` renderer + looks + built-in v1.01 story. `web/world.js` = the OLD test street (v1.01 only).
+  - tools: `render.mjs`, `verify.mjs` (no-render check), `floatcheck.mjs`, `lipsync.py`, `timing.py`, `mix.py`, `finish.sh`, `captions.py`, `dsp.py`
+- `eu/episodes/<id>/`: ONE episode's own files only: `script.md`, `post.md`, `voice.wav`, `story.js` (its shots), audio cue script, `work/`, `frames/`, `out/`.
+  `v1.01-shadow-check/` = the first episode (kept as is; its story is built into the engine, so it has no story.js).
 - `reference/`: the old flat-cartoon Earth Update package (v1.01/v1.02) and the old "Max" voice take
 - `.claude/skills/`: `/blockburb` + the YouTube agent skills (`/yt-script`, `/yt-viral`, `/yt-package`…)
 
-## Render an episode (from its folder)
+## Render an episode (run from the episode folder; E=../../../engine)
 ```
-node render.mjs frames "0-839"        # ~3.5 s/frame; RESUME=1 skips done frames; stills: node render.mjs work/test "100,240"
-python3 audio_v101.py && ffmpeg -y -i voice.wav -af apad=whole_dur=28 -ar 48000 -ac 1 work/voice28.wav && python3 mix.py work/voice28.wav work/music.wav work/sfx.wav
-bash finish.sh "Earth Update v1.01 - Shadow Check"
+node $E/render.mjs work/test "100,240"     # stills first; full: node $E/render.mjs frames "0-839" (~3.5 s/frame, RESUME=1 skips done)
+python3 audio_v101.py && ffmpeg -y -i voice.wav -af apad=whole_dur=28 -ar 48000 -ac 1 work/voice28.wav && python3 $E/mix.py work/voice28.wav work/music.wav work/sfx.wav
+bash $E/finish.sh "Earth Update v1.01 - Shadow Check"
+node $E/verify.mjs .                        # no-render check that shots load (prints a digest + float check)
 ```
+An episode's `story.js` exports `shot(f, api)` returning the shot settings for frame f (or null to fall through); `api` gives
+CH (characters), PR (props), SHOW (town coords), POSES, placeChar, showShot, blinkAt, CHAR_BOX and more (see `EPAPI` in main.js).
 
 ## Saving
 Commit + push to `main` after anything important (approved script, code change, new look, final video, voice).
@@ -90,7 +94,7 @@ Reference: `hq/characters/` (cast lineup, 12 expressions, lip-sync mouths, hair)
   Physics props for scripts: `crate()`, `ball()`, `phoneProp()` in props.js; any other prop works too (its box is taken from its shape).
 
 ## EVERYTHING LOCKED (2 Dec 2026)
-Town, props (real scale), characters and motion pack are all locked. Float check: `node floatcheck.mjs` (from the episode folder)
+Town, props (real scale), characters and motion pack are all locked. Float check: `node engine/floatcheck.mjs`
 lists anything floating or sunk; run it after any change. Expected items on the list: wall frames, curtains, ceiling light,
 traffic-light arms, rocks/bushes/flower stems/grass set into the ground.
 

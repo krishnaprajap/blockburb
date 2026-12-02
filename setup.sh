@@ -5,7 +5,7 @@
 #   bash setup.sh --whisper       also installs faster-whisper (only when word timings are needed)
 set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-ENGINE="$ROOT/eu/episodes/v1.01-shadow-check"      # shared engine location (web/ + tools)
+ENGINE="$ROOT/engine"      # shared engine: web/ + tools
 say() { echo "[setup] $*"; }
 
 python3 -c "import numpy, scipy, PIL" 2>/dev/null || { say "installing numpy scipy pillow"; pip install -q numpy scipy pillow; }

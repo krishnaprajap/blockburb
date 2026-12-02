@@ -2,6 +2,7 @@
 """Synthesized score + SFX stems for "Earth Update v1.02 — On My Way". Writes work/music.wav and work/sfx.wav (48 kHz stereo).
 Length = the padded voice (voice + tail, 822 frames). Levels against the voice are set later by mix.py; only the balance
 inside each stem is decided here. Cue times are video frames (30 fps) so they stay locked to the picture."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engine"))   # shared dsp.py
 import numpy as np
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, colored, smooth_noise, ramp, fades, phase, modal, pan, st, place, widen, write_wav
 

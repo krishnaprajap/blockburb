@@ -8,6 +8,7 @@ import { motion } from "./motion.js";
 import { physics, CHAR_BOX } from "./physics.js";
 import * as PR from "./props.js";
 await document.fonts.load("80px Anton");
+let EP = null; try { EP = await import("/ep/story.js"); } catch { EP = null; }   // an episode's own shots (optional; v1.01 uses the built-in story)
 
 const q = new URLSearchParams(location.search);
 const SC = Number(q.get("scale") || 1);
@@ -390,6 +391,7 @@ function physShot(f) { // physics demos: 1500 phone drop, 1600 ball hits boxes, 
   return S;
 }
 function shot(f) {
+  if (EP && EP.shot) { const r = EP.shot(f, EPAPI); if (r) return r; }
   if (f >= 1500 && f < 1800) return physShot(f);
   if (f >= 1000 && f < 1400) return clipShot(f);
   if (f >= 970 && f < 1000) return charShot(f);
@@ -532,6 +534,7 @@ window.renderFrame = (f, qual = 0.95) => {
   renderer.autoClear = false; renderer.render(uiScene, camera); renderer.autoClear = true;
   return canvas.toDataURL("image/jpeg", qual);
 };
+const EPAPI = { THREE, CH, W, SHOW, PR, POSES, addPose, mixPose, EXPRESSIONS, VISEMES, blinkAt, placeChar, showShot, overlay, CHAR_BOX, camera };
 window.shotDigest = (frames) => frames.map((f) => { // test helper (no rendering): where the camera and every visible character are
   const S = shot(f), r = (v) => Math.round(v * 1000) / 1000, chars = {};
   for (const [k, c] of Object.entries(CH)) if (c.root.visible) chars[k] = [c.root.position.x, c.root.position.y, c.root.position.z, c.root.rotation.y].map(r);
