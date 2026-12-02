@@ -6,6 +6,19 @@ Keep this separate from the owner's GTA channel: nothing from it goes in here.
 
 **New chat? The owner types `/blockburb` (or `/blockburb EU`).** It loads only that series and reports its status and next step.
 
+## GO VIRAL (owner, 2 Dec 2026): ALWAYS, ABOVE EVERYTHING
+The goal is not to make videos, it is to GO VIRAL. Every idea, script, hook and first frame is judged by that.
+- Target: **"Stayed to watch" 75-80%+** in YouTube's "How viewers engaged". v1.01 Shadow Check got **60.7%** = too low.
+- That number is decided in the first 1-2 s (watch or swipe), so every episode must have:
+  1. Frame 0 = the most intriguing image of the video (the strange thing already happening, a face with a strong expression).
+     No establishing shots, fades, logos or slow pans at the start.
+  2. Voice from frame 0; the first 3-5 words carry the hook; first sentence done by ~2 s.
+  3. Big on-screen hook text at frame 0 (3-6 words), plus motion and a sound hit in the first 0.5 s.
+  4. A question only the last line answers; the twist planted early so a rewatch pays; end on the twist (no CTA).
+- Hooks: aim for 65+ on `hookscore.py`, never hand over a WEAK one, and say honestly where a hook is still weak.
+- Pitch only ideas with a real viral angle (relatable, emotional, shareable, a comment-bait end question). "Fine" is not good enough.
+- After each post, log its "stayed to watch" % in `hq/ANALYTICS.md` and use what worked.
+
 ## Owner preferences (always)
 - Short casual replies; finished files. The owner approves every script, every look and every render before the next step.
 - "Don't make anything" / "don't create anything" = talk only.

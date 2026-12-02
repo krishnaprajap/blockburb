@@ -11,6 +11,7 @@
 - Banner LOCKED (2 Dec 2026): cast at sunset in the park, Max silhouette (glowing eyes) behind the BLOCKBURB title, "NEW STORIES EVERY DAY". `hq/banner/blockburb_banner_APPROVED.png` (2560x1440, from 3x plates: `SCALE=3 Q=1` render, `RAW=work/raw3 python3 banner.py`).
 - Bio: `hq/BIO.md` (daily wording).
 - Posting plan: `POSTING.md` (approved 2 Dec 2026). HQ setup is done.
+- Analytics log: `ANALYTICS.md` (target stayed-to-watch 75-80%).
 - **Next step (HQ):** none. The real work is EU: make the other 6 of the 7 launch episodes (1 of 7 posted) (codeword EU).
 - Future work and the owner's decisions on suggestions: `ROADMAP.md`.
 
