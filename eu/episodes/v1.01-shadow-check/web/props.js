@@ -108,11 +108,19 @@ export function planter(flowers = ["#ff6b8a", "#ffd84a", "#ffffff"]) {
   return g;
 }
 export function hedge(len = 6) { const g = G(); rb(g, len, 2.2, 1.6, flat("#3e9a4a"), 0, 1.1, 0, 0.35); for (let i = 0; i < len * 1.5; i++) blob(g, 0.5, i % 2 ? "#4caf50" : "#3e9a4a", -len / 2 + 0.4 + i * 0.65, 2.15, (i % 3 - 1) * 0.4, [1, 0.6, 1], 0); return g; }
-export function fountain() {
-  const g = G(), stone = "#c9ccd2", water = mat("#7fd0f2", { roughness: 0.05, emissive: "#3a9fd0", emissiveIntensity: 0.25 });
-  cyl(g, 6, 6.3, 1.4, stone, 0, 0.7, 0, 8); cyl(g, 5.4, 5.4, 0.2, water, 0, 1.3, 0, 8); cyl(g, 0.9, 1.1, 3.0, stone, 0, 2.5, 0, 8);
-  cyl(g, 2.6, 2.0, 0.6, stone, 0, 4.1, 0, 8); cyl(g, 2.3, 2.3, 0.1, water, 0, 4.4, 0, 8); cyl(g, 0.4, 0.5, 1.6, stone, 0, 5.1, 0, 8); sph(g, 0.6, water, 0, 6.1, 0, [1, 1.4, 1]);
-  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; add(g, new THREE.ConeGeometry(0.16, 1.4, 8), water, Math.cos(a) * 1.6, 4.9, Math.sin(a) * 1.6, Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6); }
+export function fountain() { // stone basin, two tiers, smooth water arcs (no spikes), foam rings
+  const g = G(), stone = "#c9ccd2", water = mat("#7fd0f2", { roughness: 0.03, emissive: "#3a9fd0", emissiveIntensity: 0.25, envMapIntensity: 1.6 });
+  const stream = mat("#8fd4f5", { roughness: 0.02, emissive: "#4fb4e8", emissiveIntensity: 0.3, transparent: true, opacity: 0.62, envMapIntensity: 1.8 });
+  cyl(g, 6, 6.3, 1.4, stone, 0, 0.7, 0, 32); cyl(g, 5.5, 5.5, 1.3, mat("#b9bcc2"), 0, 0.75, 0, 32); cyl(g, 5.45, 5.45, 0.1, water, 0, 1.25, 0, 32);
+  cyl(g, 1.0, 1.2, 3.0, stone, 0, 2.5, 0, 16); cyl(g, 2.6, 1.8, 0.7, stone, 0, 4.1, 0, 24); cyl(g, 2.35, 2.35, 0.1, water, 0, 4.42, 0, 24);
+  cyl(g, 0.45, 0.55, 1.4, stone, 0, 5.1, 0, 12); cyl(g, 1.1, 0.7, 0.4, stone, 0, 5.9, 0, 16);
+  add(g, new THREE.CylinderGeometry(0.12, 0.3, 1.6, 12), stream, 0, 6.9, 0); sph(g, 0.45, stream, 0, 7.75, 0, [1, 0.7, 1]);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, d = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+    const top = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 7.7, 0), d.clone().multiplyScalar(0.9).setY(8.0), d.clone().multiplyScalar(1.8).setY(6.6), d.clone().multiplyScalar(2.1).setY(4.45)]);
+    add(g, new THREE.TubeGeometry(top, 24, 0.2, 10), stream);
+    const low = new THREE.CatmullRomCurve3([d.clone().multiplyScalar(2.55).setY(4.3), d.clone().multiplyScalar(3.3).setY(3.6), d.clone().multiplyScalar(3.9).setY(1.3)]);
+    add(g, new THREE.TubeGeometry(low, 20, 0.17, 10), stream); }
+  for (const [r, yy] of [[2.1, 4.47], [3.9, 1.3]]) add(g, new THREE.TorusGeometry(r, 0.1, 8, 48), mat("#ffffff", { roughness: 0.2, emissive: "#cfeeff", emissiveIntensity: 0.3 }), 0, yy, 0, Math.PI / 2);
   return g;
 }
 export function powerPole() {
@@ -391,3 +399,23 @@ export function lake(rx = 40, rz = 26) { const g = G();
   for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; blob(g, 1.2 + (i % 3) * 0.4, "#8a8f99", Math.cos(a) * (rx + 3), 0.3, Math.sin(a) * (rz + 3), [1.4, 0.6, 1], 0); }
   const dock = G(); for (let i = 0; i < 8; i++) rb(dock, 3.4, 0.25, 0.9, i % 2 ? "#9a6a42" : "#a87548", 0, 0.9, i * 1.0, 0.05); for (const z of [0, 7]) for (const x of [-1.6, 1.6]) cyl(dock, 0.18, 0.18, 1.8, "#6e4a2e", x, 0.3, z, 8);
   dock.position.set(0, 0, rz - 3); g.add(dock); return g; }
+
+export function gazebo() { const g = G(), w = "#f4f1ea";
+  cyl(g, 6, 6.2, 0.8, "#c9ccd2", 0, 0.4, 0, 8); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + Math.PI / 8; cyl(g, 0.25, 0.3, 6.5, w, Math.cos(a) * 5.2, 4, Math.sin(a) * 5.2, 10);
+    if (i !== 2) rb(g, 0.2, 1.4, 4.0, w, Math.cos(a + Math.PI / 8) * 4.9, 1.6, Math.sin(a + Math.PI / 8) * 4.9, 0.05, -(a + Math.PI / 8)); }
+  add(g, new THREE.ConeGeometry(7.4, 4, 8), mat("#3f8f5a"), 0, 9.2, 0, 0, Math.PI / 8); sph(g, 0.4, "#d9b25a", 0, 11.4, 0);
+  rb(g, 1.6, 0.8, 0.5, "#cfc6b2", Math.cos(2 / 8 * Math.PI * 2 + Math.PI / 4) * 6.6, 0.4, Math.sin(2 / 8 * Math.PI * 2 + Math.PI / 4) * 6.6, 0.05); return g; }
+export function policeStation() { const g = bigBuilding(24, 11, 14, "#dfe6f0", 2, 6, "POLICE", "#2c3e8a");
+  rb(g, 6, 5, 2.5, "#2c3e8a", 0, 2.5, 8.2, 0.1); rb(g, 3, 4, 0.2, mat("#a8d8f0", { roughness: 0.05 }), 0, 2, 9.5, 0.05);
+  for (const s of [-1, 1]) { rb(g, 0.6, 0.4, 0.4, glow(s < 0 ? "#2f6fd6" : "#ff3b30", 1.5), s * 2.6, 5.6, 9.2, 0.1); }
+  const c = car("#f4f4f2"); c.scale.setScalar(0.85); rb(c, 3.6, 0.5, 1, glow("#2f6fd6", 1.0), -0.9, 4.75, -0.6, 0.1); rb(c, 3.6, 0.5, 1, glow("#ff3b30", 1.0), 0.9, 4.75, -0.6, 0.1);
+  rb(c, 6.1, 0.6, 6, "#1d2a5a", 0, 2.2, -0.6, 0.1); c.position.set(-9, 0, 13); c.rotation.y = Math.PI / 2; g.add(c); return g; }
+export function fireStation() { const g = bigBuilding(26, 12, 14, "#c9483f", 2, 3, "FIRE STATION", "#2a2d36", "#ffd84a");
+  for (const x of [-6.5, 0, 6.5]) rb(g, 5.6, 7, 0.3, "#e8e4dc", x, 3.5, 7.05, 0.08);
+  const t = G(); rb(t, 6, 3.2, 14, mat("#d6302a", { roughness: 0.25 }), 0, 2.6, 0, 0.4); rb(t, 5.6, 2, 4, mat("#d6302a"), 0, 5, 4.4, 0.4); rb(t, 5.7, 1.4, 3.6, mat("#9fd3f2", { roughness: 0.1 }), 0, 5.1, 4.6, 0.3);
+  rb(t, 1.4, 0.4, 10, "#c7ccd3", 0, 4.6, -2, 0.1); for (let i = 0; i < 10; i++) rb(t, 1.5, 0.12, 0.12, "#e8e8e8", 0, 4.85, -6.5 + i, 0.03);
+  for (const z of [4, -4]) for (const x of [2.9, -2.9]) cyl(t, 1.2, 1.2, 0.8, "#1d1e24", x, 1.2, z, 20, 0, Math.PI / 2);
+  rb(t, 4, 0.4, 0.6, glow("#ff3b30", 1.3), 0, 6.2, 4.4, 0.1); t.position.set(0, 0, 14); g.add(t); return g; }
+export function apartments(col = "#e9d6c0", floors = 5) { const H = floors * 3.6 + 1; const g = bigBuilding(18, H, 14, col, floors, 4, "BLOCKBURB FLATS", "#5a4a3a");
+  for (let f = 1; f < floors; f++) for (const x of [-5, 5]) { rb(g, 4.2, 0.3, 1.6, "#ffffff", x, f * 3.6 + 0.4, 7.7, 0.05); rb(g, 4.2, 1.0, 0.12, "#ffffff", x, f * 3.6 + 1.0, 8.45, 0.04); }
+  rb(g, 4, 4, 0.3, mat("#6e4a2e"), 0, 2, 7.1, 0.1); return g; }

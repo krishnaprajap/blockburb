@@ -65,7 +65,7 @@ export function buildShowcase(scene) {
   put(scene, P.stonePath(19, 3.2), FX, 0, CZ - 26.5);
   put(scene, P.stonePath(26, 2.6), FX - 26, 0, FZ, Math.PI / 2);
   for (const [x0, x1] of [[X - 16, FX + 2.5], [FX - 2.5, X - 160]]) { const len = Math.abs(x1 - x0); put(scene, P.hedge(len), (x0 + x1) / 2, 0, CZ - 18.2); }
-  put(scene, P.pond(10), X - 100, 0, FZ - 2); put(scene, P.swingSet(), X - 132, 0, FZ + 8, 0.3); put(scene, P.slide(), X - 140, 0, FZ - 12, -0.6);
+  put(scene, P.gazebo(), X - 100, 0, FZ - 2); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; put(scene, P.flowers(9), X - 100 + Math.cos(a) * 10, 0, FZ - 2 + Math.sin(a) * 10); } put(scene, P.swingSet(), X - 132, 0, FZ + 8, 0.3); put(scene, P.slide(), X - 140, 0, FZ - 12, -0.6);
   for (const [dx, dz, s3] of [[-20, -18, 1.1], [16, -24, 1.0], [22, 2, 1.2], [-62, -30, 1.0], [-75, 10, 1.1], [-30, -40, 1.2], [8, -46, 1.0], [-100, -30, 1.2]]) put(scene, P.tree(s3), FX + dx, 0, FZ + dz);
   for (const [dx, dz] of [[-16, 10], [17, 12], [-60, -14], [-36, 6]]) put(scene, P.flowers(9), FX + dx, 0, FZ + dz);
   for (const [dx, dz] of [[24, -10], [-24, -6], [-80, -12]]) put(scene, P.bush(1), FX + dx, 0, FZ + dz);
@@ -94,10 +94,28 @@ export function buildShowcase(scene) {
   [44, 68, 92, 116, 140].forEach((x, i) => put(scene, P.houseLot(...hc[i % 5], cars[(i + 1) % 6]), X + x, 0, ES - 32));
   [44, 116, 140].forEach((x, i) => put(scene, P.houseLot(...hc[(i + 2) % 5], cars[(i + 4) % 6]), X + x, 0, ES + 32, Math.PI));
   for (const x of [30, 80, 130]) lamps.push(put(scene, P.lampPost(), X + x, y, ES - 9.5));
+  // ---- SOUTH district: main street continues to a second avenue (z = S2): police, fire station, flats, houses
+  const S2 = 100; plane(scene, 16, 120, asphalt(4, 8), X, 0.012, 110); plane(scene, 340, 16, asphalt(21, 1), X, 0.014, S2);
+  for (const d of [-0.35, 0.35]) { box(0.25, 0.04, 34, yel, X + d, 0.03, 69); box(0.25, 0.04, 56, yel, X + d, 0.03, 142); box(156, 0.04, 0.25, yel, X + 92, 0.03, S2 + d); box(156, 0.04, 0.25, yel, X - 92, 0.03, S2 + d); }
+  for (const s2 of [-1, 1]) { walk(X + s2 * 8, X + s2 * 17, 50, S2 - 8); walk(X + s2 * 8, X + s2 * 17, S2 + 8, 170); walk(X + 8, X + 170, S2 + s2 * 8, S2 + s2 * 17); walk(X - 170, X - 8, S2 + s2 * 8, S2 + s2 * 17);
+    box(0.6, 0.6, 34, "#a9adb5", X + s2 * 8.1, 0.3, 75); box(0.6, 0.6, 62, "#a9adb5", X + s2 * 8.1, 0.3, 139); box(162, 0.6, 0.6, "#a9adb5", X + 89, 0.3, S2 + s2 * 8.1); box(162, 0.6, 0.6, "#a9adb5", X - 89, 0.3, S2 + s2 * 8.1); }
+  for (let i = 0; i < 7; i++) { box(1.4, 0.05, 4.5, "#f4f1e4", X - 6 + i * 2, 0.03, S2 + 11.5); box(1.4, 0.05, 4.5, "#f4f1e4", X - 6 + i * 2, 0.03, S2 - 11.5); box(4.5, 0.05, 1.4, "#f4f1e4", X + 11.5, 0.03, S2 - 6 + i * 2); box(4.5, 0.05, 1.4, "#f4f1e4", X - 11.5, 0.03, S2 - 6 + i * 2); }
+  put(scene, P.trafficLight(), X + 10, y, S2 + 10, Math.PI); put(scene, P.trafficLight(), X - 10, y, S2 - 10, 0); put(scene, P.streetSign("MAIN ST", "OAK AVE"), X + 10.5, y, S2 - 10.5);
+  put(scene, P.fireStation(), X - 36, 0, S2 - 33); put(scene, P.policeStation(), X + 36, 0, S2 - 32);
+  put(scene, P.apartments("#e9d6c0", 5), X - 32, 0, S2 + 30, Math.PI); put(scene, P.apartments("#d6e2ec", 6), X + 32, 0, S2 + 30, Math.PI);
+  [64, 88, 112, 136, 160].forEach((x, i) => { for (const s2 of [-1, 1]) { put(scene, P.houseLot(...hc[(i + (s2 > 0 ? 1 : 3)) % 5], cars[(i + (s2 > 0 ? 0 : 3)) % 6]), X + s2 * x, 0, S2 - 32);
+    put(scene, P.houseLot(...hc[(i + (s2 > 0 ? 4 : 2)) % 5], cars[(i + (s2 > 0 ? 5 : 1)) % 6]), X + s2 * x, 0, S2 + 32, Math.PI); } });
+  for (const z of [130, 154]) for (const s2 of [-1, 1]) put(scene, P.houseLot(...hc[(z / 2 + s2 + 5) % 5 | 0], cars[(z + s2 + 6) % 6]), X + s2 * 30, 0, z, -s2 * Math.PI / 2);
+  for (const x of [-140, -100, -60, 60, 100, 140]) lamps.push(put(scene, P.lampPost(), X + x, y, S2 - 9.5)); for (const z of [70, 130, 160]) lamps.push(put(scene, P.lampPost(), X - 9.5, y, z));
+  put(scene, P.car("#e2453c"), X - 4, 0, 120); put(scene, P.car("#3fbf5f"), X + 60, 0, S2 + 4, -Math.PI / 2);
+  for (const [dx, dz] of [[-150, 40], [-120, 50], [150, 40], [125, 60], [-80, 140], [90, 145], [-150, 150], [150, 155]]) put(scene, P.tree(1.0 + (dx % 3) * 0.1), X + dx, 0, dz);
+  // groves filling the open land between the town and the forest ring
+  for (let i = 0; i < 90; i++) { const a = i * 2.399, r = 195 + (i * 37) % 90, gx = Math.cos(a) * r, gz = CZ + Math.sin(a) * r + 40;
+    if (Math.abs(gx) < 182 && gz > -222 && gz < 182) continue; put(scene, i % 3 ? P.tree(1.0 + (i % 4) * 0.15) : P.pine(1.2 + (i % 3) * 0.2), X + gx, 0, gz); }
   // edge of the world: forest ring, hills, mountains
-  for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2, r = 210 + (i % 3) * 18; put(scene, i % 3 ? P.pine(1.4 + (i % 4) * 0.2) : P.tree(1.3), X + Math.cos(a) * r, 0, CZ + Math.sin(a) * r); }
-  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + 0.2; put(scene, P.hill(1.4 + (i % 3) * 0.3), X + Math.cos(a) * 270, 0, CZ + Math.sin(a) * 270, a); }
-  for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + 0.5; put(scene, P.mountain(1.4 + (i % 3) * 0.35), X + Math.cos(a) * 400, 0, CZ + Math.sin(a) * 400); }
+  for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, r = 300 + (i % 3) * 18; put(scene, i % 3 ? P.pine(1.4 + (i % 4) * 0.2) : P.tree(1.3), X + Math.cos(a) * r, 0, CZ + Math.sin(a) * r); }
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + 0.2; put(scene, P.hill(1.4 + (i % 3) * 0.3), X + Math.cos(a) * 370, 0, CZ + Math.sin(a) * 370, a); }
+  for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + 0.5; put(scene, P.mountain(1.4 + (i % 3) * 0.35), X + Math.cos(a) * 470, 0, CZ + Math.sin(a) * 470); }
   for (const g of lamps) { const L2 = new THREE.PointLight(0xffc979, 0, 40, 1.6); L2.position.set(g.position.x, g.position.y + 11.4, g.position.z); scene.add(L2); SHOW.lamps.push(L2); }
   SHOW.CZ = CZ;
 

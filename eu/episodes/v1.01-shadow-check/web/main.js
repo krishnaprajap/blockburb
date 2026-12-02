@@ -307,13 +307,13 @@ function showShot(f) { // prop showcase stills (950-954)
   const night = false, room = v >= 6;
   for (const l of SHOW.lamps) l.intensity = night ? 160 : 0;
   for (const l of SHOW.room) l.intensity = room ? l.userData.on : 0;
-  const CZ = SHOW.CZ;
-  if (v === 0) { S.cam = { pos: [X + 150, 170, CZ + 120], look: [X - 10, 0, CZ - 50], fov: 55 }; S.center = [X, 0, CZ - 20]; S.shadowR = 190; S.fog = [500, 1400]; }
+  const CZ = SHOW.CZ, S2c = 100;
+  if (v === 0) { S.cam = { pos: [X + 210, 230, CZ + 230], look: [X - 5, 0, CZ + 20], fov: 55 }; S.center = [X, 0, CZ + 20]; S.shadowR = 260; S.fog = [700, 1800]; }
   if (v === 1) { S.cam = { pos: [X - 4, 6.5, CZ + 52], look: [X + 2, 6, CZ - 30], fov: 62 }; S.center = [X, 0, CZ]; S.shadowR = 60; }
   if (v === 2) { S.cam = { pos: [X - 55, 8.5, CZ - 13], look: [X - 55, 3, CZ - 52], fov: 62 }; S.center = [X - 55, 0, CZ - 40]; S.shadowR = 50; }
-  if (v === 3) { S.cam = { pos: [X + 3, 6, -76], look: [X - 6, 3, -150], fov: 60 }; S.center = [X, 0, -125]; S.shadowR = 60; }
-  if (v === 4) { S.cam = { pos: [X - 28, 7, CZ - 2], look: [X - 58, 6, CZ + 30], fov: 62 }; S.center = [X - 55, 0, CZ + 20]; S.shadowR = 50; }
-  if (v === 5) { S.cam = { pos: [X + 62, 7, CZ + 4], look: [X + 82, 8, CZ - 30], fov: 62 }; S.center = [X + 70, 0, CZ - 20]; S.shadowR = 55; }
+  if (v === 3) { S.cam = { pos: [X - 46, 3.2, CZ - 52], look: [X - 55, 5, CZ - 48], fov: 52 }; S.center = [X - 55, 0, CZ - 48]; S.shadowR = 20; }
+  if (v === 4) { S.cam = { pos: [X - 30, 6, S2c + 13], look: [X - 36, 7, S2c - 33], fov: 66 }; S.center = [X, 0, S2c]; S.shadowR = 70; }
+  if (v === 5) { S.cam = { pos: [X - 95, 8, CZ - 12], look: [X - 100, 4, CZ - 50], fov: 60 }; S.center = [X - 100, 0, CZ - 50]; S.shadowR = 40; }
   if (room) { S.look = "room"; S.sunFrom = [20, 30, 40]; S.sunI = 0.35; S.center = [RX, 0, -1]; S.shadowR = 24;
     S.cam = v === 6 ? { pos: [RX + 13.5, 11, 4.5], look: [RX - 4, 4, -6], fov: 64 } : { pos: [RX - 12.5, 8.5, 12.5], look: [RX + 5, 3.5, -8], fov: 62 }; }
   return S;
