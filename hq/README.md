@@ -7,7 +7,7 @@
 - Voice: owner records (Kokoro is free and local; ElevenLabs is the one approved paid exception). Young, fast, "In this town" style.
 - Money: YouTube Partner Program (1,000 subs + 10M Shorts views in 90 days), Instagram for reach, the Roblox game (see `game/README.md`).
 - Done (2 Dec 2026): town, props, characters, motion pack and physics are all locked (see CLAUDE.md).
-- Logo LOCKED (2 Dec 2026): option C, smug Patch in the park at sunset. `hq/logo/blockburb_logo_APPROVED.png` (1080), `blockburb_logo_800.png` (upload size).
+- Logo LOCKED (2 Dec 2026): option K, split face. Patch (sunset) | Max as a dark silhouette with one glowing eye (night), golden glitch crack between. `hq/logo/blockburb_logo_APPROVED.png` (1080), `blockburb_logo_800.png` (upload size); built by `hq/logo/split.py`. Old logo C kept as `blockburb_logo_C_old*.png`.
 - Still to do: banner, bio, posting plan.
 - **Next step (HQ):** banner (2560x1440), then bio.
 - Future work and the owner's decisions on suggestions: `ROADMAP.md`.
@@ -18,5 +18,5 @@
   Design each one only when the first script that needs them is approved, show the owner a turnaround, lock the look, then reuse forever.
 - **Guests**: one per episode only when the story needs it (e.g. Grandpa in v1.01); they can return.
 - **Townspeople (locked 2 Dec 2026)**: Ava (girl: long chestnut hair, white headband, pink heart tee, baggy jeans), Sam (tight curls), the Boss (neat grey hair + moustache). Already at Patch's quality. Looks: `hq/characters/`.
-- **Max**: the old main character. **Kept secret for a huge twist later.** Do not use, show or mention him in any video until the owner decides the twist.
+- **Max**: the old main character, the planned **second hero**. **Kept secret for a big reveal later.** Until the owner decides the reveal: Max appears only as a dark silhouette (as in the logo), never named, never his real face, in any video, banner or post.
 - No new characters unless an approved script needs one.
