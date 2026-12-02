@@ -1,6 +1,6 @@
 # HQ: channel level
 
-- Channel: **Blockburb**. Blocky-style story Shorts, YouTube Shorts + Instagram Reels, general audience (not made for kids).
+- Channel: **Blockburb**. YouTube https://www.youtube.com/@blockburb · Instagram https://www.instagram.com/blockburb.tv/ (accounts created 2 Dec 2026; Instagram = Creator account, Video creator). Blocky-style story Shorts, YouTube Shorts + Instagram Reels, general audience (not made for kids).
 - Full bible: `CHANNEL.md` (Patch's look, series, script rules).
 - Patch: `patch/patch_v3_APPROVED.jpg` is the locked look. `patch/patch_reference.png` was the owner's original sheet. `patch/old/` holds rejected versions.
 - Cadence to start: 3–4 Shorts a week.

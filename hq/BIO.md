@@ -16,4 +16,6 @@ Blocky story Shorts from the town of Blockburb
 New patch every day. Comment the next one 👇
 
 ## Handle
-@blockburb on both (if free).
+- YouTube: @blockburb  https://www.youtube.com/@blockburb
+- Instagram: @blockburb.tv  https://www.instagram.com/blockburb.tv/
+- Cross-links: YouTube Links -> Instagram; Instagram profile link -> YouTube.
