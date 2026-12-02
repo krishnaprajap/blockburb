@@ -27,6 +27,7 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 6. Test stills first (`node render.mjs work/test "f1,f2,..."`), check for clipping, then the full render.
 
 ## Quality checklist (every episode)
+- Every prop and set detailed and good-looking (no plain boxes standing in for real objects); every scene dressed so it feels lived in.
 - No clipping (walk paths, seats, hands, hats, doors). Check close-ups.
 - Medium and wide shots with the town in frame; few face-filling close-ups.
 - Every shot moves a little (no still frame longer than 0.4 s except the end card).

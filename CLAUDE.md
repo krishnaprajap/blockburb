@@ -43,6 +43,11 @@ bash finish.sh "Earth Update v1.01 - Shadow Check"
 Commit + push to `main` after anything important (approved script, code change, new look, final video, voice).
 Not re-rendered frames or temp files unless asked.
 
+## Quality goal (owner, 2 Dec 2026)
+Everything must look nice: improve the detail of every prop, every set and every scene, not just the characters.
+No plain boxes where a real object should be (benches with slats, cars with wheels and hubcaps, shopfronts, furniture with
+real shapes, lamps, plants, clutter that makes a room feel lived in). Part of phase 1 (quality lock).
+
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
 - Shadow figure must be fully opaque (any transparency turns it brown in linear light).
