@@ -7,8 +7,8 @@
 - Voice: owner records (Kokoro is free and local; ElevenLabs is the one approved paid exception). Young, fast, "In this town" style.
 - Money: YouTube Partner Program (1,000 subs + 10M Shorts views in 90 days), Instagram for reach, the Roblox game (see `game/README.md`).
 - Done (2 Dec 2026): town, props, characters, motion pack and physics are all locked (see CLAUDE.md).
-- Logo LOCKED (2 Dec 2026): option K, split face. Patch (sunset) | Max as a dark silhouette with one glowing eye (night), golden glitch crack between. `hq/logo/blockburb_logo_APPROVED.png` (1080), `blockburb_logo_800.png` (upload size); built by `hq/logo/split.py`. Old logo C kept as `blockburb_logo_C_old*.png`.
-- Banner LOCKED (2 Dec 2026): cast at sunset in the park, Max silhouette (glowing eyes) behind the BLOCKBURB title, "NEW STORIES EVERY DAY". `hq/banner/blockburb_banner_APPROVED.png` (2560x1440); built by `hq/banner/story.js` + `banner.py`.
+- Logo LOCKED (2 Dec 2026): option K, split face. Patch (sunset) | Max as a dark silhouette with one glowing eye (night), golden glitch crack between. `hq/logo/blockburb_logo_APPROVED.png` (2160, from 2x plates: `RAW=work/raw2 python3 split.py`), `blockburb_logo_800.png` (upload size); built by `hq/logo/split.py`. Old logo C kept as `blockburb_logo_C_old*.png`.
+- Banner LOCKED (2 Dec 2026): cast at sunset in the park, Max silhouette (glowing eyes) behind the BLOCKBURB title, "NEW STORIES EVERY DAY". `hq/banner/blockburb_banner_APPROVED.png` (2560x1440, from 3x plates: `SCALE=3 Q=1` render, `RAW=work/raw3 python3 banner.py`).
 - Bio: `hq/BIO.md` (daily wording).
 - Still to do: posting plan.
 - **Next step (HQ):** bio (YouTube + Instagram), then posting plan.
