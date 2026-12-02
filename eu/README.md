@@ -13,6 +13,9 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 - **The Developer**: purple hoodie, red headphones, works at a standing desk with a bug tracker. Outfit `dev`.
 - **Grandpa** (v1.01): cardigan, round glasses, grey moustache, brown fedora. Outfit `grandpa`. **Shadow figure** = `makeShadow(OUTFITS.grandpa)`.
 
+- **Recurring cast (approved, not designed yet)**: Mom, sibling, best friend, neighbour. Design when a script needs them. Full plan: `hq/README.md` → Cast plan.
+- **Max**: kept for a huge twist later. Never use him until the owner says so.
+
 ## Status
 | Episode | State |
 |---|---|
