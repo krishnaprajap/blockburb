@@ -9,9 +9,9 @@ Job: take a share of the views from a proven viral format.
 - Warning: the format is crowded (many tutorials teach people to make it), so every rule must be fresh. Avoid ideas a big channel already did (e.g. VoidCast's "worry turns Mom's hair grey", so drop "Grey Hair").
 
 ## Status
-Nothing made in this repo yet. Earlier TOWN work (Ep01 "Timer Town", Ep02 "Grey Hair", Ep03 "Grade Height") was on the owner's old laptop folder, which is abandoned. Start fresh after EU quality is locked.
+Ep01 "Memory Shop" script APPROVED (3 Dec 2026): `episodes/ep01-memory-shop/script.md`. Earlier TOWN work on the old laptop is abandoned.
 
-**Next step:** after EU scripts are underway: pitch fresh "In this town" rules (avoid ideas big channels already did).
+**Next step:** owner records the voice (text in script.md) and sends voice.wav; then build the Memory Shop + jar, stills, and render instructions for the owner's Windows PowerShell (owner renders).
 
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).
