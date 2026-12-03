@@ -1,9 +1,13 @@
 BLOCKBURB - YOUR STEPS (open any time:  notepad STEPS.txt  in the repo folder)
 ==========================================================================
 
-ONE TIME ONLY (already done once? skip)
-  In PowerShell:
-    cd C:\Users\asus\blockburb\blockburb
+WHICH PC? (the project folder is different on each)
+  Asus PC:    cd C:\Users\asus\blockburb\blockburb
+  Deepak PC:  cd C:\Users\deepak\blockburb
+  Below, "go to the project" = the line for the PC you are on.
+
+ONE TIME ONLY PER PC (already done on that PC? skip)
+  In PowerShell: go to the project, then
     git pull
 
 EVERY EPISODE
@@ -14,8 +18,8 @@ EVERY EPISODE
   5. Claude sends stills (already fixed) and asks "change anything or go on?"
      Say "go on" or what to change.
   6. Claude tells you the episode folder. In PowerShell:
-       cd C:\Users\asus\blockburb\blockburb
        .\render.cmd eu\episodes\<folder Claude gives you>
+     (first: go to the project, see WHICH PC above)
      It pulls, renders, mixes, adds captions and pushes to GitHub by itself.
      Red "STOPPED at ..." = send Claude a screenshot.
   7. Say "post pack"          -> title, description, tags. Then post.

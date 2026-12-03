@@ -24,7 +24,7 @@ Font: double-click `engine\web\Anton.ttf` -> Install (captions use it).
 
 ## Every episode: ONE command (PowerShell, in the repo folder)
 ```
-cd C:\Users\asus\blockburb\blockburb
+cd C:\Users\asus\blockburb\blockburb      # Asus PC   (Deepak PC: cd C:\Users\deepak\blockburb)
 .\render.cmd eu\episodes\v1.03-night-shift
 ```
 It does everything in order and stops with a red "STOPPED at ..." line if a step fails (send Claude a screenshot):

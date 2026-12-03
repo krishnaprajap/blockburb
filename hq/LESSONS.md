@@ -7,7 +7,7 @@
 - Running finish.sh inside ANOTHER episode's folder renders that episode's frames under the wrong title (happened with TOWN ep01): always use the full folder.
 - `git push` rejected = run `git pull` first (render.cmd does it; `--no-edit` avoids the editor; if an editor opens: `:wq` Enter).
 - Captions in a thin fallback font = old finish.sh; it now bundles Anton. Re-run with `-FinishOnly`, no re-render.
-- The repo on the owner's PC: `C:\Users\asus\blockburb\blockburb` (a folder inside a folder; that's fine).
+- The owner has TWO PCs: Asus = `C:\Users\asus\blockburb\blockburb`, Deepak = `C:\Users\deepak\blockburb`. Ask which PC (or give both paths).
 
 ## Staging + rendering (cloud)
 - Left/right: at ry 0 a character faces +z and its LEFT arm is on world -x. Arm inward = shLZ +, shRZ -. Look it up in STAGING.md, never guess.
