@@ -4,12 +4,13 @@
 set -e
 TITLE="${1:-short}"
 E="$(cd "$(dirname "$0")" && pwd)"   # engine folder (helpers live next to this script)
-python3 "$E/finish_audio.py"
+PY="${PYTHON:-python3}"   # render.ps1 passes the real python path (Windows has no python3)
+"$PY" "$E/finish_audio.py"
 NF=$(ls frames/f*.jpg | wc -l)
 OUT="out/${TITLE// /_}.mp4"
 VF=()
 if [ "${CAPTIONS:-1}" != "0" ] && [ -f work/words.json ]; then
-  python3 "$E/captions.py" work/words.json work/captions.ass
+  "$PY" "$E/captions.py" work/words.json work/captions.ass
   mkdir -p work/fonts; cp "$E/web/Anton.ttf" work/fonts/   # bundle the caption font so it works on any PC (Windows had no Anton -> fallback font)
   VF=(-vf "ass=work/captions.ass:fontsdir=work/fonts")
 else
@@ -25,7 +26,7 @@ echo "--- freeze (>=0.4 s) / black"
 ffmpeg -hide_banner -i "$OUT" -vf "freezedetect=n=0.002:d=0.4,blackdetect=d=0.1:pix_th=0.06" -an -f null - 2>&1 | grep -E "freeze_(start|duration)|black_start" || echo "none"
 echo "--- loudness"
 ffmpeg -hide_banner -i "$OUT" -af ebur128=peak=true -f null - 2>&1 | grep -A12 "Summary" | grep -E "I:|Peak:" || true
-python3 - "$OUT" <<'EOF'
+"$PY" - "$OUT" <<'EOF'
 import sys, subprocess, os
 from PIL import Image, ImageDraw
 out = sys.argv[1]; os.makedirs("out/qa", exist_ok=True)

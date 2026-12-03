@@ -13,6 +13,27 @@ function Step($name, [scriptblock]$cmd) {
   if ($LASTEXITCODE -ne 0) { Write-Host ""; Write-Host "STOPPED at: $name. Send Claude a screenshot of the red text above." -ForegroundColor Red; exit 1 }
 }
 Set-Location $Repo
+# ---- check + fix EVERYTHING the render needs, all at once, before starting (owner, 3 Dec 2026)
+Write-Host ""; Write-Host "=== 0/7 check the PC has everything ===" -ForegroundColor Cyan
+$miss = @()
+$Py = (Get-Command python -ErrorAction SilentlyContinue).Source
+if (-not $Py -or $Py -like "*WindowsApps*") { $miss += "Python (install from python.org, tick 'Add python.exe to PATH')" }
+else {
+  & $Py -c "import numpy, scipy, PIL" 2>$null
+  if ($LASTEXITCODE -ne 0) { Write-Host "installing numpy scipy pillow..."; & $Py -m pip install -q numpy scipy pillow }
+  $env:PYTHON = $Py -replace '\\', '/'
+}
+if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { $miss += "ffmpeg (winget install ffmpeg, then reopen PowerShell)" }
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { $miss += "Node.js (nodejs.org)" }
+else {
+  Push-Location $Eng
+  if (-not (Test-Path "node_modules\playwright")) { npm i -s playwright }
+  $exe = node -e "console.log(require('playwright').chromium.executablePath())" 2>$null
+  if (-not $exe -or -not (Test-Path $exe)) { Write-Host "installing the render browser..."; npx playwright install chromium }
+  Pop-Location
+}
+if ($miss.Count) { Write-Host "Missing on this PC (install these, then run the same command again):" -ForegroundColor Red; $miss | ForEach-Object { Write-Host " - $_" -ForegroundColor Red }; exit 1 }
+Write-Host "all good" -ForegroundColor Green
 Step "1/7 get the latest from GitHub (new episodes + fixes)" { git pull --no-edit }
 $EpDir = Join-Path $Repo $Episode
 $Cfg = Join-Path $EpDir "episode.json"
