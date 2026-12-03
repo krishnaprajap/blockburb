@@ -4,6 +4,7 @@ import { begin, endEp, talk, HEADF, BODYF } from "/eplib.js";
 import { canvasTex, rr } from "/ui.js";
 
 const END = 750;
+const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };   // fixed random per index (same every render)
 const DADS = ["dad1", "dad2", "dad3", "dad4", "dad5", "patchdad"];
 const XD = ["xd0", "xd1", "xd2", "xd3", "xd4", "xd5", "xd6", "xd7"];   // extra dads for the crowds (same looks, far away)
 const P = { built: false };
@@ -37,9 +38,14 @@ function build(A) {
   const cc = ["#ffcf3a", "#ff7a2f", "#ff5c8a", "#7fd04a", "#9b7bff", "#ffef8a"].map((c) => new THREE.Color(c));
   for (let i = 0; i < 220; i++) cer.setColorAt(i, cc[i % 6]); cer.castShadow = true; cer.frustumCulled = false; P.cer = reg(cer); scene.add(cer);
   P.socks = []; const sc = [["#ffffff", "#e2453c"], ["#2f6fd6", "#ffffff"], ["#7fd04a", "#2a2d36"], ["#ff8a3d", "#ffffff"], ["#9b7bff", "#ffd84a"], ["#e8e2d4", "#2f6fd6"]];
-  for (let i = 0; i < 46; i++) { const g = new THREE.Group(), [a, b] = sc[i % 6];
-    box(g, 0.5, 1.3, 0.5, a, 0, 0.45, 0); box(g, 0.52, 0.16, 0.52, b, 0, 0.95, 0); box(g, 0.5, 0.45, 0.9, a, 0, -0.1, 0.25); box(g, 0.52, 0.18, 0.52, b, 0, 1.12, 0);
-    P.socks.push(reg(g)); scene.add(g); }
+  for (let i = 0; i < 46; i++) { const g = new THREE.Group(), [a, b] = sc[i % 6], ma = M(a, { roughness: 0.9 }), mb = M(b, { roughness: 0.9 });
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.34, 1.7, 14), ma); leg.position.y = 0.85; g.add(leg);
+    for (const y of [1.25, 1.5]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.365, 0.365, 0.12, 14), mb); st.position.y = y; g.add(st); }
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.07, 6, 14), mb); cuff.rotation.x = Math.PI / 2; cuff.position.y = 1.72; g.add(cuff);
+    const heel = new THREE.Mesh(new THREE.SphereGeometry(0.37, 12, 10), mb); heel.position.set(0, 0, -0.02); g.add(heel);
+    const foot = new THREE.Mesh(new THREE.CapsuleGeometry(0.33, 0.9, 6, 12), ma); foot.rotation.x = Math.PI / 2; foot.position.set(0, -0.05, 0.6); g.add(foot);
+    const toe = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10), mb); toe.scale.set(1, 0.95, 0.8); toe.position.set(0, -0.05, 1.12); g.add(toe);
+    g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); P.socks.push(reg(g)); scene.add(g); }
   // grill + smoke + spatula
   const grill = new THREE.Group(); const bowl = new THREE.Mesh(new THREE.SphereGeometry(1.15, 18, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M("#1d1e24", { roughness: 0.4, side: THREE.DoubleSide }));
   bowl.position.y = 3.1; bowl.castShadow = true; grill.add(bowl); cyl(grill, 1.12, 1.12, 0.06, "#6e737d", 0, 3.08, 0, 20);
@@ -74,6 +80,7 @@ function build(A) {
   const fw = new THREE.Group(); box(fw, 34, 18, 1, "#efe2c8", 0, 9, 0); box(fw, 34, 4, 0.3, "#8a5a36", 0, 2, -0.6); box(fw, 4.6, 8.2, 0.3, "#8a5a36", 6, 4.1, -0.7);   // episode-only front wall (shot 17 looks toward +z)
   fw.position.set(A.SHOW.RX, 0, 14.6); P.fwall = reg(fw); scene.add(fw);
   P.debris = []; for (let i = 0; i < 12; i++) { const g = new THREE.Group(), w = 0.7 + (i % 4) * 0.35; box(g, i % 3 ? w : 2.6, 0.32, i % 3 ? w * 0.8 : 0.4, i % 3 ? "#efe2c8" : "#8a5a36", 0, 0, 0); P.debris.push(reg(g)); scene.add(g); }
+  P.drops = []; for (let i = 0; i < 16; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), M("#9fdcf5", { roughness: 0.05, emissive: "#3a9fd0", emissiveIntensity: 0.3 })); P.drops.push(reg(d)); scene.add(d); }
   P.dust = []; for (let i = 0; i < 9; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), M("#e6dccb", { transparent: true, opacity: 0.55, depthWrite: false })); P.dust.push(reg(s)); scene.add(s); }
   // physics colliders (never shown): the parked car's body + cabin, Patch's bed
   const inv = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d)); m.position.set(x, y, z); m.updateMatrixWorld(true); return m; };
@@ -125,7 +132,7 @@ function shotInner(f, A) {
   const drop = (c, x, z, y0, f0, k = 0, ry = 0, spin = [0, 0]) => { const t = (f - f0) / 30, y = y0 - 6 * t - 15 * t * t;
     placeChar(c, [x, y, z], ry, flail(f, k), "shock"); c.root.rotation.x = spin[0] * t; c.root.rotation.z = spin[1] * t; return y; };
   const bubble = (i, c, text, up = 7.2, tail = 0) => { const m = P.bub[i]; paintBubble(m, text, tail);
-    S.ov.push(() => { A.camera.updateMatrixWorld(); const v = new THREE.Vector3(c.root.position.x, c.root.position.y + up, c.root.position.z).project(A.camera); A.overlay(m, v.x - tail * 0.18, Math.min(0.5, v.y + 0.07), 0.075); }); };
+    S.ov.push(() => { A.camera.updateMatrixWorld(); const v = new THREE.Vector3(c.root.position.x, c.root.position.y + up, c.root.position.z).project(A.camera); A.overlay(m, Math.max(-0.45, Math.min(0.45, v.x - tail * 0.12)), Math.min(0.5, v.y + 0.07), 0.075); }); };
   const blk = H.blink;
 
   if (f < 57) { // 1 FRAME 0: a dad head-first onto the parked car, Patch in front looking up, dads in the sky, Patch's dad (milk) high up = the plant
@@ -134,7 +141,7 @@ function shotInner(f, A) {
     const yd = stuck ? 4.15 + 5.3 - 1.0 + 0.25 * Math.exp(-(f - hit) * 0.3) * Math.cos((f - hit) * 1.2) : 4.15 + 5.3 + 0.2 + 4.2 * (1 - f / hit) ** 1.6;
     placeChar(d1, [X - 4.3, yd, 23.4], 0.5, stuck ? { hipLX: 0.5 * kick, hipRX: -0.5 * kick, knL: 0.5 + 0.4 * kick, knR: 0.5 - 0.4 * kick, shLZ: -0.25, shRZ: 0.25 } : addPose(flail(f), { shLZ: -2.9, shRZ: 2.9, elL: -0.1, elR: -0.1 }), "shock"); d1.root.rotation.x = Math.PI - (stuck ? 0.08 : 0.25);
     if (P.car) { const k = Math.max(0, Math.min(1, (f - hit + 1) / 2)); P.car.scale.set(1, 1 - 0.08 * k + 0.03 * k * Math.sin(Math.max(0, f - hit) * 0.9) * Math.exp(-Math.max(0, f - hit) * 0.15), 1); }
-    for (let i = 0; i < 6; i++) { const s = P.dust[i], kk = f - hit; if (kk >= 0 && kk < 18) { s.visible = true; const a = i * 1.05; s.position.set(X - 4.3 + Math.cos(a) * (0.8 + kk * 0.14), 4.6, 23.4 + Math.sin(a) * (0.8 + kk * 0.14)); s.scale.setScalar(0.45 + kk * 0.04); s.material.color.set("#d9d2c4"); s.material.opacity = 0.6 * (1 - kk / 18); } }
+    for (let i = 0; i < 0; i++) { const s = P.dust[i], kk = f - hit; if (kk >= 0 && kk < 18) { s.visible = true; const a = i * 1.05; s.position.set(X - 4.3 + Math.cos(a) * (0.8 + kk * 0.14), 4.6, 23.4 + Math.sin(a) * (0.8 + kk * 0.14)); s.scale.setScalar(0.45 + kk * 0.04); s.material.color.set("#d9d2c4"); s.material.opacity = 0.6 * (1 - kk / 18); } }
     placeChar(CH.patch, [X + 3.9, 0, 23.6], 0.76, { shLZ: -0.28, shRZ: 0.28, shLX: 0.1, shRX: 0.1, elL: -0.25, elR: -0.25, waistX: -0.08, neckX: -0.45, neckY: -0.45 }, "shock", 0);
     drop(CH.dad3, X - 17.4, 19.8, 23, 0, 1, -0.6, [1.2, 0.4]); drop(CH.dad4, X - 5.3, 15.7, 14, 2, 2, 0.4, [-0.8, 1]); drop(CH.dad5, X - 19.5, 13.8, 31, -2, 3, 1.1, [0.5, -0.9]);
     drop(CH.xd0, X - 18.3, 2.7, 36, 0, 4, 0, [1, 0.3]); drop(CH.xd1, X - 17.4, 23.5, 27, 4, 5, 2, [-0.6, 0.6]); drop(CH.xd2, X - 33.3, 16.7, 42, -4, 6, 0.8, [0.4, 1.1]);
@@ -145,9 +152,10 @@ function shotInner(f, A) {
   }
   if (f < 95) { // 2 a dad splashes head-first into the fountain, legs kicking
     H.day(); const FX = X - 55, FZ = -108; S.center = [FX, 0, FZ]; S.shadowR = 20; const t = f - 57;
-    const y = t < 8 ? 14 - 1.5 * t : 2.9; placeChar(CH.dad2, [FX + 1.2, y, FZ + 3.0], 1.5, t < 8 ? flail(f) : { hipLX: 0.45 * Math.sin(f * 0.7), hipRX: -0.45 * Math.sin(f * 0.7), knL: 0.6 + 0.4 * Math.sin(f * 0.7), knR: 0.6 - 0.4 * Math.sin(f * 0.7), shLZ: -0.4, shRZ: 0.4 }, "shock");
+    const y = t < 8 ? 14 - 1.5 * t : 2.9; placeChar(CH.dad2, [FX + 0.6, y, FZ + 2.3], 1.5, t < 8 ? { shLZ: -3.0, shRZ: 3.0, elL: 0, elR: 0, shLX: 0.1, shRX: 0.1, hipLX: 0.15, hipRX: -0.15 } : { hipLX: 0.45 * Math.sin(f * 0.7), hipRX: -0.45 * Math.sin(f * 0.7), knL: 0.6 + 0.4 * Math.sin(f * 0.7), knR: 0.6 - 0.4 * Math.sin(f * 0.7), shLZ: -0.4, shRZ: 0.4 }, "shock");
     CH.dad2.root.rotation.x = Math.PI;
-    for (let i = 0; i < 7; i++) { const s = P.dust[i], k = Math.max(0, t - 8 + i * 0.3); if (k > 0 && k < 22) { s.visible = true; const a = i * 0.9; s.position.set(FX + 1.2 + Math.cos(a) * (0.6 + k * 0.14), 1.2 + 3.2 * Math.sin(Math.min(Math.PI, k * 0.18)) * (0.6 + (i % 3) * 0.3), FZ + 3.0 + Math.sin(a) * (0.6 + k * 0.14)); s.scale.setScalar(0.45 + 0.03 * k); s.material.color.set("#bfe6f8"); s.material.opacity = 0.75 * (1 - k / 22); } }
+    P.drops.forEach((d, i) => { const k = (t - 8) / 30 - rnd(i, 3) * 0.15; if (k > 0 && k < 0.9) { const a = rnd(i) * Math.PI * 2, v = 2.5 + rnd(i, 1) * 3.5, up = 9 + rnd(i, 2) * 7, yy = 1.6 + up * k - 15 * k * k;
+      if (yy > 1.1) { d.visible = true; d.position.set(FX + 0.6 + Math.cos(a) * v * k, yy, FZ + 2.3 + Math.sin(a) * v * k); } } });
     drop(CH.dad3, FX - 9, FZ - 12, 26, 60, 1, 0.3, [0.6, 0.5]); drop(CH.xd3, FX + 8, FZ - 20, 34, 52, 2, -0.5, [-0.5, 0.8]);
     H.cam([FX + 0.8, 5.4, FZ + 17], [FX + 1.2, 3.6, FZ + 2], 50, [0.8, 14]);
     return S;
@@ -183,23 +191,25 @@ function shotInner(f, A) {
     placeChar(CH.patch, [X - 13.5, 0.5, -26], 0.15, addPose(POSES.idle(f), { shRX: -1.5, shRZ: -0.1, elR: -0.9, neckX: -0.25 }), "worried", blk(3));
     const u = P.umbY; u.visible = true; u.position.set(X - 12.55, 3.2, -24.7); u.rotation.set(0.05, 0, -0.05);
     const cer = P.cer, m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), cx = X - 12.55, cz = -24.7;
-    for (let i = 0; i < 220; i++) { let x, y, z; const h = (i * 0.618) % 1, h2 = (i * 0.377) % 1;
-      if (i < 90) { const a = h * Math.PI * 2, r = 2.75, ph = ((f + i * 3.3) % 14) / 14; x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r; y = 6.9 - ph * 6.6; }   // curtain off the rim
-      else if (i < 170) { const a = h * Math.PI * 2, r = 3.4 + h2 * 3.5; x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r; y = 22 - (((f * 0.55 + i * 1.7) % 22)); }   // falling everywhere
-      else { const a = h * Math.PI * 2, r = 2.6 + h2 * 2.2; x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r; y = 0.58; }   // pile on the sidewalk
-      if (y < 0.58) y = 0.58; e.set(i * 1.3 + f * 0.2 * (i < 170), i * 0.7, i * 0.9); q.setFromEuler(e); m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(1, 1, 1)); cer.setMatrixAt(i, m4); }
+    for (let i = 0; i < 220; i++) { let x, y, z; const r1 = rnd(i), r2 = rnd(i, 1), r3 = rnd(i, 2), sp = 0.7 + rnd(i, 3) * 0.6;
+      if (i < 70) { const a = r1 * Math.PI * 2, r = 2.6 + r2 * 0.5, ph = ((f * 0.06 * sp + r3) % 1); x = cx + Math.cos(a) * (r + ph * 0.6); z = cz + Math.sin(a) * (r + ph * 0.6); y = 6.9 - ph * ph * 6.5; }   // spilling off the rim
+      else if (i < 175) { const a = r1 * Math.PI * 2, r = 3.3 + Math.sqrt(r2) * 4.2; x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r; y = 24 - ((f * 0.5 * sp + r3 * 24) % 24); }   // falling everywhere
+      else { const a = r1 * Math.PI * 2, r = 2.4 + Math.sqrt(r2) * 3.4; x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r; y = 0.58; }   // pile on the sidewalk
+      if (y < 0.58) y = 0.58; const spin = i < 175 && y > 0.6 ? f * (0.1 + 0.2 * r2) : 0; e.set(r1 * 6 + spin, r2 * 6 + spin * 0.7, r3 * 6); q.setFromEuler(e); m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(1, 1, 1)); cer.setMatrixAt(i, m4); }
     cer.instanceMatrix.needsUpdate = true; cer.visible = true;
     H.cam([X - 10.8, 5.0, -16.6], [X - 12.6, 4.6, -26], 50, [1.0, 10]);
     return S;
   }
   if (f < 294) { // 7 TUESDAY: socks piled on the parked car; Sam holds one up
     H.day(undefined, false); S.center = [X - 3, 0, 25]; S.shadowR = 20; const t = f - 259;
-    P.socks.forEach((s, i) => { s.visible = true; const h = (i * 0.618) % 1, h2 = (i * 0.377) % 1;
-      if (i < 14) s.position.set(X - 4 + (h - 0.5) * 4.4, 4.75, 23.4 + (h2 - 0.5) * 5.6);
-      else if (i < 22) s.position.set(X - 4 + (h - 0.5) * 5.0, 3.05, 28.4 + (h2 - 0.5) * 2.0);
-      else if (i < 34) s.position.set(X - 4 + (h - 0.5) * 12, 0.15, 24 + (h2 - 0.5) * 16);
-      else { s.position.set(X - 4 + (h - 0.5) * 14, 20 - ((f * 0.5 + i * 2.3) % 20), 24 + (h2 - 0.5) * 14); }
-      s.rotation.set(i < 34 ? Math.PI / 2 : f * 0.15 + i, i * 0.9, i < 34 ? 0 : f * 0.1); });
+    P.socks.forEach((s, i) => { s.visible = true; const h = rnd(i, 5), h2 = rnd(i, 6), lie = i < 34;
+      if (i < 12) s.position.set(X - 4 + (h - 0.5) * 3.8, 4.85, 23.4 + (h2 - 0.5) * 4.6);
+      else if (i < 20) s.position.set(X - 4 + (h - 0.5) * 4.6, 3.15, 28.3 + (h2 - 0.5) * 1.6);
+      else if (i < 34) { const sd = i % 2 ? 1 : -1, k = (i - 20) >> 1, zz = 24 + (k - 3) * 2.6 + (h2 - 0.5) * 0.6, nearSam = sd > 0 && Math.abs(zz - 26.4) < 2.6; s.position.set(X - 4 + sd * (4.6 + h * 3) + (nearSam ? 6 : 0), 0.36, zz); }
+      else { let x = X - 4 + (h - 0.5) * 14, z = 24 + (rnd(i, 8) - 0.5) * 14; if (Math.abs(x - (X + 2.6)) < 1.8 && Math.abs(z - 26.4) < 1.8) x -= 3.6;
+        const dx = Math.abs(x - (X - 4)), cab = dx < 2.5 && Math.abs(z - 23.4) < 3.0, body = dx < 2.9 && Math.abs(z - 24) < 5.7, floor = cab ? 4.85 : body ? 3.15 : 0.36;
+        const y = 22 - ((f * (0.35 + 0.3 * rnd(i, 7)) + h2 * 22) % 22); s.position.set(x, Math.max(y, floor), z); s.userData.landed = y <= floor; }
+      const flat = lie || s.userData.landed; s.rotation.set(flat ? Math.PI / 2 : f * (0.08 + 0.1 * h) + i, flat ? Math.PI / 2 + (h2 - 0.5) * 0.8 : h2 * 6.3, flat ? 0 : f * 0.07 * (1 + h)); });
     placeChar(CH.sam, [X + 2.6, 0, 26.4], 1.25, addPose(POSES.idle(f), { shLX: -1.45, shLZ: 0.25, elL: -0.05, neckY: -0.35 }), "worried", blk(4));
     H.cam([X + 9.5, 5.0, 35.5], [X - 2.0, 3.6, 24.6], 50, [0.9, 14]);
     return S;
@@ -210,7 +220,7 @@ function shotInner(f, A) {
     const k = ss(ramp(t, land + 6, land + 16));
     const yd = t < land ? 0.5 + 14 * (1 - t / land) ** 2 : 0.5 - 0.9 * (1 - k);
     placeChar(CH.dad1, [X - 11.0, yd, -17.2], -Math.PI / 2 - 0.5, t < land ? flail(f) : addPose({ hipLX: -1.2 * (1 - k), hipRX: -0.3 * (1 - k), knL: 1.6 * (1 - k), knR: 0.9 * (1 - k), anL: -0.4 * (1 - k), shLX: -0.5 * (1 - k), shRZ: 0.9 * (1 - k), waistX: 0.35 * (1 - k) }, k > 0.5 ? POSES.wave(f) : {}), t < land ? "shock" : "grin", blk(2));
-    for (let i = 0; i < 6; i++) { const s = P.dust[i], kk = t - land; if (kk >= 0 && kk < 16) { s.visible = true; const a = i * 1.05; s.position.set(X - 11 + Math.cos(a) * (0.8 + kk * 0.12), 0.9, -17.2 + Math.sin(a) * (0.8 + kk * 0.12)); s.scale.setScalar(0.5 + kk * 0.04); s.material.color.set("#d9d2c4"); s.material.opacity = 0.6 * (1 - kk / 16); } }
+    for (let i = 0; i < 0; i++) { const s = P.dust[i], kk = t - land; if (kk >= 0 && kk < 16) { s.visible = true; const a = i * 1.05; s.position.set(X - 11 + Math.cos(a) * (0.8 + kk * 0.12), 0.9, -17.2 + Math.sin(a) * (0.8 + kk * 0.12)); s.scale.setScalar(0.5 + kk * 0.04); s.material.color.set("#d9d2c4"); s.material.opacity = 0.6 * (1 - kk / 16); } }
     if (t > land + 4) bubble(0, CH.dad1, "Hey champ!", 7.0);
     H.cam([X - 13.0, 5.6, -29.8], [X - 13.0, 4.3, -17.2], 50, [0.9, 13]);
     return S;
@@ -245,11 +255,11 @@ function shotInner(f, A) {
     H.cam([X + 1.5, 6.0, 12.0], [X - 9.8, 7.8, 6.0], 50, [0.9, 14]);
     return S;
   }
-  if (f < 442) { // 12 "Telling the worst jokes.": Ava "I'm hungry." Dad "Hi Hungry, I'm Dad."
+  if (f < 442) { // 12 "Telling the worst jokes.": Ava "Can you put my shoes on?" Dad "I don't think they'll fit me."
     H.day(); S.center = [X - 13, 0, -17.2]; S.shadowR = 16; const t = f - 402, groan = t > 28;
     placeChar(CH.ava, [X - 14.9, 0.5, -17.2], Math.PI / 2 - 0.5, groan ? addPose(POSES.idle(f), POSES.facepalm()) : POSES.idle(f), groan ? "angry" : "smile", blk(4));
     placeChar(CH.dad2, [X - 11.2, 0.5, -17.2], -Math.PI / 2 + 0.5, addPose(POSES.idle(f), t > 16 ? { shRZ: 1.2, elR: -1.4, shRX: -0.4 } : {}), t > 16 ? "laugh" : "smile", blk(7));
-    if (t < 17) bubble(0, CH.ava, "I'm hungry.", 6.6, -1); else bubble(1, CH.dad2, "Hi Hungry, I'm Dad.", 7.2, 1);
+    if (t < 17) bubble(0, CH.ava, "Put my shoes on?", 6.6, -1); else bubble(1, CH.dad2, "They won't fit me.", 7.2, 1);
     H.cam([X - 11.4, 5.8, -5.5], [X - 13.05, 4.7, -17.2], 50, [0.9, 13]);
     return S;
   }
@@ -279,7 +289,7 @@ function shotInner(f, A) {
     P.debris.forEach((d, i) => { d.visible = t >= 25; d.position.set(RX + 9.5 + Math.cos(i * 2.4) * (1 + (i % 3)), 17.3 + (i % 4) * 0.3, -6.2 + Math.sin(i * 2.4) * (1.2 + (i % 3))); d.rotation.set(i, i * 0.7, i * 1.3);
       bodies.push({ obj: d, mass: 0.4, vel: [Math.cos(i * 2.4) * 2, -8 - (i % 3) * 3, Math.sin(i * 2.4) * 2], spin: [i % 5, 2, (i % 3) - 1], start: 0.64 + (i % 4) * 0.03, bounce: 0.3, friction: 0.6 }); });
     S.physics = { id: "roofCrash", ground: 0, colliders: P.bedCol, bodies }; S.pt = t / 30;
-    for (let i = 0; i < 9; i++) { const s = P.dust[i], k = t - hit + i * 0.4; if (k >= 0 && k < 40) { s.visible = true; const a = i * 0.7; s.position.set(RX + 9.5 + Math.cos(a) * (1.2 + k * 0.12), 3.2 + (i % 3) * 1.4 + k * 0.05, -6.2 + Math.sin(a) * (1.2 + k * 0.1)); s.scale.setScalar(0.8 + k * 0.06); s.material.color.set("#e6dccb"); s.material.opacity = 0.55 * (1 - k / 40); } }
+    for (let i = 0; i < 0; i++) { const s = P.dust[i], k = t - hit + i * 0.4; if (k >= 0 && k < 40) { s.visible = true; const a = i * 0.7; s.position.set(RX + 9.5 + Math.cos(a) * (1.2 + k * 0.12), 3.2 + (i % 3) * 1.4 + k * 0.05, -6.2 + Math.sin(a) * (1.2 + k * 0.1)); s.scale.setScalar(0.8 + k * 0.06); s.material.color.set("#e6dccb"); s.material.opacity = 0.55 * (1 - k / 40); } }
     const jump = t >= hit ? Math.max(0, Math.sin(Math.min(Math.PI, (t - hit) * 0.35))) * 0.9 : 0;
     placeChar(CH.patch, [RX + 3.0, jump, -1.2], 0.55, t < hit - 4 ? addPose(POSES.idle(f), { neckX: -0.3, neckY: 0.3 }) : POSES.shock(), t < hit - 4 ? "worried" : "shock", blk(6));
     S.sunFrom = [10, 40, 60]; H.cam([RX - 3.2, 6.6, 9.5], [RX + 6.6, 8.6, -6], 54, [0, 10]);

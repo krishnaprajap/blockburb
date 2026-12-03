@@ -30,7 +30,7 @@ Sorry I'm late, kiddo... The line was long.
 | 3 | In my town, it rains something different every day. | Chalk weather board outside the bakery: MON cereal, TUE socks, WED dads. |
 | 4 | Monday, cereal. Tuesday, socks. | Two fast cuts: cereal pouring off umbrellas; socks piled on cars. |
 | 5 | Today... dads. | Wide: the street full of dads getting up, dusting off ("Hey champ!" crowd SFX under the voice). |
-| 6 | They landed everywhere. Grilling. Fixing stuff. Telling the worst jokes. | Dad grilling on the sidewalk; dad fixing a lamppost nobody asked him to; bubbles: Ava "I'm hungry." Dad "Hi Hungry, I'm Dad." |
+| 6 | They landed everywhere. Grilling. Fixing stuff. Telling the worst jokes. | Dad grilling on the sidewalk; dad fixing a lamppost nobody asked him to; bubbles: Ava "Put my shoes on?" Dad "They won't fit me." (owner, 3 Dec: the Hungry joke read as a mistake) |
 | 7 | Every kid in town grabbed one. | Ava walks off with a dad carrying her backpack; Sam rides on a dad's shoulders. |
 | 8 | Except me. I don't have a dad. | Patch alone in his room at the window, dads still falling outside. |
 | 9 | Then one fell through my roof. | CRASH: the ceiling breaks, a dad lands on Patch's bed (physics debris, dust). |
