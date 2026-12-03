@@ -1,6 +1,65 @@
 # EU script options
 
-## v1.03 options (3 Dec 2026, after v1.02 got 21.7% stayed-to-watch)
+## v1.03 options, ROUND 2 (3 Dec 2026): standalone, absurd, hook first (owner: "out of the box, people literally stop")
+Approved format: first person, no spoken update line, frame 0 = the strangest image already happening, end on the twist, end card 1 s max.
+No patch notes / Developer needed. Hook scores (hookscore.py, digits): #1 83 STRONG, #2 75 STRONG, #3 67 WORKABLE.
+
+### #1 It Rained 300 Dads Today (RECOMMENDED) · hook 83 STRONG · ~77 words, ~24 s · title.py 100
+Twist: the last dad crashes through Patch's roof holding MILK: "Sorry I'm late, kiddo. The line was long." (the dad-went-for-milk meme, made sweet).
+Needs: 5-6 generic "dad" looks (polo, cargo shorts, socks + sandals, moustache, cap) + Patch's dad; physics for falling dads + roof debris; milk carton, cereal, socks props.
+| # | Voice | On screen |
+|---|---|---|
+| 1 | Today it rained three hundred dads. | **FRAME 0:** Main St, overcast, low angle: a dad head-first mid-air about to crash onto a car roof; more dads falling behind; Patch in front looking up, mouth open. Hook text **IT RAINED DADS**. Car CRUNCH + alarm in 0.3 s. PLANT: high in the sky, one dad falls holding a milk carton. |
+| 2 | You'd never guess why. But what was the one that broke my roof holding? | Dads bounce off awnings; one splashes into the fountain; the Boss opens an umbrella and a dad lands in it. |
+| 3 | In my town, it rains something different every day. | Chalk weather board outside the bakery: MON cereal, TUE socks, WED dads. |
+| 4 | Monday, cereal. Tuesday, socks. | Two fast cuts: cereal pouring off umbrellas; socks piled on cars. |
+| 5 | Today... dads. | Wide: the street full of dads getting up, dusting off: "Hey champ!" |
+| 6 | They landed everywhere. Grilling. Fixing stuff. Telling the worst jokes. | Dad grilling on the sidewalk; dad fixing a lamppost nobody asked him to; Ava: "I'm hungry." Dad: "Hi Hungry, I'm Dad." (bubbles) |
+| 7 | Every kid in town grabbed one. | Ava walks off with a dad carrying her backpack; Sam rides on a dad's shoulders. |
+| 8 | Except me. I don't have a dad. | Patch alone in his room at the window, dads still falling outside. |
+| 9 | Then one fell through my roof. | CRASH: the ceiling breaks, a dad lands on Patch's bed (physics debris, dust). |
+| 10 | He was holding milk. | Close: the milk carton (the frame 0 plant). |
+| 11 | (dad voice) "Sorry I'm late, kiddo. The line was long." | The dad smiles and holds out his hand. Patch stares... then smiles. Cut. |
+Pinned question: What should it rain tomorrow? 👇
+
+### #2 I've Been Falling for 3 Years · hook 75 STRONG · ~82 words, ~26 s · title.py 100
+Twist (loop): the hole comes out above his own street; he lands on himself from 3 years ago and knocks him in. Last frame cuts to frame 0.
+Needs: a deep shaft set (dirt walls, roots, lamps) on empty land; a mailman look; young Patch (no beanie, smaller); manhole + ice cream + cereal bowl + sandwich + cake props.
+| # | Voice | On screen |
+|---|---|---|
+| 1 | If you fall in this hole, you never stop. | **FRAME 0:** inside the shaft, walls streaking up: Patch falling upside down, calmly eating cereal, milk blobs floating, looking at camera. Hook text **DAY 1,095 OF FALLING**. Wind roar + spoon clink in 0.2 s. |
+| 2 | I fell in three years ago... but what's at the bottom? | Top-down: the shaft into darkness. |
+| 3 | I screamed for a month. | Flash: Patch screaming, arms flailing. |
+| 4 | Now? The mailman falls by on Tuesdays. | A falling mailman drifts alongside, hands Patch a letter, tips his cap. |
+| 5 | Mom drops sandwiches. They catch up by Friday. | A sandwich with a sticky note "love, Mom" falls past; Patch grabs it. |
+| 6 | I had my birthday down here. Cake doesn't work. | Party hat on; the cake flies UP off the plate into his face. |
+| 7 | Then today... I saw the bottom. | A circle of daylight below, growing. |
+| 8 | It's my street. | POV down: Main St from above, rushing closer. |
+| 9 | A kid is walking past the hole. | Street: a smaller Patch (no beanie) licking ice cream next to an open manhole. |
+| 10 | It's me. Three years ago. | Young Patch looks up, confused. |
+| 11 | I'm about to land on him. | Speed lines; Patch flails to steer. |
+| 12 | ...Oh. So that's how I fell. | BONK: he lands on young Patch, who tumbles into the manhole. Hard cut to frame 0 (loop). |
+Pinned question: What would you do with 3 years of falling? 👇
+
+### #3 Someone Picked Up Our Town · hook 67 WORKABLE · ~79 words, ~25 s · title.py 90
+Twist (recursion): the giant eye is Patch's; the boy puts the snow globe back on his desk... then HIS room starts shaking. Seasonal (December).
+Needs: tilting town (camera roll + sliding physics), snow particles, a glass dome, a giant Patch behind it (Patch scaled up), a snow globe prop in Patch's room.
+| # | Voice | On screen |
+|---|---|---|
+| 1 | Somebody just picked up our town. | **FRAME 0:** Main St tilted 35 degrees: a car flipping past, the Boss tumbling, snow swirling, Patch clinging sideways to a lamppost; through the curved glass sky a GIANT EYE looks in (freckles + mustard beanie edge = PLANT). Hook text **SOMEONE PICKED UP OUR TOWN**. Whoomp + glass creak in 0.2 s. |
+| 2 | Ten seconds. You let go, you die. | Everyone hanging on: Ava on a bench, Sam on the fountain. |
+| 3 | But why does the giant eye look like me? | Push in on the eye: freckles. |
+| 4 | We live in a snow globe. | Pull back: the town under a glass dome, snow falling. |
+| 5 | Every December, someone shakes us. Cars fly. | The town shakes; cars tumble (physics). |
+| 6 | Everyone holds on. This year, I let go. | Patch lets go of the lamppost. |
+| 7 | I flew all the way up... and hit the glass. | Patch splats on the inside of the dome, face squashed. |
+| 8 | Outside, a boy put us back on his desk. | Through the glass: a giant bedroom; a giant hand sets the globe down. |
+| 9 | Same beanie. Same freckles. Same me. | The giant boy leans in: it's Patch. |
+| 10 | Then his room started shaking. | The giant room tilts; his desk lamp slides. |
+| 11 | Somebody just picked up HIS town. | Through HIS window: an even bigger eye. Cut. (last line = first line: loop) |
+Pinned question: Would you let go? 👇
+
+## Earlier v1.03 options (3 Dec 2026, round 1; owner asked for wilder, standalone ideas. Kept for later)
 The old v1.03 (The Night Shift) and v1.04 (The Fourth Heart) were deleted on the owner's request (3 Dec 2026). Pick ONE of these for v1.03.
 Built from the research in `eu/research-2026-12-03.md` (417 Shorts, 6 niche channels, ranked by multiple over each channel's median).
 Format changes in all three (need the owner's OK): Patch narrates in FIRST person ("I / my"); no spoken "Earth update one point zero three"

@@ -1,12 +1,14 @@
 # EU: Earth Update (main series, the channel's identity)
 
 ## Format
-Earth gets a software update → Patch notices or uses it → a **"Known issue"** backfires → the **Developer** closes it.
-- Tone: eerie / mystery / paranormal / apocalyptic hook, then a twist with heart or a dark joke.
-- Length: voice under 30 s (≈ 85–90 words at the owner's pace; 65 words took 20.5 s). Video = voice + ~2.5 s end card.
-- Hook in the first 2 s. Warning-rule hooks ("Never look at your shadow after midnight") were the only spooky format that went viral in the niche research (7–8x channel median). Mystery + someone you love beats scary-for-its-own-sake.
-- Numbers written as words for the voice ("one point zero one"). Captions show "1.01".
-- End with a question in a bubble ("Would you let it stay?").
+**NEW (owner, 3 Dec 2026, after v1.02 got 21.7%):** every video is a STANDALONE, out-of-the-box, absurd story that makes a random
+viewer stop. No series knowledge needed; it does not have to make sense, it has to hook. Approved changes:
+- Patch narrates in FIRST person ("I / my"). No spoken "Earth update one point zero X".
+- Frame 0 = the strangest image, close, already happening (research: `eu/research-2026-12-03.md`). Hook text 3-6 words.
+- Update / known issue / Developer are OPTIONAL (use only if they make it better). End on the twist; end card 1 s max; the question goes in the pinned comment.
+- Length: voice about 22-26 s (70-82 words at the owner's pace; 65 words took 20.5 s). Numbers as words in the voice, digits in captions.
+
+Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses it → a "Known issue" backfires → the Developer closes it.
 
 ## Characters
 - **Patch** (locked 1 Dec 2026): `hq/patch/patch_v3_APPROVED.jpg`. Mustard ribbed beanie with a red stitched warning badge, short black hair, freckles, burnt-orange bomber with black ribbed cuffs/hem, black tee, red lanyard with a cracked blue phone, charcoal joggers, white sneakers. Outfit key `patch` in `web/blocky.js`.
@@ -24,7 +26,7 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 | v1.02 10,000 Words a Day | **POSTED** (3 Dec 2026): 21.7% stayed-to-watch in the first hour (frame 0 too calm, see hq/LESSONS.md). Post pack: `post.md` + `out/cover_yt.jpg`, `out/cover_ig.jpg`. FINAL RENDERED on the owner's PC (GPU), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Not re-shot (posted). |
 
 **Launch batch: 2 of 7 posted** (v1.01 60.7%, v1.02 21.7% stayed-to-watch). The old v1.03 (Night Shift) and v1.04 (Fourth Heart) were DELETED (owner, 3 Dec 2026: not good enough). v1.03 is being rewritten from new research.
-**Next step (new chat):** owner picks ONE of the three v1.03 scripts in `eu/script-options.md` (#1 My Mom Is 3 Inches Tall recommended; research: `eu/research-2026-12-03.md`). Then voice -> stills -> render. GPU render on the owner's PC (`GPU=1`; finish.sh needs `python3` on PATH on Windows).
+**Next step (new chat):** owner picks ONE of the three NEW v1.03 scripts at the top of `eu/script-options.md` (#1 It Rained 300 Dads Today recommended, hook 83). Then voice -> stills -> render. GPU render on the owner's PC (`GPU=1`; finish.sh needs `python3` on PATH on Windows).
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.

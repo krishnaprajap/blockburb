@@ -11,6 +11,8 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
 2. Voice from frame 0; first 3-5 words carry the hook; first sentence done by ~2 s.
 3. Big hook text at frame 0 (3-6 words) + motion + a sound hit in the first 0.5 s.
 4. A question only the last line answers; twist planted early (rewatch pays); end on the twist (no CTA).
+5. (owner, 3 Dec 2026) Standalone, out-of-the-box, absurd stories; no series knowledge needed, sense optional, the hook is everything.
+   Patch narrates in first person; no spoken update line; end card 1 s max. Research: `eu/research-2026-12-03.md`.
 Hooks 65+ on `.claude/skills/yt-script/hookscore.py --hook "..."`; never hand over a WEAK one; say honestly where it is weak.
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 
