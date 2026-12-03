@@ -400,7 +400,7 @@ export function lake(rx = 40, rz = 26) { const g = G();
   add(g, new THREE.CylinderGeometry(1, 1, 0.12, 14), flat("#d8c79a"), 0, 0.03, 0).scale.set(rx + 4, 1, rz + 4);
   add(g, new THREE.CylinderGeometry(1, 1, 0.1, 14), mat("#3f9fd6", { roughness: 0.04, emissive: "#1d6a9a", emissiveIntensity: 0.2, envMapIntensity: 1.6 }), 0, 0.1, 0).scale.set(rx, 1, rz);
   for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; blob(g, 1.2 + (i % 3) * 0.4, "#8a8f99", Math.cos(a) * (rx + 3), 0.3, Math.sin(a) * (rz + 3), [1.4, 0.6, 1], 0); }
-  const dock = G(); for (let i = 0; i < 8; i++) rb(dock, 3.4, 0.25, 0.9, i % 2 ? "#9a6a42" : "#a87548", 0, 0.9, i * 1.0, 0.05); for (const z of [0, 7]) for (const x of [-1.6, 1.6]) cyl(dock, 0.18, 0.18, 1.8, "#6e4a2e", x, 0.3, z, 8);
+  const dock = G(); for (let i = 0; i < 8; i++) rb(dock, 7.6, 0.25, 0.9, i % 2 ? "#9a6a42" : "#a87548", 0, 0.9, i * 1.0, 0.05); for (const z of [0, 7]) for (const x of [-3.6, 3.6]) cyl(dock, 0.18, 0.18, 1.8, "#6e4a2e", x, 0.3, z, 8);
   dock.position.set(0, 0, rz - 3); g.add(dock); return g; }
 
 export function gazebo() { const g = G(), w = "#f4f1ea";
