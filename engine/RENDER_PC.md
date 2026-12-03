@@ -37,4 +37,4 @@ git commit -m "v1.02 final render"
 git push
 ```
 Good result: 1080x1920, 30 fps, freeze/black "none", loudness about -14.1 LUFS, `out/qa_sheet.jpg` written.
-Errors seen: `which`/`dirname` not found = Git Bash command run in PowerShell; `work/music.wav` missing = the audio script step was skipped.
+Captions in a plain font instead of Anton = old finish.sh (it now bundles the font itself; just re-run finish.sh, no re-render). Errors seen: `which`/`dirname` not found = Git Bash command run in PowerShell; `work/music.wav` missing = the audio script step was skipped.
