@@ -21,7 +21,7 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 |---|---|
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
-| v1.02 10,000 Words a Day | **RENDERED on the owner's PC (GPU)** (3 Dec 2026). `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, -14.1 LUFS, QA clean). Fix: Grandpa's counter tag hidden under the end card (it covered the question). Owner approved the PC render. Town overlap fix (2 Dec) moved some bench-scene trees: optional fast GPU re-render after `git pull`. Next: captions/tags/post pack when the owner asks. |
+| v1.02 10,000 Words a Day | **FINAL RENDERED on the owner's PC (GPU)** (3 Dec 2026), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Next: captions/tags/post pack when the owner asks, then post. |
 | v1.03 The Night Shift | **SCRIPT LOCKED** (2 Dec 2026). `episodes/v1.03-night-shift/script.md`. Sequel to v1.01 (Grandpa's shadow). Voice after v1.02. |
 
 **Launch batch: 1 of 7 posted.** v1.02 + v1.03 scripts locked; v1.04 to v1.07 still to pick and write.

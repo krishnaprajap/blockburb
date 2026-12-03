@@ -7,7 +7,7 @@ Measured facts for staging shots in the locked town. Never guess these. X = SHOW
 - `ry = 0` faces **+z**. At ry 0 the character's **LEFT arm is on world -x** (at ry = PI, left is +x).
 - Arm inward (toward the body): **shLZ +**, **shRZ -**. Outward (shock): shLZ -, shRZ +.
 - Spacing: two people standing side by side >= 3.6 apart (>= 3.7 if both turn toward camera). Two people sitting side by side do NOT fit on a
-  benchS (4.6 wide): **one sitter per bench**, the other stands by its end. Two sitters on the dock: 3.1 apart AND staggered 1.7 in depth.
+  benchS (4.6 wide): **one sitter per bench**, the other stands by its end. Two sitters on the dock: 3.1 apart AND staggered 1.7 in depth (dock widened to 7.6 on 3 Dec, both sit fully on the planks).
 - Sit on a seat: `POSES.sit()`, root y = seat top - 2.0. Legs-out sit (dock, floor, bed): `A.bedSit`, root y = surface - 1.65.
 - Blink: `(f + k) % 97 > 92` so nobody blinks on frame 0.
 - A pose that moves an arm across the body or toward a neighbour: run the exact clip check before rendering.
@@ -32,7 +32,7 @@ Measured facts for staging shots in the locked town. Never guess these. X = SHOW
 - Spots used: Patch (X-13.5, -26) with phone, cam (X-10.8, 5.4, -17.2) -> (X-12.3, 4.1, -26). Two talking at PIZZA: Patch (X-14.9, -17.2, ry PI/2-0.5),
   Sam (X-11.2, -17.2, ry -PI/2+0.5), cam (X-11.4, 5.8, -5.5) -> (X-13.05, 4.7, -17.2) (clears the vending machine). Street wide: cam (X-10.2, 6.2, 9) -> (X-14, 3.8, -10).
 ### Lake dock (park, north-west)
-- Lake centre (X-100, -172), radii 40 x 26, water top y 0.15. Dock x X-101.7..X-98.3, planks z -149 (water end, edge -149.45) to -142 (shore), top y 1.025.
+- Lake centre (X-100, -172), radii 40 x 26, water top y 0.15. Dock x X-103.8..X-96.2 (7.6 wide since 3 Dec 2026), planks z -149 (water end, edge -149.45) to -142 (shore), top y 1.025.
 - Two sitters facing the water (ry PI, bedSit, root y -0.625): Grandpa (X-101.55, -147.6), Patch (X-98.6, -145.8).
 - Cameras: from the water, wide, town + water tower behind (X-108.5, 4.3, -161) -> (X-99.5, 3.0, -148.5); front (X-102.6, 4.4, -158.4) -> (X-100, 3.2, -147.2);
   from behind toward the sunrise (X-101.4, 5.0, -135.5) -> (X-100, 2.6, -162). Dawn light: look "dusk", sunFrom [-10, 22, -90].
