@@ -7,7 +7,7 @@ import { paintPanel } from "/ui.js";
 
 const END = 840, HEADF = "Anton, 'Inter', sans-serif", BODYF = "'Inter', 'DejaVu Sans', sans-serif";
 const FROZEN = 11.59;   // the time everything stops at
-let UI = null, WIN = null, DUVET = null;
+let UI = null, WIN = null, DUVET = null, HAT0 = null;
 const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
 
 function makeUI(W) { UI = { hook: uiPanel(1, 0.36, 1024, 368) }; W.ov.v103hook = UI.hook; UI.hook.visible = false; }
@@ -81,7 +81,7 @@ export function shot(f, A) {
   DUVET.visible = false;
   for (const c of Object.values(CH)) { c.root.visible = false; c.root.rotation.x = 0; }
   for (const k of ["ava", "boss", "sam", "patch", "grandpa", "dev"]) setCast(CH[k], true);
-  CH.shadow.hat.visible = true; hatOpacity(1);
+  CH.shadow.hat.visible = true; hatOpacity(1); if (HAT0 !== null) { CH.shadow.hat.position.y = HAT0; CH.shadow.hat.rotation.z = 0; }
   W.skyPanel.visible = false; W.roomPanel.visible = false; for (const m of Object.values(W.ov)) m.visible = false;
   const blink = (k) => ((f + k) % 97 > 92 ? 1 : 0);   // never blinking on frame 0
   const lamps = (on, at, I = 170, n = 14) => {
@@ -106,7 +106,7 @@ export function shot(f, A) {
   if (f < 51) { // 1: FRAME 0. The frozen night. A shadow in a fedora stands outside one lit window. "Never stay awake..."
     night(SH); frozen(); shadowAt(lookUp(f));
     const k = ss(ramp(f, 0, 14));
-    S.cam = { pos: [X - 13.4 - 0.5 * k, 3.6, -103.2 - 0.02 * f], look: [X - 23.6, 7.4, -111.6], fov: 54 - 3 * k }; S.dof = [0.8, 15];
+    S.cam = { pos: [X - 14.2 - 0.6 * k, 3.0, -105.4 - 0.4 * k - 0.01 * f], look: [X - 22.6, 7.2, -111.8], fov: 52 - 3 * k }; S.dof = [0.8, 15];
     S.ov.push(() => { paintHook(); const p = 1 + 0.12 * (1 - ss(ramp(f, 0, 8))); overlay(UI.hook, 0, 0.82, 0.12 * p); });
     return S;
   }
@@ -131,8 +131,8 @@ export function shot(f, A) {
     room(true); lamps(false); S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [RX + 6, 0, -5]; S.shadowR = 20;
     winAll(() => 1);
     placeChar(CH.patch, [RX + 9.5, 0.35, -9.6], 0, addPose(A.bedSit, { shRX: -0.95, shRZ: -0.3, elR: -1.35, wrR: 0.15, neckX: 0.3, phone: true }), f < 200 ? "shock" : "grin", blink(3));
-    const u = f - 164; S.cam = { pos: [RX + 5.6 + u * 0.01, 7.6, 2.6 - u * 0.02], look: [RX + 12.2, 4.4, -8.4], fov: 50 }; S.dof = [0.8, 12];
-    S.ov.push(() => { paintPhone(W, f - 170); overlay(W.ov.phone, 0.46, -0.22 - 0.6 * (1 - ss(ramp(f, 166, 176))), 0.46); });
+    const u = f - 164; S.cam = { pos: [RX + 7.5 + u * 0.005, 7.4, 2.0 - u * 0.02], look: [RX + 10.9, 4.3, -9.6], fov: 50 }; S.dof = [0.8, 12];
+    S.ov.push(() => { paintPhone(W, f - 170); overlay(W.ov.phone, 0.5, -0.22 - 0.6 * (1 - ss(ramp(f, 166, 176))), 0.44); });
     return S;
   }
   if (f < 278) { // 5: "The whole town skipped." North street: windows go dark one by one, far to near. Patch's stays lit.
@@ -183,9 +183,10 @@ export function shot(f, A) {
   }
   if (f < 633) { // 12: "The shadow tipped Grandpa's hat." Patch at his front door, the shadow tips the fedora, Patch smiles
     night(SH); frozen(); const u = f - 588, tip = ss(ramp(u, 4, 14)) * (1 - ss(ramp(u, 28, 38)));
-    placeChar(CH.shadow, [X - 20.2, 0, -109.0], -Math.PI / 2, addPose(POSES.idle(f), { shRX: -2.55 * tip, shRZ: -0.35 * tip, elR: -1.25 * tip, neckX: 0.18 * tip }), "smile");
+    placeChar(CH.shadow, [X - 20.2, 0, -109.0], -Math.PI / 2, addPose(POSES.idle(f), { shRX: -2.95 * tip, shRZ: -0.25 * tip, elR: -0.55 * tip, neckX: 0.22 * tip }), "smile");
+    if (HAT0 === null) HAT0 = CH.shadow.hat.position.y; CH.shadow.hat.position.y = HAT0 + 1.3 * tip; CH.shadow.hat.rotation.z = 0.3 * tip;
     placeChar(CH.patch, [X - 24.6, 0, -109.0], Math.PI / 2, POSES.idle(f + 20), u < 16 ? "shock" : "smile", blink(3));
-    S.cam = { pos: [X - 14.6 - u * 0.01, 5.4, -97.5 + u * 0.02], look: [X - 21.6, 4.6, -109], fov: 54 }; S.dof = [0.8, 12];
+    S.cam = { pos: [X - 13.6 - u * 0.01, 3.4, -99.6 + u * 0.02], look: [X - 22.2, 5.4, -109.2], fov: 52 }; S.dof = [0.8, 12];
     return S;
   }
   if (f < 702 || f >= 752) { // 13 + end card: "Patch never skipped again. Now they walk together." Down the middle of the frozen road
