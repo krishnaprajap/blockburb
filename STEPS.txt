@@ -9,6 +9,11 @@ WHICH PC? (the project folder is different on each)
 ONE TIME ONLY PER PC (already done on that PC? skip)
   In PowerShell: go to the project, then
     git pull
+  Why only once: this brings render.cmd to the PC. After that, render.cmd runs
+  "git pull" FIRST every time, so new episodes Claude makes (in any chat) and
+  all fixes download automatically before rendering. No more manual pulls.
+  (Only the PC that runs render.cmd gets updated, and only when you run it.)
+  Want the latest without rendering? Go to the project and type:  git pull
 
 EVERY EPISODE
   1. New chat in Claude: type  /blockburb EU   (or TOWN, LAB, GAME, HQ)
