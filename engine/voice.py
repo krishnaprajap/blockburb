@@ -16,7 +16,7 @@ try:
 except ImportError:
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True); from faster_whisper import WhisperModel
 script = open("script.md").read() if os.path.exists("script.md") else ""
-body = script.split("## Voice script")[-1].split("##")[0] if "## Voice script" in script else script
+body = "\n".join(x.split("##")[0] for x in script.split("## Voice script")[1:]) if "## Voice script" in script else script   # every voice section (e.g. PATCH + DAD)
 a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", "voice.wav", "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
 segs, _ = WhisperModel("small.en", compute_type="int8").transcribe(a, word_timestamps=True, initial_prompt=None)
 W = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for s in segs for w in s.words]

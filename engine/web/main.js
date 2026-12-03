@@ -536,7 +536,7 @@ window.renderFrame = (f, qual = 0.95) => {
   renderer.autoClear = false; renderer.render(uiScene, camera); renderer.autoClear = true;
   return canvas.toDataURL("image/jpeg", qual);
 };
-const EPAPI = { THREE, CH, W, SHOW, PR, POSES, addPose, mixPose, EXPRESSIONS, VISEMES, blinkAt, placeChar, showShot, overlay, CHAR_BOX, camera,
+const EPAPI = { THREE, CH, W, SHOW, PR, makeChar, OUTFITS, scene, SX, POSES, addPose, mixPose, EXPRESSIONS, VISEMES, blinkAt, placeChar, showShot, overlay, CHAR_BOX, camera,
   SETS, ss, ramp, lerp, hatOpacity, setCast, bedSit, edgeSit, paint: { sky: paintSky, chip: paintChip, phone: paintPhone, issue: paintIssue, card: paintCard, dev: paintDev } };
 window.shotDigest = (frames) => frames.map((f) => { // test helper (no rendering): where the camera and every visible character are
   const S = shot(f), r = (v) => Math.round(v * 1000) / 1000, chars = {};

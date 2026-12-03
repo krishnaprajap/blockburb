@@ -41,6 +41,12 @@ const fill = (g, W, H, c) => { g.fillStyle = c; g.fillRect(0, 0, W, H); };
 const vgrad = (g, W, H, a, b) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, W, H); };
 
 // ------------------------------------------------------------------ clothing painters
+function flowers(g, W, H, S) { // hawaii shirt pattern (deterministic)
+  for (let i = 0; i < 9; i++) { const x = W * ((i * 0.37 + 0.1) % 1), y = H * ((i * 0.61 + 0.15) % 1), r = W * 0.07;
+    g.fillStyle = S.leaf || "#3f8a4b"; g.beginPath(); g.ellipse(x + r, y + r * 0.6, r * 0.9, r * 0.4, 0.6, 0, 7); g.fill();
+    g.fillStyle = S.flower || "#ffd84a"; for (let k = 0; k < 5; k++) { const a = k * 1.2566; g.beginPath(); g.arc(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.42, 0, 7); g.fill(); }
+    g.fillStyle = "#f4f4f2"; g.beginPath(); g.arc(x, y, r * 0.25, 0, 7); g.fill(); }
+}
 function upperTorsoPainter(o) {
   const S = o.shirt, base = S.base, dark = shade(base, 0.8), light = shade(base, 1.1);
   return (g, W, H, face) => {
@@ -84,6 +90,34 @@ function upperTorsoPainter(o) {
       } else if (face === "back") { rib(0, H * 0.07); g.fillStyle = shade(base, 0.85); g.fillRect(W * 0.1, H * 0.25, W * 0.8, H * 0.012); }
       else if (face === "side") rib(0, H * 0.07);
       else if (face === "top") { g.strokeStyle = "#e0402f"; g.lineWidth = H * 0.12; for (const x of [0.3, 0.7]) { g.beginPath(); g.moveTo(W * x, 0); g.lineTo(W * x, H); g.stroke(); } }
+    } else if (S.type === "polo") { // dads (v1.03): collar, 3-button placket, optional chest stripe
+      if (S.stripe) { g.fillStyle = S.stripe; g.fillRect(0, H * 0.36, W, H * 0.07); }
+      if (face === "front") {
+        g.fillStyle = dark; g.fillRect(W * 0.455, 0, W * 0.09, H * 0.32);
+        g.fillStyle = "#f4f4f2"; for (const y of [0.08, 0.17, 0.26]) { g.beginPath(); g.arc(W * 0.5, H * y, W * 0.016, 0, 7); g.fill(); }
+        g.fillStyle = S.collar || shade(base, 1.25);
+        g.beginPath(); g.moveTo(W * 0.22, 0); g.lineTo(W * 0.46, 0); g.lineTo(W * 0.44, H * 0.13); g.lineTo(W * 0.3, H * 0.09); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(W * 0.78, 0); g.lineTo(W * 0.54, 0); g.lineTo(W * 0.56, H * 0.13); g.lineTo(W * 0.7, H * 0.09); g.closePath(); g.fill();
+        g.strokeStyle = shade(base, 0.7); g.lineWidth = W * 0.008; g.stroke();
+      } else if (face === "back") { g.fillStyle = S.collar || shade(base, 1.25); g.fillRect(W * 0.2, 0, W * 0.6, H * 0.06); }
+    } else if (S.type === "hawaii") { // loud flower shirt, open collar
+      flowers(g, W, H, S);
+      if (face === "front") {
+        g.fillStyle = o.skin; g.beginPath(); g.moveTo(W * 0.38, 0); g.lineTo(W * 0.62, 0); g.lineTo(W * 0.5, H * 0.2); g.closePath(); g.fill();
+        g.fillStyle = shade(base, 1.15); g.beginPath(); g.moveTo(W * 0.24, 0); g.lineTo(W * 0.38, 0); g.lineTo(W * 0.5, H * 0.2); g.lineTo(W * 0.4, H * 0.16); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(W * 0.76, 0); g.lineTo(W * 0.62, 0); g.lineTo(W * 0.5, H * 0.2); g.lineTo(W * 0.6, H * 0.16); g.closePath(); g.fill();
+        g.fillStyle = "#f4f4f2"; for (const y of [0.32, 0.52, 0.72, 0.92]) { g.beginPath(); g.arc(W * 0.5, H * y, W * 0.014, 0, 7); g.fill(); }
+      }
+    } else if (S.type === "jacket") { // worn work jacket over a tee (Patch's dad)
+      g.fillStyle = "rgba(255,255,255,0.05)"; for (let i = 0; i < 160; i++) g.fillRect((i * 97) % W, (i * 61) % H, 3, 2);
+      if (face === "front") {
+        g.fillStyle = S.tee; g.fillRect(W * 0.38, 0, W * 0.24, H);
+        g.fillStyle = shade(S.tee, 0.8); g.beginPath(); g.ellipse(W * 0.5, 0, W * 0.1, H * 0.07, 0, 0, Math.PI); g.fill();
+        g.fillStyle = shade(base, 0.75); g.fillRect(W * 0.36, 0, W * 0.025, H); g.fillRect(W * 0.615, 0, W * 0.025, H);
+        g.fillStyle = shade(base, 0.85); g.beginPath(); g.moveTo(W * 0.14, 0); g.lineTo(W * 0.38, 0); g.lineTo(W * 0.38, H * 0.2); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(W * 0.86, 0); g.lineTo(W * 0.62, 0); g.lineTo(W * 0.62, H * 0.2); g.closePath(); g.fill();
+        g.fillStyle = shade(base, 0.82); rr(g, W * 0.12, H * 0.3, W * 0.18, H * 0.16, W * 0.02); g.fill(); rr(g, W * 0.7, H * 0.3, W * 0.18, H * 0.16, W * 0.02); g.fill();
+      } else if (face === "back") { g.fillStyle = shade(base, 0.85); g.fillRect(W * 0.08, H * 0.28, W * 0.84, H * 0.012); }
     } else if (S.type === "cute") {
       if (face === "front") { g.fillStyle = dark; g.beginPath(); g.ellipse(W * 0.5, 0, W * 0.2, H * 0.15, 0, 0, Math.PI); g.fill();
         const heart = (cx, cy, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(cx, cy + r); g.bezierCurveTo(cx - r * 1.6, cy - r * 0.2, cx - r * 0.6, cy - r * 1.3, cx, cy - r * 0.4); g.bezierCurveTo(cx + r * 0.6, cy - r * 1.3, cx + r * 1.6, cy - r * 0.2, cx, cy + r); g.fill(); };
@@ -104,20 +138,30 @@ function lowerTorsoPainter(o) {
     if (S.type === "hoodie") { g.fillStyle = shade(base, 0.72); g.fillRect(0, H * 0.45, W, H * 0.55); g.fillStyle = "rgba(0,0,0,0.12)"; for (let x = 0; x < W; x += W / 18) g.fillRect(x, H * 0.45, W / 60, H * 0.55); }
     else if (S.type === "cardigan") { g.fillStyle = shade(base, 0.85); g.fillRect(0, 0, W, H * 0.5); g.fillStyle = o.pants.base; g.fillRect(0, H * 0.5, W, H * 0.5); if (face === "front") { g.fillStyle = "#3a2a20"; g.fillRect(0, H * 0.5, W, H * 0.12); } }
     else if (S.type === "bomber") { g.fillStyle = S.rib; g.fillRect(0, 0, W, H * 0.5); g.fillStyle = "rgba(255,255,255,0.07)"; for (let x = 0; x < W; x += W / 40) g.fillRect(x, 0, W / 120, H * 0.5); g.fillStyle = o.pants.base; g.fillRect(0, H * 0.5, W, H * 0.5); if (face === "front") { g.fillStyle = S.tee; g.fillRect(W * 0.36, 0, W * 0.28, H * 0.5); } }
+    else if (S.type === "jacket") { g.fillStyle = shade(base, 0.9); g.fillRect(0, 0, W, H * 0.5); g.fillStyle = o.pants.base; g.fillRect(0, H * 0.5, W, H * 0.5); if (face === "front") { g.fillStyle = S.tee; g.fillRect(W * 0.38, 0, W * 0.24, H * 0.5); } }
+    else if (S.type === "hawaii") { flowers(g, W, H * 0.55, S); g.fillStyle = o.pants.base; g.fillRect(0, H * 0.55, W, H * 0.45); }
     else if (S.type === "suit") { g.fillStyle = shade(base, 0.85); g.fillRect(0, H * 0.4, W, H * 0.6); if (face === "front") { g.fillStyle = "#1c1c22"; g.fillRect(W * 0.46, H * 0.48, W * 0.08, H * 0.3); } }
     else { g.fillStyle = o.pants.base; g.fillRect(0, H * 0.55, W, H * 0.45); if (face === "front") { g.fillStyle = "#3a2a20"; g.fillRect(0, H * 0.55, W, H * 0.14); g.fillStyle = "#d9b25a"; g.fillRect(W * 0.45, H * 0.55, W * 0.1, H * 0.14); } }
   };
 }
 const sleevePainter = (o, which) => (g, W, H, face) => {
   const S = o.shirt, base = S.base, dark = shade(base, 0.78);
-  const longSleeve = S.type !== "tee" && S.type !== "cute";
-  if (which === "upper") { vgrad(g, W, H, shade(base, 1.06), base); if (face !== "top" && !longSleeve) { g.fillStyle = dark; g.fillRect(0, H * 0.82, W, H * 0.18); } return; }
+  const longSleeve = S.type !== "tee" && S.type !== "cute" && S.type !== "polo" && S.type !== "hawaii";
+  if (which === "upper") { vgrad(g, W, H, shade(base, 1.06), base); if (S.type === "hawaii" && face !== "top") flowers(g, W, H, S); if (face !== "top" && !longSleeve) { g.fillStyle = dark; g.fillRect(0, H * 0.82, W, H * 0.18); } return; }
   if (which === "lower") { if (longSleeve) { fill(g, W, H, base); if (face !== "top") { g.fillStyle = S.rib || dark; g.fillRect(0, H * 0.74, W, H * 0.26); if (S.rib) { g.fillStyle = "rgba(255,255,255,0.08)"; for (let x = 0; x < W; x += W / 14) g.fillRect(x, H * 0.74, W / 50, H * 0.26); } } } else fill(g, W, H, o.skin); return; }
   fill(g, W, H, o.skin); // hand
   if (face === "front" || face === "back") { g.fillStyle = "rgba(0,0,0,0.08)"; for (const x of [0.33, 0.5, 0.67]) g.fillRect(W * x, H * 0.55, W * 0.02, H * 0.45); }
 };
 const legPainter = (o, which) => (g, W, H, face) => {
   const P = o.pants.base, dark = shade(P, 0.75);
+  if (o.pants.shorts && which === "upper") { fill(g, W, H, P); g.fillStyle = dark; g.fillRect(0, H * 0.9, W, H * 0.1);   // cargo shorts to the knee
+    if (face === "side") { g.fillStyle = shade(P, 0.88); rr(g, W * 0.18, H * 0.35, W * 0.64, H * 0.4, W * 0.05); g.fill(); g.fillStyle = dark; g.fillRect(W * 0.18, H * 0.35, W * 0.64, H * 0.08); }
+    return; }
+  if (o.pants.shorts && which === "lower") { fill(g, W, H, o.skin); if (o.socks && face !== "top" && face !== "bottom") { g.fillStyle = o.socks; g.fillRect(0, H * 0.55, W, H * 0.45); g.fillStyle = "rgba(0,0,0,0.08)"; for (let x = 0; x < W; x += W / 12) g.fillRect(x, H * 0.55, W / 40, H * 0.14); } return; }
+  if (which === "foot" && o.sandals) { fill(g, W, H, o.socks || o.skin); if (face === "bottom") { fill(g, W, H, "#2c2c33"); return; }
+    g.fillStyle = shade(o.sandals, 0.7); if (face !== "top") g.fillRect(0, H * 0.78, W, H * 0.22);
+    g.fillStyle = o.sandals; if (face === "top") { g.fillRect(0, H * 0.25, W, H * 0.14); g.fillRect(0, H * 0.6, W, H * 0.14); } else if (face === "front") g.fillRect(0, H * 0.35, W, H * 0.2); else g.fillRect(W * 0.55, H * 0.3, W * 0.12, H * 0.5);
+    return; }
   if (which !== "foot" && o.pants.denim) {
     fill(g, W, H, P); for (let i = 0; i < 260; i++) { g.fillStyle = i % 2 ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.07)"; g.fillRect((i * 97) % W, (i * 57) % H, 3, 2); }
     if (face === "side") { g.fillStyle = shade(P, 1.15); g.fillRect(W * 0.46, 0, W * 0.08, H); }
@@ -373,6 +417,17 @@ function beanieGroup(o) {
   return g;
 }
 
+function capGroup(o) { // baseball cap (dads): dome + curved brim + button + front patch; o.cap.back = worn backwards
+  const g = new THREE.Group(), C = o.cap, R = HEAD_R + 0.06, top = HEAD_H / 2 + 0.12, m = plastic({ color: C.color, roughness: 0.7, envMapIntensity: 0.4 });
+  const dome = new THREE.Mesh(profileGeo(R, top * 2, 0.36, 0.28, top), m); dome.castShadow = dome.receiveShadow = true; g.add(dome);
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.6, R + 0.6, 0.07, 40, 1, false, -Math.PI * 0.22, Math.PI * 0.44), plastic({ color: shade(C.color, 0.85), roughness: 0.7 }));
+  brim.position.set(0, 0.44, 0.05); brim.rotation.x = 0.12; brim.scale.set(0.9, 1.6, 1); brim.castShadow = true; g.add(brim);
+  const btn = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 8), m); btn.position.y = top + 0.02; g.add(btn);
+  if (C.logo) { const lg = new THREE.Mesh(roundedBoxGeo(0.34, 0.26, 0.05, 0.04), plastic({ color: C.logo, roughness: 0.6 }));   // small front patch
+    lg.position.set(0, 0.66, R - 0.02); lg.rotation.x = -0.28; g.add(lg); }
+  if (C.back) g.rotation.y = Math.PI;
+  g.userData.hat = true; return g;
+}
 function fedoraGroup(o) {
   const g = new THREE.Group(), felt = plastic({ color: o.fedora.color, roughness: 0.75, envMapIntensity: 0.4 }), band = plastic({ color: o.fedora.band, roughness: 0.6 });
   const mk = (geo, m, y, sx = 1, sz = 1) => { const x = new THREE.Mesh(geo, m); x.position.y = y; x.scale.set(sx, 1, sz); x.castShadow = x.receiveShadow = true; g.add(x); return x; };
@@ -401,6 +456,7 @@ export function makeChar(o) {
   const lower = part(2, 0.46, 1, mats6(2, 0.46, 1, lowerTorsoPainter(o)), 0.08); lower.position.y = 0.2; hip.add(lower);
   const waist = new THREE.Group(); waist.position.y = 0.4; hip.add(waist);
   const upper = part(2, 1.62, 1, mats6(2, 1.62, 1, upperTorsoPainter(o)), 0.1); upper.position.y = 0.79; waist.add(upper);
+  if (o.belly) { lower.scale.z = 1.3; upper.scale.z = 1.14; }   // dad belly
   const neck = new THREE.Group(); neck.position.y = 1.6; waist.add(neck);
   const headG = new THREE.Group(); headG.position.y = HEAD_H / 2 + 0.03; neck.add(headG);
   const head = new THREE.Mesh(profileGeo(HEAD_R, HEAD_H, 0.26, -HEAD_H / 2, HEAD_H / 2), plastic({ color: o.skin, roughness: 0.45 })); head.castShadow = head.receiveShadow = true; headG.add(head);
@@ -412,6 +468,7 @@ export function makeChar(o) {
   headG.add(hairGroup(o));
   if (o.beanie) headG.add(beanieGroup(o));
   let hat = null; if (o.fedora) { hat = fedoraGroup(o); headG.add(hat); }
+  if (o.cap) { hat = capGroup(o); headG.add(hat); }
   if (o.headphones) headG.add(headphonesGroup(o));
   // arms: shoulder -> elbow -> wrist
   const arm = (side) => {
@@ -452,6 +509,7 @@ export function makeChar(o) {
   let lastFace = null;
   const C = { hat, root, hip, waist, neck, headG, L, R, LL, RL, phone, phoneScreen: ps,
     setFace(expr, blink = 0, mouth = null) { const k = expr + (blink > 0.5 ? "b" : blink > 0.2 ? "h" : "") + (mouth || ""); if (k !== lastFace) { drawFace(fg, 512, 460, expr, blink, !!o.freckles, mouth, !!o.girl);
+        if (o.stubble) { fg.fillStyle = o.stubble; fg.globalAlpha = 0.2; for (let i = 0; i < 260; i++) { const x = 512 * (0.3 + 0.4 * ((i * 0.618) % 1)), y = 460 * (0.6 + 0.24 * ((i * 0.377) % 1)); if (Math.abs(x - 256) < 56 && Math.abs(y - 460 * 0.69) < 26) continue; fg.fillRect(x, y, 5, 5); } fg.globalAlpha = 1; }
         if (o.mustache) { fg.fillStyle = o.mustache; fg.beginPath(); fg.ellipse(512 * 0.44, 460 * 0.6, 46, 18, -0.25, 0, 7); fg.ellipse(512 * 0.56, 460 * 0.6, 46, 18, 0.25, 0, 7); fg.fill(); }
         if (o.glasses) { fg.strokeStyle = "#3a2f28"; fg.lineWidth = 9; for (const x of [0.37, 0.63]) { fg.beginPath(); fg.arc(512 * x, 460 * 0.44, 52, 0, 7); fg.stroke(); } fg.beginPath(); fg.moveTo(512 * 0.37 + 52, 460 * 0.42); fg.lineTo(512 * 0.63 - 52, 460 * 0.42); fg.stroke(); } ftex.needsUpdate = true; lastFace = k; } },
     pose(p = {}) {
@@ -509,4 +567,16 @@ export const OUTFITS = {
   ava: { skin: "#c98d5e", girl: true, shirt: { type: "cute", base: "#ffb0c8", accent: "#ff5c8a" }, pants: { base: "#8fb0dc", denim: true, baggy: true }, shoes: "#ffd0dc", hair: { color: "#5a3420", style: "long" } },
   boss: { skin: "#f0c8a8", shirt: { type: "suit", base: "#2c3550", tie: "#c62f35" }, pants: { base: "#2c3550" }, shoes: "#1c1c22", hair: { color: "#a2a8b0", style: "neat" }, mustache: "#a2a8b0" },
   sam: { skin: "#8d5a3b", shirt: { type: "hoodie", base: "#f0c23a" }, pants: { base: "#5a4636" }, shoes: "#2f6fd6", hair: { color: "#17141b", style: "curls" } },
+  // v1.03 "It Rained 300 Dads Today": generic dads + Patch's dad (pending the owner's OK)
+  dad1: { skin: "#e9c19c", shirt: { type: "polo", base: "#2f4f7a", collar: "#e8ecf2" }, pants: { base: "#c8b48a", shorts: true }, socks: "#f4f4f2", sandals: "#6b4a2e", shoes: "#6b4a2e",
+    hair: { color: "#5a3a24", style: "short", top: 0.3 }, cap: { color: "#c8372d", logo: "#f4f4f2" }, mustache: "#5a3a24", belly: true },
+  dad2: { skin: "#d6a27a", shirt: { type: "polo", base: "#4f8a4b", collar: "#3c6e3a" }, pants: { base: "#6b6f78", shorts: true }, socks: "#f4f4f2", shoes: "#f4f4f2",
+    hair: { color: "#9a9aa2", style: "short", top: 0.3 }, glasses: true, stubble: "#7a7a82", belly: true },
+  dad3: { skin: "#8d5a3b", shirt: { type: "hawaii", base: "#e86a3a", flower: "#ffd84a", leaf: "#2f7a4a" }, pants: { base: "#d9c79c", shorts: true }, sandals: "#3a2a20", shoes: "#3a2a20",
+    hair: { color: "#2a2228", style: "curly" }, mustache: "#1c1a22", belly: true },
+  dad4: { skin: "#f0c8a8", shirt: { type: "polo", base: "#8fc3e8", collar: "#f4f4f2" }, pants: { base: "#b49a6e" }, shoes: "#5a3a24", hair: { color: "#7a5a3a", style: "sidepart" }, stubble: "#7a5a3a" },
+  dad5: { skin: "#c98d5e", shirt: { type: "tee", base: "#9aa0a8", stripe: "#2f6fd6" }, pants: { base: "#2c3550", shorts: true }, socks: "#f4f4f2", shoes: "#f4f4f2",
+    hair: { color: "#1c1a22", style: "short" }, cap: { color: "#2f6fd6", back: true }, mustache: "#1c1a22", belly: true },
+  patchdad: { skin: "#eccaa4", freckles: true, shirt: { type: "jacket", base: "#6b4a33", tee: "#8a8f98" }, pants: { base: "#2f3f5c", denim: true }, shoes: "#4a3428",
+    hair: { color: "#1d1b21", style: "short" }, cap: { color: "#b8963e", logo: "#e2453c" }, stubble: "#1d1b21" },
 };
