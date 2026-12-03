@@ -42,3 +42,4 @@ here all along, without wasting time or tokens.
 - Every new render: match or beat v1.01 (Town) quality; run `engine/clipcheck.mjs` and fix every clip before the full render.
 - **Save to GitHub** after anything important (approved script, code change, new look, final video, voice):
   commit and push to `main`. Update the series README's Status and Next step when things change.
+- Follow the 10-step episode workflow in CLAUDE.md (research -> scored ideas -> script in chat -> voice -> self-fixed stills -> "change anything or go on?" -> PC render steps -> push).

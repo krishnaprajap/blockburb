@@ -19,6 +19,19 @@ The goal is not to make videos, it is to GO VIRAL. Every idea, script, hook and 
 - Pitch only ideas with a real viral angle (relatable, emotional, shareable, a comment-bait end question). "Fine" is not good enough.
 - After each post, log its "stayed to watch" % in `hq/ANALYTICS.md` and use what worked.
 
+## Episode workflow (owner, 3 Dec 2026): ALWAYS, in this order
+1. Research: analyze YouTube and the top-performing videos in our niche (`/yt-viral`).
+2. Owner asks for ideas -> give a list of ideas, each with a score based on that research.
+3. Owner picks one idea.
+4. Owner asks for the script.
+5. Give the script in chat (hook scored with `hookscore.py`, 65+).
+6. Owner sends the voice file.
+7. Make the stills and **fix every problem on your own first** (clipping, framing, faces hidden, overlays covering things, weak frame 0,
+   lighting). If something can be better, improve it without asking. Show the owner only the best version you can make.
+8. After the stills, ask only: "Do you want to change anything, or should I go on?"
+9. Then tell the owner how to render on their PC with PowerShell and the engine (`engine/RENDER_PC.md`, exact commands for that episode).
+10. Update GitHub (commit + push to `main`).
+
 ## Owner preferences (always)
 - Short casual replies; finished files. The owner approves every script, every look and every render before the next step.
 - "Don't make anything" / "don't create anything" = talk only.
@@ -133,7 +146,7 @@ Found in v1.01 (left as is, it's posted): hands dropping through the dev desk wh
 - **Staging = `engine/STAGING.md`** (measured places, camera distances, character widths, arm left/right, overlay spots). Read it; never read
   main.js/showcase.js/props.js to find coordinates. New place = measure once, add it there.
 - Copy `eu/episodes/v1.02-words/story.js` as the template (counter tags, hook text, phone, issue card, end card, dev office).
-- One render call with one still per shot -> contact sheet -> at most ONE fix round -> show the owner. Never guess a distance, side or size: look it up.
+- One render call with one still per shot -> contact sheet -> fix everything you can see yourself (as many rounds as needed) -> show the owner. Never guess a distance, side or size: look it up.
 - Full render: **the owner renders on their own PC with the GPU (about 1 min), steps in `engine/RENDER_PC.md`.** Cloud fallback: 4 parallel ranges + finish.sh in the background (about 1.5 h).
 
 ## Rules learned
