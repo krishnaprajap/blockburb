@@ -10,7 +10,8 @@ OUT="out/${TITLE// /_}.mp4"
 VF=()
 if [ "${CAPTIONS:-1}" != "0" ] && [ -f work/words.json ]; then
   python3 "$E/captions.py" work/words.json work/captions.ass
-  VF=(-vf "ass=work/captions.ass")
+  mkdir -p work/fonts; cp "$E/web/Anton.ttf" work/fonts/   # bundle the caption font so it works on any PC (Windows had no Anton -> fallback font)
+  VF=(-vf "ass=work/captions.ass:fontsdir=work/fonts")
 else
   OUT="out/${TITLE// /_}-clean.mp4"; echo "captions: off"
 fi
