@@ -1,6 +1,7 @@
 # STAGING cheat sheet (read this instead of main.js / showcase.js / props.js)
-Measured facts for staging shots in the locked town. Never guess these. X = SHOW.SX = -4000. Template episode: `eu/episodes/v1.02-words/story.js`
-(copy its helpers: counter tags, hook text, phone, issue card, end card, dev office, lamps, bench/dock placement).
+Measured facts for staging shots in the locked town. Never guess these. X = SHOW.SX = -4000. Template episode: **`engine/template/story.js`** (uses the shared toolkit `engine/web/eplib.js`: `begin(f, A)` gives
+H.hook / H.phone / H.issue / H.card / H.tag / H.devShot / H.night / H.day / H.sunset / H.dawn / H.bedroom / H.frozen / H.windows / H.duvet /
+H.lieInBed / H.hatLift / H.cam). Write only the shots.
 
 ## Characters (rig facts)
 - Height about 5.3. **Full width with arms = about 3.9** (hands hang about 1.5 from the body centre). Shock pose spreads hands about 2.4 out.
@@ -38,6 +39,28 @@ Measured facts for staging shots in the locked town. Never guess these. X = SHOW
   from behind toward the sunrise (X-101.4, 5.0, -135.5) -> (X-100, 2.6, -162). Dawn light: look "dusk", sunFrom [-10, 22, -90].
 ### Developer's office (sets.js, x = -7000): copy the dev block from v1.02 story.js (step back FIRST, then drop arms, then turn).
 ### Overlap fix (2 Dec 2026): east house at z -88 removed (was inside the town hall), gas station car now at (X+58.5, -34), room nightstand at RX+4.3, bookshelf RX+0, park trees moved off the gazebo/bench area. Run `node engine/overlapcheck.mjs` after any town change.
+### Patch's house (north-west lot, measured 3 Dec 2026 for v1.03)
+- House lot at (X-30, z -112), faces +x (Main St). House body centre (X-30, -109) = `H.houseIs(w, X - 30, -109)` for its windows. No car on the driveway.
+- Front door (X-25.5, z -109); front path z -109 from the door to the sidewalk (x X-19.5). Windows on the front (x X-25.4): ground y 4.4, upper y 10, at z -105.4 / -112.6.
+- Other west houses: lots at z -88 / -136 / -160 / -184 (same layout, house body z = lot z + 3). Mailboxes at (X-15.6, lot z - 6). Lamps (X-9.5, z -100 / -148 / -196).
+- Someone on the path looking up at the window: (X-20.6, 0, -111.2), ry -PI/2+0.22, neckX -0.38. Cam that works (frame 0 of v1.03): (X-14.2, 3.0, -105.4) -> (X-22.6, 7.2, -111.8), fov 52.
+- Two at the front door facing each other: Patch (X-24.6, 0, -109, ry PI/2), other (X-20.2, 0, -109, ry -PI/2). Cam (X-13.6, 3.4, -99.6) -> (X-22.2, 5.4, -109.2), fov 52.
+- Hat tip (shadow): arm shRX -2.95, shRZ -0.25, elR -0.55 + `H.hatLift(k)` (hat up 1.3, tilted). Facing -x, the RIGHT arm is the +z side.
+### North sidewalk walk (houses on the left)
+- Walk at x X-12.8, y 0.5, ry 0 (toward +z), speed 0.3/frame. Clear of mailboxes (X-15.6) and lamps (X-9.5). Look at the houses: neckY + (positive = toward -x here).
+- Cam ahead, low: (X-10.4, 5.0, z+19) -> (X-14.0, 3.6, z+4), fov 50. Side-on: (X-2.5, 4.6, z+16) -> (X-15, 4.0, z+8), fov 52.
+- Street of houses (windows): (X-7.4, 6.4, -76) -> (X-22, 5.0, -150), fov 48.
+- Walking down the middle of the road (motion OFF = no traffic): Patch X-2.3, other X+1.9, ry 0, from z -142; cam (X+0.4, 4.6, z+14) -> (X-0.2, 3.9, z-2), fov 50.
+### Town hall clock (11:59): cam (X+13.5, 4.0, -58) -> (X+40, 19, -93), fov 46 (from the east sidewalk, low).
+### Main St night (shops): cam (X-10.2, 6.0, 9) -> (X-14, 3.8, -10), fov 52. Fountain plaza front: cam (FX+0.2, 7.0, FZ+30) -> (FX, 3.6, FZ-4), FX = X-55, FZ = CZ-48.
+### Patch's bedroom (x = RX = -5000, measured 3 Dec 2026)
+- Bed (bedS) centre (RX+9.5, -6.2), x RX+5.9..13.1, foot z -0.25, mattress top 2.0, pillows at the -z end. Nightstand (RX+4.3, -11.6). Bookshelf (RX+0, -12.8).
+  Desk (RX-12.5, -3) + chair. Wardrobe (RX+13.4, 10). Window (night city view) on the back wall: centre (RX-7, 10, -13.95), 8 x 6, bottom y 7 (too high to look out of).
+- Sitting up in bed (phone or scared): `A.bedSit` at (RX+9.5, 0.35, -9.6), ry 0. Phone cam: (RX+7.5, 7.4, 2.0) -> (RX+10.9, 4.3, -9.6), fov 50 + `H.phone(...)` at cx 0.5.
+  Scared cam: (RX+5.2, 6.6, -2.0) -> (RX+9.5, 4.6, -9.6), fov 44.
+- Lying awake/asleep: `H.lieInBed(CH.patch, face)` + `H.duvet([RX + 9.5, 3.45, -4.85])` (tucked to the chin, arms covered).
+  Cam: (RX+3.4, 12.4, -3.6) -> (RX+9.1, 3.2, -9.9), fov 38. Allowed clip-check contact: prop@-4990.5,0.0,-6.2 (the bed) -> `ALLOW="prop@-4990.5,0.0,-6.2"`.
+- Room light: `H.bedroom()` (lamp on, warm).
 ### Water tower (X-70, -122). Gazebo (X-100, -110). Town hall clock tower in the east (11:59).
 
 ## Overlays (screen space, cx/cy in -1..1, h = fraction of screen height)
@@ -46,8 +69,10 @@ Measured facts for staging shots in the locked town. Never guess these. X = SHOW
 - Counter tags follow heads automatically (v1.02 `tagOn`). Hide a tag when a panel would cover it.
 
 ## Token-saving workflow (every episode)
-1. Copy v1.02 story.js, keep its helpers, change only the shots. Use the places above; do not read engine files to find coordinates.
-2. A new place? Measure it ONCE, then add it here.
-3. `node $E/verify.mjs .` then `EXACT=1 node $E/clipcheck.mjs .` (rotated boxes, no false alarms). Fix every hit.
-4. ONE render call with one still per shot -> one contact sheet -> fix -> show the owner. No more than one fix round before showing.
-5. Full render in 4 parallel ranges (`for r in 0-211 212-423 424-635 636-845; do RESUME=1 nohup node $E/render.mjs frames "$r" &`), then finish.sh in the background.
+1. Voice in: `python3 $E/voice.py <uploaded wav>` (in the episode folder) = voice.wav + words.json (script spelling) + mouth + captions,
+   and it prints every word with its FRAME number + the suggested END. Plan the shots from that printout.
+2. Copy `engine/template/story.js`, write only the shots. Use the places above; never read engine files to find coordinates. New place = measure once, add here.
+3. `bash $E/stills.sh "0,80,..."` (one frame per shot) = stills + `work/sheet.jpg` + exact clip check (ALLOW="..." filters allowed contacts).
+   Look at the sheet, fix everything you see yourself, repeat, then show the owner.
+4. Audio: copy the last episode's `audio_vXXX.py`, change the cue frames. Write `episode.json` (title, frames, seconds, audio).
+5. The owner renders with ONE command on their PC: `.\render.cmd eu\episodes\<id>` (render + audio + mix + finish + push). Cloud fallback: 4 parallel ranges.

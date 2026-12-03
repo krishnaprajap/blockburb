@@ -22,19 +22,21 @@ Copy-Item (Get-Command python).Source ((Split-Path (Get-Command python).Source) 
 ```
 Font: double-click `engine\web\Anton.ttf` -> Install (captions use it).
 
-## Every episode (from the repo folder; v1.02 shown, change folder, script and title)
+## Every episode: ONE command (PowerShell, in the repo folder)
 ```
-git pull
-cd eu\episodes\v1.02-words
-$env:GPU="1"
-node ..\..\..\engine\render.mjs frames "0-845"
-python audio_v102.py
-ffmpeg -y -i voice.wav -af apad=whole_dur=28.2 -ar 48000 -ac 1 work/voice28.wav
-python ..\..\..\engine\mix.py work/voice28.wav work/music.wav work/sfx.wav
-& "C:\Program Files\Git\bin\bash.exe" ../../../engine/finish.sh "Earth Update v1.02 - 10,000 Words a Day"
-git add out
-git commit -m "v1.02 final render"
-git push
+cd C:\Users\asus\blockburb\blockburb
+.\render.cmd eu\episodes\v1.03-night-shift
 ```
+It does everything in order and stops with a red "STOPPED at ..." line if a step fails (send Claude a screenshot):
+get the latest from GitHub -> render all frames (GPU) -> music + sound -> pad voice -> mix -> final video + captions + QA -> commit -> pull -> push.
+Each episode folder has an `episode.json` (title, frames, seconds, audio script) that Claude writes.
+- Only redo the captions/audio/video (no frame render): `.\render.cmd eu\episodes\v1.03-night-shift -FinishOnly`
+- Render without pushing: add `-NoPush`.
+- Always type the FULL episode folder (eu\episodes\... or town\episodes\...); never run it from inside another episode's folder.
 Good result: 1080x1920, 30 fps, freeze/black "none", loudness about -14.1 LUFS, `out/qa_sheet.jpg` written.
-Captions in a plain font instead of Anton = old finish.sh (it now bundles the font itself; just re-run finish.sh, no re-render). Errors seen: `which`/`dirname` not found = Git Bash command run in PowerShell; `work/music.wav` missing = the audio script step was skipped.
+
+## Manual steps (only if render.cmd is not available)
+git pull; cd eu\episodes\<id>; $env:GPU="1"; node ..\..\..\engine\render.mjs frames "0-<frames-1>"; python <audio script>;
+ffmpeg -y -i voice.wav -af apad=whole_dur=<seconds> -ar 48000 -ac 1 work/voice28.wav; python ..\..\..\engine\mix.py work/voice28.wav work/music.wav work/sfx.wav;
+& "C:\Program Files\Git\bin\bash.exe" ../../../engine/finish.sh "<title>"; git add out; git commit -m "..."; git pull; git push  (one command per line)
+Mistakes seen: see `hq/LESSONS.md`.

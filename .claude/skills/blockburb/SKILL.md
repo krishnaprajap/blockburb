@@ -43,3 +43,4 @@ here all along, without wasting time or tokens.
 - **Save to GitHub** after anything important (approved script, code change, new look, final video, voice):
   commit and push to `main`. Update the series README's Status and Next step when things change.
 - Follow the 10-step episode workflow in CLAUDE.md (research -> scored ideas -> script in chat -> voice -> self-fixed stills -> "change anything or go on?" -> PC render steps -> push).
+- New tools (3 Dec 2026): `engine/template/story.js` + `engine/web/eplib.js` (write only shots), `engine/voice.py`, `engine/stills.sh`, owner renders with `.\render.cmd eu\episodes\<id>`. Read `hq/LESSONS.md` once.
