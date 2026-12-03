@@ -108,7 +108,7 @@ function buildSets(THREE, scene, PR) {
     for (let i = 0; i < 20; i++) jars.push([MS - 17.25, y, -11 + 1.12 * i + 0.4]);
   }
   for (const x of [-17.6, -8.8, 0, 8.8, 17.6]) box(0.35, 11.4, 1.5, "#5a3a22", MS + Math.max(-17.2, Math.min(17.2, x)), 5.7, -11.25, 0.04);
-  const n = jars.length, dummy = new THREE.Object3D(), cols = ["#ffb43c", "#ff9a2e", "#ffc85a", "#ffa640", "#ffd070"];
+  const n = jars.length, dummy = new THREE.Object3D(), cols = ["#ff8c1a", "#ffa030", "#ffb347", "#ff9a26", "#ffbe55"];
   const glass = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.4, 0.4, 1.05, 18, 1, true), plastic({ color: "#a9cfdc", transparent: true, opacity: 0.16, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false }), n);
   const core = new THREE.InstancedMesh(new THREE.SphereGeometry(0.26, 14, 10), new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }), n);
   const lid = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.44, 0.44, 0.18, 18), mat("#b8893a", { metalness: 0.5, roughness: 0.3 }), n);
@@ -118,7 +118,7 @@ function buildSets(THREE, scene, PR) {
     const side = x < MS - 17; const ry = side ? Math.PI / 2 : 0;
     dummy.rotation.set(0, ry, 0); dummy.scale.set(1, 1, 1);
     dummy.position.set(x, y + 0.53, z); dummy.updateMatrix(); glass.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x, y + 0.48, z); const s = 0.8 + ((i * 37) % 7) / 14; dummy.scale.setScalar(s); dummy.updateMatrix(); core.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(x, y + 0.48, z); const s = 1.0 + ((i * 37) % 7) / 18; dummy.scale.setScalar(s); dummy.updateMatrix(); core.setMatrixAt(i, dummy.matrix);
     core.setColorAt(i, new THREE.Color(cols[(i * 7) % cols.length]));
     dummy.scale.set(1, 1, 1); dummy.position.set(x, y + 1.12, z); dummy.updateMatrix(); lid.setMatrixAt(i, dummy.matrix);
     dummy.position.set(x + (side ? 0.41 : 0), y + 0.45, z + (side ? 0 : 0.41)); dummy.updateMatrix(); lab.setMatrixAt(i, dummy.matrix);
@@ -182,7 +182,7 @@ function buildSets(THREE, scene, PR) {
   const hero = new THREE.Group();
   const hg = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.35, 24, 1, true), plastic({ color: "#cfe6f0", transparent: true, opacity: 0.22, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false })); hg.position.y = 0.68; hero.add(hg);
   const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.06, 24), plastic({ color: "#cfe6f0", transparent: true, opacity: 0.35 })); hb.position.y = 0.03; hero.add(hb);
-  const hc = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd27a").multiplyScalar(1.3), transparent: true, opacity: 0.55, toneMapped: false })); hc.position.y = 0.62; hero.add(hc);
+  const hc = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffa733"), transparent: true, opacity: 0.4, toneMapped: false })); hc.position.y = 0.62; hero.add(hc);
   const hl = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.2, 24), mat("#b8893a", { metalness: 0.5, roughness: 0.3 })); hl.position.y = 1.42; hero.add(hl);
   const hlab = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.35), plastic({ map: labT, roughness: 0.8 })); hlab.position.set(0, 0.45, 0.51); hero.add(hlab);
   const hlight = new THREE.PointLight(0xffc36a, 0, 9, 1.6); hlight.position.y = 0.7; hero.add(hlight);
@@ -230,24 +230,24 @@ export function shot(f, A) {
   // ================= 1 (0-66): FRAME 0. Memory Shop: Grandpa sells a glowing jar (a tiny kid Patch inside); Patch shocked by the shelves.
   if (f < 67) {
     shop();
-    placeChar(CH.boss, [MS - 2.6, 0, -6.2], 0.35, addPose(POSES.idle(f + 70), { shLX: -0.9, shRX: -0.9, elL: -0.5, elR: -0.5, shLZ: 0.22, shRZ: -0.22 }), "smug", blink(50));
-    placeChar(CH.grandpa, [MS - 2.3, 0, -1.3], Math.PI - 0.35, addPose(POSES.idle(f), { shLX: -1.05, shRX: -1.05, elL: -0.45, elR: -0.45, shLZ: 0.2, shRZ: -0.2, neckX: 0.15 }), "smile", blink(11));
-    placeChar(CH.patch, [MS - 8.4, 0, -0.2], Math.PI / 2 - 0.15, addPose(POSES.shock(), { neckY: 0.2 }), "shock", blink(3));
+    placeChar(CH.boss, [MS + 1.4, 0, -7.2], -0.85, addPose(POSES.idle(f + 70), { neckY: -0.2 }), "smug", blink(50));
+    placeChar(CH.grandpa, [MS - 2.3, 0, -1.3], Math.PI, addPose(POSES.idle(f), { shLX: -1.05, shRX: -1.05, elL: -0.45, elR: -0.45, shLZ: 0.2, shRZ: -0.2, neckX: 0.15 }), "smile", blink(11));
+    placeChar(CH.patch, [MS - 5.9, 0, 1.4], Math.PI + 0.35, addPose(POSES.shock(), { neckY: 0.25 }), "shock", blink(3));
     SET.hero.position.set(MS - 2.45, 3.4, -3.75); SET.hero.rotation.y = 0.2; SET.hero.visible = true; SET.hlight.intensity = 16;
     // tiny kid Patch curled inside the jar (the memory)
-    CH.kid.root.scale.setScalar(0.11); placeChar(CH.kid, [MS - 2.45, 3.45 - 0.11 * 0.0, -3.75], 0.3, addPose(POSES.sit(), { neckX: 0.25 }), "sad", 0); CH.kid.root.position.y = 3.45 + 0.11 * 0.0; setCast(CH.kid, false);
+    CH.kid.root.scale.setScalar(0.11); placeChar(CH.kid, [MS - 2.45, 3.45, -3.75], Math.PI, addPose(POSES.sit(), { neckX: 0.25 }), "sad", 0); CH.kid.root.position.y = 3.45 + 0.11 * 0.0; setCast(CH.kid, false);
     const k = ss(ramp(f, 0, 14)), u = f;
-    S.cam = { pos: [MS + 8.6 - u * 0.02 - 1.5 * (1 - k), 5.6, -1.4], look: [MS - 3.6, 4.1, -3.2], fov: 54 }; S.dof = [0.9, 10];
+    S.cam = { pos: [MS - 2.9 + u * 0.005, 6.5, -9.2 + 1.0 * (1 - k)], look: [MS - 3.4, 4.3, 0], fov: 54 }; S.dof = [0.9, 10];
     S.ov.push(() => { paintHook(); const p = 1 + 0.12 * (1 - ss(ramp(f, 0, 8))); overlay(UI.hook, 0, 0.82, 0.12 * p); });
     return S;
   }
   // ================= 2 (67-132): "Most people sell one. A breakup. A dumb fall." Sam sells one jar (from behind the counter)
   if (f < 133) {
     shop();
-    placeChar(CH.sam, [MS - 3.2, 0, -1.3], Math.PI, addPose(POSES.idle(f + 40), { shRX: -1.0, elR: -0.5, shRZ: -0.15 }), "grin", blink(30));
+    placeChar(CH.sam, [MS - 3.2, 0, -1.3], Math.PI, addPose(POSES.idle(f + 40), { shLX: -1.0, elL: -0.5, shLZ: 0.15 }), "grin", blink(30));
     placeChar(CH.boss, [MS + 0.6, 0, -6.4], -0.5, addPose(POSES.idle(f + 70), { shLX: -0.5, elL: -0.6 }), "smile", blink(50));
-    SET.sj.position.set(MS - 3.0, 3.4, -3.7); SET.sj.visible = true;
-    const u = f - 67; S.cam = { pos: [MS - 4.6 + u * 0.01, 5.6, -10.0 + u * 0.01], look: [MS - 3.2, 4.4, -1.3], fov: 50 }; S.dof = [0.9, 9];
+    SET.sj.position.set(MS - 1.6, 3.4, -3.6); SET.sj.visible = true;
+    const u = f - 67; S.cam = { pos: [MS - 5.4 + u * 0.01, 5.8, -10.2 + u * 0.01], look: [MS - 2.8, 4.4, -1.3], fov: 50 }; S.dof = [0.9, 9];
     return S;
   }
   // ================= 3 (133-179): "My grandpa sold three hundred." The wall of GRANDPA jars, push along the shelves
@@ -306,8 +306,8 @@ export function shot(f, A) {
   if (f < 449) {
     inside("hosp"); S.center = [HO, 0, -4]; S.shadowR = 14;
     CH.kid.root.scale.setScalar(0.72);
-    placeChar(CH.kid, [HO - 0.2, 2.6 - 1.19, -5.6], 0.25, addPose(A.bedSit, { shRZ: 0.9, shRX: -0.6, elR: -0.3, neckY: 0.5, waistX: -0.15 }), "sad", blink(7));
-    placeChar(CH.grandpa, [HO + 5.0, 1.95 - 2.0, -4.5], -Math.PI / 2 - 0.25, addPose(POSES.sit(), { shLX: -1.25, elL: -0.2, shLZ: 0.05, neckY: -0.1 }), "smile", blink(11), "M");
+    placeChar(CH.kid, [HO - 0.2, 2.6 - 1.19, -4.8], 0.25, addPose(A.bedSit, { shRZ: 0.7, shRX: -0.4, elR: -0.2, neckY: 0.55, waistX: -0.15 }), "sad", blink(7));
+    placeChar(CH.grandpa, [HO + 5.0, 1.95 - 2.0, -4.5], -Math.PI / 2 - 0.25, addPose(POSES.sit(), { waistX: 0.3, shLX: -0.6, shRX: -0.6, elL: -0.45, elR: -0.45, shLZ: 0.1, shRZ: -0.1, neckX: -0.15 }), "smile", blink(11), "M");
     const u = f - 425; S.cam = { pos: [HO - 5.0 + u * 0.03, 6.4, 7.0 - u * 0.03], look: [HO + 2.2, 3.4, -5.0], fov: 52 }; S.dof = [0.9, 9];
     hum(CH.grandpa, 6.4, 0.15);
     S.ov.push(() => { paintVig(); overlay(UI.vig, 0, 0, 1); });
@@ -365,7 +365,7 @@ export function shot(f, A) {
     const turn = ss(ramp(f, 722, 740)), fz = Math.min(f, 760);
     bench("night", true, turn > 0.5 ? "suspicious" : "smile", "sad", addPose(POSES.idle(fz), { neckY: -0.35, neckX: 0.1 }), addPose(POSES.sit(), { neckY: -0.55 * turn, neckX: -0.05 }), PRY, f < 760 ? "M" : null, f < 760 ? "M" : null);
     if (f < 760) hum(CH.patch, 6.6, -0.18);
-    const u = Math.min(f, 790) - 709; S.cam = benchCam(4.0 - u * 0.01, 5.6, 10.5 - u * 0.01, -1.8, 4.6, 0.5, 50); S.dof = [0.9, 11];
+    const u = Math.min(f, 790) - 709; S.cam = benchCam(7.0 - u * 0.015, 6.0, 9.0 - u * 0.015, -2.2, 4.3, 0.5, 54); S.dof = [0.9, 10];
     if (f >= 762) S.motion = false;
     if (f >= 768) S.ov.push(() => { paintEnd(ss(ramp(f, 768, 778))); overlay(UI.end, 0, 0.74, 0.2 * (0.85 + 0.15 * ss(ramp(f, 768, 778)))); });
     return S;
