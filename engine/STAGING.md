@@ -76,3 +76,10 @@ H.lieInBed / H.hatLift / H.cam). Write only the shots.
    Look at the sheet, fix everything you see yourself, repeat, then show the owner.
 4. Audio: copy the last episode's `audio_vXXX.py`, change the cue frames. Write `episode.json` (title, frames, seconds, audio).
 5. The owner renders with ONE command on their PC: `.\render.cmd eu\episodes\<id>` (render + audio + mix + finish + push). Cloud fallback: 4 parallel ranges.
+### Measured for v1.04 (3 Dec 2026)
+- Main St has a PARKED blue car in the road at (X-4, z 24): no road action there. Kids/ball/truck scenes: the north street road at z about -127 (clear).
+- Patch alone near the PIZZA shop with an arm raised: stand at (X-12.6, -17.2) (at X-14.9 the raised arm hits the awning). Cam from the north (X-11.0, 5.4, -27.8) -> (X-11.0, 4.8, -17.2), Patch ry 2.87.
+- Cameras south of z -8 looking north-west hit the vending machine (X-15, -11): look from the north instead.
+- North street road scene (FZ = -127): cam in the road looking west at the kids/houses (X-0.5, 2.5, FZ+0.4) -> (X-12, 2.4, FZ); behind the kids toward an oncoming truck (X-4.2, 2.3, FZ+9) -> (X-6, 3.6, FZ-18);
+  from the west lawn toward the road (X-23.6, 4.4, FZ+9) -> (X-12.4, 3.4, FZ+0.2), fov 54 (three people on the sidewalk + the road behind).
+- Three walking abreast: 4.3 apart (3.6 clips the swinging arms).

@@ -21,3 +21,5 @@
   the script's spelling/punctuation by aligning words.
 - A JS comment can swallow code on the same line (`// ... const k` = "k is not defined"): use /* */ inside one-liners.
 - Push rejected in the cloud = someone pushed from the PC: `git pull --no-rebase origin main`, then push.
+- Hearts/tags over heads: readable size = about 1.7 / (dist x th), clamp 0.026-0.075 (v1.04's first round was too small to read).
+- This rig is mirrored: a character FACING the camera shows his RIGHT arm on screen RIGHT (measured v1.04). Raise the arm on the side of what he reaches for, and check it clears nearby shops.
