@@ -11,7 +11,7 @@ Job: take a share of the views from a proven viral format.
 ## Status
 Ep01 "Memory Shop" script APPROVED (3 Dec 2026): `episodes/ep01-memory-shop/script.md`. Earlier TOWN work on the old laptop is abandoned.
 
-**Next step:** owner records the voice (text in script.md) and sends voice.wav; then build the Memory Shop + jar, stills, and render instructions for the owner's Windows PowerShell (owner renders).
+**Next step:** owner renders Ep01 on the PC (steps: engine/RENDER_PC.md, folder town\episodes\ep01-memory-shop, frames "0-839", audio_ep01.py, apad 28, title "In This Town - Memory Shop"), then post pack (post.md). Voice, story.js (clip-free), audio script, stills round 2: done.
 
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).
