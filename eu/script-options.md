@@ -1,9 +1,68 @@
-# Script options written 2 Dec 2026
-Owner's picks: **D locked as v1.03** (`episodes/v1.03-night-shift/`). **A and E liked** (ready for v1.04+). B and C not picked.
-Research rules used: twist planted early (rewatch value), hidden/emotional reveal, end on the twist (no CTA),
-each story breaks the template in its own way, a different Developer verdict every episode.
-No Grandpa alive (v1.01 continuity). Max not used (saved for v1.07).
+# EU script options
 
+## v1.03 options (3 Dec 2026, after v1.02 got 21.7% stayed-to-watch)
+The old v1.03 (The Night Shift) and v1.04 (The Fourth Heart) were deleted on the owner's request (3 Dec 2026). Pick ONE of these for v1.03.
+Built from the research in `eu/research-2026-12-03.md` (417 Shorts, 6 niche channels, ranked by multiple over each channel's median).
+Format changes in all three (need the owner's OK): Patch narrates in FIRST person ("I / my"); no spoken "Earth update one point zero three"
+(the phone shows it at the patch-notes beat); frame 0 = the strange thing, close, on someone's body; end card 1 s max (question goes in the pinned comment).
+Voice: numbers as words. Hook scores (hookscore.py, digits): #1 74 STRONG, #2 72 STRONG, #3 70 WORKABLE.
+
+### #1 My Mom Is 3 Inches Tall (RECOMMENDED) · hook 74 STRONG · ~82 words, ~26 s
+Rule: every lie shrinks you one inch. Known issue: a lie shrinks whoever BELIEVES it. Twist: Mom never lied; Patch did ("I'm fine").
+Needs: Mom (first design, turnaround for approval), a kitchen (new set on empty land), giant table props (mug, plate) for tiny-Mom shots.
+| # | Voice | On screen |
+|---|---|---|
+| 1 | Every lie you tell shrinks you one inch. But my mom never lies... so why is she three inches tall? | **FRAME 0:** kitchen table, low and close: Mom, 3 inches tall, next to a coffee mug that towers over her, looking up at camera and waving; Patch's huge hand on the table (scale). Hook text **EVERY LIE SHRINKS YOU**. Fast push-in; she shrinks one more notch at 0.3 s with a POP + puff (sound hit). |
+| 2 | Every morning she asks, "How's school?" | Flashback, breakfast, morning light: Mom full size at the table, Patch on his phone. |
+| 3 | "Great," I say. | Patch says it without looking up. POP: Mom shrinks to his chest (PLANT: every shrink lands right after PATCH's line). |
+| 4 | "Are you eating?" "Yep." | Patch pushes away a full plate. POP: Mom to his waist. |
+| 5 | "Are you okay?" "I'm fine." | Patch at the door, not turning round. POP: Mom knee-high, holding his lunchbox up to him. |
+| 6 | I checked the patch notes. | Cracked phone: EARTH UPDATE 1.03 · Every lie shrinks you 1 inch. |
+| 7 | Known issue: lies don't shrink the liar. They shrink whoever believes them. | KNOWN ISSUE line lights red. Patch's face drops. Cut to tiny Mom by the mug (the frame 0 image, now understood). |
+| 8 | School wasn't great. I wasn't fine. | Patch alone on the plaza bench at dusk while Ava and Sam laugh in a group across the square (lonely, no bullying). |
+| 9 | So tonight, I told her the truth. | Kitchen at night, lamp light: Patch at the table, head down, talking to tiny Mom; she holds his fingertip. |
+| 10 | And with every true word... she grew back. | Reverse POPs: Mom grows back in steps to full size and hugs him. Warm wide of the kitchen. |
+| 11 | The Developer marked it: won't fix. | Dev office: BUG-1.03 "Lies shrink the listener" -> WON'T FIX. The Developer looks at a photo of his own mom on the desk and picks up his phone. |
+Title: My Mom Is 3 Inches Tall (title.py 100). Pinned question: Who do you always tell "I'm fine"?
+
+### #2 My Reflection Screamed · hook 72 STRONG · ~82 words, ~26 s
+Rule: your reflection shows you one second ahead. Known issue: some run a whole day ahead. Twist: the "scream" was Patch's karaoke tonight.
+Needs: no new characters. A mirrored double of Patch behind shop glass (episode-only trick), physics for the cup + ball, party lights + small stage on the plaza (episode props only).
+| # | Voice | On screen |
+|---|---|---|
+| 1 | Your reflection shows you one second into the future. But mine just screamed... and it never stopped. Why? | **FRAME 0:** bakery window, close: Patch's reflection screaming, hands on cheeks, eyes huge, while real Patch (foreground, 3/4 back) calmly eats a donut. Hook text **IT'S 1 SECOND AHEAD**. Snap zoom + glass ting + scream hit in 0.3 s. PLANT: the reflection's hand is held up like holding a microphone. |
+| 2 | Everyone loves the update. | Main St morning, people glancing at windows. |
+| 3 | Ava catches cups before they fall. | Ava's reflection catches a cup; a second later the real cup falls (physics) and Ava catches it. |
+| 4 | Sam dodges every ball. | Sam's reflection ducks; a second later a ball flies through where his head was. |
+| 5 | But my reflection screams in every window. | Fast cuts: bakery window, car window, a puddle: the reflection screaming, pointing past him. |
+| 6 | I turn around. Nothing's there. | Patch spins: empty street, a bird takes off. |
+| 7 | I checked the patch notes. Known issue: some reflections run a whole day ahead. | Phone: EARTH UPDATE 1.03 · Reflections show you 1 second ahead. KNOWN ISSUE: some run up to 24 hours ahead. |
+| 8 | So I hid in my room all day. | Patch's room: under the blanket, mirror covered with a towel, clock running to 8 PM. |
+| 9 | Then tonight, at the town party... | Fountain plaza at night: string lights, a small stage, Ava, Sam, the Boss. |
+| 10 | Ava handed me the microphone. [Patch SINGS one awful note: "AAAAH!"] | Ava hands him the mic. He belts it: EXACT frame 0 pose and face (the loop point). Everyone covers their ears; a shop window cracks. |
+| 11 | The Developer marked it: can't fix. | Dev office: the Developer rips off his headphones. BUG-1.03 -> CAN'T FIX. |
+Title: My Reflection Is 1 Second Ahead (title.py 100). Pinned question: What would your reflection see you do tomorrow?
+
+### #3 Every Secret Weighs 10 Pounds · hook 70 WORKABLE · ~83 words, ~26 s
+Rule: every secret you keep weighs ten pounds. Known issue: secrets kept for someone you love weigh double. Twist: a surprise party for Patch; sting: Grandpa still sunk.
+Needs: no new characters. Sinking = characters lower + cracked-pavement decals; physics for the snapping bench + debris; balloons + cake (episode props).
+| # | Voice | On screen |
+|---|---|---|
+| 1 | Every secret you keep weighs ten pounds. So why did my whole town sink three feet today... and why will they never tell me? | **FRAME 0:** Main St: the Boss crashing through a snapping bench into the pavement, cracks racing toward camera; Ava knee-deep behind him with a forced smile. Hook text **EVERY SECRET = 10 POUNDS**. Debris (physics) + crunch hit in 0.3 s. |
+| 2 | Ava's knee-deep in the sidewalk. | Ava, sunk, a balloon string poking out of her pocket (PLANT). |
+| 3 | The Boss just snapped a bench. | The Boss in the rubble, sweating, smiling too hard. |
+| 4 | Grandpa sank to his belt. | Grandpa sunk by the fountain, hat tipped, calm. |
+| 5 | And they all keep smiling at me. | Sam (sunk to the shins, a gift box behind his back = PLANT) and the rest staring at Patch. |
+| 6 | Known issue: secrets kept for someone you love weigh double. | Phone: EARTH UPDATE 1.03 · Every secret weighs 10 lb. KNOWN ISSUE: x2 if it's for someone you love. (no "I checked the patch notes" line: saves 1.5 s) |
+| 7 | I followed the cracks... to my front door. | The cracks all run up the path to Patch's house. |
+| 8 | "SURPRISE!" | Door opens: the whole cast inside, balloons, cake. |
+| 9 | The whole town floated. | Everyone pops up out of the ground and floats, laughing. |
+| 10 | Everyone... except Grandpa. He's still keeping one. | Grandpa still waist-deep, smiling at Patch, saying nothing. |
+| 11 | The Developer marked it: won't fix. | Dev office: he marks it, and his own chair sinks an inch. |
+Title: Every Secret Weighs 10 Pounds (title.py 94). Weak spot: a surprise party is guessable; the Grandpa sting carries it.
+
+## Older options (2 Dec 2026, written before the v1.02 result; below the new bar)
+Option D (The Night Shift) and E (The Fourth Heart) were deleted with the old v1.03/v1.04 (owner, 3 Dec 2026).
 ## A. One Day Left
 Hook: Never check how many days you have left with yourself. Patch did. It said one.
 ```
@@ -53,36 +112,3 @@ She'd used hers on him.
 The Developer marked it: can't reproduce.
 ```
 Plant: the car horn at the crossing in the first shot; the town hall clock shows 4:12 in the background (caption shows 4:12). End bubble: Who would you use your undo on? 👇
-
-## D. The Night Shift
-Hook: Never stay awake when you skip the night. Nobody is out there. Except one shadow.
-```
-Never stay awake when you skip the night. Nobody is out there. Except one shadow.
-Earth update one point zero three: you can now skip the night.
-The whole town skipped.
-Except Patch. Just once.
-The streets were frozen. Lamps on. Nobody moving.
-Then footsteps.
-It walked every street, checking every window.
-It stopped at Patch's house.
-Known issue: someone has to stay awake for the skipped night.
-The shadow tipped Grandpa's hat.
-Patch never skipped again. Now they walk together.
-The Developer marked it: feature, not a bug.
-```
-Plant: a hat-shaped shadow on Patch's bedroom wall in the first shot. Sequel to v1.01 (Grandpa's shadow, locked). End bubble: Would you skip the night? 👇
-
-## E. The Fourth Heart
-Hook: You should never laugh at someone with one life left. You might be the reason why.
-```
-You should never laugh at someone with one life left. You might be the reason why.
-Earth update one point zero three: everyone gets three lives. Hearts over every head.
-Patch lost one on a curb. Another to spicy pizza.
-Everyone laughed at the Boss. He only had one.
-Known issue: lives can be given away.
-Next to Patch's last heart, there was a faint one. It wasn't his.
-The Boss just winked.
-Years ago, a little boy ran into Main Street.
-The Developer marked it: not a bug.
-```
-Plant: Patch has a faint fourth heart from the very first shot. Physics: the curb trip (locked physics add-on). End bubble: Who gave you an extra life? 👇

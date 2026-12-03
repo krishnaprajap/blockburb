@@ -21,12 +21,10 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 |---|---|
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
-| v1.02 10,000 Words a Day | **POST PACK READY** (3 Dec 2026): `post.md` + `out/cover_yt.jpg`, `out/cover_ig.jpg`. FINAL RENDERED on the owner's PC (GPU), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Next: owner posts (6 PM US Eastern), then logs stayed-to-watch. |
-| v1.03 The Night Shift | **RENDERED on the owner's PC (GPU)** (3 Dec 2026). `out/Earth_Update_v1.03_-_The_Night_Shift.mp4` (28.0 s, 840 frames). Captions need one re-run of finish.sh (first render used a fallback font). Next: post pack when the owner asks, then post. |
-| v1.04 The Fourth Heart | **STILLS APPROVED, READY TO RENDER** (3 Dec 2026). 26.3 s voice, 871 frames (29.0 s). story.js, audio_v104.py (test mix: music + SFX -6.0 dB under the voice), episode.json done. Next: owner runs `.\render.cmd eu\episodes\v1.04-fourth-heart` on the PC. |
+| v1.02 10,000 Words a Day | **POSTED** (3 Dec 2026): 21.7% stayed-to-watch in the first hour (frame 0 too calm, see hq/LESSONS.md). Post pack: `post.md` + `out/cover_yt.jpg`, `out/cover_ig.jpg`. FINAL RENDERED on the owner's PC (GPU), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Not re-shot (posted). |
 
-**Launch batch: 1 of 7 posted.** v1.02 + v1.03 rendered; v1.04 (The Fourth Heart) ready to render; v1.05 to v1.07 still to pick and write.
-**Next step (new chat):** v1.02 post pack done (`post.md`): owner posts it, log stayed-to-watch in hq/ANALYTICS.md. GPU render works on the owner's PC (`GPU=1`, ~0.09 s/frame; finish.sh needs a `python3` on PATH on Windows). Then v1.03 the same way. v1.04: owner renders on the PC (`.\render.cmd eu\episodes\v1.04-fourth-heart`). Then pick and write v1.05 to v1.07 (read `engine/STAGING.md`).
+**Launch batch: 2 of 7 posted** (v1.01 60.7%, v1.02 21.7% stayed-to-watch). The old v1.03 (Night Shift) and v1.04 (Fourth Heart) were DELETED (owner, 3 Dec 2026: not good enough). v1.03 is being rewritten from new research.
+**Next step (new chat):** owner picks ONE of the three v1.03 scripts in `eu/script-options.md` (#1 My Mom Is 3 Inches Tall recommended; research: `eu/research-2026-12-03.md`). Then voice -> stills -> render. GPU render on the owner's PC (`GPU=1`; finish.sh needs `python3` on PATH on Windows).
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
@@ -48,11 +46,9 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 - Music + SFX exactly 6 dB under the voice, voice untouched, -14 LUFS.
 
 ## Backlog (owner liked, 2 Dec 2026; scripts not written yet)
-Launch picks (v1.02-v1.07):
+Launch picks (v1.02-v1.07) (v1.03 + v1.04 deleted 3 Dec 2026; v1.03 = pick from `eu/script-options.md`):
 - v1.02 10,000 Words a Day: SCRIPT LOCKED
-- v1.03 The Night Shift: SCRIPT LOCKED
-- v1.04 The Fourth Heart: SCRIPT LOCKED (rewritten 3 Dec 2026: lives only made visible; saving someone gives them a life).
-- v1.05 to v1.07: to pick. **Owner liked, full script ready:** One Day Left (A), in `eu/script-options.md`.
+- v1.04 to v1.07: to pick (same research rules). **Owner liked, full script ready:** One Day Left (A), in `eu/script-options.md`.
   Still proposed: Your Phone Battery Uses Your Lifespan; Someone Else Is Playing on Your Save File (Max silhouette tease, planned for v1.07).
 Next:
 - Hide and Seek After 10 PM (script B in `eu/script-options.md`, not picked)

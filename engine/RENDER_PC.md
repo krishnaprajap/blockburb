@@ -25,12 +25,12 @@ Font: double-click `engine\web\Anton.ttf` -> Install (captions use it).
 ## Every episode: ONE command (PowerShell, in the repo folder)
 ```
 cd C:\Users\asus\blockburb\blockburb      # Asus PC   (Deepak PC: cd C:\Users\deepak\blockburb)
-.\render.cmd eu\episodes\v1.03-night-shift
+.\render.cmd eu\episodes\v1.03-<name>
 ```
 It does everything in order and stops with a red "STOPPED at ..." line if a step fails (send Claude a screenshot):
 get the latest from GitHub -> render all frames (GPU) -> music + sound -> pad voice -> mix -> final video + captions + QA -> commit -> pull -> push.
 Each episode folder has an `episode.json` (title, frames, seconds, audio script) that Claude writes.
-- Only redo the captions/audio/video (no frame render): `.\render.cmd eu\episodes\v1.03-night-shift -FinishOnly`
+- Only redo the captions/audio/video (no frame render): `.\render.cmd eu\episodes\v1.03-<name> -FinishOnly`
 - Render without pushing: add `-NoPush`.
 - Always type the FULL episode folder (eu\episodes\... or town\episodes\...); never run it from inside another episode's folder.
 Good result: 1080x1920, 30 fps, freeze/black "none", loudness about -14.1 LUFS, `out/qa_sheet.jpg` written.

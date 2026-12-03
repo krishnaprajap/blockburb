@@ -3,7 +3,7 @@
 - Channel: **Blockburb**. YouTube https://www.youtube.com/@blockburb · Instagram https://www.instagram.com/blockburb.tv/ (accounts created 2 Dec 2026; Instagram = Creator account, Video creator). Blocky-style story Shorts, YouTube Shorts + Instagram Reels, general audience (not made for kids).
 - Full bible: `CHANNEL.md` (Patch's look, series, script rules).
 - Patch: `patch/patch_v3_APPROVED.jpg` is the locked look. `patch/patch_reference.png` was the owner's original sheet. `patch/old/` holds rejected versions.
-- Cadence: **daily** (posting plan: `POSTING.md`). Launch batch = 7 episodes, 1 of 7 posted (2 Dec 2026), 6 to make; 6 PM US Eastern = 4:30 AM IST (3:30 AM in US summer).
+- Cadence: **daily** (posting plan: `POSTING.md`). Launch batch = 7 episodes, 2 of 7 posted (v1.01 2 Dec, v1.02 3 Dec 2026), 5 to make; 6 PM US Eastern = 4:30 AM IST (3:30 AM in US summer).
 - Voice: owner records (Kokoro is free and local; ElevenLabs is the one approved paid exception). Young, fast, "In this town" style.
 - Money: YouTube Partner Program (1,000 subs + 10M Shorts views in 90 days), Instagram for reach, the Roblox game (see `game/README.md`).
 - Done (2 Dec 2026): town, props, characters, motion pack and physics are all locked (see CLAUDE.md).
@@ -13,7 +13,7 @@
 - Posting plan: `POSTING.md` (approved 2 Dec 2026). HQ setup is done.
 - Analytics log: `ANALYTICS.md` (target stayed-to-watch 75-80%).
 - Fan casting (APPROVED 2 Dec 2026): `CASTING.md`. Fans follow + comment a story (or DM a Roblox avatar look); one fan episode a week; ask only in pinned comment + caption/description, never in the video. **Live from 2 Dec 2026** (pin on v1.01 now).
-- **Next step (HQ):** none. The real work is EU: make the other 6 of the 7 launch episodes (1 of 7 posted) (codeword EU).
+- **Next step (HQ):** none. The real work is EU: make the other 5 of the 7 launch episodes (2 of 7 posted; v1.03 being rewritten) (codeword EU).
 - Future work and the owner's decisions on suggestions: `ROADMAP.md`.
 
 ## Cast plan (decided 2 Dec 2026)

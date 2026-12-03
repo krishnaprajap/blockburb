@@ -1,5 +1,5 @@
 # render.ps1 : ONE command to render an episode on the owner's Windows PC (graphics card) and push it to GitHub.
-# Easiest:  .\render.cmd eu\episodes\v1.03-night-shift        (from the repo folder, in PowerShell)
+# Easiest:  .\render.cmd eu\episodes\v1.03-<name>        (from the repo folder, in PowerShell)
 # Options:  -FinishOnly  (skip the frame render, only redo audio + captions + video)   -NoPush  (don't commit/push)
 # Reads the episode's episode.json: { "title": "...", "frames": 840, "seconds": 28.0, "audio": "audio_v103.py" }
 param([Parameter(Mandatory = $true)][string]$Episode, [switch]$FinishOnly, [switch]$NoPush)

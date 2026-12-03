@@ -24,3 +24,4 @@
 - Hearts/tags over heads: readable size = about 1.7 / (dist x th), clamp 0.026-0.075 (v1.04's first round was too small to read).
 - This rig is mirrored: a character FACING the camera shows his RIGHT arm on screen RIGHT (measured v1.04). Raise the arm on the side of what he reaches for, and check it clears nearby shops.
 - Frame 0 must show something visibly WRONG happening, big and close (v1.02 = 21.7% stayed: a calm two-shot with number tags is not a hook). Open the voice on the strange fact, not "If your...".
+- Research 3 Dec 2026 (`eu/research-2026-12-03.md`): niche winners = one visible rule on a body, first person, frame 0 close on the strange thing, family stakes. Build every script from it.
