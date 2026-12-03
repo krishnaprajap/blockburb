@@ -27,10 +27,10 @@ function paintTag(m, n, kind) { // kind: "" white, "red" empty, "gold" saved up
   g.fillStyle = col; g.font = `96px ${HEADF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(fmt(n), 256, 84, 440);
   P.tex.needsUpdate = true;
 }
-function paintHook() {
-  const m = UI.hook; if (m.userData.key) return; m.userData.key = 1;
+function paintHook(cover) { // cover = the thumbnail/cover still (f 1900): different words from the title, same promise
+  const m = UI.hook, key = cover ? 2 : 1; if (m.userData.key === key) return; m.userData.key = key;
   const g = m.userData.P.g; g.clearRect(0, 0, 1024, 368); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
-  for (const [t, y, c] of [["GRANDPA STOPPED", 110, "#ffffff"], ["TALKING", 262, "#ffd84a"]]) {
+  for (const [t, y, c] of cover ? [["WHY", 110, "#ffffff"], ["70,000?", 262, "#ffd84a"]] : [["GRANDPA STOPPED", 110, "#ffffff"], ["TALKING", 262, "#ffd84a"]]) {
     g.font = `150px ${HEADF}`; g.lineWidth = 26; g.strokeStyle = "#120c1a"; g.strokeText(t, 512, y, 980); g.fillStyle = c; g.fillText(t, 512, y, 980);
   }
   m.userData.P.tex.needsUpdate = true;
@@ -92,7 +92,8 @@ function paintDev(W, stamp, ss) {
 
 export function shot(f, A) {
   const { THREE, CH, W, SHOW, POSES, addPose, mixPose, placeChar, overlay, ss, ramp, lerp, setCast, camera } = A;
-  if (f >= END) return null;
+  const COVER = f === 1900 || f === 1901, IGC = f === 1901;   // 1900 = YouTube cover, 1901 = Instagram cover (3:4 grid-safe: text lower)
+  if (f >= END && !COVER) return null;
   if (!UI) makeUI(W);
   for (const c of Object.values(CH)) { c.root.visible = false; c.root.rotation.x = 0; }
   for (const k of ["ava", "boss", "sam", "patch", "grandpa", "dev"]) setCast(CH[k], true);
@@ -133,11 +134,11 @@ export function shot(f, A) {
   };
   const camA = (u) => benchCam(7.0 - u * 0.012, 6.0, 9.0 - u * 0.012, -2.2, 4.3, 0.5, 54);   // frame 0 + its rewatch twin (f404)
 
-  if (f < 88) { // 1: FRAME 0 hook. Day 7: Grandpa silent at 70,000, Patch empty and shocked. Quick push in.
+  if (f < 88 || COVER) { // 1: FRAME 0 hook (COVER = the same image, settled camera, cover text). Day 7: Grandpa silent at 70,000, Patch empty and shocked. Quick push in.
     bench("sunset", true, "smile", "shock", addPose(POSES.shock(), { neckY: -0.45 }), BR + 0.35);
     tagOn(UI.tagG, CH.grandpa, 70000, "gold"); tagOn(UI.tagP, CH.patch, 0, "red");
-    const k = ss(ramp(f, 0, 14)); S.cam = camA(f * 0.5 - 14 * (1 - k)); S.dof = [0.9, 10];
-    S.ov.push(() => { paintHook(); const p = 1 + 0.12 * (1 - ss(ramp(f, 0, 8))); overlay(UI.hook, 0, 0.82, 0.12 * p); });
+    const fc = COVER ? 30 : f, k = ss(ramp(fc, 0, 14)); S.cam = camA(fc * 0.5 - 14 * (1 - k)); if (IGC) S.cam.look[1] += 1.2; S.dof = [0.9, 10];
+    S.ov.push(() => { paintHook(COVER); const p = 1 + 0.12 * (1 - ss(ramp(fc, 0, 8))); overlay(UI.hook, 0, IGC ? 0.6 : 0.82, 0.12 * p * (COVER ? 1.4 : 1)); });
     return S;
   }
   if (f < 166) { // 1b: "Never waste your ten thousand words before midnight": from Patch's side, Grandpa smiling at him
