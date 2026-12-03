@@ -134,7 +134,7 @@ Found in v1.01 (left as is, it's posted): hands dropping through the dev desk wh
   main.js/showcase.js/props.js to find coordinates. New place = measure once, add it there.
 - Copy `eu/episodes/v1.02-words/story.js` as the template (counter tags, hook text, phone, issue card, end card, dev office).
 - One render call with one still per shot -> contact sheet -> at most ONE fix round -> show the owner. Never guess a distance, side or size: look it up.
-- Full render: 4 parallel ranges + finish.sh in the background (no tokens while waiting). It takes about 1.5 h on this machine.
+- Full render: **the owner renders on their own PC with the GPU (about 1 min), steps in `engine/RENDER_PC.md`.** Cloud fallback: 4 parallel ranges + finish.sh in the background (about 1.5 h).
 
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
