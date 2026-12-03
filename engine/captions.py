@@ -35,7 +35,8 @@ ASS_SIZE, width = SIZE, (lambda t: len(t) * SIZE * 0.5)
 try:
     import subprocess
     from PIL import ImageFont
-    path = subprocess.run(["fc-match", "-f", "%{file}", FONT], capture_output=True, text=True).stdout.strip()
+    local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", FONT + ".ttf")   # bundled font first (Windows has no fc-match)
+    path = local if os.path.exists(local) else subprocess.run(["fc-match", "-f", "%{file}", FONT], capture_output=True, text=True).stdout.strip()
     _f = ImageFont.truetype(path, SIZE)
     ASS_SIZE = sum(_f.getmetrics())
     width = lambda t: _f.getlength(t.upper()) * 0.9 + 24
