@@ -72,10 +72,14 @@ export function shot(f, A) {
   const isPatch = (w) => Math.abs(w.x - (X - 30)) < 1.5 && Math.abs(w.z + 109) < 1.5;   // Patch's house body (lot X-30, -112)
   if (f >= END) { winAll(() => 1); return null; }
   if (!UI) makeUI(W);
-  if (!DUVET) { const g = new THREE.Group(), m = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 });   // same duvet as v1.01
-    const top = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.55, 8.4), m("#2f6fd6")); top.position.set(0.85, 0, 0); g.add(top);
-    const fold = new THREE.Mesh(new THREE.BoxGeometry(5.7, 0.7, 1.2), m("#f4f4f2")); fold.position.set(0.85, 0.03, -4.0); g.add(fold);
-    const side = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.3, 8.4), m("#2a63c4")); side.position.set(3.6, -0.45, 0); g.add(side);
+  if (!DUVET) { // soft duvet over Patch (centred on him, drapes down both sides + the foot to the mattress, white sheet fold under his chin)
+    const g = new THREE.Group(), m = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 });
+    const box = (w, h, d, c, x, y, z, rz = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m(c)); o.position.set(x, y, z); o.rotation.z = rz; g.add(o); return o; };
+    box(5.4, 0.5, 8.7, "#2f6fd6", 0, 0, -0.15);                                   // top, over the body
+    for (const s2 of [-1, 1]) { box(0.9, 0.5, 8.7, "#2c68cc", s2 * 2.95, -0.18, -0.15, s2 * -0.5); box(0.35, 1.5, 8.7, "#2a63c4", s2 * 3.35, -0.85, -0.15); }   // rounded shoulders + side drapes
+    box(6.0, 1.5, 0.35, "#2a63c4", 0, -0.85, 4.25); box(5.4, 0.45, 0.9, "#2c68cc", 0, -0.2, 3.9, 0);   // foot drape
+    box(6.4, 0.42, 1.0, "#f4f4f2", 0, 0.02, -4.3);                               // sheet fold at the chest
+    for (let i = 0; i < 5; i++) box(5.42, 0.04, 0.12, "#2559b8", 0, 0.25, -2.6 + i * 1.5);   // quilt stitching
     g.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.userData.nd = "world"; } });
     CH.patch.root.parent.add(g); DUVET = g; }
   DUVET.visible = false;
@@ -143,10 +147,10 @@ export function shot(f, A) {
   }
   if (f < 317) { // 6: "Except Patch. Just once." Lying under the blanket, eyes wide open
     room(true); lamps(false); S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [RX + 9, 0, -6]; S.shadowR = 16;
-    placeChar(CH.patch, [RX + 9.5, 2.75, -5.9], 0, addPose(POSES.idle(0), { neckZ: 0.05 }), f < 296 ? "worried" : "suspicious", 0);
+    placeChar(CH.patch, [RX + 9.5, 2.75, -5.9], 0, addPose(POSES.idle(0), { neckZ: 0.05 }), f < 296 ? "shock" : "worried", 0);
     CH.patch.root.rotation.x = -Math.PI / 2;
-    DUVET.visible = true; DUVET.position.set(RX + 9.5, 3.3, -4.5);
-    const u = f - 278; S.cam = { pos: [RX + 5.2, 9.8 - u * 0.02, -3.6 - u * 0.02], look: [RX + 9.6, 3.0, -9.9], fov: 42 }; S.dof = [0.9, 12];
+    DUVET.visible = true; DUVET.position.set(RX + 9.5, 3.45, -4.85);
+    const u = f - 278; S.cam = { pos: [RX + 3.4 + u * 0.01, 12.4 - u * 0.015, -3.6], look: [RX + 9.1, 3.2, -9.9], fov: 38 }; S.dof = [0.9, 12];
     return S;
   }
   if (f < 390) { // 7: "The streets were frozen. Lamps on. Nobody moving." Main St shops, then the fountain stopped mid-splash
