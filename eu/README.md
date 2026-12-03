@@ -24,9 +24,10 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
 | v1.02 10,000 Words a Day | **POSTED** (3 Dec 2026): 21.7% stayed-to-watch in the first hour (frame 0 too calm, see hq/LESSONS.md). Post pack: `post.md` + `out/cover_yt.jpg`, `out/cover_ig.jpg`. FINAL RENDERED on the owner's PC (GPU), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Not re-shot (posted). |
+| v1.03 It Rained 300 Dads Today | **SCRIPT LOCKED** (3 Dec 2026). `episodes/v1.03-rained-dads/script.md`. Patch voice (ElevenLabs) + dad line (Kokoro am_michael, speed 0.9). Next: owner sends `voice.wav` + `dad.wav`; Claude designs the dads (turnaround for OK). |
 
 **Launch batch: 2 of 7 posted** (v1.01 60.7%, v1.02 21.7% stayed-to-watch). The old v1.03 (Night Shift) and v1.04 (Fourth Heart) were DELETED (owner, 3 Dec 2026: not good enough). v1.03 is being rewritten from new research.
-**Next step (new chat):** owner picks ONE of the three NEW v1.03 scripts at the top of `eu/script-options.md` (#1 It Rained 300 Dads Today recommended, hook 83). Then voice -> stills -> render. GPU render on the owner's PC (`GPU=1`; finish.sh needs `python3` on PATH on Windows).
+**Next step (new chat):** v1.03 It Rained 300 Dads Today, SCRIPT LOCKED. Owner sends `voice.wav` (Patch, ElevenLabs) + `dad.wav` (Kokoro am_michael, speed 0.9). Claude: design the dads + Patch's dad (turnaround for OK), then voice.py (join dad.wav after Patch's last line, 0.4 s gap) -> stills.
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
@@ -50,6 +51,7 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 ## Backlog (owner liked, 2 Dec 2026; scripts not written yet)
 Launch picks (v1.02-v1.07) (v1.03 + v1.04 deleted 3 Dec 2026; v1.03 = pick from `eu/script-options.md`):
 - v1.02 10,000 Words a Day: SCRIPT LOCKED
+- v1.03 It Rained 300 Dads Today: SCRIPT LOCKED (3 Dec 2026)
 - v1.04 to v1.07: to pick (same research rules). **Owner liked, full script ready:** One Day Left (A), in `eu/script-options.md`.
   Still proposed: Your Phone Battery Uses Your Lifespan; Someone Else Is Playing on Your Save File (Max silhouette tease, planned for v1.07).
 Next:

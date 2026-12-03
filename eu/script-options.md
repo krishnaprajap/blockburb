@@ -4,7 +4,7 @@
 Approved format: first person, no spoken update line, frame 0 = the strangest image already happening, end on the twist, end card 1 s max.
 No patch notes / Developer needed. Hook scores (hookscore.py, digits): #1 83 STRONG, #2 75 STRONG, #3 67 WORKABLE.
 
-### #1 It Rained 300 Dads Today (RECOMMENDED) · hook 83 STRONG · ~77 words, ~24 s · title.py 100
+### #1 It Rained 300 Dads Today (PICKED = v1.03, SCRIPT LOCKED: `episodes/v1.03-rained-dads/script.md`) · hook 83 STRONG · ~77 words, ~24 s · title.py 100
 Twist: the last dad crashes through Patch's roof holding MILK: "Sorry I'm late, kiddo. The line was long." (the dad-went-for-milk meme, made sweet).
 Needs: 5-6 generic "dad" looks (polo, cargo shorts, socks + sandals, moustache, cap) + Patch's dad; physics for falling dads + roof debris; milk carton, cereal, socks props.
 | # | Voice | On screen |

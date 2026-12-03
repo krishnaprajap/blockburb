@@ -20,6 +20,8 @@ EVERY EPISODE
   2. Say "give me ideas"      -> Claude sends a scored list. Pick one.
   3. Say "write the script"   -> script comes in chat. Approve or ask for changes.
   4. Record the voice in ElevenLabs and send the file to Claude.
+     Other characters (e.g. a dad): Kokoro, voice + speed are in the script.
+     One file per character (voice.wav, dad.wav...). Claude joins them.
   5. Claude sends stills (already fixed) and asks "change anything or go on?"
      Say "go on" or what to change.
   6. Claude tells you the episode folder. In PowerShell:
