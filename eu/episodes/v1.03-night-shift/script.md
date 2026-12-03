@@ -1,7 +1,7 @@
 # Earth Update v1.03 — The Night Shift
 
 Title: Never Stay Awake on a Skipped Night 🌙
-Status: **SCRIPT LOCKED** (2 Dec 2026), new hook approved 3 Dec 2026 (hookscore 75 STRONG, was 58). Next: owner records the voice.
+Status: **SCRIPT LOCKED** (2 Dec 2026), new hook approved 3 Dec 2026 (hookscore 75 STRONG, was 58). Voice recorded, stills approved 3 Dec 2026. Next: render on the owner's PC.
 
 ## Voice script (paste this into the voice tool)
 
@@ -42,3 +42,5 @@ The Developer marked it: feature, not a bug.
 - Night light high (sunFrom about [8, 70, -34]); sleeping = lying under a blanket; shadow fully opaque.
 - Motion: OFF in the frozen shots on purpose (the night is "skipped"); no passing cars.
 - Cast: Patch, Grandpa's shadow, the Developer. All locked. No physics.
+- Allowed contact (clip check): Patch sitting/lying on his own bed (bedroom shots).
+- Patch's house = north-west lot (X-30, z -112). Only his windows glow after the skip (per-house window materials in story.js).

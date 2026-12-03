@@ -22,7 +22,7 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
 | v1.02 10,000 Words a Day | **FINAL RENDERED on the owner's PC (GPU)** (3 Dec 2026), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Next: captions/tags/post pack when the owner asks, then post. |
-| v1.03 The Night Shift | **SCRIPT LOCKED** (2 Dec 2026). `episodes/v1.03-night-shift/script.md`. Sequel to v1.01 (Grandpa's shadow). Voice after v1.02. |
+| v1.03 The Night Shift | **STILLS APPROVED, READY TO RENDER** (3 Dec 2026). Voice 25.1 s, 840 frames (28.0 s), `story.js` + `audio_v103.py`. Clip check clean (only Patch on his own bed). Next: owner renders on the PC (steps in chat / `engine/RENDER_PC.md`), then post pack. |
 
 **Launch batch: 1 of 7 posted.** v1.02 + v1.03 scripts locked; v1.04 to v1.07 still to pick and write.
 **Next step (new chat):** v1.02 post pack (captions, tags) when the owner asks, then post. GPU render works on the owner's PC (`GPU=1`, ~0.09 s/frame; finish.sh needs a `python3` on PATH on Windows). Then v1.03 the same way (read `engine/STAGING.md`). Then pick and write v1.04 to v1.07.
