@@ -2,6 +2,7 @@
 Blocky-style story Shorts channel (YouTube Shorts + Instagram Reels). The owner posts; Claude makes everything else.
 Everything free and local (ElevenLabs is the one approved exception). Nothing from the owner's GTA channel goes in here.
 **New chat: the owner types `/blockburb` (or `/blockburb EU`)** -> load only that series, report status + next step.
+**The owner's own steps = `STEPS.txt` (repo root).** When they ask "what do I do / steps", point to it (`notepad STEPS.txt`) instead of rewriting them; keep it updated.
 Detailed locked facts + all older rules: `hq/RULES.md` (binding; grep the section you need). Past mistakes: `hq/LESSONS.md` (read it once per chat).
 
 ## GO VIRAL (owner, 2 Dec 2026): ALWAYS, ABOVE EVERYTHING
