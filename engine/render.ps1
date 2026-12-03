@@ -13,6 +13,7 @@ function Step($name, [scriptblock]$cmd) {
   if ($LASTEXITCODE -ne 0) { Write-Host ""; Write-Host "STOPPED at: $name. Send Claude a screenshot of the red text above." -ForegroundColor Red; exit 1 }
 }
 Set-Location $Repo
+Step "1/7 get the latest from GitHub (new episodes + fixes)" { git pull --no-edit }
 $EpDir = Join-Path $Repo $Episode
 $Cfg = Join-Path $EpDir "episode.json"
 if (-not (Test-Path $Cfg)) { Write-Host "No episode.json in $Episode (check the folder name)" -ForegroundColor Red; exit 1 }
@@ -21,7 +22,6 @@ $Bash = "C:\Program Files\Git\bin\bash.exe"
 if (-not (Test-Path $Bash)) { $Bash = "bash" }
 Write-Host "Episode: $($c.title)  ($($c.frames) frames, $($c.seconds) s)" -ForegroundColor Green
 
-Step "1/7 get the latest from GitHub" { git pull --no-edit }
 Set-Location $EpDir
 $env:GPU = "1"
 $last = [int]$c.frames - 1
