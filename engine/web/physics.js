@@ -27,8 +27,9 @@ function build(spec) {
     world.addContactMaterial(new CANNON.ContactMaterial(mat, world.defaultMaterial, { friction: d.friction ?? 0.4, restitution: d.bounce ?? 0.25 }));
     const q0 = o.quaternion.clone(), off = m.clone().sub(o.position).applyQuaternion(q0.clone().invert());   // body centre in the object's own frame
     body.quaternion.set(q0.x, q0.y, q0.z, q0.w);
-    if (d.vel) body.velocity.set(...d.vel); if (d.spin) body.angularVelocity.set(...d.spin);
-    body.type = (d.start ?? 0) > 0 ? CANNON.Body.KINEMATIC : CANNON.Body.DYNAMIC; world.addBody(body);
+    const later = (d.start ?? 0) > 0;   // a delayed body waits still (kinematic, no velocity) until its start time
+    if (!later && d.vel) body.velocity.set(...d.vel); if (!later && d.spin) body.angularVelocity.set(...d.spin);
+    body.type = later ? CANNON.Body.KINEMATIC : CANNON.Body.DYNAMIC; world.addBody(body);
     return { d, o, body, off, q0 };
   });
   return { id: spec.id, world, items, steps: 0, frames: [] };
