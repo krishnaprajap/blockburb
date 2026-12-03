@@ -1,7 +1,7 @@
 # Earth Update v1.04 — The Fourth Heart
 
 Title: Never Laugh at Someone With 1 Life Left ❤️
-Status: **SCRIPT LOCKED** (3 Dec 2026, the owner recorded it). Voice in (26.3 s, END 871), stills clean, waiting for the owner's OK. Hook 75 STRONG with digits (59 spoken as words; weakest = stakes).
+Status: **SCRIPT LOCKED** (3 Dec 2026, the owner recorded it). Voice in (26.3 s, END 871), stills approved 3 Dec 2026, audio + episode.json done. Next: render on the owner's PC. Hook 75 STRONG with digits (59 spoken as words; weakest = stakes).
 
 ## Voice script (paste this into the voice tool)
 

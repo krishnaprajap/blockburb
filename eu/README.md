@@ -23,10 +23,10 @@ Earth gets a software update → Patch notices or uses it → a **"Known issue"*
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
 | v1.02 10,000 Words a Day | **FINAL RENDERED on the owner's PC (GPU)** (3 Dec 2026), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Next: captions/tags/post pack when the owner asks, then post. |
 | v1.03 The Night Shift | **RENDERED on the owner's PC (GPU)** (3 Dec 2026). `out/Earth_Update_v1.03_-_The_Night_Shift.mp4` (28.0 s, 840 frames). Captions need one re-run of finish.sh (first render used a fallback font). Next: post pack when the owner asks, then post. |
-| v1.04 The Fourth Heart | **SCRIPT LOCKED + VOICE IN** (3 Dec 2026). 26.3 s voice, END 871. story.js done, stills clean (0 clips). Next: owner reviews stills, then audio_v104.py + episode.json, then render on the PC. |
+| v1.04 The Fourth Heart | **STILLS APPROVED, READY TO RENDER** (3 Dec 2026). 26.3 s voice, 871 frames (29.0 s). story.js, audio_v104.py (test mix: music + SFX -6.0 dB under the voice), episode.json done. Next: owner runs `.\render.cmd eu\episodes\v1.04-fourth-heart` on the PC. |
 
-**Launch batch: 1 of 7 posted.** v1.02 + v1.03 rendered; v1.04 (The Fourth Heart) voice in, stills for review; v1.05 to v1.07 still to pick and write.
-**Next step (new chat):** v1.02 post pack (captions, tags) when the owner asks, then post. GPU render works on the owner's PC (`GPU=1`, ~0.09 s/frame; finish.sh needs a `python3` on PATH on Windows). Then v1.03 the same way. v1.04: owner reviews stills -> audio_v104.py + episode.json -> render on the PC. Then pick and write v1.05 to v1.07 (read `engine/STAGING.md`).
+**Launch batch: 1 of 7 posted.** v1.02 + v1.03 rendered; v1.04 (The Fourth Heart) ready to render; v1.05 to v1.07 still to pick and write.
+**Next step (new chat):** v1.02 post pack (captions, tags) when the owner asks, then post. GPU render works on the owner's PC (`GPU=1`, ~0.09 s/frame; finish.sh needs a `python3` on PATH on Windows). Then v1.03 the same way. v1.04: owner renders on the PC (`.\render.cmd eu\episodes\v1.04-fourth-heart`). Then pick and write v1.05 to v1.07 (read `engine/STAGING.md`).
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
