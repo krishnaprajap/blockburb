@@ -21,6 +21,7 @@ cd ..
 Copy-Item (Get-Command python).Source ((Split-Path (Get-Command python).Source) + "\python3.exe")   # finish.sh calls python3
 ```
 Font: double-click `engine\web\Anton.ttf` -> Install (captions use it).
+If a render stops with "Executable doesn't exist ... ms-playwright" (Playwright updated itself): run `npx playwright install chromium` once, then the render command again.
 
 ## Every episode: ONE command (PowerShell, in the repo folder)
 ```
