@@ -1,11 +1,11 @@
 # Earth Update v1.03 — The Night Shift
 
 Title: Never Stay Awake on a Skipped Night 🌙
-Status: **SCRIPT LOCKED** (2 Dec 2026). Waiting for the owner's voice (after v1.02).
+Status: **SCRIPT LOCKED** (2 Dec 2026), new hook approved 3 Dec 2026 (hookscore 75 STRONG, was 58). Next: owner records the voice.
 
 ## Voice script (paste this into the voice tool)
 
-Never stay awake when you skip the night. Nobody is out there. Except one shadow.
+Never stay awake when you skip the night. At 11:59 nobody is out there, but one shadow checks every window. Why?
 Earth update one point zero three: you can now skip the night.
 The whole town skipped.
 Except Patch. Just once.
@@ -22,7 +22,7 @@ The Developer marked it: feature, not a bug.
 | # | Line | On screen |
 |---|---|---|
 | 0 | (first frame) | **Plant:** a hat-shaped shadow on Patch's bedroom wall, nobody mentions it. |
-| 1 | Never stay awake... | Night, the town from low (camera ~10 up), lamps on, clock tower 11:59. |
+| 1 | Never stay awake... (hook text at frame 0: **NEVER STAY AWAKE**) | Night, the town from low (camera ~10 up), lamps on, clock tower 11:59. |
 | 2 | Earth update 1.03... | Patch's cracked phone: "EARTH UPDATE 1.03 — Skip Night [TAP]". |
 | 3 | The whole town skipped | House windows going dark one by one along the north street. |
 | 4 | Except Patch. Just once. | Patch in bed (lying, under the blanket), eyes open, phone glow; he doesn't tap. |
@@ -37,7 +37,7 @@ The Developer marked it: feature, not a bug.
 | End | | Bubble: "Would you skip the night? 👇" |
 
 ## Notes
-- 89 words, about 28 s at the owner's pace + 2.5 s end card.
+- 95 words, about 29-30 s at the owner's pace + 2.5 s end card.
 - Sequel to v1.01 (Grandpa's shadow keeps watching). Fits v1.01 continuity.
 - Night light high (sunFrom about [8, 70, -34]); sleeping = lying under a blanket; shadow fully opaque.
 - Motion: OFF in the frozen shots on purpose (the night is "skipped"); no passing cars.
