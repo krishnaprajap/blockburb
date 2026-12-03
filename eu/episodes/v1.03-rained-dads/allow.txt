@@ -1,0 +1,7 @@
+# one regex per line = an INTENDED contact (also in script.md notes). Everything else must be 0.
+patchdad into prop@-4990\.5,0\.0,-6\.2
+sam into dad3
+ava into dad2
+sam hovering
+# the dad crashes through the roof hole: his trailing foot passes the ceiling slab (y 17.9-18.5) at the hole, f562-564 only
+^f56[2-4] patchdad feet in the ground

@@ -28,7 +28,7 @@ H.lieInBed / H.hatLift / H.cam). Write only the shots.
 - Cameras that work (benchCam(lx, y, lz, lookLx, lookY, lookLz, fov)): wide two-shot (7.0, 6.0, 9.0 -> -2.2, 4.3, 0.5, 54); side (9.5, 5.4, 4.0 -> -2.4, 4.0, 0.6, 50);
   Grandpa alone (6.0, 5.0, 7.5 -> 0, 3.6, 0, 46); Patch with phone (1.4, 5.6, 8.2 -> -4.2, 4.3, 1.4, 48); front (4.0, 5.6, 10.5 -> -1.8, 4.0, 0.5, 50).
 ### Main St, west sidewalk (shops)
-- Walkable x from X-17 to X-9.5 (curb), y 0.5. Shop fronts face +x at x X-23: CAFE z -32, PIZZA -18, BAKERY -4, BOOKS 10, TOYS 24.
+- 🔴 MEASURED (3 Dec 2026): west sidewalk slab x X-17..X-8, y 0.5 (the CURB EDGE is X-8, not X-9.5); road x X-8..X+8, y 0.01; east sidewalk X+8..X+17, y 0.5; cross street road z -68..-52. Lamps stand at X-9.5 ON the sidewalk. Anything at x between X-9.5 and X-8 is ON THE SIDEWALK (y 0.5). Shop fronts face +x at x X-23: CAFE z -32, PIZZA -18, BAKERY -4, BOOKS 10, TOYS 24.
 - Obstacles: lamps (X-9.5, z -26 / 4 / 34), vending machine (X-15, -11), bike (X-14, 3.5), bench (X-14, 17), hydrant (X-9.8, 18), bus stop (X+12.2, 9).
 - Spots used: Patch (X-13.5, -26) with phone, cam (X-10.8, 5.4, -17.2) -> (X-12.3, 4.1, -26). Two talking at PIZZA: Patch (X-14.9, -17.2, ry PI/2-0.5),
   Sam (X-11.2, -17.2, ry -PI/2+0.5), cam (X-11.4, 5.8, -5.5) -> (X-13.05, 4.7, -17.2) (clears the vending machine). Street wide: cam (X-10.2, 6.2, 9) -> (X-14, 3.8, -10).

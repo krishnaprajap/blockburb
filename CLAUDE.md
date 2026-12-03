@@ -1,4 +1,15 @@
 # Blockburb
+
+## 🔴🔴🔴 RED LABEL: MY MISTAKES, NEVER AGAIN (owner, 3 Dec 2026). Every chat, every episode. Full list + fixes: `hq/MISTAKES.md`
+🔴 **Nothing goes through anything.** `stills.sh` runs the clip check every 2nd frame (and once on EVERY frame before the render command: `FRAMES="0-<last>:1"`): characters, every `H.actor()` prop, feet in the ground, floating, props in the ground. 0 hits before the owner sees anything; intended contacts only in `allow.txt` + script.md.
+🔴 **Never place a prop by eye.** Held = `H.hold()` (grip in the fist). Moving/landed = `H.actor()` + the measured surface. Feet = `H.feet()`.
+🔴 **Measure, don't trust numbers.** Curb = X-8 (road y 0.01, sidewalk y 0.5). Town = `H.X`, never `A.SX` (studio). Check every lookup found its object.
+🔴 **Real scale, nobody floating or "dead".** Extras far from the camera, over open ground. In wide shots every character's feet are visible; nobody sits or lies unless the story says so.
+🔴 **The owner's notes are law.** Re-read their last messages and check every still against them (things they removed must stay removed).
+🔴 **Framing.** No face or body cut by the frame edge, no blob in front of the lens, every prop reads as itself, labels not mirrored.
+🔴 **PC: everything at once.** Every requirement in ONE message; `render.ps1` step 0 installs it all. Never one error at a time.
+🔴 **Fix it all yourself first. Show only the best version.**
+
 Blocky-style story Shorts channel (YouTube Shorts + Instagram Reels). The owner posts; Claude makes everything else.
 Everything free and local (ElevenLabs is the one approved exception). Nothing from the owner's GTA channel goes in here.
 **New chat: the owner types `/blockburb` (or `/blockburb EU`)** -> load only that series, report status + next step.
@@ -50,7 +61,7 @@ physics add-on, indoor sets, v1.01. Don't move/remove anything in the town witho
 Physics auto-use: anything that falls/bounces/tumbles or a character slipping -> `S.physics` for that shot only.
 
 ## Must-check every episode
-- Clipping: `stills.sh` runs the exact clip check; fix every hit. Allowed: sitting/lying on the seat/bed used, hand-holding (write them in script.md notes).
+- 🔴 Clipping: `stills.sh` runs the exact clip check (every 2nd frame, red banner); fix every hit. Allowed: sitting/lying on the seat/bed used, hand-holding (in `allow.txt` + script.md notes).
 - Quality bar = v1.01-town render: dressed sets, lighting, framing, motion. Medium/wide shots with the town in frame beat face-filling close-ups.
 - Night: sun high (sunFrom about [8, 70, -34]). Wide cameras low (~10 up). Shadow figure fully opaque. Sleeping = lying under the blanket.
 - Phone/UI text fits its screen; panels never cover faces or tags; captions sit at ~71% height (keep panels out of 0.6-0.8).

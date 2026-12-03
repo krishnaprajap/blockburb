@@ -1,0 +1,117 @@
+# 🔴🔴🔴 MISTAKES: NEVER AGAIN 🔴🔴🔴
+Owner, 3 Dec 2026: "I don't want it to happen again." Every mistake Claude made, why, the fix, and the rule.
+**Read this once per chat before any episode work.** The short version is the 🔴 block at the top of `CLAUDE.md`.
+Each fix below is also built into the tools, so it doesn't depend on remembering.
+
+## 🔴 HOW EVERY EPISODE IS CHECKED NOW (no exceptions)
+1. `bash engine/stills.sh "frames"` renders the stills **and** runs `engine/clipcheck.mjs` on **every 2nd frame** of the episode.
+   It checks every character, every episode prop registered with `H.actor()`, feet in the ground, characters hanging still in the air,
+   props in the ground (each instance of an InstancedMesh too), and hollow shapes (fountain, umbrella, water arcs) as real rings.
+2. Any hit shows a **red 🔴 banner**. Fix EVERY hit before the owner sees anything.
+   Intended contacts only (holding hands, sitting/lying on the bed used...) go in the episode's `allow.txt` **and** in `script.md` notes.
+3. Look at every still yourself: frame edges, faces, things in front of the lens, everyone's feet on something, the owner's last notes.
+4. Only then show the owner. Show only the best version.
+5. Before giving the render command: the clip check once on **EVERY frame**: `FRAMES="0-<last frame>:1" bash ../../../engine/stills.sh "0"`.
+   (v1.03: the every-frame run found the roof-crash frame and a false alarm that every 2nd frame did not show.)
+
+---
+
+## 🔴 A. THINGS GOING THROUGH THINGS (the owner's biggest complaint)
+**🔴 A1. The clip check was blind (v1.03, first render).**
+- Saw: dads falling through shops, socks inside the car, a dad through the fountain wall, everything "going through each other".
+- Why: `clipcheck.mjs` listed "own" characters once at startup, before the episode created its dads. Every new character counted as a prop, so real hits were never reported. Episode props were never checked at all. Claude trusted "0 clips".
+- Fix: the character list is rebuilt every frame. Episode props are checked through `window.EPACTORS` (`H.actor()`), plus a feet check, a floating check and a props-in-the-ground check. `stills.sh` runs it every 2nd frame with a red banner.
+- Rule: **0 non-allowed hits before the owner sees anything. Never trust a check you haven't seen catch a planted error.**
+
+**🔴 A2. Props placed by eye (v1.03).**
+- Saw: the yellow umbrella floating in the air next to Patch, not in his hand; cereal "donuts" half inside the ground; socks dropping into the car.
+- Why: positions were typed in by guessing, not measured.
+- Fix: `H.hold(prop, CH.x, "x")` puts the grip IN the fist. Landing spots are raycast on the real surface, and only places where the whole object lies flat are allowed. Ground props use the exact surface height + half their thickness. Falling things snap flat just before touching, so no edge dips in.
+- Rule: **never place a prop by eye. Held = H.hold, moving/landed = H.actor + measured surface.**
+
+**🔴 A3. A wrong "fact" about the street (v1.03).**
+- Saw: cereal and socks near the curb sank into the sidewalk. At 11 s two dads had a foot inside the curb.
+- Why: `engine/STAGING.md` said the curb is at X-9.5. The real sidewalk slab ends at **X-8**.
+- Fix: measured every ground slab and fixed STAGING.md. Road x X-8..X+8 at y 0.01. Sidewalks X-17..X-8 and X+8..X+17 at y 0.5. Lamps stand ON the sidewalk at X-9.5.
+- Rule: **when something must touch a surface, measure that surface in the scene (probe). Don't trust a doc number you haven't verified.**
+
+**🔴 A4. Wrong coordinate system (v1.03).**
+- Saw: no dent in the car; socks fell through it.
+- Why: used `A.SX` (the studio x) instead of the town x. The car lookup silently found nothing.
+- Fix: town = `H.X` (= `A.SHOW.SX`), room = `H.RX`.
+- Rule: **A.SX is the STUDIO, never the town. Check that every lookup actually found its object.**
+
+**🔴 A5. Fountain dad (v1.03, two rounds).**
+- Saw: the dad sitting in the fountain went through the side wall. Then a water stream poured straight through him. Then the splash drops started inside his legs.
+- Fix: he stands in the water at the front of the basin, clear of every stream, and the drops start outside his body.
+- Rule: **check every part of a complex prop (walls, streams, ripples), not just its outline.**
+
+**🔴 A6. Small contacts found later (v1.03).**
+- The dad's outstretched hand went into Patch's chest. Patch's heels were 0.17 into the floor. The ladder dad floated 0.72 above the rung.
+- Fix: spacing, pose, and feet set on the rung. These are the cases the new feet/floating check exists for.
+
+## 🔴 B. SCALE, FLOATING, "DEAD" CHARACTERS
+**🔴 B1. Giants in frame 0 (v1.03).**
+- Saw: falling dads looked like giants.
+- Why: they fell close to the camera (and some inside shop blocks).
+- Fix: extras fall only over open road, far from the camera, at real scale (1 m = 3.1 units, Patch 5.3 tall).
+
+**🔴 B2. "Floating" guy and "dead" guy at 11 s (v1.03).**
+- Saw: a guy in a blue shirt hanging in the air near the lamp; a guy lying in the street like he was dead.
+- Why: a far dad's legs were hidden behind a near dad, so he read as floating. A dad sitting on the curb read as lying dead.
+- Fix: a high wide shot where every dad's feet are in view; nobody sitting or lying. The checker now flags characters hanging still in the air.
+- Rule: **in wide/crowd shots every character's feet must be visible. Nobody sits or lies unless the story says so.**
+
+## 🔴 C. IGNORING OR FORGETTING THE OWNER'S NOTES
+**🔴 C1. Removed things came back (v1.03).**
+- Saw: Patch's dad in frame 0 after the owner said no. An extra green-shirt dad in the shot where Patch's dad falls toward the roof.
+- Fix: removed both.
+- Rule: **before showing stills, re-read the owner's last messages and check every still against each note.**
+
+**🔴 C2. "Bubbles" in the roof crash, cereal "not random", a joke that read as a mistake (v1.03, first stills).**
+- Dust spheres read as bubbles, so they were removed. The cereal is now random.
+- "Hi Hungry, I'm Dad" read as calling Ava "Hungry". It became "Put my shoes on?" / "They won't fit me."
+- Rule: **a joke must read instantly with no name confusion. When in doubt, use the plain joke.**
+
+## 🔴 D. FRAMING
+**🔴 D1. Characters cut by the frame edge (v1.03).**
+- Patch was half out of frame 0; both characters were cut in the last two-shot.
+- Fix: reframed.
+- Rule: **check every still's edges. Faces never cut.**
+
+**🔴 D2. Things in front of the lens (v1.03).**
+- The bedside lamp became a white blob at the bottom of the last shot. Sam was a cut-off blob in the corner of the socks shot.
+- Fix: camera moved; Sam removed.
+- Rule: **check the bottom and corners of every still for blobs.**
+
+**🔴 D3. Props that don't read (v1.03).**
+- Socks looked like tubes or candy.
+- Fix: flat fabric L-shape, contrasting heel/toe/cuff, readable size, camera close above them.
+- Rule: **an object must read as itself in under 1 second at the size it appears on screen.**
+
+**🔴 D4. Text and voids (v1.03).**
+- The MILK label was mirrored. The last shot showed a black void (the room has no front wall).
+- Fix: label turned around; episode-only front wall added.
+- Rule: **read every label in the stills. Check what is behind the camera's view.**
+
+## 🔴 E. ENGINE BUGS FOUND (fixed)
+**🔴 E1.** A physics shot overwrote the next shot's placements (the milk close-up was empty). Fix: the episode wrapper re-applies placements.
+**🔴 E2.** Delayed physics bodies moved before their start time. Fix: `physics.js` keeps them still until `start`.
+**🔴 E3.** The checker treated hollow shapes (fountain rim, umbrella canopy, water arcs, ripple rings) as solid boxes, which gave false alarms. Fix: rings of small boxes.
+**🔴 E4.** The floating check called the top of Patch's jump "hovering" (1 frame at the same height). Fix: a character must hang still for 3+ frames to count as floating.
+
+## 🔴 F. HOOKS (views)
+**🔴 F1. v1.02 got 21.7% stayed-to-watch (v1.01: 60.7%).**
+- Why: frame 0 was a calm two-shot with number tags, and the voice opened with "If your...".
+- Fix: niche research (`eu/research-2026-12-03.md`) and the GO VIRAL rules in CLAUDE.md.
+- Rule: **frame 0 = the strange thing already happening. Hook 65+ on hookscore. Never hand over a weak hook; say where it is weak.**
+
+## 🔴 G. THE OWNER'S PC AND TIME
+**🔴 G1. Setup errors handed over one at a time (v1.03 render).**
+- What happened, in order: git pull blocked by untracked files; Playwright browser missing; numpy missing; "Python was not found".
+- Fix: `render.ps1` step 0/7 checks and installs EVERYTHING at once (python + libs, browser, ffmpeg, node) and lists anything missing in one go. `finish.sh` uses the real python.
+- Rule: **give the owner every requirement in ONE message. Never one error at a time.**
+
+**🔴 G2. Wasting the owner's time and tokens.**
+- Showed work with problems the owner then had to find.
+- Rule: **fix everything yourself first, show only the best version, short replies, no re-explaining.**

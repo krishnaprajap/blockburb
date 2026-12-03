@@ -121,6 +121,13 @@ export function begin(f, A, look = "day") {
   const S = { look, sunFrom: look === "night" ? [8, 70, -34] : [40, 60, 30], center: [X, 0, -60], shadowR: 30, dof: [0, 10], ov: [] };
   const H = { S, X, RX, DX: A.SETS.DX, HX: A.SETS.HX };
   H.blink = (k) => ((f + k) % 97 > 92 ? 1 : 0);   // natural blinks, never on frame 0
+  // 🔴 NEVER place props by eye (hq/MISTAKES.md). Every prop that moves, falls, lands or is held: H.actor(obj) so clipcheck checks it.
+  window.EPACTORS = [];
+  H.actor = (o) => { o.visible = true; if (!window.EPACTORS.includes(o)) window.EPACTORS.push(o); return o; };
+  // 🔴 held prop: its origin = bottom of the grip, grip along +y, grip mesh has userData.grip = true. Puts the grip IN the fist. Returns the grip bottom y.
+  H.hold = (u, c, key, side = "R") => { c.root.updateMatrixWorld(true); const h = c[side].wr.localToWorld(new THREE.Vector3(0, -0.3, 0)); u.position.set(h.x, h.y - 0.3, h.z); u.rotation.set(0, 0, 0); u.userData.holder = key; H.actor(u); return h.y - 0.3; };
+  // 🔴 feet exactly on a surface (after placeChar): landings, steps, curbs, basins
+  H.feet = (c, gy) => { c.root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(c.LL.an).union(new THREE.Box3().setFromObject(c.RL.an)); c.root.position.y += gy - b.min.y; };
   H.lamps = (on, at, I = 170, n = 14) => {
     if (!on) { for (const l of SHOW.lamps) { l.visible = false; l.intensity = 0; } return; }
     const ls = SHOW.lamps.map((l) => [l, Math.hypot(l.position.x - at[0], l.position.z - at[2])]).sort((a, b) => a[1] - b[1]);

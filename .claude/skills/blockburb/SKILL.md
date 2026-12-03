@@ -14,6 +14,8 @@ here all along, without wasting time or tokens.
 
 ## Steps
 1. **Rules**: the root `CLAUDE.md` is already in context. Do not reread it.
+   🔴 Its red block on top = past mistakes that must never happen again. Before ANY episode work also read `hq/MISTAKES.md` once,
+   and start the status report with: "🔴 Red list loaded (hq/MISTAKES.md): every rule active."
 2. **HQ basics**: read `hq/README.md` (cast plan, small). Nothing else from `hq/` unless the codeword is HQ.
 3. **Codeword**: read only that series' file:
    | Code | Read | Do not read |

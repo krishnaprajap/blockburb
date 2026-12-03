@@ -1,5 +1,6 @@
 // clipcheck.mjs [epDir] : no-render check that characters don't go through props, sets or each other.
 // FRAMES="0-839:6" (default) or "10,200,350". MIN=0.25 = smallest penetration (units) reported. Run before every full render.
+// 🔴 Checks: every character vs props/sets/each other, every H.actor() prop (window.EPACTORS), hollow shapes as rings, feet sunk in the ground, characters hanging still in the air, props sunk in the ground (instances too). DETAIL=1 = which part.
 // Exact rotated-box check by default (LEGACY=1 = old world-aligned boxes, which flag turned heads / angled props by mistake).
 import { createRequire } from "module"; import { execSync } from "child_process"; import http from "http"; import fs from "fs"; import path from "path";
 let require = createRequire(import.meta.url); try { require.resolve("playwright"); } catch { require = createRequire(execSync("npm root -g").toString().trim() + "/"); }
@@ -38,7 +39,8 @@ const exact = ([fs, MIN, DETAIL]) => { const CH = window.CH, sc = CH.patch.root.
   const pen = (A, B) => { const L = [...A.ax, ...B.ax]; for (const a of A.ax) for (const b of B.ax) { const x = new V().crossVectors(a, b); if (x.lengthSq() > 1e-6) L.push(x.normalize()); }
     const d = new V().subVectors(B.c, A.c); let m = 1e9; for (const l of L) { const p = A.h.reduce((t, h, i) => t + h * Math.abs(A.ax[i].dot(l)), 0) + B.h.reduce((t, h, i) => t + h * Math.abs(B.ax[i].dot(l)), 0) - Math.abs(d.dot(l)); if (p <= 0) return 0; m = Math.min(m, p); } return m; };
   const big = (o) => o.userData.ground || o.userData.nd === "hide";
-  window.CLIPDETAIL = DETAIL; for (const f of fs) { window.clipCheck([f], 1e9);   // runs the shot for frame f
+  window.CLIPDETAIL = DETAIL; const lastY = {}, hov = {};
+  for (const f of fs) { window.clipCheck([f], 1e9);   // runs the shot for frame f
     own = new Set(); for (const c of Object.values(CH)) c.root.traverse((o) => own.add(o));   // per frame: episodes may add characters in their first shot
     const chars = Object.entries(CH).filter(([, c]) => c.root.visible).map(([k, c]) => [k, c, obbs(c.root)]);
     for (const [k, c, ps] of chars) { const p0 = c.root.position; let worst = 0, what = "";
@@ -53,6 +55,28 @@ const exact = ([fs, MIN, DETAIL]) => { const CH = window.CH, sc = CH.patch.root.
       for (const [k, , ps] of chars) for (const A of (a.userData.holder === k ? obbs(a, (o) => o.userData.grip) : As)) for (const B of ps) { const d = pen(A, B); if (d > worst) { worst = d; what = k; } }
       for (const b of acts) if (b !== a) for (const A of As) for (const B of obbs(b)) { const d = pen(A, B); if (d > worst) { worst = d; what = nm(b); } }
       if (worst > MIN) out.push(`f${f} ${nm(a)} into ${what} depth ${worst.toFixed(2)}`); }
+    // 🔴 feet: sunk into a floor / road / sidewalk (any frame), or hanging still in the air (same height as the last checked frame = "floating")
+    const near = [], ab = new Map(), box = (o) => { if (!ab.has(o)) ab.set(o, boxM(o.geometry, o.matrixWorld)); return ab.get(o); }, boxM = (g, M) => { if (!g.boundingBox) g.computeBoundingBox(); const bb = g.boundingBox, e = M.elements, mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+      for (let i = 0; i < 8; i++) { const x = i & 1 ? bb.max.x : bb.min.x, y = i & 2 ? bb.max.y : bb.min.y, z = i & 4 ? bb.max.z : bb.min.z; for (let j = 0; j < 3; j++) { const w = e[j] * x + e[4 + j] * y + e[8 + j] * z + e[12 + j]; mn[j] = Math.min(mn[j], w); mx[j] = Math.max(mx[j], w); } }
+      return { mn, mx }; };
+    sc.traverse((o) => { if (!o.isMesh || !o.geometry || own.has(o) || !vis(o)) return; const e = o.matrixWorld.elements; if (o.userData.ground || chars.some(([, c]) => Math.hypot(e[12] - c.root.position.x, e[14] - c.root.position.z) < 40)) near.push(o); });
+    for (const [k, c] of chars) { if (!c.LL || !c.RL || !c.LL.an || !c.RL.an) continue; let sunk = 0, gap = 1e9, sp = null, gp = null, fy0 = 0;
+      for (const an of [c.LL.an, c.RL.an]) { const fmn = [1e9, 1e9, 1e9], fmx = [-1e9, -1e9, -1e9]; an.traverse((o) => { if (!o.isMesh || !o.geometry) return; const r = box(o); for (let j = 0; j < 3; j++) { fmn[j] = Math.min(fmn[j], r.mn[j]); fmx[j] = Math.max(fmx[j], r.mx[j]); } });
+        const fy = fmn[1]; let top = -1e9, tp = null;
+        for (const o of near) { const r = box(o); if (r.mx[0] < fmn[0] + 0.05 || r.mn[0] > fmx[0] - 0.05 || r.mx[2] < fmn[2] + 0.05 || r.mn[2] > fmx[2] - 0.05 || r.mx[1] > fy + 1.0) continue;
+          if (r.mx[1] > top) { top = r.mx[1]; tp = o; } if (o.userData.ground && r.mn[1] - 0.2 <= fy && r.mx[1] - fy > sunk) { sunk = r.mx[1] - fy; sp = o; } }
+        if (fy - top < gap) { gap = fy - top; gp = tp; fy0 = fy; } }
+      const who = (o) => !o ? "" : ` [${o.geometry.type} ${o.parent && o.parent.userData.kind || ""} x ${(box(o).mn[0] + 4000).toFixed(1)}..${(box(o).mx[0] + 4000).toFixed(1)} z ${box(o).mn[2].toFixed(1)}..${box(o).mx[2].toFixed(1)} y ${box(o).mn[1].toFixed(2)}..${box(o).mx[1].toFixed(2)} ground=${!!o.userData.ground}]`;
+      if (sunk > 0.15) out.push(`f${f} ${k} feet in the ground depth ${sunk.toFixed(2)}${DETAIL ? who(sp) : ""}`);
+      const y0 = c.root.position.y, still = gap > 0.3 && gap < 1e8 && Math.abs(y0 - (lastY[k] ? lastY[k].y : 1e9)) < 0.004;
+      hov[k] = still ? (hov[k] ?? lastY[k].f) : undefined;   // first frame of this still-in-the-air run; the top of a jump (1-2 frames) is not floating
+      if (still && f - hov[k] >= 3) out.push(`f${f} ${k} hovering ${gap.toFixed(2)} above the surface${DETAIL ? " feet y " + fy0.toFixed(2) + who(gp) : ""}`); lastY[k] = { y: y0, f }; }
+    // 🔴 props (H.actor) sunk into the road / sidewalk / floor; an InstancedMesh (cereal, rain...) is checked instance by instance
+    const grounds = near.filter((o) => o.userData.ground).map(box), M4 = CH.patch.root.matrixWorld.constructor;
+    for (const a of acts) { let worst = 0; const test = (r) => { for (const g of grounds) { if (r.mx[0] < g.mn[0] + 0.02 || r.mn[0] > g.mx[0] - 0.02 || r.mx[2] < g.mn[2] + 0.02 || r.mn[2] > g.mx[2] - 0.02) continue; if (r.mn[1] < g.mx[1] - 0.06 && r.mx[1] > g.mn[1]) worst = Math.max(worst, g.mx[1] - r.mn[1]); } };
+      a.updateMatrixWorld(true); a.traverse((o) => { if (!o.isMesh || !o.geometry || !vis(o)) return;
+        if (o.isInstancedMesh) { const m = new M4(), w = new M4(); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m); w.multiplyMatrices(o.matrixWorld, m); const r = boxM(o.geometry, w); if (r.mx[1] > -10) test(r); } } else test(box(o)); });
+      if (worst > 0.06) out.push(`f${f} ${nm(a)} in the ground depth ${worst.toFixed(2)}`); }
   }
   return out.length + " clips (exact)\n" + out.join("\n"); };
 const args = [frames, Number(process.env.MIN || 0.25), process.env.DETAIL === "1"];

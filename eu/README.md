@@ -24,10 +24,10 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
 | v1.02 10,000 Words a Day | **POSTED** (3 Dec 2026): 21.7% stayed-to-watch in the first hour (frame 0 too calm, see hq/LESSONS.md). Post pack: `post.md` + `out/cover_yt.jpg`, `out/cover_ig.jpg`. FINAL RENDERED on the owner's PC (GPU), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Not re-shot (posted). |
-| v1.03 It Rained 300 Dads Today | **FIX ROUND 2 DONE, STILLS WAIT FOR THE OWNER'S OK** (3 Dec 2026). First render had clipping (dads through shops, socks in the car, umbrella not held, cereal in the ground, a dad hidden behind another = "floating"). All fixed; full clip check every 2nd frame = only the allowed contacts. After OK the owner re-renders everything: `git pull`, then `.\render.cmd eu\episodes\v1.03-rained-dads`. |
+| v1.03 It Rained 300 Dads Today | **STILLS APPROVED (fix round 2), READY TO RENDER** (3 Dec 2026). First render had clipping (dads through shops, socks in the car, umbrella not held, cereal in the ground, a "floating" dad). All fixed, plus what the new feet/ground checks found (curb is X-8, ladder dad on the rung, heels). Clip check on EVERY frame = only the allowed contacts (`allow.txt`). Owner re-renders everything: `.\render.cmd eu\episodes\v1.03-rained-dads` (it pulls first). See `hq/MISTAKES.md`. |
 
 **Launch batch: 2 of 7 posted** (v1.01 60.7%, v1.02 21.7% stayed-to-watch). The old v1.03 (Night Shift) and v1.04 (Fourth Heart) were DELETED (owner, 3 Dec 2026: not good enough). v1.03 is being rewritten from new research.
-**Next step (new chat):** v1.03 It Rained 300 Dads Today: owner OKs the fix-round-2 stills, then `git pull` + `.\render.cmd eu\episodes\v1.03-rained-dads` on the PC (full re-render, frames changed), checks the video, then Claude writes `post.md` (`/yt-package`).
+**Next step (new chat):** v1.03 It Rained 300 Dads Today is approved: owner runs `.\render.cmd eu\episodes\v1.03-rained-dads` on the PC (full re-render, frames changed), checks the video, then Claude writes `post.md` (`/yt-package`). 🔴 Every new episode: `hq/MISTAKES.md` rules.
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
@@ -51,7 +51,7 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 ## Backlog (owner liked, 2 Dec 2026; scripts not written yet)
 Launch picks (v1.02-v1.07) (v1.03 + v1.04 deleted 3 Dec 2026; v1.03 = pick from `eu/script-options.md`):
 - v1.02 10,000 Words a Day: SCRIPT LOCKED
-- v1.03 It Rained 300 Dads Today: FIX ROUND 2 DONE, stills wait for the owner's OK, then full re-render (3 Dec 2026)
+- v1.03 It Rained 300 Dads Today: APPROVED, READY TO RENDER (full re-render, 3 Dec 2026)
 - v1.04 to v1.07: to pick (same research rules). **Owner liked, full script ready:** One Day Left (A), in `eu/script-options.md`.
   Still proposed: Your Phone Battery Uses Your Lifespan; Someone Else Is Playing on Your Save File (Max silhouette tease, planned for v1.07).
 Next:

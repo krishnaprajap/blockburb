@@ -98,12 +98,12 @@ function findCar(A) { // the parked car + the sock spots (the town is built by b
   const { THREE } = A, X = A.SHOW.SX; P.carDone = true;
   A.scene.traverse((o) => { if (o.userData.kind === "car" && Math.abs(o.position.x - (X - 4)) < 0.1 && Math.abs(o.position.z - 24) < 0.1) P.car = o; });
   if (P.car) { P.car.updateMatrixWorld(true); const rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0), V = (x, y, z) => new THREE.Vector3(x, y, z);
-    const surf = (x, z) => { rc.set(V(x, 30, z), dn); const h = rc.intersectObject(P.car, true); return h.length ? h[0].point.y : 0; };
+    const surf = (x, z) => { rc.set(V(x, 30, z), dn); const h = rc.intersectObject(P.car, true); return h.length ? h[0].point.y : (Math.abs(x - X) > 8 ? 0.5 : 0.01); };
     const areas = [[8, X - 4, 23.4, 1.7, 2.1], [5, X - 4, 28.1, 2.1, 0.9], [3, X - 4, 19.6, 2.1, 0.7], [20, null]];   // roof, hood, trunk, road
     const spots = []; let n = 0, tries = 0;
     for (const [cnt, ax, az, hx, hz] of areas) for (let k = 0; k < cnt; k++) { for (; tries < 9000; tries++) {
         let x, z; if (ax !== null) { x = ax + (rnd(tries, 11) * 2 - 1) * hx; z = az + (rnd(tries, 12) * 2 - 1) * hz; }
-        else { x = X - 8.6 + rnd(tries, 11) * 15.6; z = 24 + (rnd(tries, 12) * 2 - 1) * 10; if (Math.abs(x - (X - 4)) < 4.6 && Math.abs(z - 24) < 7.4) continue; }
+        else { x = X - 7.4 + rnd(tries, 11) * 14.8; z = 24 + (rnd(tries, 12) * 2 - 1) * 10; if (Math.abs(x - (X - 4)) < 4.6 && Math.abs(z - 24) < 7.4) continue; }
         if (spots.some((p) => Math.hypot(p.x - x, p.z - z) < 1.8)) continue;
         const yaw = rnd(tries, 13) * Math.PI * 2, pts = [[0, 0], [-0.5, 0], [-1.05, 0], [0, 0.35], [0, 0.78], [-0.5, 0.2], [0, -0.2]].map(([a, b]) => [x + 1.5 * (a * Math.cos(yaw) + b * Math.sin(yaw)), z + 1.5 * (-a * Math.sin(yaw) + b * Math.cos(yaw))]);
         const hs = pts.map(([px, pz]) => surf(px, pz)); if (Math.max(...hs) - Math.min(...hs) > 0.12) continue;   // the whole sock lies on one flat surface (no overhang, no slope)
@@ -210,19 +210,19 @@ function shotInner(f, A) {
     placeChar(CH.patch, [X - 13.5, 0.5, -26], 0.15, addPose(POSES.idle(f), { shRX: -0.55, shRZ: 0.22, elR: -1.35, neckX: -0.25 }), "worried", blk(3));
     const u = P.umbY, uy = hold(u, CH.patch, "patch"); ACT.push(u);
     const cx = u.position.x, cz = u.position.z, rimY = uy + 2.9 - 0.425, px = X - 13.5, pz = -26;
-    const gy = (x) => (x > X - 9.5 ? 0 : 0.5) + 0.056, ok = (x, z) => x > X - 17.4 && Math.abs(x - (X - 9.5)) > 0.25 && Math.hypot(x - px, z - pz) > 2.0 && Math.hypot(x - (X - 9.5), z + 26) > 1.0 && Math.hypot(x - cx, z - cz) > 2.35;
+    const gy = (x) => (x > X - 8 ? 0.01 : 0.5) + 0.056, ok = (x, z) => x > X - 17.4 && Math.abs(x - (X - 8)) > 0.3 && Math.hypot(x - px, z - pz) > 2.0 && Math.hypot(x - (X - 9.5), z + 26) > 1.0 && Math.hypot(x - cx, z - cz) > 2.35;
     const cer = P.cer, m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1);
     for (let i = 0; i < 260; i++) { const r1 = rnd(i), r2 = rnd(i, 1), r3 = rnd(i, 2); let x, y, z, flat;
       if (i < 70) { const a = r1 * Math.PI * 2, dt = t - (r3 * 1.0 - 0.15), at = (rr) => [cx + Math.cos(a) * rr, cz + Math.sin(a) * rr], [lx, lz] = at(3.2);
-        const bad = [2.3, 2.75, 3.2].some((rr) => { const [qx, qz] = at(rr); return Math.hypot(qx - px, qz - pz) < 2.0; }) || Math.abs(lx - (X - 9.5)) < 0.3 || Math.hypot(lx - (X - 9.5), lz + 26) < 1.0;
+        const bad = [2.3, 2.75, 3.2].some((rr) => { const [qx, qz] = at(rr); return Math.hypot(qx - px, qz - pz) < 2.0; }) || Math.abs(lx - (X - 8)) < 0.3 || Math.hypot(lx - (X - 9.5), lz + 26) < 1.0;
         if (dt < 0 || bad) { x = 0; y = -50; z = 0; flat = true; }   // not yet: hidden under the world
-        else { const r = 2.3 + 0.9 * Math.min(dt, 0.6); x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r; y = rimY - 15 * dt * dt; flat = false; if (y <= gy(x)) { y = gy(x); flat = true; } } }   // spilling off the rim
+        else { const r = 2.3 + 0.9 * Math.min(dt, 0.6); x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r; y = rimY - 15 * dt * dt; flat = false; if (y <= gy(x) + 0.22) { y = gy(x); flat = true; } } }   // spilling off the rim
       else if (i < 220) { let a = r1 * Math.PI * 2, r = 2.6 + Math.sqrt(r2) * 5.2; x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r;
-        if (!ok(x, z)) { x = 0; y = -50; z = 0; flat = true; } else { const dt = t - (r3 * 1.4 - 0.6); y = 22 - 16 * dt; flat = false; if (y <= gy(x)) { y = gy(x); flat = true; } } }   // falling everywhere
+        if (!ok(x, z)) { x = 0; y = -50; z = 0; flat = true; } else { const dt = t - (r3 * 1.4 - 0.6); y = 22 - 16 * dt; flat = false; if (y <= gy(x) + 0.22) { y = gy(x); flat = true; } } }   // falling everywhere
       else { const a = r1 * Math.PI * 2, r = 1.6 + Math.sqrt(r2) * 3.6; x = px + Math.cos(a) * r; z = pz + Math.sin(a) * r; if (!ok(x, z)) { x = 0; z = 0; y = -50; } else y = gy(x); flat = true; }   // already on the ground
       if (flat) e.set(Math.PI / 2, 0, r1 * 6.28); else e.set(r1 * 6 + f * 0.2, r2 * 6 + f * 0.13, r3 * 6);
       qq.setFromEuler(e); m4.compose(new THREE.Vector3(x, y, z), qq, one); cer.setMatrixAt(i, m4); }
-    cer.instanceMatrix.needsUpdate = true; cer.visible = true;
+    cer.instanceMatrix.needsUpdate = true; cer.userData.name = "cereal"; ACT.push(cer); cer.visible = true;
     H.cam([X - 10.8, 5.0, -16.6], [X - 12.6, 4.6, -26], 50, [1.0, 10]);
     return S;
   }
@@ -252,9 +252,9 @@ function shotInner(f, A) {
     placeChar(CH.dad2, [X - 11.54, 0.5, -4.64], 0.2, addPose(POSES.idle(f), addPose(POSES.wave(f), { neckX: -0.3 })), "grin", blk(1));
     placeChar(CH.dad3, [X - 6.51, 0, -7.25], -0.25, addPose(POSES.idle(f), { shLX: -0.4, shRX: -0.4, shLZ: 0.35, shRZ: -0.35, elL: -1.3 - 0.3 * Math.sin(f * 0.6), elR: -1.3 - 0.3 * Math.sin(f * 0.6 + 2), neckX: 0.25 }), "worried", blk(3));   // dusting off
     placeChar(CH.dad5, [X - 11.86, 0.5, -11.65], 0.35, addPose(POSES.idle(f + 9), { shRX: -2.6, shRZ: -0.4, elR: -1.4, neckX: -0.45 }), "worried", blk(8));   // scratching his head, looking up
-    placeChar(CH.dad4, [X - 7.24, 0, -15.22], -0.1, addPose(POSES.idle(f), { shLZ: -2.6, shRZ: 2.6, elL: -0.4, elR: -0.4, waistX: -0.12, neckX: -0.3 }), "laugh", blk(4));   // stretching
+    placeChar(CH.dad4, [X - 6.6, 0, -15.22], -0.1, addPose(POSES.idle(f), { shLZ: -2.6, shRZ: 2.6, elL: -0.4, elR: -0.4, waistX: -0.12, neckX: -0.3 }), "laugh", blk(4));   // stretching
     placeChar(CH.xd5, [X - 14.52, 0.5, -21.41], 0.3, addPose(POSES.idle(f + 30), { neckX: -0.35 }), "smile", blk(11));
-    placeChar(CH.xd6, [X - 8.57, 0, -28.15], 0.1, addPose(POSES.idle(f), addPose(POSES.wave(f + 5), { neckX: -0.3 })), "grin", blk(14));
+    placeChar(CH.xd6, [X - 6.9, 0, -28.15], 0.1, addPose(POSES.idle(f), addPose(POSES.wave(f + 5), { neckX: -0.3 })), "grin", blk(14));
     H.cam([X - 8, 17, 4], [X - 10, 0, -13], 50, [0.8, 22]);
     return S;
   }
@@ -271,7 +271,7 @@ function shotInner(f, A) {
     H.day(undefined, false); S.center = [X - 9.5, 0, 5]; S.shadowR = 16;
     const l = P.ladder; l.visible = true; l.position.set(X - 9.6, 0.5, 7.3); l.rotation.set(-0.27, 0, 0); ACT.push(l);
     P.wrench.visible = true; const w = Math.sin(f * 0.5);
-    placeChar(CH.dad4, [X - 9.6, 5.45, 6.65], Math.PI, addPose({ shRX: -2.55 + 0.15 * w, shRZ: 0.15, elR: -0.5, shLX: -1.6, elL: -0.3, shLZ: 0.05, neckX: -0.45, hipLX: -0.25, knL: 0.5 }, {}), "smug", blk(5));
+    placeChar(CH.dad4, [X - 9.6, 4.75, 6.65], Math.PI, addPose({ shRX: -2.55 + 0.15 * w, shRZ: 0.15, elR: -0.5, shLX: -1.6, elL: -0.3, shLZ: 0.05, neckX: -0.45, hipLX: -0.25, knL: 0.5 }, {}), "smug", blk(5));
     P.sparks.forEach((s, i) => { const k = ((f * 0.07 + i * 0.1) % 1); if (Math.sin(f * 0.5 + i) > -0.2) { s.visible = true; s.position.set(X - 9.5 + Math.cos(i * 2.1) * (0.4 + k * 1.6), 11.8 - k * 3 + 1.2 * Math.sin(k * 3), 4.6 + Math.sin(i * 2.1) * (0.4 + k * 1.2)); } });
     placeChar(CH.sam, [X - 13.8, 0.5, 11.5], 2.6, addPose(POSES.idle(f), { neckX: -0.35 }), "worried", blk(9));
     H.cam([X + 1.5, 6.0, 12.0], [X - 9.8, 7.8, 6.0], 50, [0.9, 14]);
@@ -297,7 +297,7 @@ function shotInner(f, A) {
   if (f < 544) { // 14 "Except me. I don't have a dad.": Patch alone in his room under the window, dads falling outside
     H.bedroom(); S.look = "room"; const t = f - 493;
     P.sky.visible = true; daySky(f, 7);
-    placeChar(CH.patch, [RX - 7, -1.62, -11.9], 0, addPose(A.bedSit, { neckX: 0.12, shLX: -0.9, shRX: -0.9, elL: -1.2, elR: -1.2 }), "sad", blk(5));
+    placeChar(CH.patch, [RX - 7, -1.62, -11.9], 0, addPose(A.bedSit, { hipLX: -0.08, hipRX: -0.08, neckX: 0.12, shLX: -0.9, shRX: -0.9, elL: -1.2, elR: -1.2 }), "sad", blk(5));
     S.sunFrom = [10, 40, 60]; H.cam([RX - 6.2, 4.4, -0.8], [RX - 7, 5.4, -12], 46, [1.0, 13]);
     return S;
   }
@@ -306,7 +306,7 @@ function shotInner(f, A) {
     P.sky.visible = true; daySky(f, 7);
     if (t >= 18) P.hole.visible = true;
     const pd = CH.patchdad; placeChar(pd, [RX + 9.6, 22.5, -3.6], 0.15, { shRX: -1.6, shRZ: 0.1, elR: -0.1, shLZ: -1.2, elL: -0.4, hipLX: 0.2, knL: 0.3 }, t < hit ? "shock" : "smile", 0); pd.root.rotation.x = -Math.PI / 2;
-    { const tt = Math.max(0, f - 559) / 30, yy = 22.5 - 30 * tt - 15 * tt * tt; pd.root.position.y = yy > 2.85 ? yy : 2.85 + 0.6 * Math.abs(Math.sin((f - 575) * 0.35)) * Math.exp(-(f - 575) * 0.25); pd.root.position.z = -3.4; }
+    { const tt = Math.max(0, f - 559) / 30, yy = 22.5 - 30 * tt - 15 * tt * tt; pd.root.position.y = yy > 2.85 ? yy : 2.85 + 0.6 * Math.abs(Math.sin((f - 575) * 0.35)) * Math.exp(-(f - 575) * 0.25); pd.root.position.z = -3.4; pd.root.visible = f >= 559; }
     const bodies = [];
     P.debris.forEach((d, i) => { d.visible = t >= 25; d.position.set(RX + 9.5 + Math.cos(i * 2.4) * (1 + (i % 3)), 17.3 + (i % 4) * 0.3, -6.2 + Math.sin(i * 2.4) * (1.2 + (i % 3))); d.rotation.set(i, i * 0.7, i * 1.3);
       bodies.push({ obj: d, mass: 0.4, vel: [Math.cos(i * 2.4) * 2, -8 - (i % 3) * 3, Math.sin(i * 2.4) * 2], spin: [i % 5, 2, (i % 3) - 1], start: 0.64 + (i % 4) * 0.03, bounce: 0.3, friction: 0.6 }); });

@@ -45,4 +45,4 @@ Sorry I'm late, kiddo... The line was long.
 - Patch's room = locked room set (x=-5000); the roof hole is an episode-only effect.
 - Pinned question: What should it rain tomorrow? 👇
 - ~68 words Patch (~21.5 s) + dad line (~3 s) = about 25 s.
-- Allowed contacts (clip check, every 2nd frame, 3 Dec): Patch's dad lying/sitting on the bed (sinks into the duvet, max 0.43); Ava + dad2 holding hands; dad3 holding Sam's legs on the shoulder ride; umbrella handles in the holder's hand (the checker skips the grip). Nothing else touches.
+- Allowed contacts (`allow.txt`; clip check on EVERY frame, 3 Dec): Patch's dad lying/sitting on the bed (sinks into the duvet, max 0.43); Ava + dad2 holding hands; dad3 holding Sam's legs on the shoulder ride (Sam's feet hang = "sam hovering"); umbrella handles in the holder's hand (the checker skips the grip); the crash itself: the dad's trailing foot passes the ceiling slab at the roof hole (f562-564). Nothing else touches, sinks or floats.

@@ -1,3 +1,5 @@
+🔴🔴 **Read `hq/MISTAKES.md` FIRST**: every mistake Claude made, why, the fix, the rule (owner, 3 Dec 2026: "I don't want it to happen again").
+
 # Lessons: mistakes already made once (don't repeat them)
 
 ## Owner's PC (Windows, PowerShell)

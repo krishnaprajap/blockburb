@@ -1,3 +1,5 @@
+🔴🔴 **`hq/MISTAKES.md` = the red list of past mistakes and their fixes. Binding, read it first.**
+
 # Blockburb: detailed rules + locked facts (moved out of CLAUDE.md on 3 Dec 2026 to save tokens; still binding)
 Read the section you need with grep, not the whole file.
 

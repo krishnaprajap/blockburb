@@ -1,16 +1,27 @@
 // TEMPLATE episode story.js (copy to eu/episodes/<id>/story.js, then change only the shots).
-// Shared helpers live in /eplib.js (hook text, phone, issue card, end card, counter tags, dev office, lamps, looks, windows, blanket).
-// Places + cameras that work: engine/STAGING.md. One `if (f < N)` block per shot, in story order. END = total frames.
+// 🔴🔴 READ hq/MISTAKES.md FIRST. Each rule below is a mistake the owner already had to see once. Never again:
+// 🔴 1 frame 0 = the strangest image, ALREADY happening (no establishing shot, no fade) + hook text at frame 0.
+// 🔴 2 never place a prop by eye: held -> H.hold(prop, CH.x, "x") (prop origin = grip bottom, grip mesh userData.grip = true);
+//      moving / falling / landed -> H.actor(prop) + the MEASURED surface height; feet on a surface -> H.feet(CH.x, surfaceY).
+// 🔴 3 heights are measured (engine/STAGING.md): Main St road y 0.01 (x X-8..X+8), sidewalks y 0.5 (X-17..X-8, X+8..X+17). Curb = X-8.
+// 🔴 4 town x = H.X (NEVER A.SX = the studio). Patch's room = H.RX. Check that every scene lookup found its object.
+// 🔴 5 real scale (1 m = 3.1, Patch 5.3); extras far from the camera on open ground; every character's feet in view in wide shots;
+//      nobody sits/lies unless the story says so; no face cut by the frame edge; nothing big right in front of the lens.
+// 🔴 6 stills: bash ../../../engine/stills.sh "0,40,..." -> 0 red hits (clip check every 2nd frame) before the owner sees anything. Copy allow.txt too.
+// 🔴 6b before the render command: FRAMES="0-749:1" bash ../../../engine/stills.sh "0" (every frame; 1-frame events hide on odd frames).
+//      Intended contacts only (hand-holding, sitting on the bed used) go in allow.txt (one regex per line) + script.md notes.
+// 🔴 7 end card 1 s max, no spoken update line, no CTA (GO VIRAL rules in CLAUDE.md).
+// Shared helpers: /eplib.js (hook text, end card, looks, windows, blanket, H.actor / H.hold / H.feet). Places + cameras: engine/STAGING.md.
 import { begin, endEp } from "/eplib.js";
 
-const END = 840;   // voice length + ~2.5 s end card, x 30 fps
+const END = 750;   // voice length + the end card (1 s max), x 30 fps
 
 export function shot(f, A) {
   if (f >= END) return endEp(A);
-  const { CH, POSES, addPose, placeChar, ss, ramp } = A;
+  const { CH, POSES, addPose, placeChar } = A;
   const H = begin(f, A), S = H.S, X = H.X, RX = H.RX;
 
-  if (f < 60) { // 1: FRAME 0 = the most intriguing image + hook text + (sound hit in the audio script)
+  if (f < 60) { // 1: FRAME 0 = the strange thing already happening + hook text (+ a sound hit in the audio script)
     H.night([X - 20.6, 0, -111.2]); H.frozen();
     H.windows((w) => (H.houseIs(w, X - 30, -109) ? 4 : 0));   // only Patch's house lit
     placeChar(CH.shadow, [X - 20.6, 0, -111.2], -Math.PI / 2 + 0.22, addPose(POSES.idle(f), { neckX: -0.38 }), "smile");
@@ -18,26 +29,16 @@ export function shot(f, A) {
     H.hook([["NEVER STAY", "#ffffff"], ["AWAKE", "#ffd84a"]]);
     return S;
   }
-  if (f < 140) { // 2: Patch on his bed with the update on his phone
+  if (f < 140) { // 2: Patch sitting on his bed (bedSit: root y = mattress top 2.0 - 1.65)
     H.bedroom();
-    placeChar(CH.patch, [RX + 9.5, 0.35, -9.6], 0, addPose(A.bedSit, { shRX: -0.95, shRZ: -0.3, elR: -1.35, wrR: 0.15, neckX: 0.3, phone: true }), "shock", H.blink(3));
+    placeChar(CH.patch, [RX + 9.5, 0.35, -9.6], 0, addPose(A.bedSit, { neckX: 0.3 }), "shock", H.blink(3));
     H.cam([RX + 7.5, 7.4, 2.0], [RX + 10.9, 4.3, -9.6], 50, [0.8, 12]);
-    H.phone({ ver: "v1.0X", label: "New feature", big: "Feature name", button: "INSTALL" }, 60);
     return S;
   }
-  if (f < 200) { // 3: a counter tag over a head + the known-issue card
-    H.day(); S.center = [X - 13, 0, -24]; S.shadowR = 16;
-    placeChar(CH.patch, [X - 13.5, 0.5, -26], 0, POSES.idle(f), "worried", H.blink(3));
-    if (f < 170) H.tag(CH.patch, 0, "red");   // hide a tag while a card would cover it
-    H.cam([X - 10.8, 5.4, -17.2], [X - 12.3, 4.1, -26], 50, [1.0, 9]);
-    if (f >= 170) H.issue("v1.0X", "The known issue goes here.", 170);
-    return S;
-  }
-  if (f < 250) return H.devShot(f - 200, { bug: "BUG #010X", rows: [["Title", "..."], ["Reported by", "Patch"], ["Affected", "..."], ["Status", "—"]], stamp: ["FEATURE", "NOT A BUG"] });
-  // end card over the last shot
-  H.night([X, 0, -132]); const t = f - 250, z = -142 + t * 0.16;
-  placeChar(CH.patch, [X - 2.3, 0, z], 0, POSES.walk(t * 0.2), "smile", H.blink(3));
-  H.cam([X + 0.4, 4.6, z + 13], [X - 0.2, 4.2, z - 6], 52, [0.9, 15]);
-  H.card("END QUESTION", "GOES HERE?", 250);
+  // last shot + the end card in the last second
+  H.day(); S.center = [X - 13, 0, -24]; S.shadowR = 16;
+  placeChar(CH.patch, [X - 13.5, 0.5, -26], 0, POSES.idle(f), "smile", H.blink(3)); H.feet(CH.patch, 0.5);   // feet exactly on the sidewalk
+  H.cam([X - 10.8, 5.4, -17.2], [X - 12.3, 4.1, -26], 50, [1.0, 9]);
+  if (f >= END - 30) H.card("END QUESTION", "GOES HERE?", END - 30);
   return S;
 }
