@@ -25,3 +25,8 @@
 - This rig is mirrored: a character FACING the camera shows his RIGHT arm on screen RIGHT (measured v1.04). Raise the arm on the side of what he reaches for, and check it clears nearby shops.
 - Frame 0 must show something visibly WRONG happening, big and close (v1.02 = 21.7% stayed: a calm two-shot with number tags is not a hook). Open the voice on the strange fact, not "If your...".
 - Research 3 Dec 2026 (`eu/research-2026-12-03.md`): niche winners = one visible rule on a body, first person, frame 0 close on the strange thing, family stakes. Build every script from it.
+- v1.03 first render went through everything because the clip check was BLIND: it built its "own character" set once, before the episode made its dads, so every new character counted as a prop and real hits were hidden; episode props were never checked. Fixed in clipcheck.mjs (per frame, checks `window.EPACTORS`, hollow shapes as rings). Every episode: push every prop that moves or is held into EPACTORS and run the check on every 2nd frame before any render.
+- `A.SX` is the STUDIO x, not the town. Town = `H.X` / `A.SHOW.SX` (v1.03's car lookup failed silently: no dent, socks could not find the car).
+- Never place props by eye: held = at the wrist (`hold()`), landed = raycast the surface and only flat support, on the ground = exact height + half thickness. Falling extras only over open road, far from the camera, real scale.
+- Crowd/wide shots: every character's feet in view (a far character whose legs hide behind a near one reads as floating), nobody sitting on a curb (reads as lying/dead), nobody cut by the frame edge.
+- PC setup: check/install every requirement at once (render.ps1 step 0). Never hand the owner one error at a time.

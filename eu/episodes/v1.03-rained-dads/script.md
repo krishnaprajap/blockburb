@@ -25,11 +25,11 @@ Sorry I'm late, kiddo... The line was long.
 ## Beats (ON SCREEN)
 | # | Voice | On screen |
 |---|---|---|
-| 1 | Today it rained three hundred dads. | **FRAME 0:** Main St, overcast, low angle: a dad head-first mid-air about to crash onto a car roof; more dads falling behind; Patch in front looking up, mouth open. Hook text **IT RAINED DADS**. Car CRUNCH + alarm in 0.3 s. PLANT: high in the sky, Patch's dad falls holding a milk carton. |
-| 2 | You'd never guess why. But what was the one that broke my roof holding? | Dads bounce off awnings; one splashes into the fountain; the Boss opens an umbrella and a dad lands in it. |
+| 1 | Today it rained three hundred dads. | **FRAME 0:** Main St, overcast, low angle: a dad head-first mid-air about to crash onto a car roof; more dads falling behind; Patch in front looking up, mouth open. Hook text **IT RAINED DADS**. Car CRUNCH + alarm in 0.3 s. No Patch's dad in frame 0 (owner, 3 Dec); the plant is the last cut of beat 2. |
+| 2 | You'd never guess why. But what was the one that broke my roof holding? | A dad pencil-jumps into the fountain and stands in the water, arms up; a dad lands on the Boss's umbrella and bounces off; Patch's dad (alone) falls toward Patch's house holding milk. |
 | 3 | In my town, it rains something different every day. | Chalk weather board outside the bakery: MON cereal, TUE socks, WED dads. |
-| 4 | Monday, cereal. Tuesday, socks. | Two fast cuts: cereal pouring off umbrellas; socks piled on cars. |
-| 5 | Today... dads. | Wide: the street full of dads getting up, dusting off ("Hey champ!" crowd SFX under the voice). |
+| 4 | Monday, cereal. Tuesday, socks. | Two fast cuts: cereal pouring off Patch's umbrella; socks lying flat on the car roof (close, from above). |
+| 5 | Today... dads. | High wide: dads standing all over the sidewalk and road, looking up (everyone's feet in view; nobody sitting or lying). |
 | 6 | They landed everywhere. Grilling. Fixing stuff. Telling the worst jokes. | Dad grilling on the sidewalk; dad fixing a lamppost nobody asked him to; bubbles: Ava "Put my shoes on?" Dad "They won't fit me." (owner, 3 Dec: the Hungry joke read as a mistake) |
 | 7 | Every kid in town grabbed one. | Ava walks off with a dad carrying her backpack; Sam rides on a dad's shoulders. |
 | 8 | Except me. I don't have a dad. | Patch alone in his room at the window, dads still falling outside. |
@@ -45,3 +45,4 @@ Sorry I'm late, kiddo... The line was long.
 - Patch's room = locked room set (x=-5000); the roof hole is an episode-only effect.
 - Pinned question: What should it rain tomorrow? 👇
 - ~68 words Patch (~21.5 s) + dad line (~3 s) = about 25 s.
+- Allowed contacts (clip check, every 2nd frame, 3 Dec): Patch's dad lying/sitting on the bed (sinks into the duvet, max 0.43); Ava + dad2 holding hands; dad3 holding Sam's legs on the shoulder ride; umbrella handles in the holder's hand (the checker skips the grip). Nothing else touches.
