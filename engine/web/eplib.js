@@ -145,7 +145,7 @@ export function begin(f, A, look = "day") {
   H.frozen = (t = 11.59) => { S.motion = true; S.t = t; };   // the world stops: birds, fountain, cars, trees all hold still
   H.cam = (pos, look, fov = 50, dof = [0.9, 12]) => { S.cam = { pos, look, fov }; S.dof = dof; };
   // overlays
-  H.hook = (lines, pop = true) => S.ov.push(() => { paintHook(U.hook, lines); const p = pop ? 1 + 0.12 * (1 - ss(ramp(f, 0, 8))) : 1; overlay(U.hook, 0, 0.82, 0.12 * p); });
+  H.hook = (lines, pop = true) => S.ov.push(() => { paintHook(U.hook, lines); const p = pop ? 1 + 0.12 * (1 - ss(ramp(f, 0, 8))) : 1; overlay(U.hook, 0, 0.70, 0.12 * p); });   // cy 0.70: text below the Shorts/Reels top bar (top 8%; was 0.82, moved 4 Dec 2026)
   H.phone = (spec, f0, cx = 0.46, cy = -0.22, h = 0.46) => S.ov.push(() => { paintPhone(W, spec, f - f0 - 6); overlay(W.ov.phone, cx, cy - 0.6 * (1 - ss(ramp(f, f0 + 2, f0 + 12))), h); });
   H.issue = (ver, body, f0) => S.ov.push(() => { const P = W.ov.issue.userData.P; paintPanel(P.g, 1024, 600, { phase: "issue", ver, label: "KNOWN ISSUE", body }); P.tex.needsUpdate = true;
     overlay(W.ov.issue, -0.38, 0.72, 0.18 * Math.max(0.02, ss(ramp(f, f0, f0 + 8)))); });

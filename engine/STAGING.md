@@ -64,7 +64,7 @@ H.lieInBed / H.hatLift / H.cam). Write only the shots.
 ### Water tower (X-70, -122). Gazebo (X-100, -110). Town hall clock tower in the east (11:59).
 
 ## Overlays (screen space, cx/cy in -1..1, h = fraction of screen height)
-- Hook text: cy 0.82, h 0.12. Phone: cx 0.42, cy -0.2, h 0.5 (beside the character, never over a face). Issue card: cx -0.38, cy 0.72, h 0.18.
+- Hook text: cy 0.70, h 0.12 (below the app top bar; was 0.82 until 4 Dec 2026). Phone: cx 0.42, cy -0.2, h 0.5 (beside the character, never over a face). Issue card: cx -0.38, cy 0.72, h 0.18.
 - End card: cy 0.34, h 0.2. Captions sit at about 71% down: keep panels out of 0.6-0.8 of the height.
 - Captions burn in at 0.645-0.70 of the height (Anton, measured): keep faces out of 0.6-0.72. App UI: top 8%, right 11% below 0.4, bottom 20% (gate checks all).
 - Counter tags follow heads automatically (v1.02 `tagOn`). Hide a tag when a panel would cover it.

@@ -50,7 +50,7 @@ await pg.addInitScript(TEXT_SPY);
 pg.on("pageerror", (e) => console.log("PAGEERROR", e.message));
 await pg.goto(`http://127.0.0.1:${server.address().port}/index.html`); await pg.waitForFunction("window.ready === true", null, { timeout: 180000 });
 
-const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS]) => {
+const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES]) => {
   const { THREE, camera: cam, uiScene, W } = window.CHK, CH = window.CH, sc = window.CHK.scene, V = THREE.Vector3, B3 = THREE.Box3, out = [];
   const vis = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
   const mat0 = (o) => (Array.isArray(o.material) ? o.material[0] : o.material) || {};
@@ -104,7 +104,7 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS]) => {
     return { s: c.s, e: c.e, t: c.t, n, x0: 0.5 - w / 2 / CAPS.PRX, x1: 0.5 + w / 2 / CAPS.PRX, y0: (base - cap - OL - (n - 1) * CAPS.size) / CAPS.PRY, y1: (base + OL + SH) / CAPS.PRY }; });
   const lastY = {}, hov = {}, RUN = {}; let prevF = -1e9, hookSeen = null;
   const persist = (key, on, f, n) => { if (!on) { delete RUN[key]; return false; } const r = RUN[key]; if (r && r.last === prevF) r.last = f; else RUN[key] = { s: f, last: f }; return f - RUN[key].s >= n; };
-  window.CLIPDETAIL = DETAIL;
+  window.CLIPDETAIL = DETAIL; window.CLIPFACES = FACES;   // FACES=1: debug, print every face rect (placing cameras by numbers)
   for (const f of fs) {
     const S = window.stageFrame(f); sc.updateMatrixWorld(true); uiScene.updateMatrixWorld(true); const ovName = new Map(Object.entries(W.ov || {}).map(([n, m]) => [m, n]));
     const own = new Set(), ownerOf = new Map(); for (const [k, c] of Object.entries(CH)) c.root.traverse((o) => { own.add(o); ownerOf.set(o, k); });
@@ -175,7 +175,8 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS]) => {
         info[k] = { c, hB, hc, rF: rect(fB), rC: rect(core), rB: rect(bB), bB, dist, facing: new V(0, 0, 1).transformDirection(c.headG.matrixWorld).dot(toC.normalize()) }; }
       for (const [k, I] of Object.entries(info)) { const { c, rF, rC, rB } = I, big = !!rF && (rF.y1 - rF.y0 > 0.03 || k === "patch"), air = (gapOf[k] ?? 0) > 1.0;   // air = falling/jumping: crossing the frame edge or each other is fine
         // head (face part) cut by the frame edge; body cut at the left/right edge
-        const hf = inFr(rF); if (persist("hc" + k, !!rF && rF.n === 8 && big && !air && hf > 0.02 && hf < 0.97, f, 4)) out.push(`f${f} ${k} head cut by the frame edge (${Math.round(hf * 100)}% in frame)`);
+        const hf = inFr(rF); if (window.CLIPFACES && rF) out.push(`f${f} ${k} FACES face ${[rF.x0, rF.y0, rF.x1, rF.y1].map((v) => v.toFixed(2))} in ${hf.toFixed(2)} facing ${I.facing.toFixed(2)} big ${big}${rB ? " body " + [rB.x0, rB.y0, rB.x1, rB.y1].map((v) => v.toFixed(2)) : ""}`);
+        if (persist("hc" + k, !!rF && rF.n === 8 && big && !air && hf > 0.02 && hf < 0.97, f, 4)) out.push(`f${f} ${k} head cut by the frame edge (${Math.round(hf * 100)}% in frame)`);
         if (rC && rC.n === 8) { const w = rC.x1 - rC.x0, os = Math.max(0, -rC.x0, rC.x1 - 1) / w; if (persist("bc" + k, !air && rC.y1 - rC.y0 > 0.12 && os > 0.2 && inFr(rC) > 0.15, f, 8)) out.push(`f${f} ${k} body cut at the side of the frame (${Math.round(os * 100)}% outside)`); }
         // face hidden behind something (3 of 5 rays to the face blocked)
         if (I.facing > 0.3 && big && !air && rF.n === 8 && hf > 0.97) { const R = (I.hB.max.x - I.hB.min.x + I.hB.max.z - I.hB.min.z) / 4, cr = new V().setFromMatrixColumn(cam.matrixWorld, 0), cu = new V().setFromMatrixColumn(cam.matrixWorld, 1);
@@ -262,7 +263,7 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS]) => {
   if (LOOK && NF > 0 && W.ov.card) { let first = -1; for (let f = Math.max(0, NF - 60); f < NF; f++) { window.stageFrame(f); if (vis(W.ov.card)) { first = f; break; } }
     if (first >= 0 && (NF - first) / 30 > 1.04) out.push(`f${first} end card shows ${((NF - first) / 30).toFixed(2)} s (max 1 s)`); }
   return out.length + " problems\n" + out.join("\n"); };
-const args = [frames, Number(process.env.MIN || 0.25), process.env.DETAIL === "1", process.env.LOOK !== "0", NF, RULES, CAPS];
+const args = [frames, Number(process.env.MIN || 0.25), process.env.DETAIL === "1", process.env.LOOK !== "0", NF, RULES, CAPS, process.env.FACES === "1"];
 await pg.evaluate(async (font) => { if (!document.fonts.check(`20px ${font}`)) { try { const ff = new FontFace(font, `url(/${font}.ttf)`); await ff.load(); document.fonts.add(ff); } catch (e) { console.log(e); } } }, CAPS.font);
 console.log(await pg.evaluate(check, args));
 await b.close(); server.close();

@@ -159,13 +159,13 @@ function shotInner(f, A) {
     H.day([30, 55, 60], false); S.center = [X - 2, 0, 24]; S.shadowR = 24;
     const hit = 5, d1 = CH.dad1, k = Math.max(0, Math.min(1, (f - hit + 1) / 2)), sq = 1 - 0.05 * k + 0.02 * k * Math.sin(Math.max(0, f - hit) * 0.9) * Math.exp(-Math.max(0, f - hit) * 0.15);
     if (P.car) P.car.scale.set(1, sq, 1);
-    const roof = 4.6 * sq, rest = roof + 0.85, yd = f < hit ? rest + 9 * (1 - f / hit) ** 1.5 : rest + 0.35 * Math.abs(Math.sin((f - hit) * 0.45)) * Math.exp(-(f - hit) * 0.25);
+    const roof = 4.6 * sq, rest = roof + 0.85, yd = f < hit ? rest + 5 * (1 - f / hit) ** 1.5 : rest + 0.35 * Math.abs(Math.sin((f - hit) * 0.45)) * Math.exp(-(f - hit) * 0.25);
     placeChar(d1, [X - 4, yd, 20.9], 0, f < hit ? addPose(flail(f), { shLZ: -1.3, shRZ: 1.3, hipLZ: -0.35, hipRZ: 0.35, knL: 0.2, knR: 0.2 }) : { shLZ: -1.15, shRZ: 1.15, elL: -0.2, elR: -0.2, hipLZ: -0.3, hipRZ: 0.3, neckX: -0.6 }, f < hit ? "shock" : "horror");
     d1.root.rotation.x = Math.PI / 2;   // face down, head toward the camera (+z), lying along the roof
     placeChar(CH.patch, [X + 2.2, 0, 28.6], -0.25, { shLZ: -0.28, shRZ: 0.28, shLX: 0.1, shRX: 0.1, elL: -0.25, elR: -0.25, waistX: -0.08, neckX: -0.45 }, "shock", 0);
-    [["dad3", -5, -6, 40, 0.7], ["dad4", 3.5, -20, 46, -0.5], ["dad5", -1, 2, 34, 1.4], ["xd0", 5.5, -34, 50, 0.2], ["xd1", -6, -28, 44, 2.1], ["xd2", 1.5, -40, 54, 0.9], ["xd3", -3, 8, 30, -1.0]]
+    [["dad3", -3.5, -6, 34, 0.7], ["dad4", 2.8, -20, 41, -0.5], ["dad5", -1, 2, 34, 1.4], ["xd0", 5.5, -34, 50, 0.2], ["xd1", -6, -28, 44, 2.1], ["xd2", 1.5, -40, 54, 0.9], ["xd3", -3, 8, 30, -1.0]]
       .forEach(([k2, dx, z, y0, ry], i) => drop(CH[k2], X + dx, z, y0, 0, i, ry, [0.6 + 0.2 * i, 0.4 - 0.1 * i]));
-    H.cam([X + 4.5, 2.6, 41], [X - 2.5, 9, 22], 56, [0, 10]);
+    H.cam([X + 4.5, 2.6, 41], [X - 2.5, 6.8, 22], 60, [0, 10]);   // 4 Dec: faces above the captions (were under them)
     H.hook([["IT RAINED", "#ffffff"], ["DADS", "#ffd84a"]]);
     return S;
   }
@@ -186,9 +186,9 @@ function shotInner(f, A) {
     const u = P.umbB, uy = hold(u, CH.boss, "boss"), q = t >= hit ? Math.exp(-(t - hit) * 0.35) : 0; u.userData.can.scale.y = 1 - 0.45 * q; ACT.push(u);
     const apex = uy + 2.9 + 0.425 * (1 - 0.45 * q), tb = (t - hit) / 30;
     const seat = t < hit ? apex + 0.1 + 12 * (1 - t / hit) ** 1.4 : apex + 0.1 + 15 * tb - 15 * tb * tb;
-    placeChar(CH.dad4, [u.position.x, seat - 1.65, u.position.z - (t < hit ? 0 : 9 * tb)], 1.3, addPose(A.bedSit, { shLZ: -1.9, shRZ: 1.9, elL: -0.3, elR: -0.3, neckX: 0.1 }), t < hit ? "shock" : "grin", blk(9));
+    placeChar(CH.dad4, [u.position.x - (t < hit ? 0 : 4 * tb), seat - 1.65, u.position.z - (t < hit ? 0 : 9 * tb)], 1.3, addPose(A.bedSit, { shLZ: -1.9, shRZ: 1.9, elL: -0.3, elR: -0.3, neckX: 0.1 }), t < hit ? "shock" : "grin", blk(9));
     if (t >= hit) CH.dad4.root.rotation.x = -2.5 * tb;
-    H.cam([X + 1.8, 6.2, 6.0], [X - 12, 7.0, 10], 50, [0.9, 14]);
+    H.cam([X + 1.8, 6.2, 6.0], [X - 12, 5.8, 10], 54, [0.9, 14]);   // 4 Dec: the Boss's face above the captions
     return S;
   }
   if (f < 156) { // 4 the plant again: one dad falls toward Patch's house, holding something
@@ -199,8 +199,8 @@ function shotInner(f, A) {
   }
   if (f < 234) { // 5 chalk weather board outside the bakery; Patch points at it
     H.day(); S.center = [X - 13.5, 0, -4]; S.shadowR = 18; const t = f - 156;
-    const b = P.board; b.visible = true; b.position.set(X - 14.4, 0.5, -1.4); b.rotation.set(0, Math.PI / 2 - 0.3, 0); ACT.push(b);
-    const pt = t > 20 && t < 66; placeChar(CH.patch, [X - 13.0, 0.5, -6.4], Math.PI / 2 - 0.35, addPose(POSES.idle(f), pt ? { shLX: -1.35, shLZ: -0.55, elL: -0.1, neckY: 0.35 } : {}), pt ? "smug" : "smile", blk(7));
+    const b = P.board; b.visible = true; b.position.set(X - 14.4, 0.5, -3.9); b.rotation.set(0, Math.PI / 2 - 0.3, 0); ACT.push(b);
+    const pt = t > 20 && t < 66; placeChar(CH.patch, [X - 12.5, 0.5, -6.4], Math.PI / 2 - 0.35, addPose(POSES.idle(f), pt ? { shLX: -1.35, shLZ: -0.55, elL: -0.1, neckY: 0.35 } : {}), pt ? "smug" : "smile", blk(7));
     drop(CH.dad3, X - 4, -22, 40, 196, 1, 0.2, [0.6, 0.6]);
     H.cam([X + 2.0, 5.2, -4.4], [X - 13.6, 3.9, -3.9], 50, [0.9, 14]);
     return S;
@@ -254,7 +254,6 @@ function shotInner(f, A) {
     placeChar(CH.dad5, [X - 11.86, 0.5, -11.65], 0.35, addPose(POSES.idle(f + 9), { shRX: -2.6, shRZ: -0.4, elR: -1.4, neckX: -0.45 }), "worried", blk(8));   // scratching his head, looking up
     placeChar(CH.dad4, [X - 6.6, 0, -15.22], -0.1, addPose(POSES.idle(f), { shLZ: -2.6, shRZ: 2.6, elL: -0.4, elR: -0.4, waistX: -0.12, neckX: -0.3 }), "laugh", blk(4));   // stretching
     placeChar(CH.xd5, [X - 14.52, 0.5, -21.41], 0.3, addPose(POSES.idle(f + 30), { neckX: -0.35 }), "smile", blk(11));
-    placeChar(CH.xd6, [X - 6.9, 0, -28.15], 0.1, addPose(POSES.idle(f), addPose(POSES.wave(f + 5), { neckX: -0.3 })), "grin", blk(14));
     H.cam([X - 8, 17, 4], [X - 10, 0, -13], 50, [0.8, 22]);
     return S;
   }
@@ -298,7 +297,7 @@ function shotInner(f, A) {
     H.bedroom(); S.look = "room"; const t = f - 493;
     P.sky.visible = true; daySky(f, 7);
     placeChar(CH.patch, [RX - 7, -1.62, -11.9], 0, addPose(A.bedSit, { hipLX: -0.08, hipRX: -0.08, neckX: 0.12, shLX: -0.9, shRX: -0.9, elL: -1.2, elR: -1.2 }), "sad", blk(5));
-    S.sunFrom = [10, 40, 60]; H.cam([RX - 6.2, 4.4, -0.8], [RX - 7, 5.4, -12], 46, [1.0, 13]);
+    S.sunFrom = [10, 40, 60]; H.cam([RX - 6.2, 2.0, -0.8], [RX - 7, 3.85, -12], 56, [1.0, 13]);   // 4 Dec: low, face above the captions
     return S;
   }
   if (f < 593) { // 15 "Then one fell through my roof.": crash through the ceiling onto the bed (physics debris + the dad)
@@ -314,7 +313,7 @@ function shotInner(f, A) {
     for (let i = 0; i < 0; i++) { const s = P.dust[i], k = t - hit + i * 0.4; if (k >= 0 && k < 40) { s.visible = true; const a = i * 0.7; s.position.set(RX + 9.5 + Math.cos(a) * (1.2 + k * 0.12), 3.2 + (i % 3) * 1.4 + k * 0.05, -6.2 + Math.sin(a) * (1.2 + k * 0.1)); s.scale.setScalar(0.8 + k * 0.06); s.material.color.set("#e6dccb"); s.material.opacity = 0.55 * (1 - k / 40); } }
     const jump = t >= hit ? Math.max(0, Math.sin(Math.min(Math.PI, (t - hit) * 0.35))) * 0.9 : 0;
     placeChar(CH.patch, [RX + 3.0, jump, -1.2], 0.55, t < hit - 4 ? addPose(POSES.idle(f), { neckX: -0.3, neckY: 0.3 }) : POSES.shock(), t < hit - 4 ? "worried" : "shock", blk(6));
-    S.sunFrom = [10, 40, 60]; H.cam([RX - 3.2, 6.6, 9.5], [RX + 6.6, 8.6, -6], 54, [0, 10]);
+    S.sunFrom = [10, 40, 60]; H.cam([RX - 3.2, 2.4, 9.5], [RX + 6.6, 7.2, -6], 58, [0, 10]);   // 4 Dec: low, face + hole above the captions
     return S;
   }
   // the dad, resting on the bed after the crash (shots 16-17)
@@ -323,7 +322,7 @@ function shotInner(f, A) {
   P.debris.forEach((d, i) => { d.visible = true; d.position.set(RX + 9.5 + Math.cos(i * 2.4) * (2 + (i % 3) * 1.4), i % 2 ? 2.17 : 0.17, -6.2 + Math.sin(i * 2.4) * (2.2 + (i % 3) * 1.3)); d.rotation.set(0, i * 0.7, 0); });
   if (f < 633) { // 16 "He was holding milk.": close on the milk carton in his raised hand
     const pd = CH.patchdad; placeChar(pd, [RX + 9.5, 2.85, -3.4], 0, pdPose(1), "smile", blk(3)); pd.root.rotation.x = -Math.PI / 2;
-    H.cam([RX + 12.0, 12.8, -2.0], [RX + 10.4, 4.6, -8.0], 42, [0.6, 9]);
+    H.cam([RX + 12.0, 12.8, -2.0], [RX + 10.4, 4.6, -7.2], 42, [0.6, 9]);   // 4 Dec: face above the captions
     return S;
   }
   // 17 DAD: "Sorry I'm late, kiddo... The line was long." He sits up, holds out his hand; Patch stares, then smiles. End card in the last second.
