@@ -1,0 +1,7 @@
+# The owner's notes as automatic checks (clipcheck.mjs + hookcheck.py run them on every gate). Things the owner removed stay removed.
+# absent|present|face <who> <a-b|a|all>  (who = character key or prop:<name>)   notext "<regex>" <frames>   nosay "<regex>"
+absent patchdad 0-56      # owner 3 Dec: no Patch's dad in frame 0; the plant is the last cut of beat 2
+present patchdad 129-155  # the plant: Patch's dad falls toward Patch's house, holding the milk (last cut of beat 2)
+absent dev all            # owner 3 Dec: no Developer in this format
+notext "hungry" all       # owner 3 Dec: the Hungry joke read as a mistake (removed)
+nosay "update"            # owner 3 Dec: no spoken update line

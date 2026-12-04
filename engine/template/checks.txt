@@ -1,0 +1,7 @@
+# The owner's notes as automatic checks: gate.sh runs them on every frame, every time. One rule per line + "# owner <date>: <note>".
+# absent|present|face <who> <a-b|a|all>   (who = character key like patch, or prop:<userData.name>)
+# notext "<regex>" <frames>               (a text/joke the owner removed must never be drawn again)
+# nosay "<regex>"                         (a spoken line the owner removed must never come back)
+# e.g.  absent patchdad 0-56   # owner 3 Dec: no Patch's dad in frame 0
+#       notext "hungry" all    # owner 3 Dec: the Hungry joke read as a mistake
+nosay "update"            # EU format (owner, 3 Dec 2026): no spoken update line

@@ -35,6 +35,8 @@ Each episode folder has an `episode.json` (title, frames, seconds, audio script)
 - Render without pushing: add `-NoPush`.
 - Always type the FULL episode folder (eu\episodes\... or town\episodes\...); never run it from inside another episode's folder.
 Good result: 1080x1920, 30 fps, freeze/black "none", loudness about -14.1 LUFS, `out/qa_sheet.jpg` written.
+Then the last lines: **VIDEO CHECK GREEN** = ready to post (`out/videocheck.txt`); RED = don't post, send Claude a screenshot.
+Step 1b: the render only starts if Claude's render gate (`engine/gate.sh render`) passed on this exact version (`gate.ok`); `-FinishOnly` skips that check.
 
 ## Manual steps (only if render.cmd is not available)
 git pull; cd eu\episodes\<id>; $env:GPU="1"; node ..\..\..\engine\render.mjs frames "0-<frames-1>"; python <audio script>;

@@ -1,0 +1,39 @@
+# Every planted mistake the checks MUST catch (one regex per output line). If one is missed, the gate is red for every episode.
+# "clean a-b" = the clean control shot: nothing may be flagged there (false alarms waste the owner's time too).
+^f0 hook text has 8 words
+^f0 nothing moves in the first 0\.4 s
+^f(1[89]|2[0-9]) patch into prop@-4013\.0,4\.5,-40\.0
+^f(3[0-9]|4[01]) (ava into sam|sam into ava)
+^f(4[2-9]|5[0-3]) testbin into prop@-4013\.0,4\.5,-40\.0
+^f(5[4-9]|6[0-5]) patch feet in the ground
+^f(5[4-9]|6[0-5]) sam hovering
+^f(6[6-9]|7[0-7]) testbin in the ground
+^f(7[89]|8[0-9]) patch head cut by the frame edge
+^f(9[0-9]|10[01]) patch face hidden behind testboard
+^f(10[2-9]|11[0-3]) testblob blob in front of the lens
+^f(11[4-9]|12[0-5]) max scaled up
+^f(12[6-9]|13[0-7]) sam lying
+^f(13[89]|14[0-9]) patch feet out of frame
+^f(15[0-9]|16[01]) patch face under the captions
+^f(16[2-9]|17[0-3]) patch face under the Shorts/Reels buttons
+^f(17[4-9]|18[0-5]) card text under the Shorts/Reels buttons
+^f(18[6-9]|19[0-7]) issue in the caption band
+^f(19[89]|20[0-9]) void visible
+^f(21[0-9]|22[01]) "PIZZA" label mirrored
+^f(22[2-9]|23[0-3]) sam NOTE must not be in frame
+^f(22[2-9]|23[0-3]) ava NOTE must be in frame
+^f(22[2-9]|23[0-3]) patch NOTE face must be visible
+^f(22[2-9]|23[0-3]) NOTE text "SECRET" must not appear
+captions "SUPERCALIFRAGILISTICEXPIALIDOCIOUS" run under the Like/Share buttons
+captions "ONE TWO .*" wrap to [3-9] lines
+^f258 end card shows 1\.40 s
+^hook voice starts late
+^hook first sentence ends at 3\.00 s
+^hook dead air
+^hook scores \d+ \w+ on hookscore\.py
+^end 4\.00 s after the last word
+^NOTE the voice says "banana"
+^hook no sound hit in the first 0\.5 s
+^captions start late
+^captions 1 spoken words never captioned: else\.
+clean 234-257

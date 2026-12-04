@@ -42,6 +42,15 @@ $c = Get-Content $Cfg -Raw | ConvertFrom-Json
 $Bash = "C:\Program Files\Git\bin\bash.exe"
 if (-not (Test-Path $Bash)) { $Bash = "bash" }
 Write-Host "Episode: $($c.title)  ($($c.frames) frames, $($c.seconds) s)" -ForegroundColor Green
+# RED RULE: only a version that passed Claude's RENDER gate (every check, every frame) gets rendered (gate.ok is written by engine/gate.sh).
+# -FinishOnly (re-encode only, frames untouched) skips this check.
+if (-not $FinishOnly) { Step "1b/7 Claude's checks passed on this exact version" {
+  $g = $null; try { $g = Get-Content (Join-Path $EpDir "gate.ok") -Raw | ConvertFrom-Json } catch { $g = $null }
+  $h = (node "$Eng\gatehash.mjs" $EpDir | Out-String).Trim()
+  if (-not $g -or $g.hash -ne $h -or $g.mode -ne "render" -or -not $g.green) {
+    Write-Host "This version did NOT pass Claude's render check. Don't render: tell Claude 'run the render gate and push'." -ForegroundColor Red; $global:LASTEXITCODE = 1
+  } else { Write-Host "passed ($h)" -ForegroundColor Green }
+} }
 
 Set-Location $EpDir
 $env:GPU = "1"
@@ -59,4 +68,6 @@ if (-not $NoPush) {
   }
 }
 Write-Host ""; Write-Host "DONE. Video: $Episode\out\" -ForegroundColor Green
-Write-Host "Good result: 1080x1920, freeze/black none, about -14 LUFS." -ForegroundColor Green
+$vc = Join-Path $EpDir "out\videocheck.txt"
+if ((Test-Path $vc) -and ((Get-Content $vc -TotalCount 1) -eq "GREEN")) { Write-Host "VIDEO CHECK GREEN: ready to post." -ForegroundColor Green }
+else { Write-Host "VIDEO CHECK RED (or missing): DON'T POST. Send Claude a screenshot of the lines above." -ForegroundColor Red }

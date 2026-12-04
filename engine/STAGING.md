@@ -66,13 +66,14 @@ H.lieInBed / H.hatLift / H.cam). Write only the shots.
 ## Overlays (screen space, cx/cy in -1..1, h = fraction of screen height)
 - Hook text: cy 0.82, h 0.12. Phone: cx 0.42, cy -0.2, h 0.5 (beside the character, never over a face). Issue card: cx -0.38, cy 0.72, h 0.18.
 - End card: cy 0.34, h 0.2. Captions sit at about 71% down: keep panels out of 0.6-0.8 of the height.
+- Captions burn in at 0.645-0.70 of the height (Anton, measured): keep faces out of 0.6-0.72. App UI: top 8%, right 11% below 0.4, bottom 20% (gate checks all).
 - Counter tags follow heads automatically (v1.02 `tagOn`). Hide a tag when a panel would cover it.
 
 ## Token-saving workflow (every episode)
 1. Voice in: `python3 $E/voice.py <uploaded wav>` (in the episode folder) = voice.wav + words.json (script spelling) + mouth + captions,
    and it prints every word with its FRAME number + the suggested END. Plan the shots from that printout.
 2. Copy `engine/template/story.js`, write only the shots. Use the places above; never read engine files to find coordinates. New place = measure once, add here.
-3. `bash $E/stills.sh "0,80,..."` (one frame per shot) = stills + `work/sheet.jpg` + exact clip check (ALLOW="..." filters allowed contacts).
+3. `bash $E/stills.sh "0,80,..."` (one frame per shot) = stills with the real captions + app UI zones (`work/sheet.jpg`) + the GATE (`engine/gate.sh`: every check, see `hq/MISTAKES.md`).
    Look at the sheet, fix everything you see yourself, repeat, then show the owner.
 4. Audio: copy the last episode's `audio_vXXX.py`, change the cue frames. Write `episode.json` (title, frames, seconds, audio).
 5. The owner renders with ONE command on their PC: `.\render.cmd eu\episodes\<id>` (render + audio + mix + finish + push). Cloud fallback: 4 parallel ranges.

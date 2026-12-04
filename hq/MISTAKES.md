@@ -3,16 +3,29 @@ Owner, 3 Dec 2026: "I don't want it to happen again." Every mistake Claude made,
 **Read this once per chat before any episode work.** The short version is the 🔴 block at the top of `CLAUDE.md`.
 Each fix below is also built into the tools, so it doesn't depend on remembering.
 
-## 🔴 HOW EVERY EPISODE IS CHECKED NOW (no exceptions)
-1. `bash engine/stills.sh "frames"` renders the stills **and** runs `engine/clipcheck.mjs` on **every 2nd frame** of the episode.
-   It checks every character, every episode prop registered with `H.actor()`, feet in the ground, characters hanging still in the air,
-   props in the ground (each instance of an InstancedMesh too), and hollow shapes (fountain, umbrella, water arcs) as real rings.
-2. Any hit shows a **red 🔴 banner**. Fix EVERY hit before the owner sees anything.
-   Intended contacts only (holding hands, sitting/lying on the bed used...) go in the episode's `allow.txt` **and** in `script.md` notes.
-3. Look at every still yourself: frame edges, faces, things in front of the lens, everyone's feet on something, the owner's last notes.
-4. Only then show the owner. Show only the best version.
-5. Before giving the render command: the clip check once on **EVERY frame**: `FRAMES="0-<last frame>:1" bash ../../../engine/stills.sh "0"`.
-   (v1.03: the every-frame run found the roof-crash frame and a false alarm that every 2nd frame did not show.)
+## 🔴 HOW EVERY EPISODE IS CHECKED NOW (no exceptions; built 4 Dec 2026)
+**ONE command decides: `bash ../../../engine/gate.sh [stills|render]` (in the episode folder). `stills.sh "frames"` runs it for you.**
+Nothing goes to the owner unless it ends **GREEN**. Hooks (`.claude/settings.json`) block sending stills when the stills gate is not green
+for the current version, and block a reply with the render command unless `gate.sh render` is green. `render.ps1` on the PC refuses too.
+The gate runs, in order:
+0. **Selftest** (`engine/selftest/`): a scene full of planted mistakes; every one must be caught and the clean shot must stay silent.
+   Re-runs by itself whenever the engine changes. If a check ever goes blind, every gate is red. New kind of mistake = add a shot there.
+1. **Hook** (`hookcheck.py`): voice from frame 0, first sentence done by ~2 s, no dead air, hook 65+ (hookscore on the first 5 s),
+   a sound hit in the first 0.5 s, ends on the last line (end card 1 s max), every spoken word captioned, the owner's voice notes.
+2. **Frames** (`clipcheck.mjs`, stills = every 2nd frame, render = EVERY frame, staged exactly like the render incl. physics):
+   CLIPS characters/props/walls/big pieces (stricter in close-ups), feet in the ground, floating, props in the ground.
+   LOOK head cut by the edge, body cut at the side, face hidden, blob in front of the lens, giants/scaled-up extras, sitting/lying,
+   feet out of frame in wide shots, faces/text under the Shorts/Reels UI (top bar, title area, Like/Share buttons), **faces under the
+   captions** (real caption boxes, same font metrics as the burn-in), panels in the caption band, void outside the set, mirrored labels,
+   hook text 3-6 words at frame 0, motion in the first 0.4 s, captions too wide / 3+ lines, end card longer than 1 s.
+   NOTES the owner's notes as rules in the episode's `checks.txt` (`absent|present|face <who> <frames>`, `notext "<regex>"`, `nosay "<regex>"`).
+3. **allow.txt**: only intended contacts/poses pass (one regex per line, also written in `script.md`).
+4. **Changes since the owner's OK**: after the owner OKs stills run `bash ../../../engine/approve.sh` (saves `approved/`, commit it).
+   From then on the gate re-renders those frames and lists every changed one + `work/changes.jpg` (before | after).
+   Render gate = RED until the owner OKs the changes and approve.sh runs again. Nothing approved changes silently.
+5. **Final video** (`videocheck.py`, run by finish.sh on the PC after every render): size/fps/codec/range, length, loudness, true peak,
+   black frames, freezes, missing/broken/stale frames, picture shifted, captions burned in, voice in sync. RED = don't post.
+Still look at every sheet yourself (captions are burned in, UI zones drawn in red): the checks catch what they know, you catch the rest.
 
 ---
 
@@ -105,6 +118,16 @@ Each fix below is also built into the tools, so it doesn't depend on remembering
 - Why: frame 0 was a calm two-shot with number tags, and the voice opened with "If your...".
 - Fix: niche research (`eu/research-2026-12-03.md`) and the GO VIRAL rules in CLAUDE.md.
 - Rule: **frame 0 = the strange thing already happening. Hook 65+ on hookscore. Never hand over a weak hook; say where it is weak.**
+
+## 🔴 H. FOUND BY THE NEW CHECKS (4 Dec 2026, in the already-rendered v1.03)
+**🔴 H1. Captions over faces.** Stills never showed the captions, so nobody saw "THE ONE THAT BROKE" across the Boss's face, "HE WAS HOLDING
+MILK" across Patch's dad's face, the hook caption over dad1 and Patch. Captions sit at 0.645-0.70 of the height: **keep faces out of 0.6-0.72**.
+Now: stills have the real captions burned in + the check measures every face against every caption.
+**🔴 H2. Hook text under the Shorts/Reels top bar.** `H.hook` sat at y 0.03-0.15; the top 8% is covered by the app on Reels. Keep text below 0.08.
+**🔴 H3. Full-range video from the PC.** The PC's newer ffmpeg kept the JPEG range (yuvj420p): some phones show it too contrasty.
+finish.sh now always converts to standard range; videocheck.py flags it.
+**🔴 H4. Small ones.** The weather board stood 0.46 into a planter for 2.5 s; one extra's head cut by the top edge in the high wide shot;
+a 1-frame lamp-post clip. All would have been caught by the gate.
 
 ## 🔴 G. THE OWNER'S PC AND TIME
 **🔴 G1. Setup errors handed over one at a time (v1.03 render).**

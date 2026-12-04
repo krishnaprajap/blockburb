@@ -1,0 +1,6 @@
+# planted owner-note violations (shot S, f222-233) + a removed voice line
+absent sam 222-233        # planted: Sam must not be in frame
+present ava 222-233       # planted: Ava must be in frame
+face patch 222-233        # planted: Patch's face must be visible
+notext "SECRET" 222-233   # planted: removed text must not appear
+nosay "banana"            # planted: removed voice line

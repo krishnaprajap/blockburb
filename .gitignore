@@ -20,3 +20,10 @@ eu/episodes/v1.01-town/work/finish.log
 # stills.sh review output (rebuilt every round, temp)
 **/work/sheet.jpg
 **/work/clips.txt
+**/work/gate.txt
+**/work/now/
+**/work/changes.jpg
+**/work/vc/
+**/work/fonts/
+engine/selftest/out/
+**/work/hook.txt

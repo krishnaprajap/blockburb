@@ -7,9 +7,12 @@
 // 🔴 4 town x = H.X (NEVER A.SX = the studio). Patch's room = H.RX. Check that every scene lookup found its object.
 // 🔴 5 real scale (1 m = 3.1, Patch 5.3); extras far from the camera on open ground; every character's feet in view in wide shots;
 //      nobody sits/lies unless the story says so; no face cut by the frame edge; nothing big right in front of the lens.
-// 🔴 6 stills: bash ../../../engine/stills.sh "0,40,..." -> 0 red hits (clip check every 2nd frame) before the owner sees anything. Copy allow.txt too.
-// 🔴 6b before the render command: FRAMES="0-749:1" bash ../../../engine/stills.sh "0" (every frame; 1-frame events hide on odd frames).
-//      Intended contacts only (hand-holding, sitting on the bed used) go in allow.txt (one regex per line) + script.md notes.
+// 🔴 6 stills: bash ../../../engine/stills.sh "0,40,..." = stills (real captions burned in, app UI zones in red) + the GATE (every check).
+//      Only GREEN goes to the owner (a hook blocks the rest). Copy allow.txt + checks.txt too: every owner note = one checks.txt line.
+//      After the owner's OK: bash ../../../engine/approve.sh (the gate then lists every later change, before | after).
+// 🔴 6b before the render command: bash ../../../engine/gate.sh render (EVERY frame; 1-frame events hide on odd frames). Must be GREEN.
+// 🔴 6c faces out of the caption band (height 0.6-0.72) and the app UI (top 8%, right 11% below 0.4, bottom 20%).
+//      Intended contacts/poses only (hand-holding, sitting on the bed used) go in allow.txt (one regex per line) + script.md notes.
 // 🔴 7 end card 1 s max, no spoken update line, no CTA (GO VIRAL rules in CLAUDE.md).
 // Shared helpers: /eplib.js (hook text, end card, looks, windows, blanket, H.actor / H.hold / H.feet). Places + cameras: engine/STAGING.md.
 import { begin, endEp } from "/eplib.js";

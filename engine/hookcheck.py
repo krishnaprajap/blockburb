@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""hookcheck.py <episode> [--final]: the GO VIRAL first-seconds rules (CLAUDE.md) as numbers.
+Prints one line per problem ("hook ...", "end ...", "captions ...") and a last line "N problems"; "note: ..." lines are info only.
+  - voice from frame 0: first word starts < 0.15 s and work/voice48.wav is already loud in the first 0.2 s
+  - first sentence done by ~2 s (<= 2.2 s), no dead air (> 0.8 s silence in the first 3 s, > 1.5 s anywhere)
+  - the hook (everything spoken in the first 5 s) scores 65+ on hookscore.py
+  - a sound hit in the first 0.5 s (work/sfx.wav; before the stems exist: the S(..., frame) calls in audio_vXXX.py)
+  - ends on the last line: the voice is not cut off and the tail after it (end card) is <= 1.3 s
+  - captions: work/captions.ass exists, starts at frame 0 and covers every spoken word
+  - the owner's notes on the voice: checks.txt lines  nosay "<regex>"  # note
+The hook text at frame 0 (3-6 words), motion in the first 0.5 s and the end card on screen <= 1 s are measured by clipcheck.mjs.
+--final (render gate): the SFX stem must exist."""
+import json, os, re, subprocess, sys, wave
+import numpy as np
+
+ep = os.path.abspath(next((a for a in sys.argv[1:] if not a.startswith("--")), "."))
+final = "--final" in sys.argv
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P, N = [], []
+rd = lambda f: open(os.path.join(ep, f), encoding="utf-8").read() if os.path.exists(os.path.join(ep, f)) else None
+
+def wav(f):
+    p = os.path.join(ep, f)
+    if not os.path.exists(p): return None, 0
+    with wave.open(p) as w:
+        sr, ch, n, sw = w.getframerate(), w.getnchannels(), w.getnframes(), w.getsampwidth()
+        r = np.frombuffer(w.readframes(n), dtype=np.uint8)
+        if sw == 3: r = r.reshape(-1, 3); x = ((r[:, 0].astype(np.int32) | (r[:, 1].astype(np.int32) << 8) | (r[:, 2].astype(np.int32) << 16)) << 8 >> 8).astype(np.float64)  # 24-bit PCM
+        else: x = r.view({1: np.int8, 2: np.int16, 4: np.int32}[sw]).astype(np.float64)
+    x = x.reshape(-1, ch).mean(1) / (2 ** (8 * sw - 1))
+    return x, sr
+
+db = lambda v: 20 * np.log10(max(v, 1e-9))
+epj = json.loads(rd("episode.json") or "{}")
+secs = epj.get("seconds") or (epj.get("frames", 0) / 30) or None
+W = json.loads(rd("work/words.json") or "[]")
+
+if not W: P.append("hook no work/words.json (run voice.py on the voice first)")
+else:
+    if W[0]["s"] > 0.15: P.append(f"hook voice starts late: first word '{W[0]['w']}' at {W[0]['s']:.2f} s (must be frame 0, < 0.15 s)")
+    end1 = next((w["e"] for w in W if re.search(r"[.!?…]+[\"')]*$", w["w"])), W[-1]["e"])
+    if end1 > 2.2: P.append(f"hook first sentence ends at {end1:.2f} s (must be done by ~2 s)")
+    for a, b in zip(W, W[1:]):
+        g = b["s"] - a["e"]
+        if (a["e"] < 3 and g > 0.8) or g > 1.5: P.append(f"hook dead air {g:.2f} s after '{a['w']}' at {a['e']:.2f} s")
+    hook = " ".join(w["w"] for w in W if w["s"] < 5.0)
+    hs = os.path.join(root, ".claude/skills/yt-script/hookscore.py")
+    if os.path.exists(hs):
+        out = subprocess.run([sys.executable, hs, "--hook", hook], capture_output=True, text=True).stdout
+        m = re.search(r"VERDICT\s+(\d+)\s+(\w+)", out)
+        if m and int(m.group(1)) < 65: P.append(f"hook scores {m.group(1)} {m.group(2)} on hookscore.py (needs 65+): \"{hook}\"")
+        elif m: N.append(f"note: hook {m.group(1)} {m.group(2)}: \"{hook}\"")
+    if secs:
+        if W[-1]["e"] > secs - 0.1: P.append(f"end voice cut off: last word ends at {W[-1]['e']:.2f} s, video is {secs:.2f} s")
+        elif secs - W[-1]["e"] > 1.3: P.append(f"end {secs - W[-1]['e']:.2f} s after the last word (end card 1 s max: end on the twist)")
+
+# the owner's notes on the voice (checks.txt: nosay "<regex>"  # note): a line the owner removed must never come back
+for l in (rd("checks.txt") or "").splitlines():
+    m = re.match(r'\s*nosay\s+"([^"]+)"\s*(?:#\s*(.*))?$', l)
+    if m and W:
+        hit = re.search(m.group(1), " ".join(w["w"] for w in W), re.I)
+        if hit: P.append(f'NOTE the voice says "{hit.group(0)}" (owner note: {m.group(2) or "checks.txt"})')
+
+v, sr = wav("work/voice48.wav")
+if v is not None and len(v):
+    a = db(np.sqrt(np.mean(v[: int(0.2 * sr)] ** 2))); pk = db(np.sqrt(np.mean(v[: int(min(len(v), 5 * sr))] ** 2)))
+    if a < pk - 18: P.append(f"hook voice is quiet in the first 0.2 s ({a:.0f} dBFS vs {pk:.0f} dBFS average): voice must start at frame 0")
+s, sr2 = wav("work/sfx.wav")
+if s is not None and len(s):
+    p0, pa = np.abs(s[: int(0.5 * sr2)]).max(initial=0), np.abs(s).max(initial=0)
+    if pa == 0 or p0 < 0.25 * pa or db(p0) < -30: P.append(f"hook no sound hit in the first 0.5 s (peak {db(p0):.0f} dBFS, loudest SFX {db(pa):.0f} dBFS)")
+else:
+    au = next((f for f in sorted(os.listdir(ep)) if re.match(r"audio_v.*\.py$", f)), None)
+    hits = [float(m) for m in re.findall(r"\bS\((?:[^()]|\([^()]*(?:\([^()]*\)[^()]*)*\))*?,\s*(\d+(?:\.\d+)?)\s*[,)]", rd(au) or "")] if au else []
+    if hits and min(hits) < 15: N.append(f"note: sound hit planned at frame {min(hits):g} ({au}); stems not made yet")
+    elif final or au: P.append(f"hook no sound hit in the first 0.5 s ({'no SFX before frame 15 in ' + au if au else 'no work/sfx.wav'})")
+    else: N.append("note: sound hit not checked yet (no audio_vXXX.py / work/sfx.wav)")
+
+ass = rd("work/captions.ass")
+if W and not ass: P.append("captions missing: no work/captions.ass (voice.py makes it)")
+elif W and ass:
+    ts = lambda t: (lambda h, m, x: int(h) * 3600 + int(m) * 60 + float(x))(*t.strip().split(":"))
+    ev = [(ts(l.split(",")[1]), ts(l.split(",")[2])) for l in ass.splitlines() if l.startswith("Dialogue:")]
+    if not ev or min(e[0] for e in ev) > 0.1: P.append(f"captions start late ({min(e[0] for e in ev) if ev else '-'} s): must be on screen from frame 0")
+    miss = [w["w"] for w in W if not any(a <= (w["s"] + w["e"]) / 2 <= b for a, b in ev)]
+    if miss: P.append(f"captions {len(miss)} spoken words never captioned: {' '.join(miss[:8])}")
+
+for n in N: print(n)
+for p in P: print(p)
+print(f"{len(P)} problems")

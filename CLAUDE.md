@@ -1,12 +1,12 @@
 # Blockburb
 
 ## 🔴🔴🔴 RED LABEL: MY MISTAKES, NEVER AGAIN (owner, 3 Dec 2026). Every chat, every episode. Full list + fixes: `hq/MISTAKES.md`
-🔴 **Nothing goes through anything.** `stills.sh` runs the clip check every 2nd frame (and once on EVERY frame before the render command: `FRAMES="0-<last>:1"`): characters, every `H.actor()` prop, feet in the ground, floating, props in the ground. 0 hits before the owner sees anything; intended contacts only in `allow.txt` + script.md.
+🔴 **The GATE decides.** `bash ../../../engine/gate.sh stills` (stills.sh runs it, every 2nd frame) and `gate.sh render` (EVERY frame) before the render command: clips (characters, props, walls), feet, floating, framing, faces under captions/app UI, hook rules, the owner's notes, changes since their OK. Only GREEN reaches the owner (hooks + render.ps1 enforce it). Intended contacts/poses only in `allow.txt` + script.md. Never weaken a check to get green.
 🔴 **Never place a prop by eye.** Held = `H.hold()` (grip in the fist). Moving/landed = `H.actor()` + the measured surface. Feet = `H.feet()`.
 🔴 **Measure, don't trust numbers.** Curb = X-8 (road y 0.01, sidewalk y 0.5). Town = `H.X`, never `A.SX` (studio). Check every lookup found its object.
 🔴 **Real scale, nobody floating or "dead".** Extras far from the camera, over open ground. In wide shots every character's feet are visible; nobody sits or lies unless the story says so.
-🔴 **The owner's notes are law.** Re-read their last messages and check every still against them (things they removed must stay removed).
-🔴 **Framing.** No face or body cut by the frame edge, no blob in front of the lens, every prop reads as itself, labels not mirrored.
+🔴 **The owner's notes are law.** Re-read their last messages and check every still against them; write each note into the episode's `checks.txt` (absent/present/face/notext/nosay) so the gate checks it forever. After every OK: `bash ../../../engine/approve.sh`.
+🔴 **Framing.** No face or body cut by the frame edge, no blob in front of the lens, every prop reads as itself, labels not mirrored, no face under the captions (height 0.6-0.72) or the app UI (top 8%, right 11% below 0.4, bottom 20%).
 🔴 **PC: everything at once.** Every requirement in ONE message; `render.ps1` step 0 installs it all. Never one error at a time.
 🔴 **Fix it all yourself first. Show only the best version.**
 
@@ -32,8 +32,8 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 4. Owner asks for the script. 5. Script in chat (hook 65+). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
 7. Stills (`bash engine/stills.sh "frames"`), and **fix every problem yourself first** (clipping, framing, hidden faces, overlays covering things,
    weak frame 0, lighting). If something can be better, improve it without asking. Show only the best version.
-8. After the stills ask only: "Do you want to change anything, or should I go on?"
-9. Write `audio_vXXX.py` + `episode.json`, then tell the owner the ONE render command: `.\render.cmd eu\episodes\<id>` (`engine/RENDER_PC.md`).
+8. After the stills ask only: "Do you want to change anything, or should I go on?" When the owner OKs: `bash ../../../engine/approve.sh` (saves what they approved; the gate then lists every later change).
+9. Write `audio_vXXX.py` + `episode.json`, run `bash ../../../engine/gate.sh render` (must be GREEN, every frame), then tell the owner the ONE render command: `.\render.cmd eu\episodes\<id>` (`engine/RENDER_PC.md`). The PC runs the final video check (`videocheck.py`): RED = don't post.
 10. Commit + push to `main` (and the session branch).
 
 ## Owner preferences (always)
@@ -51,7 +51,7 @@ Each folder's `README.md` has format, rules, status and the next step. Tests: EU
 - `web/`: `blocky.js` characters, `props.js` props, `showcase.js` LOCKED town (x=-4000) + Patch's room (x=-5000), `sets.js` LOCKED hallway (x=-6000) + dev office (x=-7000),
   `motion.js`, `physics.js`, `main.js` renderer, **`eplib.js` the shared episode toolkit** (hook, phone, issue card, end card, tags, dev office, looks, windows, blanket).
 - New episode: copy **`engine/template/story.js`** (uses eplib; write only the shots). Places + cameras: **`engine/STAGING.md`** (never read main/showcase/props for coordinates).
-- Tools: `voice.py` (voice -> words/mouth/captions + frame list), `stills.sh` (stills + sheet + clip check), `render.mjs`, `verify.mjs`, `clipcheck.mjs`,
+- Tools: `gate.sh` (EVERY check; `hookcheck.py`, `clipcheck.mjs`, selftest, allow, changes), `approve.sh`, `videocheck.py` (final video, PC), `hooks/gate-hook.mjs`, `selftest/` (planted mistakes), `voice.py` (voice -> words/mouth/captions + frame list), `stills.sh` (stills with captions + UI zones + gate), `render.mjs`, `verify.mjs`, `clipcheck.mjs`,
   `floatcheck.mjs` + `overlapcheck.mjs` (after any town change), `mix.py`, `finish.sh`, `render.ps1` (PC, via `render.cmd` in the repo root).
 - An episode folder: `script.md`, `voice.wav`, `story.js`, `audio_vXXX.py`, `episode.json`, `post.md`, `work/`, `frames/`, `out/`.
 
@@ -61,7 +61,7 @@ physics add-on, indoor sets, v1.01. Don't move/remove anything in the town witho
 Physics auto-use: anything that falls/bounces/tumbles or a character slipping -> `S.physics` for that shot only.
 
 ## Must-check every episode
-- 🔴 Clipping: `stills.sh` runs the exact clip check (every 2nd frame, red banner); fix every hit. Allowed: sitting/lying on the seat/bed used, hand-holding (in `allow.txt` + script.md notes).
+- 🔴 The gate (`engine/gate.sh`; details + every check in `hq/MISTAKES.md`): fix every line. Allowed only via `allow.txt` + script.md notes (sitting/lying on the seat/bed used, hand-holding). Never edit the selftest to make it pass.
 - Quality bar = v1.01-town render: dressed sets, lighting, framing, motion. Medium/wide shots with the town in frame beat face-filling close-ups.
 - Night: sun high (sunFrom about [8, 70, -34]). Wide cameras low (~10 up). Shadow figure fully opaque. Sleeping = lying under the blanket.
 - Phone/UI text fits its screen; panels never cover faces or tags; captions sit at ~71% height (keep panels out of 0.6-0.8).

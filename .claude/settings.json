@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "SendUserFile", "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/engine/hooks/gate-hook.mjs\" pre" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/engine/hooks/gate-hook.mjs\" stop" } ] }
+    ]
+  }
+}

@@ -502,12 +502,21 @@ function shot(f) {
 }
 
 let lastSunKey = "";
-window.renderFrame = (f, qual = 0.95) => {
+// stageFrame = everything renderFrame does before drawing (shot + motion + physics + look + camera + UI overlays).
+// 🔴 The checks (clipcheck.mjs) use it too, so they see exactly what gets rendered (physics bodies, moving props, panels).
+window.stageFrame = (f) => {
   const S = shot(f);
   motion(scene, SHOW, !!S.motion, S.t ?? f / 30);
   physics(scene, S.physics || null, S.pt ?? 0);
   applyLook(S); if (S.studio) { sun.color.setHex(0xfff2e0); }
   camera.position.set(...S.cam.pos); sky.position.copy(camera.position); camera.lookAt(...S.cam.look); camera.fov = S.cam.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  for (const p of [W.skyPanel, W.roomPanel]) p.quaternion.copy(camera.quaternion);
+  for (const fn of S.ov || []) fn();
+  return S;
+};
+window.CHK = { THREE, scene, uiScene, camera, W, SHOW, LOOKS };
+window.renderFrame = (f, qual = 0.95) => {
+  const S = window.stageFrame(f);
   const key = JSON.stringify([S.center, S.shadowR, S.sunFrom]);
   if (key !== lastSunKey) {
     const c = new THREE.Vector3(...S.center); sun.target.position.copy(c); sun.position.copy(c).add(new THREE.Vector3(...S.sunFrom)); sun.target.updateMatrixWorld();
@@ -518,8 +527,6 @@ window.renderFrame = (f, qual = 0.95) => {
     rim.intensity = S.rim ?? (S.studio ? 3.4 : 0); rim.position.copy(c).add(new THREE.Vector3(...(S.rimFrom || [25, 30, -40]))); rim.target.position.copy(c); rim.target.updateMatrixWorld();
     fill.intensity = S.fill ?? (S.studio ? 0.45 : 0); fill.position.copy(c).add(new THREE.Vector3(...(S.fillFrom || [40, 15, 40]))); fill.target.position.copy(c); fill.target.updateMatrixWorld();
     if (S.studio) { sun.intensity = S.sunI ?? 3.4; hemi.intensity = S.hemiI ?? 0.35; } }
-  for (const p of [W.skyPanel, W.roomPanel]) p.quaternion.copy(camera.quaternion);
-  for (const fn of S.ov || []) fn();
   // colour
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   // normal / depth

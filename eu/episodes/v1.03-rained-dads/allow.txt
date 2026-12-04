@@ -5,3 +5,10 @@ ava into dad2
 sam hovering
 # the dad crashes through the roof hole: his trailing foot passes the ceiling slab (y 17.9-18.5) at the hole, f562-564 only
 ^f56[2-4] patchdad feet in the ground
+# intended poses (story): Patch's dad on the bed, Sam on dad3's shoulders, Patch sitting alone in shot 14, the hook dad crashed head-first on the car roof, dad4 landing on the Boss's umbrella (f100-119), dad1 crouching to Patch for "Hey champ" (f300-319)
+patchdad (sitting|lying)
+sam sitting
+^f(49[3-9]|5[0-4][0-9]) patch sitting
+^f[0-9]{1,2} dad1 lying
+^f1[01][0-9] dad4 sitting
+^f3[01][0-9] dad1 sitting

@@ -29,6 +29,9 @@ EVERY EPISODE
      (first: go to the project, see WHICH PC above)
      It pulls, renders, mixes, adds captions and pushes to GitHub by itself.
      Red "STOPPED at ..." = send Claude a screenshot.
+     "did NOT pass Claude's render check" = tell Claude: "run the render gate".
+     At the end it checks the finished video itself:
+       VIDEO CHECK GREEN = ready to post.   RED = don't post, send Claude a screenshot.
   7. Say "post pack"          -> title, description, tags. Then post.
   8. After a few days, tell Claude the "Stayed to watch" % from YouTube.
 
