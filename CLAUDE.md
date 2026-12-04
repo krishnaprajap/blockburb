@@ -63,5 +63,6 @@ Physics auto-use: anything that falls/bounces/tumbles or a character slipping ->
 ## Must-check every episode
 - 🔴 The gate (`engine/gate.sh`; details + every check in `hq/MISTAKES.md`): fix every line. Allowed only via `allow.txt` + script.md notes (sitting/lying on the seat/bed used, hand-holding). Never edit the selftest to make it pass.
 - Quality bar = v1.01-town render: dressed sets, lighting, framing, motion. Medium/wide shots with the town in frame beat face-filling close-ups.
+- 🎵 Music (owner, 4 Dec 2026): EVERY episode's background music = `engine/music/in_this_town.mp3` via `engine/music.py` (`bed()` in audio_vXXX.py, entrances on its downbeat; it may stop for a sad beat/crash, synth only as short stings in those gaps; pitched SFX through `in_key()`). No new synth scores.
 - Night: sun high (sunFrom about [8, 70, -34]). Wide cameras low (~10 up). Shadow figure fully opaque. Sleeping = lying under the blanket.
 - Phone/UI text fits its screen; panels never cover faces or tags; captions sit at ~71% height (keep panels out of 0.6-0.8).
