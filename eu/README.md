@@ -24,10 +24,10 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 | v1.01 Shadow Check | Rendered with the owner's Patch voice on the old test street. Kept as is (no re-shoot). |
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
 | v1.02 10,000 Words a Day | **POSTED** (3 Dec 2026): 21.7% stayed-to-watch in the first hour (frame 0 too calm, see hq/LESSONS.md). Post pack: `post.md` + `out/cover_yt.jpg`, `out/cover_ig.jpg`. FINAL RENDERED on the owner's PC (GPU), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Not re-shot (posted). |
-| v1.03 It Rained 300 Dads Today | **RENDERED** (3 Dec 2026, final render pushed, not posted yet). 4 Dec: the new gate found what the old checks could not see: captions over 4 faces, hook text under the Reels top bar, the weather board in a planter, 1 head cut, a 1-frame lamp clip, full-range video (`hq/MISTAKES.md` H). Owner decides: post as is, or fix + one re-render. |
+| v1.03 It Rained 300 Dads Today | **FIXED, WAITING FOR THE OWNER'S OK** (4 Dec 2026). Rendered 3 Dec (not posted); the owner said fix the gate findings + re-render. Done: faces above the captions (shots 1, 3, 14, 15, 16), hook text below the Reels top bar, the weather board in front of the planter with its WED DADS line above the captions, the far extra out of shot 9, the lamp clip, full-range video (`hq/MISTAKES.md` H). Stills gate GREEN; before/after sent. On OK: `approve.sh`, `gate.sh render`, then ONE full re-render on the PC. |
 
 **Launch batch: 2 of 7 posted** (v1.01 60.7%, v1.02 21.7% stayed-to-watch). The old v1.03 (Night Shift) and v1.04 (Fourth Heart) were DELETED (owner, 3 Dec 2026: not good enough). v1.03 is being rewritten from new research.
-**Next step (new chat):** owner decides on v1.03 (post as is, or Claude fixes the gate findings + one re-render); then the post pack (`post.md`, `/yt-package`). 🔴 Every episode: `engine/gate.sh` GREEN before the owner sees anything (`hq/MISTAKES.md`).
+**Next step (new chat):** owner OKs the v1.03 before/after (`eu/episodes/v1.03-rained-dads/work/changes.jpg`), then `approve.sh` + `gate.sh render` + the owner re-renders (full render); then the post pack (`post.md`, `/yt-package`). 🔴 Every episode: `engine/gate.sh` GREEN before the owner sees anything (`hq/MISTAKES.md`).
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
@@ -51,7 +51,7 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 ## Backlog (owner liked, 2 Dec 2026; scripts not written yet)
 Launch picks (v1.02-v1.07) (v1.03 + v1.04 deleted 3 Dec 2026; v1.03 = pick from `eu/script-options.md`):
 - v1.02 10,000 Words a Day: SCRIPT LOCKED
-- v1.03 It Rained 300 Dads Today: RENDERED 3 Dec 2026 (not posted); 4 Dec gate findings, owner decides fix + re-render or post as is
+- v1.03 It Rained 300 Dads Today: RENDERED 3 Dec 2026 (not posted); 4 Dec gate findings FIXED, waiting for the owner's OK, then a full re-render
 - v1.04 to v1.07: to pick (same research rules). **Owner liked, full script ready:** One Day Left (A), in `eu/script-options.md`.
   Still proposed: Your Phone Battery Uses Your Lifespan; Someone Else Is Playing on Your Save File (Max silhouette tease, planned for v1.07).
 Next:

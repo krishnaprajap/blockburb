@@ -128,6 +128,11 @@ Now: stills have the real captions burned in + the check measures every face aga
 finish.sh now always converts to standard range; videocheck.py flags it.
 **🔴 H4. Small ones.** The weather board stood 0.46 into a planter for 2.5 s; one extra's head cut by the top edge in the high wide shot;
 a 1-frame lamp-post clip. All would have been caught by the gate.
+**🔴 H5. A sign's punchline under the captions (NOT caught by the gate).** The weather board's "WED DADS" line sat at 0.63-0.65, under
+"DIFFERENT EVERY DAY", in the version the owner approved. The gate only measures faces. Any text that IS the joke (signs, boards, screens)
+must sit above 0.6. Look for it on the captioned stills every round.
+**🔴 H6. One fix moves another thing.** Moving the hook text down put it over the falling dad; moving the board off the planter put it under
+Patch's pointing arm; a lower camera hid the landing behind a plant. After every fix, look at the WHOLE frame again, not only the line you fixed.
 
 ## 🔴 G. THE OWNER'S PC AND TIME
 **🔴 G1. Setup errors handed over one at a time (v1.03 render).**

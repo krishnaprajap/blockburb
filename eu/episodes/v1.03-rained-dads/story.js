@@ -199,10 +199,10 @@ function shotInner(f, A) {
   }
   if (f < 234) { // 5 chalk weather board outside the bakery; Patch points at it
     H.day(); S.center = [X - 13.5, 0, -4]; S.shadowR = 18; const t = f - 156;
-    const b = P.board; b.visible = true; b.position.set(X - 14.4, 0.5, -3.9); b.rotation.set(0, Math.PI / 2 - 0.3, 0); ACT.push(b);
-    const pt = t > 20 && t < 66; placeChar(CH.patch, [X - 12.5, 0.5, -6.4], Math.PI / 2 - 0.35, addPose(POSES.idle(f), pt ? { shLX: -1.35, shLZ: -0.55, elL: -0.1, neckY: 0.35 } : {}), pt ? "smug" : "smile", blk(7));
+    const b = P.board; b.visible = true; b.position.set(X - 12.2, 0.5, -1.4); b.rotation.set(0, Math.PI / 2 - 0.3, 0); ACT.push(b);
+    const pt = t > 20 && t < 66; placeChar(CH.patch, [X - 13.0, 0.5, -6.4], Math.PI / 2 - 0.35, addPose(POSES.idle(f), pt ? { shLX: -1.35, shLZ: -0.55, elL: -0.1, neckY: 0.35 } : {}), pt ? "smug" : "smile", blk(7));
     drop(CH.dad3, X - 4, -22, 40, 196, 1, 0.2, [0.6, 0.6]);
-    H.cam([X + 2.0, 5.2, -4.4], [X - 13.6, 3.9, -3.9], 50, [0.9, 14]);
+    H.cam([X + 2.0, 5.2, -4.4], [X - 13.6, 2.85, -3.5], 60, [0.9, 14]);   // 4 Dec: wider + a bit down: the board's WED DADS line above the captions
     return S;
   }
   if (f < 259) { // 6 MONDAY: cereal pours off Patch's umbrella and piles up on the street
