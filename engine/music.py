@@ -1,5 +1,5 @@
-"""Channel background music (owner, 4 Dec 2026: "use this background music from now on").
-Every episode's music bed = engine/music/in_this_town.mp3: 93.82 BPM, 4/4, a 4-bar chord loop inside an 8-bar loop, 182 s,
+"""Channel background music (owner, 4 Dec 2026: "from the next video keep this as the background music"): from v1.04 on
+(v1.03 keeps its own score). New episodes copy engine/template/audio.py. Every episode's music bed = engine/music/in_this_town.mp3: 93.82 BPM, 4/4, a 4-bar chord loop inside an 8-bar loop, 182 s,
 fades out after ~175 s. Measured 4 Dec 2026: downbeats at 0.697 s + k x 2.558 s (onset comb + chord changes).
 
 In audio_vXXX.py (sys.path already points at engine/):
@@ -9,7 +9,7 @@ In audio_vXXX.py (sys.path already points at engine/):
     S(ding(0.3, in_key(1568, F(404), B)), 404)   # a pitched SFX moved onto a note the music is playing there
 Each stretch starts on the song's first downbeat ("1"); (t0, t1, bar) starts it on bar 0-7 instead. Entrances land on
 a downbeat (15 ms fade), stops fade over 0.2 s ending at t1, the video's last stretch fades over 0.6 s.
-The track is dense, so bed() cuts a -8 dB "voice pocket" around 2 kHz (1-4 kHz, where words are understood). Measured on v1.03:
+The track is dense, so bed() cuts a -8 dB "voice pocket" around 2 kHz (1-4 kHz, where words are understood). Measured with v1.03's voice:
 the voice's lead over the music in that band went from 9.9 to 13.1 dB median (the old synth score: 15.5); deeper dips only
 darken the track, because mix.py then raises the whole stem. The level is set later by mix.py (EU rule: music exactly 6 dB
 under the voice), so only the balance inside the music stem matters here.

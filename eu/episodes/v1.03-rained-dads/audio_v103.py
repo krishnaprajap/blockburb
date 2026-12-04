@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""Music + SFX stems for Earth Update v1.03 "It Rained 300 Dads Today" (750 frames = 25.0 s). Writes work/music.wav and work/sfx.wav.
-Music = the channel track (engine/music.py, owner 4 Dec 2026) from frame 0; it stops after "grabbed one." and comes back on a
-downbeat with the dad's "Sorry". In that gap: a lone sad piano at "Except me" and a tension swell into the roof crash (synth stings).
-Car CRUNCH + alarm on frame 0. SFX are synthesised here (numpy/scipy); pitched ones over the music are moved into its key (in_key).
-Cue times are video frames (30 fps)."""
+"""Score + SFX stems for Earth Update v1.03 "It Rained 300 Dads Today" (750 frames = 25.0 s). Writes work/music.wav and work/sfx.wav.
+Car CRUNCH + alarm on frame 0, bouncy C-major comedy score, a sad turn at "Except me", the roof crash, warm F major for the dad's line.
+All sound is synthesised here (numpy/scipy), no samples. Cue times are video frames (30 fps)."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engine"))   # shared dsp.py
 import numpy as np
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, colored, fades, phase, modal, pan, place, make_ir, convolve_st, write_wav
-from music import bed, in_key, gated_db   # the channel's background track
 
 NF = 750; DUR = NF / 30.0; N = ns(DUR); F = lambda f: f / 30.0; R = rng(13)
 mid = lambda m: 440.0 * 2 ** ((m - 69) / 12)
@@ -18,8 +15,13 @@ def S(x, f, g=1.0, p=0.0):
     if F(f) < DUR: place(sfx, pan(x, p) if np.ndim(x) == 1 else x, F(f), g)
 
 # ---------------------------------------------------------------- instruments
+def pluck(m, a=1.0, dur=0.5):   # bouncy pizzicato
+    f = mid(m); return a * fades(modal(dur, [(f, 1.0, 0.16), (f * 2.0, 0.45, 0.09), (f * 3.01, 0.2, 0.05)]), 0.002, 0.04)
 def piano(m, a=1.0, dur=2.0):
     f = mid(m); return a * fades(modal(dur, [(f, 1.0, 1.2), (f * 2.001, 0.45, 0.7), (f * 3.003, 0.2, 0.4), (f * 4.01, 0.1, 0.25)]), 0.003, 0.1)
+def tuba(m, a=1.0, dur=0.3):
+    t = tt(dur); f = mid(m); y = np.sin(phase(f * np.ones_like(t))) + 0.5 * np.sin(phase(2 * f * np.ones_like(t))) + 0.2 * np.sin(phase(3 * f * np.ones_like(t)))
+    return a * lp(y, 900) * np.exp(-t / (dur * 0.6)) * fades(np.ones_like(t), 0.01, 0.05) / 1.7
 def pad(ms, dur, a=1.0, bright=1.0):
     t = tt(dur); y = np.zeros_like(t)
     for m in ms:
@@ -29,20 +31,31 @@ def pad(ms, dur, a=1.0, bright=1.0):
     return a * fades(y / (len(ms) * 3.5), min(1.0, dur / 3), min(1.0, dur / 3))
 def glock(m, a=1.0): f = mid(m); return a * fades(modal(1.2, [(f, 1, 0.6), (f * 2.76, 0.3, 0.2), (f * 5.4, 0.1, 0.08)]), 0.001, 0.08)
 
-# ---------------------------------------------------------------- music
-# The channel track from frame 0 (its first downbeat) until "grabbed one." ends (16.14 s): a 0.2 s stop, then silence for
-# "Except me". It comes back on its first downbeat right on "Sorry" (21.1 s) and fades out with the end card.
-music_bed = bed(DUR, [(0.0, 16.34), (21.08, DUR)])
-# B: "Except me. I don't have a dad." (16.5-18.1 s): lone sad piano in A minor
+# ---------------------------------------------------------------- score
+# A: the dad rain, comedy oom-pah in C (0-16.4 s): C F G C ... bass on 1, plucked chord on the off-beats, glock tune on top
+BEAT = 0.4; prog = [[48, 60, 64, 67], [53, 60, 65, 69], [55, 59, 62, 67], [48, 60, 64, 67]]
+tune = [76, 79, 81, 79, 76, 72, 74, 76, 77, 76, 74, 71, 72, 74, 76, 72]
+t0 = 0.0
+for bar in range(10):   # 10 bars x 4 beats x 0.4 s = 16 s (to "Except me" at 16.4 s)
+    ch = prog[bar % 4]
+    for b in range(4):
+        t = t0 + (bar * 4 + b) * BEAT
+        if b % 2 == 0: M(tuba(ch[0] - 12 + (7 if b == 2 else 0), 0.55), t)
+        else:
+            for k, m in enumerate(ch[1:]): M(pluck(m, 0.22), t + 0.01 * k, p=-0.2 + 0.2 * k)
+    if bar >= 1: M(glock(tune[(bar * 2) % 16], 0.22), t0 + bar * 4 * BEAT, p=0.25); M(glock(tune[(bar * 2 + 1) % 16], 0.2), t0 + (bar * 4 + 2) * BEAT, p=0.25)
+# B: "Except me. I don't have a dad." (16.4-18.1 s): music stops, lone sad piano in A minor
 for t, m in [(16.5, 57), (16.5, 64), (17.2, 60), (17.8, 59)]: M(piano(m, 0.4, 2.2), t, p=-0.1)
 M(pad([57, 60, 64], 2.2, 0.35, 0.3), 16.5)
-# C: the crash (18.1-21.1 s): a rising tension swell into the hit, glittery reveal on the milk
+# C: the crash (18.1-21.1 s): silence, then a rising tension swell into the hit, glittery reveal on the milk
 t = tt(1.0); sw = np.sin(phase(mid(45) * (1 + 0.5 * t))) * t ** 2; M(lp(sw, 1200) * 0.4, 18.2)
 for k, m in enumerate([84, 88, 91, 96]): M(glock(m, 0.25), 19.9 + 0.08 * k, p=0.2)
+# D: the dad's line + Patch smiles (21.1-25 s): warm F major piano + pad, a little glock at the smile
+for t, ch, root in [(21.1, [53, 57, 60], 41), (22.4, [52, 55, 60], 36), (23.4, [50, 53, 57], 38), (24.0, [53, 57, 60], 41)]:
+    M(pad(ch, 1.9, 0.55, 0.9), t); M(piano(root, 0.4, 1.8), t)
+    for k, m in enumerate(ch): M(piano(m + 12, 0.18, 1.4), t + 0.1 * k, p=-0.2 + 0.2 * k)
+for t, m in [(23.5, 77), (23.8, 81), (24.1, 84)]: M(glock(m, 0.25), t)
 mus = convolve_st(mus, make_ir(1.8, 5))[:, :N] * 0.7 + mus * 0.5
-# stings 1.5 dB over the bed (gated RMS): as loud next to the voice as in the first mix, after mix.py sets the stem to -6 dB
-mus *= 10 ** ((gated_db(music_bed[:, :ns(16.0)]) + 1.5 - gated_db(mus[:, ns(16.4):ns(21.0)])) / 20)
-mus += music_bed
 
 # ---------------------------------------------------------------- SFX
 def whoosh(dur=0.35, lo=300, hi=2500, a=1.0, rev=False):
@@ -113,17 +126,17 @@ S(sizzle(0.5, 0.25), 359)
 # 11 fixing stuff: clanks + sparks
 for f in (376, 384, 392): S(clank(0.35), f, p=0.3); S(zap(0.25), f + 2, p=0.3)
 # 12 the joke + the rimshot
-S(ding(0.25, in_key(1568, F(404), music_bed)), 404); S(ding(0.25, in_key(1175, F(420), music_bed)), 420)
+S(ding(0.25, 1568), 404); S(ding(0.25, 1175), 420)
 S(snare(0.5), 426); S(kick(0.4), 430); S(snare(0.45), 430); S(cymbal(0.45), 434)
 # 13 the kids walk off happy
-S(ding(0.2, in_key(2093, F(444), music_bed)), 444)
+S(ding(0.2, 2093), 444)
 # 15 the roof: creak, then the CRASH, rubble, the dad hits the bed
 S(creak(0.35, 0.5), 556); S(crash(1.0), 563); S(bedthump(0.9), 575)
 for k in range(10): S(thunk(0.18 + 0.1 * R.random(), 120 + R.random() * 80, 0.25), 566 + R.random() * 16, p=R.random() - 0.5)
 # 16 the milk
 S(ding(0.35, 1760), 597)
 # end card
-S(ding(0.35, in_key(1397, F(722), music_bed)), 722); S(ding(0.25, in_key(2093, F(725), music_bed)), 725)
+S(ding(0.35, 1397), 722); S(ding(0.25, 2093), 725)
 
 mus = mus[:, :N]; sfx = sfx[:, :N]
 write_wav("work/music.wav", mus / (np.abs(mus).max() + 1e-9) * 0.8)

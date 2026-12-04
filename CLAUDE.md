@@ -50,7 +50,7 @@ Each folder's `README.md` has format, rules, status and the next step. Tests: EU
 ## Engine (shared, never copy into an episode) `engine/`
 - `web/`: `blocky.js` characters, `props.js` props, `showcase.js` LOCKED town (x=-4000) + Patch's room (x=-5000), `sets.js` LOCKED hallway (x=-6000) + dev office (x=-7000),
   `motion.js`, `physics.js`, `main.js` renderer, **`eplib.js` the shared episode toolkit** (hook, phone, issue card, end card, tags, dev office, looks, windows, blanket).
-- New episode: copy **`engine/template/story.js`** (uses eplib; write only the shots). Places + cameras: **`engine/STAGING.md`** (never read main/showcase/props for coordinates).
+- New episode: copy **`engine/template/story.js`** (uses eplib; write only the shots) + **`engine/template/audio.py`** (the channel music + SFX library). Places + cameras: **`engine/STAGING.md`** (never read main/showcase/props for coordinates).
 - Tools: `gate.sh` (EVERY check; `hookcheck.py`, `clipcheck.mjs`, selftest, allow, changes), `approve.sh`, `videocheck.py` (final video, PC), `hooks/gate-hook.mjs`, `selftest/` (planted mistakes), `voice.py` (voice -> words/mouth/captions + frame list), `stills.sh` (stills with captions + UI zones + gate), `render.mjs`, `verify.mjs`, `clipcheck.mjs`,
   `floatcheck.mjs` + `overlapcheck.mjs` (after any town change), `mix.py`, `finish.sh`, `render.ps1` (PC, via `render.cmd` in the repo root).
 - An episode folder: `script.md`, `voice.wav`, `story.js`, `audio_vXXX.py`, `episode.json`, `post.md`, `work/`, `frames/`, `out/`.
@@ -63,6 +63,6 @@ Physics auto-use: anything that falls/bounces/tumbles or a character slipping ->
 ## Must-check every episode
 - 🔴 The gate (`engine/gate.sh`; details + every check in `hq/MISTAKES.md`): fix every line. Allowed only via `allow.txt` + script.md notes (sitting/lying on the seat/bed used, hand-holding). Never edit the selftest to make it pass.
 - Quality bar = v1.01-town render: dressed sets, lighting, framing, motion. Medium/wide shots with the town in frame beat face-filling close-ups.
-- 🎵 Music (owner, 4 Dec 2026): EVERY episode's background music = `engine/music/in_this_town.mp3` via `engine/music.py` (`bed()` in audio_vXXX.py, entrances on its downbeat; it may stop for a sad beat/crash, synth only as short stings in those gaps; pitched SFX through `in_key()`). No new synth scores.
+- 🎵 Music (owner, 4 Dec 2026): from the next video (v1.04) on, EVERY episode's background music = `engine/music/in_this_town.mp3`: copy `engine/template/audio.py` (`bed()` from `engine/music.py`, entrances on its downbeat; it may stop for a sad beat/crash, synth only as short stings in those gaps; pitched SFX through `in_key()`). No new synth scores. v1.03 keeps its own score.
 - Night: sun high (sunFrom about [8, 70, -34]). Wide cameras low (~10 up). Shadow figure fully opaque. Sleeping = lying under the blanket.
 - Phone/UI text fits its screen; panels never cover faces or tags; captions sit at ~71% height (keep panels out of 0.6-0.8).

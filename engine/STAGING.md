@@ -75,7 +75,7 @@ H.lieInBed / H.hatLift / H.cam). Write only the shots.
 2. Copy `engine/template/story.js`, write only the shots. Use the places above; never read engine files to find coordinates. New place = measure once, add here.
 3. `bash $E/stills.sh "0,80,..."` (one frame per shot) = stills with the real captions + app UI zones (`work/sheet.jpg`) + the GATE (`engine/gate.sh`: every check, see `hq/MISTAKES.md`).
    Look at the sheet, fix everything you see yourself, repeat, then show the owner.
-4. Audio: copy the last episode's `audio_vXXX.py`, change the cue frames. Music = `bed()` from `engine/music.py` (the channel track, owner 4 Dec 2026): set where it plays/stops; synth only as stings in its silences; pitched SFX via `in_key()`. Write `episode.json` (title, frames, seconds, audio).
+4. Audio: copy `engine/template/audio.py` to `audio_vXXX.py` (music = the channel track via `bed()`, owner 4 Dec 2026, + the SFX library), set NF, where the music plays/stops and the cue frames; synth only as stings in its silences; pitched SFX via `in_key()`. Older episodes' audio files have their own synth scores: borrow SFX from them, never their music. Write `episode.json` (title, frames, seconds, audio).
 5. The owner renders with ONE command on their PC: `.\render.cmd eu\episodes\<id>` (render + audio + mix + finish + push). Cloud fallback: 4 parallel ranges.
 ### Measured for v1.04 (3 Dec 2026)
 - Main St has a PARKED blue car in the road at (X-4, z 24): no road action there. Kids/ball/truck scenes: the north street road at z about -127 (clear).

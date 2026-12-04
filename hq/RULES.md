@@ -61,13 +61,14 @@ No plain boxes where a real object should be (benches with slats, cars with whee
 real shapes, lamps, plants, clutter that makes a room feel lived in). Part of phase 1 (quality lock).
 
 ## Music (owner, 4 Dec 2026): ALWAYS
-"Use this background music from now on": every episode, every series, uses `engine/music/in_this_town.mp3` (the owner's file) as its music.
+"From the next video keep this as the background music": from v1.04 on, every episode, every series, uses `engine/music/in_this_town.mp3`
+(the owner's file) as its music. v1.03 keeps its approved synth score. New episode: copy `engine/template/audio.py` to audio_vXXX.py.
 - In audio_vXXX.py: `from music import bed, in_key, gated_db`; `bed(DUR, [(t0, t1), ...])` = where it plays. Each stretch starts on the
   song's first downbeat (93.82 BPM, bar 2.558 s; `(t0, t1, bar)` picks bar 0-7), stops fade 0.2 s, the end fades 0.6 s.
 - Story beats: the music may STOP (a sad line, a crash) and come back on a downbeat with the next big line. Synth only as short stings
   inside those silences (never under the track: keys clash). Pitched SFX over the track: `in_key(f, t, bed)` puts them on its chord.
 - bed() cuts a -8 dB voice pocket around 2 kHz (the track is dense). The level stays the EU rule: music exactly 6 dB under the voice (mix.py).
-- First used: v1.03 (stops after "grabbed one.", back on "Sorry").
+- Example of a stop + return (tried on v1.03, then kept for the next video): stop after a line, back on the next big line.
 
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
