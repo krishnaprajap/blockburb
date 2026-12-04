@@ -1,7 +1,7 @@
 # Earth Update v1.03 · It Rained 300 Dads Today · post pack (YouTube + Instagram)
 
 Video: `out/Earth_Update_v1.03_-_It_Rained_300_Dads_Today.mp4`. Post the NEW render (4 Dec fixes) only after its VIDEO CHECK is GREEN.
-Cover: the frame at 0 s (IT RAINED DADS + the dad about to hit the car + Patch looking up).
+Covers: `out/cover_yt.jpg` (YouTube) and `out/cover_ig.jpg` (Instagram: text inside the 3:4 profile grid). Same scene as frame 0, made from a scratch copy of shot 1 (more dads in the sky, no hook overlay) + the hook text in Anton.
 Queries this should win: "it rained dads" · "dad went to get milk" · "dad came back with the milk"
 
 ## YouTube Shorts
@@ -25,7 +25,7 @@ By commenting, you let Blockburb use and change your idea.
 **Tags:** it rained dads, raining dads, 300 dads, dad went to get milk, dad came back with the milk, getting milk, dad jokes, no dad, wholesome story, animated story, animated short, blocky animation, story animation, earth update, blockburb
 
 **Settings:** same as v1.01 (Not made for kids · Altered content: No · Film & Animation · English · Playlist "Earth Update" · Comments On, Top · Remix allowed · Shorts sampling allowed).
-- Cover: pick the frame at **0 s** in the Shorts cover picker.
+- Cover: if your account lets you upload a custom Shorts thumbnail, use `cover_yt.jpg`; otherwise pick the frame at **0 s** in the Shorts cover picker.
 - Visibility: schedule for **6 PM US Eastern (4:30 AM IST)**.
 
 **Pinned comment (post right after upload, pin it):**
@@ -55,7 +55,7 @@ What should it rain tomorrow? Comment 👇
 ```
 
 **Settings:**
-- Cover: pick the frame at 0 s. In the profile grid preview, drag the crop up so IT RAINED DADS shows.
+- Cover: upload `cover_ig.jpg` (Edit cover → Add from camera roll). The text already sits inside the 3:4 profile grid; check the grid preview shows IT RAINED DADS and Patch's face.
 - Also share to feed: On · Share to Facebook: optional
 - Advanced → Alt text: Blocky animated short. It rains 300 dads on a small town and every kid grabs one, except Patch, who has no dad. Then one crashes through his roof holding milk: "Sorry I'm late, kiddo. The line was long."
 - Advanced → AI label: Off (animation, not a realistic AI image)
