@@ -3,5 +3,6 @@
 absent boss all           # owner 5 Dec: the boss fight is a monster, not the Boss (the Boss stays out of this series)
 absent dev all            # no Developer in this format
 nosay "update"            # no spoken update line
-# owner 5 Dec, look check at every stills round (no automatic check for it yet): Grandpa and Ava NEVER laugh at Patch;
-# Patch shows no power in Part 1 (only the candle plant, which nobody sees)
+noexpr ava laugh|grin all       # owner 5 Dec: everyone laughs at Patch EXCEPT Ava (she never laughs; a warm smile before the fail is fine)
+noexpr grandpa laugh|grin all   # owner 5 Dec: everyone laughs at Patch EXCEPT Grandpa (he never laughs)
+# owner 5 Dec, look check at every stills round (no automatic check for it yet): Patch shows no power in Part 1 (only the candle plant, which nobody sees)

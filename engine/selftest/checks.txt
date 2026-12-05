@@ -4,3 +4,5 @@ present ava 222-233       # planted: Ava must be in frame
 face patch 222-233        # planted: Patch's face must be visible
 notext "SECRET" 222-233   # planted: removed text must not appear
 nosay "banana"            # planted: removed voice line
+noexpr sam smile 222-233     # planted: Sam must never smile
+noexpr patch laugh|grin 234-257   # control: Patch smiles in the clean shot, so no alarm

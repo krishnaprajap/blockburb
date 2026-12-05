@@ -8,7 +8,8 @@
 //          the set) visible, mirrored labels, hook text at frame 0 (3-6 words), end card longer than 1 s.
 //   NOTES  the owner's notes as rules in checks.txt:  absent patchdad 0-60  # owner 3 Dec: no Patch's dad in frame 0   (also: present <who> <frames>, face <who> <frames>;
 //          <who> = a character key or prop:<userData.name>; <frames> = a-b, a, or all;
-//          notext "<regex>" <frames> = a text/joke the owner removed must never be drawn again; nosay "<regex>" is checked on the voice by hookcheck.py)
+//          notext "<regex>" <frames> = a text/joke the owner removed must never be drawn again; nosay "<regex>" is checked on the voice by hookcheck.py;
+//          noexpr <who> <regex> <frames> = that character never shows a matching expression while in frame, e.g.  noexpr ava laugh|grin all  # owner: Ava never laughs)
 // LOOK=0 = clips only. DETAIL=1 = which part.
 import { createRequire } from "module"; import { execSync } from "child_process"; import http from "http"; import fs from "fs"; import path from "path";
 let require = createRequire(import.meta.url); try { require.resolve("playwright"); } catch { require = createRequire(execSync("npm root -g").toString().trim() + "/"); }
@@ -23,8 +24,8 @@ let NF = 0; try { NF = JSON.parse(rd("episode.json")).frames || 0; } catch { NF 
 const frames = []; for (const part of (process.env.FRAMES || `0-${(NF || 840) - 1}:2`).split(",")) { const [rng, st] = part.split(":"); if (rng.includes("-")) { const [a, b] = rng.split("-").map(Number); for (let f = a; f <= b; f += Number(st || 1)) frames.push(f); } else frames.push(Number(rng)); }
 const RULES = (rd("checks.txt") || "").split("\n").map((l) => { const i = l.indexOf("#"), body = (i < 0 ? l : l.slice(0, i)).trim(), note = i < 0 ? "" : l.slice(i + 1).trim();
   const q = body.match(/^(\w+)\s+"([^"]+)"\s*(.*)$/), t = q ? [q[1], q[2], ...q[3].split(/\s+/).filter(Boolean)] : body.split(/\s+/);
-  if (t.length < 2 || !["absent", "present", "face", "notext"].includes(t[0])) return null; const fr = t[2] || "all";
-  const [a, b] = fr === "all" ? [0, 1e9] : fr.includes("-") ? fr.split("-").map(Number) : [Number(fr), Number(fr)]; return { kind: t[0], who: t[1], a, b, note }; }).filter(Boolean);
+  if (t.length < 2 || !["absent", "present", "face", "notext", "noexpr"].includes(t[0])) return null; const ex = t[0] === "noexpr" ? t.splice(2, 1)[0] : null; if (t[0] === "noexpr" && !ex) return null; const fr = t[2] || "all";
+  const [a, b] = fr === "all" ? [0, 1e9] : fr.includes("-") ? fr.split("-").map(Number) : [Number(fr), Number(fr)]; return { kind: t[0], who: t[1], a, b, note, ex }; }).filter(Boolean);
 const ts = (s) => { const [h, m, x] = s.trim().split(":"); return +h * 3600 + +m * 60 + +x; };
 const ass = rd("work/captions.ass") || "", sty = (ass.split("\n").find((l) => l.startsWith("Style:")) || "").split(",");
 const CAPS = { PRX: +(ass.match(/PlayResX:\s*(\d+)/) || [0, 1080])[1], PRY: +(ass.match(/PlayResY:\s*(\d+)/) || [0, 1920])[1], font: sty[1] || "Anton", size: +sty[2] || 0, ML: +sty[19] || 0, MR: +sty[20] || 0, MV: +sty[21] || 0,
@@ -52,6 +53,8 @@ await pg.goto(`http://127.0.0.1:${server.address().port}/index.html`); await pg.
 
 const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES]) => {
   const { THREE, camera: cam, uiScene, W } = window.CHK, CH = window.CH, sc = window.CHK.scene, V = THREE.Vector3, B3 = THREE.Box3, out = [];
+  // remember each character's expression (for the noexpr owner notes): wrap setFace once
+  for (const c of Object.values(CH)) if (c && c.setFace && !c.__exprWrap) { const sf = c.setFace; c.setFace = (e, ...r) => { c.__expr = e; return sf.call(c, e, ...r); }; c.__exprWrap = true; }
   const vis = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
   const mat0 = (o) => (Array.isArray(o.material) ? o.material[0] : o.material) || {};
   const seeThru = (o) => { const m = mat0(o); return !!m.transparent && (m.opacity ?? 1) < 0.6; };
@@ -240,6 +243,9 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES]) => {
         if (R.kind === "notext") { const re = new RegExp(R.who, "i"); let hit = null;
           for (const top of [sc, uiScene]) top.traverse((o) => { const im = (o.isMesh || o.isSprite) && o.material?.map?.image; if (!hit && im?.__tx?.length && vis(o)) hit = im.__tx.find((x) => re.test(x)) || null; });
           if (hit) out.push(`f${f} NOTE text "${hit.slice(0, 50)}" must not appear (owner note: ${R.note || "checks.txt"})`); continue; }
+        if (R.kind === "noexpr") { const c = CH[R.who]; if (!c) { out.push(`f${f} ${R.who} NOTE rule names nothing in the scene (fix checks.txt)`); continue; }
+          const r = vis(c.root) ? rect(new B3().setFromObject(c.root)) : null;
+          if (r && area(clip(r)) > 0 && c.__expr && new RegExp("^(" + R.ex + ")$", "i").test(c.__expr)) out.push(`f${f} ${R.who} NOTE expression "${c.__expr}" must never show (owner note: ${R.note || "checks.txt"})`); continue; }
         const objs = R.who.startsWith("prop:") ? (() => { const r = []; sc.traverse((o) => { if (o.userData.name === R.who.slice(5)) r.push(o); }); return r; })() : CH[R.who] ? [CH[R.who].root] : null;
         if (!objs || !objs.length) { out.push(`f${f} ${R.who} NOTE rule names nothing in the scene (fix checks.txt)`); continue; }
         const seen = objs.some((o) => { if (!vis(o)) return false; const r = rect(new B3().setFromObject(o)); return !!r && area(clip(r)) > 0; }), I = info[R.who];

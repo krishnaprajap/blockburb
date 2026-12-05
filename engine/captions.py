@@ -28,7 +28,7 @@ pos = json.load(open("work/caption_pos.json")) if os.path.exists("work/caption_p
 # and never end a chunk on a little word ("a", "with") - it moves to the next chunk instead
 SMALL = {"a", "an", "the", "of", "to", "and", "with", "in", "on", "at", "for", "his", "her", "their", "its", "so", "but", "or", "by", "from", "as"}
 bare = lambda t: re.sub(r"[^\w']", "", t).lower()
-MAXW = W - 2 * 90 - 30
+MAXW = int(W * 0.78) - 2 * 11 - 4   # the box (text + outline 11 + shadow 4), centred, must end before the Like/Share buttons at x 0.89: the gate's own rule
 # libass sizes a font by its line height (ascent + descent), not its em: convert so SIZE means the visual em,
 # and measure widths with the same font (calibrated: libass draws ~0.9x the Pillow advance width)
 ASS_SIZE, width = SIZE, (lambda t: len(t) * SIZE * 0.5)
@@ -55,6 +55,13 @@ for i, w in enumerate(words):
             else: chunks.append(cur); cur = []
     cur.append(w)
 if cur: chunks.append(cur)
+# no orphan: a 1-word chunk after a soft split takes words back from the chunk before it ("STARED AT / THE CLOCK TOWER", not "STARED AT THE CLOCK / TOWER")
+for i in range(1, len(chunks)):
+    A, B = chunks[i - 1], chunks[i]
+    if len(B) != 1 or len(A) < 3 or re.search(r"[.,:;?!]$", A[-1]["w"]) or B[0]["s"] - A[-1]["e"] > 0.35: continue
+    na, nb = A[:-1], [A[-1]] + B
+    if bare(na[-1]["w"]) in SMALL and len(na) > 1: na, nb = na[:-1], [na[-1]] + nb
+    if len(nb) <= 4 and width(txt(nb)) <= MAXW: chunks[i - 1], chunks[i] = na, nb
 
 def clean(t):  # captions drop . , : ; but keep ? ! apostrophes and decimal points (1.01)
     return re.sub(r"(?<!\d)[.,]|[.,](?!\d)|(?<!\d):|:(?!\d)|[;\"]", "", t).upper()   # a colon between digits stays (11:59)

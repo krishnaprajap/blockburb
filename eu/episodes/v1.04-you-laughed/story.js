@@ -1,12 +1,12 @@
 // Earth Update v1.04 "You Laughed? You Lost." (You Laugh, You Lose · Part 1 of 3). Standalone, first person, no Developer, end on the twist, end card 1 s.
-// Voice 48.81 s (Patch; a 0.4 s beat added after the hook at 4.6 s). Word frames: work/words.json. END = 1494 (last word ends 48.68 s + 1 s end card).
+// Voice 48.81 s (Patch; a 0.4 s beat added after the hook at 4.6 s). Word frames: work/words.json. END = 1499 = 49.97 s (owner: about 50-59 s a part; the gate allows 1.3 s after the last word at 48.68 s): a 0.3 s hold, then the 1 s end card.
 // 🔴 hq/MISTAKES.md: frame 0 = the strangest image + hook text; props never by eye (H.hold / H.actor + measured surface / H.feet); town = H.X;
 //    real scale; faces out of the caption band + app UI; only intended contacts in allow.txt. Owner's notes (5 Dec): Grandpa and Ava NEVER laugh at Patch;
 //    Patch shows no power in Part 1 (only the candle plant in shot 17, which nobody sees); the monster is a real monster, never the Boss.
 import { begin, endEp, talk, HEADF, BODYF } from "/eplib.js";
 import { canvasTex } from "/ui.js";
 
-const END = 1494;
+const END = 1499;
 const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };   // fixed random per index (same every render)
 const P = { built: false };
 // new looks (episode only): the mailman, the baker, townsfolk for the crowds
@@ -67,7 +67,7 @@ function build(A) {
   const gifts = [[0.82, "#3f8f5a", "#ffd84a", 2.05, 0.35], [0.6, "#e2453c", "#ffffff", 1.4, -0.85]]; /* east of the cake: the west end stays clear for the hand-hold */
   for (const [s, c, r, x, z] of gifts) { box(tbl, s, s, s, c, x, P.TOPY + s / 2, z); box(tbl, s + 0.02, s + 0.02, 0.12, r, x, P.TOPY + s / 2, z); box(tbl, 0.12, s + 0.02, s + 0.02, r, x, P.TOPY + s / 2, z); }
   const bcol = ["#ff5c8a", "#ffd84a", "#4fb4e8", "#7fd04a", "#9b7bff", "#ff8a3d"];
-  [[2.6, -1.4]].forEach(([bx, bz], j) => { for (let i = 0; i < 3; i++) { const tx = bx + (i - 1) * 0.55, tz = bz - 0.2 * i, /* one bunch, east corner: no strings across the hand-hold */ ty = 7.6 + i * 0.55 + j * 0.3;
+  [[0.9, -1.4]].forEach(([bx, bz], j) => { for (let i = 0; i < 3; i++) { const tx = bx + (i - 1) * 0.55, tz = bz - 0.2 * i, /* one bunch, east corner: no strings across the hand-hold */ ty = 7.6 + i * 0.55 + j * 0.3;
       const L = Math.hypot(tx - bx, ty - P.TOPY, tz - bz), s = cyl(tbl, 0.015, 0.015, L, "#f4f4f2", (bx + tx) / 2, (P.TOPY + ty) / 2, (bz + tz) / 2, 4);
       s.lookAt(new THREE.Vector3(tx, ty, tz)); s.rotateX(Math.PI / 2); const b = sph(tbl, 0.5, M(bcol[(i + j * 3) % 6], { roughness: 0.25, metalness: 0.05 }), tx, ty + 0.55, tz); b.scale.set(1, 1.17, 1);
       mesh(tbl, new THREE.ConeGeometry(0.1, 0.16, 8), bcol[(i + j * 3) % 6], tx, ty - 0.02, tz); } });
@@ -185,6 +185,8 @@ function shotInner(f, A) {
     const mine = (o) => { for (let p = o; p; p = p.parent) if (P.skip.has(p)) return true; return false; };
     const h = rc.intersectObject(A.scene, true).find((i) => i.object.isMesh && vis(i.object) && !["hide", "skip"].includes(i.object.userData.nd) && !mine(i.object)); const y = h ? h.point.y : 0; P.gy.set(key, y); return y; };
   // stand a character with its feet exactly on the measured ground
+  // stepping off a curb: no ankle may sink into the surface under IT (stand() measures the ground at the root only)
+  const stepFix = (c) => { c.root.updateMatrixWorld(true); let need = 0; for (const L of [c.LL, c.RL]) { const b = new THREE.Box3().setFromObject(L.an); need = Math.max(need, gY((b.min.x + b.max.x) / 2, (b.min.z + b.max.z) / 2) - b.min.y); } c.root.position.y += need; };
   const stand = (c, x, z, ry, pose, face, bk = 0, mouth = null, lift = 0) => { const y = gY(x, z) + lift; placeChar(c, [x, y, z], ry, pose, face, blk(bk), mouth); H.feet(c, y); return c; };
   const hand = (c, side = "R", d = 0.32) => { c.root.updateMatrixWorld(true); return c[side].wr.localToWorld(V(0, -d, 0)); };
   let li = 0; const light = (pos, I = 40, col = 0xffa040, dist = 14) => { const l = P.lights[li++]; if (!l) return; l.position.copy(pos); l.intensity = I; l.color.setHex(col); l.distance = dist; };
@@ -215,7 +217,7 @@ function shotInner(f, A) {
     const fw = V(look[0] - c0[0], 0, look[2] - c0[2]).normalize(), rt = V(-fw.z, 0, fw.x), at = (d, sx) => [c0[0] + fw.x * d + rt.x * sx * 0.299 * d, c0[2] + fw.z * d + rt.z * sx * 0.299 * d];
     const toCam = (p) => Math.atan2(c0[0] - p[0], c0[2] - p[1]);
     const pp = at(14.5, 0); hatOn(); stand(CH.patch, pp[0], pp[1], toCam(pp) + 0.1, { shLX: -1.2, shRX: -1.2, shLZ: 0.12, shRZ: -0.12, elL: -1.9, elR: -1.9, waistX: -0.06, neckX: -0.05, neckY: 0.1 }, "shock", 0);
-    const ap = at(19.5, 0.55); stand(CH.ava, ap[0], ap[1], toCam(ap) - 0.35, { shRX: -2.75, shRZ: 0.2, elR: -0.25, shLZ: -0.25, elL: -0.3, neckX: -0.2, neckY: 0.3 }, "worried", 0);
+    const ap = at(19.5, 0.42); stand(CH.ava, ap[0], ap[1], toCam(ap) - 0.35, { shRX: -2.85, shRZ: 0.02, elR: -0.25, shLZ: -0.25, elL: -0.3, neckX: -0.2, neckY: 0.3 }, "worried", 0);
     flame(hand(CH.ava, "R", 0.55), 1.0, 1, "fire", 60);
     const bp = at(19.5, -0.6); stand(CH.baker, bp[0], bp[1], toCam(bp) + 0.45, addPose(palmsUp(1), { neckX: 0.22, neckY: -0.15 }), "shock", 0);
     const kf = 1 - ss(ramp(f, 2, 30)); for (const sd of ["L", "R"]) { const h = hand(CH.baker, sd, 0.3); flame(h, 0.8 * kf, sd === "L" ? 3 : 5, "fire", 30); smoke(h, (f + 6) / 40, 5, sd === "L" ? 1 : 4, 2.6, 0.42); }
@@ -224,26 +226,27 @@ function shotInner(f, A) {
     const sp = at(26, 0.34); placeChar(CH.sam, [sp[0], 0, sp[1]], toCam(sp) - 0.8, { shLX: -2.7, shRX: -2.5, shLZ: -0.25, shRZ: 0.3, elL: -0.15, elR: -0.2, hipLX: 0.35, hipRX: 0.1, knL: 0.45, knR: 0.2, neckX: -0.6 }, "horror", 0);
     CH.sam.root.rotation.order = "YXZ"; CH.sam.root.rotation.x = 1.62 + 0.15 * u; CH.sam.root.updateMatrixWorld(true);
     { const hw = CH.sam.headG.getWorldPosition(V(0, 0, 0)); CH.sam.root.position.add(V(sp[0] - hw.x, 10.5 - 0.8 * u - hw.y, sp[1] - hw.z)); CH.sam.root.updateMatrixWorld(true); }
-    // the mailman: upside down, falling (half-speed gravity = slow motion); he reaches the street behind Patch at the cut
-    const mp = at(31, -0.45), t = f / 30, my = 13.2 - 2.0 * t - 2.6 * t * t;
+    // the mailman: upside down, falling (slow-motion gravity); still above the captions at the cut
+    const mp = at(31, -0.45), t = f / 30, my = 13.2 - 2.0 * t - 2.2 * t * t;
     placeChar(CH.mailman, [mp[0], my + 2.6, mp[1]], toCam(mp) + Math.PI - 0.5, flail(f * 0.5, 2), "horror"); CH.mailman.root.rotation.order = "YXZ"; CH.mailman.root.rotation.x = Math.PI - 0.25; CH.mailman.root.rotation.z = 0.3 * Math.sin(f * 0.06);
     P.letters.slice(0, 5).forEach((l, i) => { l.visible = true; l.position.set(mp[0] + Math.sin(i * 2.3 + f * 0.03) * (1.6 + i * 0.3), my + 3.2 + i * 0.8 - 0.4 * t, mp[1] + Math.cos(i * 1.7) * 1.2); l.rotation.set(f * 0.07 + i, f * 0.05 + i * 2, f * 0.06); H.actor(l); });
     H.cam([c0[0] + 0.6 * u, c0[1], c0[2] - 1.6 * u], look, 56, [0.8, 16]);
     H.hook([["YOU LAUGHED?", "#ffffff"], ["YOU LOST.", "#ffd84a"]]);
     return S;
   }
-  // the night Main St panic (used by shots 2 and 21): extras with dead powers running / screaming, Ava + Grandpa calm
-  // runners cross the street (or run away from the camera) and pass their mark mid-shot (f0 = the shot's first frame), so nobody runs into a lens
-  const panic = (f0, smokeOn = true) => {
-    const R = [[-3.5, -26, 1.57, 0.22, 0], [2.5, -30, -1.57, 0.2, 1], [-12.5, -24, 0.4, 0, 2], [5.5, -36, -0.5, 0, 3], [-1.0, -42, 2.8, 0.2, 4], [-6.5, -45, -1.4, 0.2, 5],
-      [3.4, -21, 0.3, 0, 6], [-13.0, -35, 0.6, 0, 7], [-5.5, -32, 1.4, 0.21, 8], [1.0, -49, -0.2, 0, 9], [6.2, -44, 2.9, 0.2, 10], [-11.6, -43, 0.5, 0, 11]];
-    R.forEach(([dx, z0, ry, sp, k]) => { const c = CH["x" + k], t = f - f0 - 30, x = X + dx + Math.sin(ry) * sp * t, z = z0 + Math.cos(ry) * sp * t;
-      if (sp > 0) stand(c, x, z, ry, addPose(POSES.walk(f * 0.45 + k, 1.5), { shLZ: -1.2, shRZ: 1.2, elL: -0.6, elR: -0.6, neckX: -0.1 }), k % 2 ? "horror" : "shock", k);
-      else stand(c, x, z, ry, panicPose(f, k), k % 3 ? "horror" : "shock", k);
-      if (smokeOn && k % 3 === 0) smoke(hand(c, "R", 0.3), ((f + k * 7) % 40) / 25, 2, k, 2.5, 0.38); });
-  };
+  // the night Main St panic: everyone who laughed, powers gone, screaming in the street (dead hands smoking). Spots MEASURED per camera with a
+  // projection check (every face + both feet visible, nobody behind Ava/Grandpa, under the captions or the app buttons; off the curb, lamps and
+  // each other): PANIC_2 / PANIC_21 = the two high wides, the medium shots get the few spots their side strips allow.
+  // shot 2 is the flash-forward, shot 21 the same night later: same people, each list measured for its own camera ([key, dx, z, ry?]; dx null = not in the shot)
+  const PANIC_2 = [["x0", 2, -29], ["x1", null], ["x2", -10.5, -21.5], ["x3", -2, -38], ["x4", 6, -43], ["x5", -12, -45.5], ["x6", -11, -10], ["x7", -6.8, -44], ["x8", 1, -13], ["x9", -10, -6]];
+  const PANIC_21 = [["x0", 0.5, -29], ["x1", -11, -33], ["x2", -12, -28], ["x3", -2, -38], ["x4", 6, -43], ["x5", -11, -44, 0.2], ["x6", -11, -10], ["x7", -6.8, -44], ["x8", 1, -13], ["x9", -10, -6]];
+  const PANIC_22 = [], PANIC_23 = [];
+  const PRY = [0.3, -0.5, 0.8, -0.2, 0.5, -0.9, 0.1, 0.6, -0.4, 0.2];
+  const panic = (list, smokeOn = true) => list.forEach(([k, dx, z, ry], i) => { const c = CH[k]; if (dx == null) return;
+    stand(c, X + dx, z, (ry ?? PRY[i % PRY.length]) + 0.15 * Math.sin(f * 0.05 + i), panicPose(f, i), i % 2 ? "horror" : "shock", i);
+    if (smokeOn && i % 3 === 0) smoke(hand(c, "R", 0.3), ((f + i * 7) % 40) / 25, 2, i, 2.5, 0.38); });
   if (f < 82) { // 2 "All 300.": high wide of Main St at night, the whole street panicking, powers gone (smoke from their hands)
-    H.night([X - 3, 0, -30]); S.center = [X - 3, 0, -32]; S.shadowR = 32; panic(50);
+    H.night([X - 3, 0, -30]); S.center = [X - 3, 0, -32]; S.shadowR = 32; panic(PANIC_2);
     stand(CH.ava, X - 2.2, -16, 0.35, addPose(POSES.idle(f), { shRX: -0.95, shRZ: -0.15, elR: -1.1, neckX: 0.25 }), "worried", 2); flame(hand(CH.ava, "R", 0.5), 0.9, 2, "fire", 55);
     stand(CH.grandpa, X - 5.8, -17.2, 0.3, addPose(POSES.idle(f), { neckX: -0.3, neckY: -0.4 }), "suspicious", 4);
     H.cam([X + 6 - 0.03 * (f - 50), 17 - 0.04 * (f - 50), 16], [X - 4, 1.5, -26], 52, [0, 10]);
@@ -273,7 +276,7 @@ function shotInner(f, A) {
     placeChar(CH.mailman, [mx, my, mz], 0.06, { shRX: -2.95, shRZ: 0.05, elR: -0.05, shLX: 0.35, shLZ: -0.15, elL: -0.1, hipLX: 0.05, hipRX: -0.08, knL: 0.15, knR: 0.25, neckX: -1.0 }, "grin", blk(4));
     CH.mailman.root.rotation.order = "YXZ"; CH.mailman.root.rotation.x = 1.35; CH.mailman.root.position.y += 2.4;
     P.letters.slice(0, 4).forEach((l, i) => { l.visible = true; l.position.set(mx + Math.sin(i * 2.1 + f * 0.1) * 0.9, my + 1.2 + Math.cos(i * 1.3 + f * 0.13) * 0.6, mz - 5.5 - i * 1.6); l.rotation.set(f * 0.2 + i, f * 0.15 + i, 0.3 * i); H.actor(l); });
-    const sz = -92 + 78 * u; stand(CH.sam, X + 2.5, sz, 0, addPose(POSES.walk(f * 0.9, 1.7), { waistX: 0.25, neckX: -0.15 }), "grin", 3);
+    const sz = -92 + 78 * u; stand(CH.sam, X - 1.0, sz, 0, addPose(POSES.walk(f * 0.9, 1.7), { waistX: 0.25, neckX: -0.15 }), "grin", 3);
     const st = P.streak; st.visible = true; st.position.copy(CH.sam.root.position); st.rotation.set(0, 0, 0);
     H.cam([X + 12.5, 4.4, 26], [X + 0.5, 8.0, -14], 54, [0, 10]);
     return S;
@@ -286,11 +289,12 @@ function shotInner(f, A) {
     return S;
   }
   // ============================================================ THE PARTY (fountain plaza, sunset)
-  const PP = [FX, FZ + 15.4], AV = [FX - 3.7, FZ + 15.6], GP = [FX - 1.8, FZ + 12.4], TB = [FX, FZ + 17.9];
+  // the table sits east of Patch (its west end at FX-1.1): the cake (CK) is in front of him, Grandpa's feet + the hand-hold stay clear of it
+  const PP = [FX, FZ + 15.4], AV = [FX - 4.3, FZ + 15.6], GP = [FX - 2.6, FZ + 12.6], TB = [FX + 1.8, FZ + 17.9], CK = [FX, FZ + 17.9];
   const party = () => { H.sunset([FX, 0, FZ + 14]); S.center = [FX - 1, 0, FZ + 16]; S.shadowR = 22;
     const tb = P.table; tb.visible = true; tb.position.set(TB[0], gY(TB[0] - 2.5, TB[1] + 1.3), TB[1]); tb.rotation.set(0, 0, 0); H.actor(tb); return tb.position.y + P.TOPY; };
   if (f < 298) { // 6 "Last night was my birthday.": Patch, Ava + Grandpa at the cake (13 candles lit), the fountain behind
-    const top = party(), t = f - 250; cakeAt([TB[0], top, TB[1]], 0, true); hatOn();
+    const top = party(), t = f - 250; cakeAt([CK[0], top, CK[1]], 0, true); hatOn();
     stand(CH.patch, PP[0], PP[1], 0, addPose(POSES.idle(f), { neckX: 0.05 }), "smile", 2);
     stand(CH.ava, AV[0], AV[1], 0.3, POSES.idle(f + 20), "smile", 5); stand(CH.grandpa, GP[0], GP[1], 0.12, POSES.idle(f + 40), "smile", 8);
     H.cam([FX + 1.2, 6.4, FZ + 36.5 - 0.03 * t], [FX - 1.0, 4.0, FZ + 15], 54, [0.8, 20]);
@@ -298,8 +302,8 @@ function shotInner(f, A) {
   }
   if (f < 352) { // 7 "I blew out the candles... nothing.": he blows, the candles go out, smoke. Nothing happens.
     const top = party(), t = f - 298, lean = ss(ramp(t, 2, 8)) * (1 - ss(ramp(t, 22, 30)));
-    cakeAt([TB[0], top, TB[1]], 0, (i) => 1 - ss(ramp(t, 8 + i * 0.6, 11 + i * 0.6))); hatOn();
-    for (let i = 0; i < 13; i += 2) { const w = P.wicks[i]; smoke(V(TB[0] + w[0], top + w[1], TB[1] + w[2]), (t - 12 - i * 0.6) / 30, 1, i, 2.0, 0.16); }
+    cakeAt([CK[0], top, CK[1]], 0, (i) => 1 - ss(ramp(t, 8 + i * 0.6, 11 + i * 0.6))); hatOn();
+    for (let i = 0; i < 13; i += 2) { const w = P.wicks[i]; smoke(V(CK[0] + w[0], top + w[1], CK[1] + w[2]), (t - 12 - i * 0.6) / 30, 1, i, 2.0, 0.16); }
     const look = t > 30 ? ss(ramp(t, 30, 38)) : 0;
     stand(CH.patch, PP[0], PP[1], 0, addPose(addPose(POSES.idle(f), { waistX: 0.3 * lean, neckX: 0.18 * lean, shLX: 0.25 * lean, shRX: 0.25 * lean }), look ? { shLX: -0.6 * look, shRX: -0.6 * look, elL: -0.9 * look, elR: -0.9 * look, shLZ: 0.1 * look, shRZ: -0.1 * look, neckX: 0.32 * look } : {}),
       t < 22 ? "smile" : t < 36 ? "shock" : "worried", t < 22 ? 0 : 3, t >= 3 && t < 17 ? "O" : null);
@@ -309,7 +313,7 @@ function shotInner(f, A) {
     return S;
   }
   if (f < 412) { // 8 "No fire. No flying. Nothing.": he tries to shoot fire, then to fly. Nothing. Ava + Grandpa watch (never laughing).
-    const top = party(), t = f - 352; cakeAt([TB[0], top, TB[1]], 0, false); hatOn();
+    const top = party(), t = f - 352; cakeAt([CK[0], top, CK[1]], 0, false); hatOn();
     let pose, face = "angry", lift = 0;
     if (t < 20) { const k = ss(ramp(t, 2, 7)), j = 0.04 * Math.sin(f * 3.1); pose = { shLX: -2.55 * k + j, shRX: -2.55 * k - j, shLZ: -0.3 * k, shRZ: 0.3 * k, elL: -0.08, elR: -0.08, waistX: -0.06 * k, neckX: -0.25 * k, knL: 0.15 * k, knR: 0.15 * k }; }
     else if (t < 42) { const u = t - 20, crouch = u < 5 ? ss(u / 5) : u > 18 ? ss((u - 18) / 4) * (1 - ss((u - 20) / 2)) : 0, hop = u >= 5 && u <= 17 ? Math.sin(Math.PI * (u - 5) / 12) : 0;
@@ -321,17 +325,16 @@ function shotInner(f, A) {
     H.cam([FX - 3.1, 5.6, FZ + 32.0], [FX - 2.0, 4.6, FZ + 14.8], 54, [0.8, 17]);
     return S;
   }
-  // the crowd (south of the table, all facing Patch). Shot 9: a big near row (Sam in the middle) + two far rows (on the lawn edge and the street),
-  // staggered so every far pair of feet shows between the people in front and above the near row's heads.
-  const CROWD = [["sam", 0.2, 23.5, 2], ["x0", -2.3, 24.6, 0], ["x1", 2.7, 24.6, 1],
-    ["x2", -6.8, 41.5, 3], ["x3", -4.0, 41.5, 0], ["x4", -1.2, 41.5, 1], ["x5", 1.6, 41.5, 2], ["x6", 4.4, 41.5, 3], ["x7", 7.2, 41.5, 0],
-    ["x8", -6.6, 47.5, 1], ["x9", -3.2, 47.5, 2], ["x10", 0.2, 47.5, 3], ["x11", 3.6, 47.5, 0], ["x12", 7.0, 47.5, 1]];
-  // shot 10 (close on Sam): only the far people that stand clear of Sam's silhouette
-  const CROWD10 = [["sam", 0.2, 23.5, 2], ["x3", -3.4, 37.0, 0], ["x6", 5.2, 37.0, 3], ["x8", -6.2, 44.0, 1], ["x12", 6.8, 44.0, 1]];
+  // the crowd (south of the table, all facing Patch). Spots MEASURED with a projection check for both crowd cameras: every face and both feet
+  // visible (high camera, so the far rows stand above the near heads), nobody cut by the frame, under the captions or the app buttons,
+  // off the cross street's curb (dz 32 / 40), 3+ apart. Shot 10 keeps 3 of shot 9's spots (the same people, the same places).
+  const CROWD = [["sam", 0.2, 23.5, 2], ["x0", 4.6, 47, 1], ["x1", -6, 50.5, 2], ["x2", -0.5, 48.5, 0], ["x3", 8.5, 48.5, 1], ["x4", 2, 44.5, 2], ["x5", -2.5, 26, 0],
+    ["x6", 3, 25.5, 0], ["x7", -2.5, 43, 2], ["x8", -8.5, 48, 2]];
+  const CROWD10 = [["sam", 0.2, 23.5, 2], ["x0", 4.6, 47, 1]];
   const crowd = (list) => list.forEach(([k, dx, dz, v], i) => stand(CH[k], FX + dx, FZ + dz, Math.atan2(PP[0] - FX - dx, PP[1] - FZ - dz), laughPose(f, i, v), "laugh", i));
   if (f < 465) { // 9 "And the whole town laughed at me.": over Patch's head, the whole crowd laughing and pointing at him
     party(); crowd(CROWD); const t = f - 412;
-    H.cam([FX + 0.2, 9.5 - 0.01 * t, FZ + 13.5 + 0.02 * t], [FX + 0.2, 0.5, FZ + 33], 56, [0, 10]);
+    H.cam([FX + 0.2, 13 - 0.01 * t, FZ + 12 + 0.02 * t], [FX + 0.2, 0.8, FZ + 30], 56, [0, 10]);
     return S;
   }
   if (f < 517) { // 10 "All 300 of them.": Sam laughs loudest
@@ -340,34 +343,33 @@ function shotInner(f, A) {
     return S;
   }
   if (f < 565) { // 11 "Everyone except 2.": Patch, the hat drooping; Ava + Grandpa NOT laughing
-    const top = party(), t = f - 517; cakeAt([TB[0], top, TB[1]], 0, false); hatOn();
+    const top = party(), t = f - 517; cakeAt([CK[0], top, CK[1]], 0, false); hatOn();
     stand(CH.patch, PP[0], PP[1], 0, addPose(POSES.idle(f), { waistX: 0.1, neckX: 0.3, shLZ: 0.08, shRZ: -0.08 }), "sad", 1);
     stand(CH.ava, AV[0], AV[1], 0.4, addPose(POSES.idle(f + 20), { neckY: 0.3, neckX: 0.05 }), "worried", 5); stand(CH.grandpa, GP[0], GP[1], 0.15, addPose(POSES.idle(f + 40), {}), "sad", 8);
     H.cam([FX - 1.6, 8.0 - 0.02 * t, FZ + 33 - 0.04 * t], [FX - 1.9, 3.9, FZ + 14.6], 50, [0.8, 18]);
     return S;
   }
   if (f < 601) { // 12 "Grandpa... and Ava.": the two who didn't laugh, one each
-    const top = party(); cakeAt([TB[0], top, TB[1]], 0, false); hatOn();
-    if (f < 579) { stand(CH.grandpa, GP[0], GP[1], 0.15, addPose(POSES.idle(f + 40), { neckY: 0.2 }), "sad", 8); H.cam([FX - 1.0, 5.6, FZ + 20.6], [FX - 1.8, 5.0, FZ + 12.4], 48, [0.9, 8]); }
+    const top = party(); cakeAt([CK[0], top, CK[1]], 0, false); hatOn();
+    if (f < 579) { stand(CH.grandpa, GP[0], GP[1], 0.15, addPose(POSES.idle(f + 40), { neckY: 0.2 }), "sad", 8); H.cam([GP[0] + 0.8, 5.6, GP[1] + 8.2], [GP[0], 5.0, GP[1]], 48, [0.9, 8]); }
     else { stand(CH.ava, AV[0], AV[1], 0.4, addPose(POSES.idle(f + 20), { neckY: 0.35 }), "worried", 5); H.cam([FX - 4.4, 5.3, FZ + 24.2], [FX - 3.7, 4.7, FZ + 15.6], 48, [0.9, 8.6]); }
     return S;
   }
   if (f < 649) { // 13 "Ava held my hand.": she steps in beside him and takes his hand (from the south-west, so the table never hides the hands)
-    const top = party(), t = f - 601, k = ss(ramp(t, 2, 14)); cakeAt([TB[0], top, TB[1]], 0, false); hatOn();
+    const top = party(), t = f - 601, k = ss(ramp(t, 2, 14)); cakeAt([CK[0], top, CK[1]], 0, false); hatOn();
     const HA = 0.22, HB = 0.3, pP = (kk, ff) => addPose(POSES.idle(ff), { shLZ: -HA * kk, shLX: -0.1 * kk, neckY: -0.4 * kk, neckX: 0.15 }), aP = (kk, ff) => addPose(POSES.idle(ff + 20), { shRZ: HB * kk, shRX: -0.12 * kk, elR: -0.1, neckY: 0.4 });
     if (P.HX === undefined) { // measured once at the full pose: where Ava must stand so her right hand meets Patch's left hand (never by eye)
       stand(CH.patch, PP[0], PP[1], -0.12, pP(1, 0), "sad", 1); stand(CH.ava, AV[0], AV[1], 0.45, aP(1, 0), "worried", 5);
       const hp = hand(CH.patch, "L", 0.3), ha = hand(CH.ava, "R", 0.3); P.HX = AV[0] + (hp.x - ha.x) + 0.1; P.HZ = AV[1] + (hp.z - ha.z);
       console.log("HANDHOLD patchL", hp.toArray().map((v) => v.toFixed(2)).join(","), "avaR", ha.toArray().map((v) => v.toFixed(2)).join(","), "avaAt", (P.HX - FX).toFixed(2), (P.HZ - FZ).toFixed(2)); }
     stand(CH.patch, PP[0], PP[1], -0.12 * k, pP(k, f), "sad", 1);
-    stand(CH.ava, lerp(AV[0] + 0.3, P.HX, k), lerp(AV[1], P.HZ, k), 0.35 + 0.1 * k, aP(k, f), "worried", 5);
-    // high from the south (about 27 deg down): the sight line clears the table's back edge (the west end has no gifts), both whole in frame,
-    // the joined hands (y 2.1, 0.8 behind the table) above the caption band
-    H.cam([FX - 5.6, 10.0 - 0.02 * t, FZ + 30.2 - 0.05 * t], [FX - 2.0, 3.0, FZ + 15.6], 50, [0.8, 17]);
+    stand(CH.ava, lerp(AV[0] - 0.4, P.HX, k), lerp(AV[1], P.HZ, k), 0.35 + 0.1 * k, aP(k, f), "worried", 5);
+    // from the south: the joined hands (FX-2, y 2.1) are west of the table's end (FX-1.1), so nothing hides them; both whole in frame, hands above the captions
+    H.cam([FX - 3.6, 6.8 - 0.01 * t, FZ + 29.5 - 0.02 * t], [FX - 1.9, 3.2, FZ + 15.6], 58, [0.8, 14]);
     return S;
   }
   if (f < 711) { // 14 "Grandpa just stared at the clock tower.": PLANT: he looks east, at the clock
-    const top = party(), t = f - 649, k = ss(ramp(t, 4, 18)); cakeAt([TB[0], top, TB[1]], 0, false);
+    const top = party(), t = f - 649, k = ss(ramp(t, 4, 18)); cakeAt([CK[0], top, CK[1]], 0, false);
     // he turns from the party to the east, where the clock tower stands, and looks up at it; the camera waits on that side (eyeline into shot 15)
     stand(CH.grandpa, GP[0], GP[1], 0.15 + 1.2 * k, addPose(POSES.idle(f + 40), { neckX: -0.3 * k, neckY: 0.22 * k }), "suspicious", 8);
     H.cam([GP[0] + 8.6, 4.3, GP[1] + 3.4], [GP[0], 5.0, GP[1]], 46, [0.9, 9]);
@@ -381,7 +383,7 @@ function shotInner(f, A) {
   // ============================================================ THAT NIGHT
   if (f < 852) { // 16 "That night, one by one, everyone who": the street of houses, powers going out one by one
     H.night([X - 12, 0, -115]); S.center = [X - 13, 0, -116]; S.shadowR = 34; const t = f - 800;
-    const E = [["x3", -13.0, -96, 0.15, "fire", 28], ["x7", -12.2, -108, 0.2, "lev", 36], ["x5", -13.6, -121, 0.25, "ice", 44], ["x9", -12.5, -133, 0.3, "zap", 50]];
+    const E = [["x3", -13.0, -96, 0.15, "fire", 28], ["x7", -12.2, -108, 0.2, "lev", 36], ["x5", -10, -121, 0.2, "ice", 44], ["x9", -12.5, -133, 0.3, "zap", 50]];
     E.forEach(([k, dx, z, ry, kind, off], i) => { const c = CH[k], on = 1 - ss(ramp(t, off, off + 4)), after = t > off + 2;
       if (kind === "lev") { const drop = ss(ramp(t, off, off + 6)); stand(c, X + dx, z, ry, addPose(POSES.idle(f + i * 9), after ? { shLZ: -0.6, shRZ: 0.6, elL: -0.4, elR: -0.4 } : { shLZ: -0.4, shRZ: 0.4 }), after ? "shock" : "smile", i, null, 1.8 * (1 - drop));
         if (on > 0.05) { const l = P.lev; l.visible = true; l.position.set(X + dx, gY(X + dx, z) + 0.25, z); l.scale.setScalar(on); light(V(X + dx, 2, z), 30 * on, 0x6fc8ff); } }
@@ -419,10 +421,12 @@ function shotInner(f, A) {
     if (t >= hit) { smoke(V(MX, WY - 0.2, MZ), (t - hit) / 22, 6, 2, 2.4, 0.95, "#eaf6ff", 0.5);
       P.rings.slice(0, 2).forEach((r, i) => { const k = Math.min(1, (t - hit - i * 6) / 22); r.visible = k > 0; r.position.set(MX, WY + 0.03, MZ); r.scale.set(0.5 + 2.0 * k, 0.5 + 2.0 * k, 1); r.material.opacity = 0.6 * (1 - k); }); }
     P.letters.forEach((l, i) => { l.visible = true; H.actor(l);
-      if (t < hit) { l.position.set(MX + Math.sin(i * 2.1 + f * 0.08) * 1.5, my + 3.4 + Math.cos(i * 1.3 + f * 0.05) * 1.3, MZ + Math.cos(i * 2.7) * 1.3); l.rotation.set(f * 0.15 + i, f * 0.1 + i * 2, f * 0.12 + i); return; }
-      // burst up, then flutter down (paper: slow fall); once down it lies flat on the measured surface
-      const a = i * 0.63 + 0.3, v = 1.6 + rnd(i, 6) * 1.6, up = 7 + rnd(i, 7) * 4, path = (uu) => [MX + Math.cos(a) * (0.8 + v * uu), 2.2 + up * uu - 6 * uu * uu, MZ + Math.sin(a) * (0.8 + v * uu)];
-      let ul = (up + Math.sqrt(up * up + 24 * 1.0)) / 12; for (let it = 0; it < 3; it++) { const p = path(ul), gy = gY(p[0], p[2]); ul = (up + Math.sqrt(up * up + 24 * Math.max(0, 2.2 - gy))) / 12; }
+      // falling: the letters trail ABOVE his head (paper falls slower than a mailman), never through him
+      if (t < hit) { l.position.set(MX + Math.sin(i * 2.1 + f * 0.08) * 1.8, my + 6.2 + i * 0.32 + Math.cos(i * 1.3 + f * 0.05) * 0.4, MZ + Math.cos(i * 2.7) * 1.6); l.rotation.set(f * 0.15 + i, f * 0.1 + i * 2, f * 0.12 + i); return; }
+      // burst up, then flutter down (paper: slow fall), away from the column, and land flat on the plaza OUTSIDE the rim (r 6.5+, measured)
+      const a = 0.3 + i * 0.42, ca = Math.cos(a), sa = Math.sin(a), bm = (MX - FX) * ca + (MZ - FZ) * sa, dl = -bm + Math.sqrt(bm * bm - ((MX - FX) ** 2 + (MZ - FZ) ** 2) + 6.5 * 6.5) + 0.3 + rnd(i, 6) * 1.4;
+      const up = 7 + rnd(i, 7) * 4, gl = gY(MX + ca * dl, MZ + sa * dl), ul = (up + Math.sqrt(up * up + 24 * Math.max(0, 2.2 - gl))) / 12, v = (dl - 0.8) / ul;
+      const path = (uu) => [MX + ca * (0.8 + v * uu), 2.2 + up * uu - 6 * uu * uu, MZ + sa * (0.8 + v * uu)];
       const u = (t - hit) / 30;
       if (u < ul) { l.position.set(...path(u)); l.rotation.set(f * 0.15 + i, f * 0.1 + i * 2, f * 0.12 + i); }
       else { const p = path(ul); l.position.set(p[0], gY(p[0], p[2]) + 0.016, p[2]); l.rotation.set(0, i * 1.3, 0); } });
@@ -432,7 +436,11 @@ function shotInner(f, A) {
   if (f < 1021) { // 19 "Sam ran face-first into a wall.": his speed dies mid-run; SMACK into the town hall wall, then he topples back flat (physics add-on)
     H.night([X + 22, 0, -90]); dials(true); S.center = [X + 24, 0, -92]; S.shadowR = 26; const t = f - 964, hit = 30;
     const z = -95, wx = X + 28.3, gy = gY(wx - 2.5, z), xs = t < hit ? wx - (hit - t) * 0.55 : wx;
-    if (t < hit) { const x = xs; stand(CH.sam, x, z, Math.PI / 2, addPose(POSES.walk(f * 0.85, 1.6), { waistX: 0.22, neckX: -0.12 }), t < 22 ? "grin" : "shock", 2);
+    if (P.samWall === undefined) { // measured once: the wall's face on his run line (a ray along +x at chest height), so no stride reaches through it
+      if (!P.skip) gY(wx, z); const rc = new THREE.Raycaster(V(wx - 6, 3, z), V(1, 0, 0), 0, 20), mine = (o) => { for (let q = o; q; q = q.parent) if (P.skip.has(q)) return true; return false; };
+      const h = rc.intersectObject(A.scene, true).find((i) => i.object.isMesh && i.object.visible && !mine(i.object)); P.samWall = h ? h.point.x : wx + 0.7; }
+    if (t < hit) { const x = xs; stand(CH.sam, x, z, Math.PI / 2, addPose(POSES.walk(f * 0.85, 1.6), { waistX: 0.22, neckX: -0.12 }), t < 22 ? "grin" : "shock", 2); stepFix(CH.sam);
+      { CH.sam.root.updateMatrixWorld(true); const over = new THREE.Box3().setFromObject(CH.sam.root).max.x - (P.samWall - 0.03); if (over > 0) { CH.sam.root.position.x -= over; CH.sam.root.updateMatrixWorld(true); } }
       if (t < 22) { const st = P.streak; st.visible = true; st.position.set(x, gY(x, z), z); st.rotation.set(0, Math.PI / 2, 0); st.scale.set(1, 1, 1 - ss(ramp(t, 16, 22)) * 0.9); } }
     else { const u = t - hit;   // squashed flat against the wall for 3 frames, then a stiff fall on his back (real physics), dizzy stars over his head
       stand(CH.sam, wx, z, Math.PI / 2, { shLZ: -0.35, shRZ: 0.35, elL: -0.3, elR: -0.3, neckX: -0.1 }, u < 4 ? "horror" : "worried", 2);
@@ -453,23 +461,24 @@ function shotInner(f, A) {
     return S;
   }
   if (f < 1156) { // 21 "The whole town screamed, 'Who stole our powers?!'": Main St panic; Ava + Grandpa calm in front
-    H.night([X - 3, 0, -24]); S.center = [X - 3, 0, -26]; S.shadowR = 30; panic(1072);
+    H.night([X - 3, 0, -26]); S.center = [X - 3, 0, -28]; S.shadowR = 34; panic(PANIC_21); const t = f - 1072;
     stand(CH.ava, X - 2.2, -16, 0.35, addPose(POSES.idle(f), { shRX: -0.95, shRZ: -0.15, elR: -1.1, neckX: 0.2, neckY: -0.3 }), "worried", 2); flame(hand(CH.ava, "R", 0.5), 0.9, 2, "fire", 55);
     stand(CH.grandpa, X - 5.8, -17.2, 0.3, addPose(POSES.idle(f), { neckY: -0.3 }), "suspicious", 4);
-    H.cam([X - 1.0, 6.5, -0.5 - 0.02 * (f - 1072)], [X - 5.0, 4.0, -32], 54, [0.8, 18]);
+    // a slow crane down over the screaming street: Ava + Grandpa still in the middle of it (her flame the only light that is a power)
+    H.cam([X - 1, 15 - 0.025 * t, 6 - 0.035 * t], [X - 4, 1.6, -24], 56, [0, 10]);
     return S;
   }
   if (f < 1229) { // 22 "Only 2 people in town still had theirs.": Ava's flame still burns
-    H.night([X - 3, 0, -18]); S.center = [X - 3, 0, -18]; S.shadowR = 20; panic(1156, false); const t = f - 1156;
+    H.night([X - 3, 0, -18]); S.center = [X - 3, 0, -18]; S.shadowR = 20; panic(PANIC_22, false); const t = f - 1156;
     stand(CH.ava, X - 2.2, -16, 0.35, addPose(POSES.idle(f), { shRX: -1.05, shRZ: -0.15, elR: -1.15, neckX: 0.3, neckY: -0.1 }), "worried", 2); flame(hand(CH.ava, "R", 0.5), 1.0, 2, "fire", 70);
     H.cam([X + 1.4, 5.0, -7.4 - 0.015 * t], [X - 2.2, 4.4, -16], 50, [0.9, 9.5]);
     return S;
   }
   if (f < 1284) { // 23 "The only 2 who didn't laugh.": Ava + Grandpa, calm, her flame lighting both
-    H.night([X - 3, 0, -18]); S.center = [X - 4, 0, -18]; S.shadowR = 20; panic(1229, false);
+    H.night([X - 3, 0, -18]); S.center = [X - 4, 0, -18]; S.shadowR = 20; panic(PANIC_23, false);
     stand(CH.ava, X - 2.2, -16, 0.35, addPose(POSES.idle(f), { shRX: -1.05, shRZ: -0.15, elR: -1.15, neckX: 0.15, neckY: -0.4 }), "worried", 2); flame(hand(CH.ava, "R", 0.5), 1.0, 2, "fire", 70);
     stand(CH.grandpa, X - 5.8, -17.2, 0.3, addPose(POSES.idle(f + 30), { neckY: 0.35 }), "suspicious", 4);
-    H.cam([X + 0.8, 5.3, -3.4], [X - 4.0, 4.4, -16.6], 50, [0.9, 13]);
+    H.cam([X + 1.95, 5.43, -1.69], [X - 3.53, 4.4, -16.77], 50, [0.9, 15]);   // pulled back + shifted: both whole, her flame inside the frame (clear of the app buttons)
     return S;
   }
   if (f < 1352) { // 24 "Then the clock tower... started ticking.": the dial, close; the second hand moves for the first time
@@ -482,7 +491,7 @@ function shotInner(f, A) {
   if (f < 1406) { // 25 'Grandpa whispered, "Not again."': he hears the clock, then turns toward the lake
     H.night([X - 5, 0, -18]); S.center = [X - 6, 0, -17]; S.shadowR = 18; const t = f - 1352, k = ss(ramp(t, 14, 26));
     stand(CH.grandpa, X - 5.8, -17.2, Math.PI, addPose(POSES.idle(f + 30), { neckY: lerp(-0.55, 0.5, k), neckX: lerp(-0.35, -0.02, k) }), k < 0.5 ? "suspicious" : "worried", 4, f >= 1383 && f <= 1398 ? talk(f) : null);
-    const g0 = [X - 5.8, -17.2], dir = [-0.52, -0.854]; H.cam([g0[0] + dir[0] * 8.8, 5.5, g0[1] + dir[1] * 8.8], [g0[0], 5.0, g0[1]], 50, [0.9, 8.8]);
+    const g0 = [X - 5.8, -17.2], dir = [-0.52, -0.854]; H.cam([g0[0] + dir[0] * 10.6, 5.3, g0[1] + dir[1] * 10.6], [g0[0], 4.1, g0[1]], 50, [0.9, 10.6]);   // face above the captions
     return S;
   }
   // 26 "And something huge broke out of the lake.": the lake bulges, explodes; a giant silhouette with glowing eyes rises in the spray. End card in the last second

@@ -1,0 +1,13 @@
+# one regex per line = an INTENDED contact (also in script.md notes). Everything else must be 0.
+# shot 1 (frame 0, slow motion): Sam mid-faceplant in the air (f0-49)
+^f([0-9]|[1-4][0-9]) sam hovering
+# shot 13 "Ava held my hand.": her right hand in Patch's left (f601-648)
+^f6(0[1-9]|[1-4][0-9]) patch into ava
+# shot 16: the levitating neighbour's power goes out, he floats then drops (f800-851)
+^f8([0-4][0-9]|5[01]) x7 hovering
+# shot 17: Patch sitting on his bed in his room (sinks into the duvet) (f852-903)
+^f(85[2-9]|8[6-9][0-9]|90[0-3]) patch into prop@-4990\.5,0\.0,-6\.2
+^f(85[2-9]|8[6-9][0-9]|90[0-3]) patch sitting
+# shot 18: the mailman lands in the fountain and sits in the water (f904-963)
+^f(90[4-9]|9[1-5][0-9]|96[0-3]) mailman into fountain@
+^f(90[4-9]|9[1-5][0-9]|96[0-3]) mailman sitting
