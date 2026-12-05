@@ -32,7 +32,37 @@ for x in W:
     out.append(dict(x))
 # the script is the truth for spelling + punctuation: align whisper's words to the script's words and copy the script's text
 import difflib
-toks = re.findall(r"\S+", body.replace("*", "")) if body.strip() else []
+# captions show digits (rule: numbers as words in the voice, digits in captions): the script's number words become digits here
+# ("three hundred" -> 300, "eleven fifty-nine" -> 11:59, "fifty-foot" -> 50-foot, "twelve?" -> 12?); a lone "one" stays a word
+UN = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                                 "sixteen seventeen eighteen nineteen".split())}
+TE = {w: 10 * i for i, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if w != "_"}
+def nval(core):   # "fifty-nine" -> (59, ""), "fifty-foot" -> (50, "-foot"), "face-first" -> (None, "")
+    p = core.lower().split("-")
+    if p[0] in UN: v, k = UN[p[0]], 1
+    elif p[0] in TE:
+        v, k = TE[p[0]], 1
+        if len(p) > 1 and p[1] in UN and 0 < UN[p[1]] < 10: v, k = v + UN[p[1]], 2
+    else: return None, ""
+    rest = core.split("-")[k:]
+    return v, ("-" + "-".join(rest) if rest else "")
+def to_digits(ts):
+    sp = lambda t: re.fullmatch(r"([^A-Za-z0-9]*)([A-Za-z0-9][A-Za-z0-9-]*?)([^A-Za-z0-9]*)", t)
+    res, i = [], 0
+    while i < len(ts):
+        m = sp(ts[i]); v, suf = nval(m.group(2)) if m else (None, "")
+        if v is None: res.append(ts[i]); i += 1; continue
+        lead, tail = m.group(1), m.group(3)
+        n = sp(ts[i + 1]) if i + 1 < len(ts) and not tail and not suf else None
+        if n and not n.group(1) and n.group(2).lower() == "hundred":
+            res.append(f"{lead}{v * 100}{n.group(3)}"); i += 2; continue
+        if n and not n.group(1) and 1 <= v <= 12:
+            v2, s2 = nval(n.group(2))
+            if v2 is not None and 10 <= v2 <= 59 and not s2 and n.group(2).lower() not in UN:
+                res.append(f"{lead}{v}:{v2:02d}{n.group(3)}"); i += 2; continue
+        res.append(ts[i] if v == 1 and not suf else f"{lead}{v}{suf}{tail}"); i += 1
+    return res
+toks = to_digits(re.findall(r"\S+", body.replace("*", ""))) if body.strip() else []
 norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
 sm = difflib.SequenceMatcher(None, [norm(x["w"]) for x in out], [norm(t) for t in toks], autojunk=False)
 for op, a0, a1, b0, b1 in sm.get_opcodes():   # equal runs + same-length swaps (whisper heard "skip", the script says "skipped")

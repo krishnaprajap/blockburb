@@ -57,7 +57,7 @@ for i, w in enumerate(words):
 if cur: chunks.append(cur)
 
 def clean(t):  # captions drop . , : ; but keep ? ! apostrophes and decimal points (1.01)
-    return re.sub(r"(?<!\d)[.,]|[.,](?!\d)|[:;\"]", "", t).upper()
+    return re.sub(r"(?<!\d)[.,]|[.,](?!\d)|(?<!\d):|:(?!\d)|[;\"]", "", t).upper()   # a colon between digits stays (11:59)
 
 def ts(t):
     t = max(0.0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
