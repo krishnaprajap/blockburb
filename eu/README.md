@@ -49,7 +49,7 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 - In-world props carry the story (clocks, phone patch notes, the bug tracker); small clean UI cards.
 - Captions never covered by a panel (`work/caption_pos.json` moves them).
 - Music + SFX exactly 6 dB under the voice, voice untouched, -14 LUFS.
-- Music = the channel track `engine/music/in_this_town.mp3` from v1.04 on (owner, 4 Dec 2026; v1.03 keeps its own score): copy `engine/template/audio.py` (see hq/RULES.md "Music").
+- Music = ONE of the owner's 6 songs per episode, the one that suits the script (owner, 5 Dec 2026; v1.03 keeps its own score): `engine/music/README.md`, copy `engine/template/audio.py` and set `TRACK` (see hq/RULES.md "Music").
 
 ## Backlog (owner liked, 2 Dec 2026; scripts not written yet)
 Launch picks (v1.02-v1.07) (v1.03 + v1.04 deleted 3 Dec 2026; v1.03 = pick from `eu/script-options.md`):

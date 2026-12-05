@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """TEMPLATE: music + SFX stems for an episode. Copy to the episode folder as audio_vXXX.py, set NF, the music stretches and the
 cues; it writes work/music.wav and work/sfx.wav (render.ps1 step 3 runs it; then mix.py puts both 6 dB under the voice).
-Music = the channel track (engine/music.py; owner, 4 Dec 2026: from the next video on, every episode). It may stop for a
-sad line or a crash and come back on its downbeat with the next big line; synth stings only inside those silences.
+Music = ONE song from the channel library, picked for the script (owner, 5 Dec 2026; engine/music/README.md, or
+`python3 engine/music.py` for the table). It may stop for a sad line or a crash and come back on its downbeat with the next
+big line; synth stings only inside those silences. Never a track with sung lyrics under the narration (hey_kids).
 SFX are synthesised here (numpy/scipy); pitched ones over the music go through in_key(). Cue times are video frames (30 fps)."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engine"))   # shared dsp.py + music.py
 import numpy as np
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, colored, fades, phase, modal, pan, place, make_ir, convolve_st, write_wav
-from music import bed, in_key, gated_db   # the channel's background track
+from music import bed, in_key, gated_db, downbeats   # the channel's music library
 
 NF = 750; DUR = NF / 30.0; N = ns(DUR); F = lambda f: f / 30.0; R = rng(13)   # NF = episode.json "frames"
 mid = lambda m: 440.0 * 2 ** ((m - 69) / 12)
@@ -32,7 +33,8 @@ def glock(m, a=1.0): f = mid(m); return a * fades(modal(1.2, [(f, 1, 0.6), (f * 
 # ---------------------------------------------------------------- music
 # Where the track plays, in video seconds. Example (v1.03): from frame 0 to just after a line ends, silent for the sad beat,
 # back on its first downbeat with the next big line: [(0.0, 16.34), (21.08, DUR)]. One stretch = [(0.0, DUR)].
-music_bed = bed(DUR, [(0.0, DUR)])
+TRACK = "numbers"   # the song that suits THIS script (README: mood + sections by bar); say which + why in script.md
+music_bed = bed(DUR, [(0.0, DUR)], TRACK)
 # optional stings, ONLY where music_bed is silent (keys clash otherwise), e.g. a lone sad piano:
 #   for t, m in [(16.5, 57), (16.5, 64), (17.2, 60)]: M(piano(m, 0.4, 2.2), t, p=-0.1)
 if np.abs(mus).max() > 0:

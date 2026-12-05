@@ -60,11 +60,16 @@ Everything must look nice: improve the detail of every prop, every set and every
 No plain boxes where a real object should be (benches with slats, cars with wheels and hubcaps, shopfronts, furniture with
 real shapes, lamps, plants, clutter that makes a room feel lived in). Part of phase 1 (quality lock).
 
-## Music (owner, 4 Dec 2026): ALWAYS
-"From the next video keep this as the background music": from v1.04 on, every episode, every series, uses `engine/music/in_this_town.mp3`
-(the owner's file) as its music. v1.03 keeps its approved synth score. New episode: copy `engine/template/audio.py` to audio_vXXX.py.
-- In audio_vXXX.py: `from music import bed, in_key, gated_db`; `bed(DUR, [(t0, t1), ...])` = where it plays. Each stretch starts on the
-  song's first downbeat (93.82 BPM, bar 2.558 s; `(t0, t1, bar)` picks bar 0-7), stops fade 0.2 s, the end fades 0.6 s.
+## Music (owner, 4 + 5 Dec 2026): ALWAYS
+5 Dec: "now you have 6 options for background music ... whichever suits the script better". Every episode, every series, picks ONE of
+the owner's six songs in `engine/music/` for its script: numbers (was in_this_town.mp3, the 4 Dec channel track), fallen_down,
+7_weeks_3_days, hey_kids, comfort_chain, school_rooftop. Mood, sections by bar, measured beat grid + copyright: `engine/music/README.md`.
+v1.03 keeps its approved synth score. New episode: copy `engine/template/audio.py` to audio_vXXX.py, set `TRACK`, and write the
+choice + why in script.md. hey_kids has SUNG LYRICS: only where nobody talks. All six are copyrighted (Content ID claims likely,
+not strikes): keep every video under 60 s, because YouTube blocks claimed Shorts over 1 minute.
+- In audio_vXXX.py: `from music import bed, in_key, gated_db, downbeats`; `bed(DUR, [(t0, t1), ...], TRACK)` = where it plays. Each
+  stretch starts on the song's first downbeat (`(t0, t1, bar)` starts it on that bar; free-time school_rooftop takes the start
+  second), stops fade 0.2 s, the end fades 0.6 s. `downbeats(TRACK, stretch)` = the video times of its "1"s, for hits.
 - Story beats: the music may STOP (a sad line, a crash) and come back on a downbeat with the next big line. Synth only as short stings
   inside those silences (never under the track: keys clash). Pitched SFX over the track: `in_key(f, t, bed)` puts them on its chord.
 - bed() cuts a -8 dB voice pocket around 2 kHz (the track is dense). The level stays the EU rule: music exactly 6 dB under the voice (mix.py).

@@ -9,7 +9,7 @@ Owner's story notes (5 Dec 2026, law for all 3 parts):
 - Patch gets NO power on his birthday; he only finds it later (end of Part 2).
 - The whole town laughs at him EXCEPT Grandpa and Ava. They never laugh at him, in any part.
 - The boss fight is a real monster, not the Boss (the Boss stays out of this series).
-Music: the channel track `engine/music/in_this_town.mp3` (the first episode on it); it stops for the clock tick (beat 13).
+Music: **fallen_down** (Toby Fox, `engine/music/`): a sad 3/4 lullaby for the laughed-at birthday, Ava's hand and the 60-year-old clock. Its bass + strings swell in on "60 years" (bar 16, 26.4 s), it stops dead on the cut to the clock (the next downbeat never comes, only the tick), and that downbeat lands with the monster's burst on "broke" (bar 26, 47.7 s).
 
 ## Voice script, PATCH (your usual ElevenLabs Patch voice; paste this)
 You laughed? You lost your powers. All three hundred. But what broke loose before twelve?
