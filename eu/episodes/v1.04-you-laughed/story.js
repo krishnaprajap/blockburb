@@ -412,11 +412,12 @@ function shotInner(f, A) {
       placeChar(CH.mailman, [MX, my, MZ], MRY, addPose(flail(f, 1), { hipLX: -1.1, hipRX: -1.0, knL: 0.9, knR: 0.8 }), "horror"); }
     else { const u = t - hit, b = Math.exp(-u * 0.3) * Math.abs(Math.sin(u * 0.5)) * 0.3; my = -0.7 + b;
       placeChar(CH.mailman, [MX, my, MZ], MRY, addPose(A.bedSit, { shLZ: -0.5, shRZ: 0.5, elL: -0.3, elR: -0.3, neckX: 0.1, neckY: 0.3 }), u < 10 ? "shock" : "worried", blk(3)); }
-    P.drops.visible = true; for (let i = 0; i < 520; i++) { const u = (t - hit) / 30 - rnd(i, 3) * 0.12;
+    // the SPLASH bursts on the impact frame itself (no delay): most drops are already in the air when he hits the water
+    P.drops.visible = true; for (let i = 0; i < 520; i++) { const u = (t - hit + 3) / 30 - rnd(i, 3) * 0.08;
       if (i >= 170 || u <= 0) { dropOff(i); continue; }
-      const a = rnd(i) * Math.PI * 2, v = 2 + rnd(i, 1) * 5, up = 6 + rnd(i, 2) * 9, y = 1.3 + up * u - 15 * u * u;
+      const a = rnd(i) * Math.PI * 2, v = 2.5 + rnd(i, 1) * 5.5, up = 8 + rnd(i, 2) * 10, y = 1.3 + up * u - 15 * u * u;
       if (y < WY) { dropOff(i); continue; }
-      drop(i, V(MX + Math.cos(a) * (0.8 + v * u), y, MZ + Math.sin(a) * (0.8 + v * u)), V(Math.cos(a) * v, up - 30 * u, Math.sin(a) * v), 0.6 + rnd(i, 4) * 0.8); }
+      drop(i, V(MX + Math.cos(a) * (1.1 + v * u), y, MZ + Math.sin(a) * (1.1 + v * u)), V(Math.cos(a) * v, up - 30 * u, Math.sin(a) * v), 0.6 + rnd(i, 4) * 0.8); }
     P.drops.instanceMatrix.needsUpdate = true;
     if (t >= hit) { smoke(V(MX, WY - 0.2, MZ), (t - hit) / 22, 6, 2, 2.4, 0.95, "#eaf6ff", 0.5);
       P.rings.slice(0, 2).forEach((r, i) => { const k = Math.min(1, (t - hit - i * 6) / 22); r.visible = k > 0; r.position.set(MX, WY + 0.03, MZ); r.scale.set(0.5 + 2.0 * k, 0.5 + 2.0 * k, 1); r.material.opacity = 0.6 * (1 - k); }); }
