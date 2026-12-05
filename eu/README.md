@@ -7,6 +7,7 @@ viewer stop. No series knowledge needed; it does not have to make sense, it has 
 - Frame 0 = the strangest image, close, already happening (research: `eu/research-2026-12-03.md`). Hook text 3-6 words.
 - Update / known issue / Developer are OPTIONAL (use only if they make it better). End on the twist; end card 1 s max; the question goes in the pinned comment.
 - Length: voice about 22-26 s (70-82 words at the owner's pace; 65 words took 20.5 s). Numbers as words in the voice, digits in captions.
+- **Series (owner, 5 Dec 2026):** You Laugh, You Lose (v1.04-v1.06) = 3 parts of 50-59 s each (~150-160 words). **Hooks 90+** on hookscore, 14 words or fewer (the gate scores only the first 5 s).
 
 Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses it → a "Known issue" backfires → the Developer closes it.
 
@@ -25,9 +26,10 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 | v1.01 Shadow Check (Town) | **POSTED + LOCKED** (2 Dec 2026). Re-shot in the locked town + room with the new hallway and dev office (`engine/web/sets.js`). This render is the quality bar. Post pack: `post.md`. |
 | v1.02 10,000 Words a Day | **POSTED** (3 Dec 2026): 21.7% stayed-to-watch in the first hour (frame 0 too calm, see hq/LESSONS.md). Post pack: `post.md` + `out/cover_yt.jpg`, `out/cover_ig.jpg`. FINAL RENDERED on the owner's PC (GPU), with the town overlap fix + wider dock. `out/Earth_Update_v1.02_-_10,000_Words_a_Day.mp4` (28.2 s, 846 frames, -14.1 LUFS, QA clean). The owner pushes the mp4 from the PC. Not re-shot (posted). |
 | v1.03 It Rained 300 Dads Today | **READY TO RE-RENDER** (4 Dec 2026). Rendered 3 Dec (not posted); the 4 Dec gate findings are fixed (faces above the captions in shots 1, 3, 14, 15, 16; hook text below the Reels top bar; the weather board in front of the planter with WED DADS above the captions; the far extra out of shot 9; the lamp clip; full-range video). Owner OK'd the stills, `approve.sh` done, render gate GREEN (every frame). Owner runs the FULL re-render (not -FinishOnly). |
+| v1.04-v1.06 You Laugh, You Lose (3 parts) | **ALL 3 SCRIPTS LOCKED** (5 Dec 2026). Part 1 = v1.04 `episodes/v1.04-you-laughed/script.md` (hook 96, ~52 s); Parts 2-3 = v1.05 / v1.06 in `series-you-laugh-you-lose.md` (hooks 92 / 92). Next: the owner records the Part 1 voice. |
 
 **Launch batch: 2 of 7 posted** (v1.01 60.7%, v1.02 21.7% stayed-to-watch). The old v1.03 (Night Shift) and v1.04 (Fourth Heart) were DELETED (owner, 3 Dec 2026: not good enough). v1.03 is being rewritten from new research.
-**Next step (new chat):** the owner re-renders v1.03 on the PC (full render, STEPS.txt step 6); video check GREEN -> the post pack (`post.md`, `/yt-package`). 🔴 Every episode: `engine/gate.sh` GREEN before the owner sees anything (`hq/MISTAKES.md`).
+**Next step (new chat):** (1) the owner re-renders v1.03 on the PC (full render, STEPS.txt step 6); video check GREEN -> the post pack (`post.md`, `/yt-package`). (2) v1.04 (You Laugh, You Lose, Part 1): the owner records the PATCH voice script from `episodes/v1.04-you-laughed/script.md` in ElevenLabs and sends it -> `python3 engine/voice.py <file>` in that folder; design the lake monster, the mailman and the baker (turnaround for the owner's OK) -> stills. 🔴 Every episode: `engine/gate.sh` GREEN before the owner sees anything (`hq/MISTAKES.md`).
 
 ## Make a new episode
 0. Film in the **locked town** (`web/showcase.js`, see CLAUDE.md TOWN LOCKED), not the old `world.js` street. Do not edit locked props/characters.
@@ -53,7 +55,8 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 Launch picks (v1.02-v1.07) (v1.03 + v1.04 deleted 3 Dec 2026; v1.03 = pick from `eu/script-options.md`):
 - v1.02 10,000 Words a Day: SCRIPT LOCKED
 - v1.03 It Rained 300 Dads Today: RENDERED 3 Dec 2026 (not posted); 4 Dec gate findings FIXED + OK'd, render gate GREEN, full re-render next (keeps its own score)
-- v1.04 to v1.07: to pick (same research rules). **Owner liked, full script ready:** One Day Left (A), in `eu/script-options.md`.
+- v1.04-v1.06: **You Laugh, You Lose** (3 parts), ALL LOCKED 5 Dec 2026 (`series-you-laugh-you-lose.md`).
+- v1.07: to pick (same research rules). **Owner liked, full script ready:** One Day Left (A), in `eu/script-options.md`.
   Still proposed: Your Phone Battery Uses Your Lifespan; Someone Else Is Playing on Your Save File (Max silhouette tease, planned for v1.07).
 Next:
 - Hide and Seek After 10 PM (script B in `eu/script-options.md`, not picked)

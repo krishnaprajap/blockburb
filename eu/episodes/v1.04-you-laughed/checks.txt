@@ -1,0 +1,7 @@
+# The owner's notes as automatic checks (clipcheck.mjs + hookcheck.py run them on every gate). Things the owner removed stay removed.
+# absent|present|face <who> <a-b|a|all>  (who = character key or prop:<name>)   notext "<regex>" <frames>   nosay "<regex>"
+absent boss all           # owner 5 Dec: the boss fight is a monster, not the Boss (the Boss stays out of this series)
+absent dev all            # no Developer in this format
+nosay "update"            # no spoken update line
+# owner 5 Dec, look check at every stills round (no automatic check for it yet): Grandpa and Ava NEVER laugh at Patch;
+# Patch shows no power in Part 1 (only the candle plant, which nobody sees)

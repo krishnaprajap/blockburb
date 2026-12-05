@@ -24,12 +24,12 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
 4. A question only the last line answers; twist planted early (rewatch pays); end on the twist (no CTA).
 5. (owner, 3 Dec 2026) Standalone, out-of-the-box, absurd stories; no series knowledge needed, sense optional, the hook is everything.
    Patch narrates in first person; no spoken update line; end card 1 s max. Research: `eu/research-2026-12-03.md`.
-Hooks 65+ on `.claude/skills/yt-script/hookscore.py --hook "..."`; never hand over a WEAK one; say honestly where it is weak.
+Hooks **90+** (owner, 5 Dec 2026) on `.claude/skills/yt-script/hookscore.py --hook "..."`, 14 words or fewer (the gate scores only the first 5 s); never hand over a WEAK one; say honestly where it is weak.
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 
 ## Episode workflow (owner, 3 Dec 2026): ALWAYS, in this order
 1. Research the niche's top videos (`/yt-viral`). 2. Owner asks for ideas -> list with scores from that research. 3. Owner picks one.
-4. Owner asks for the script. 5. Script in chat (hook 65+). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
+4. Owner asks for the script. 5. Script in chat (hook 90+). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
 7. Stills (`bash engine/stills.sh "frames"`), and **fix every problem yourself first** (clipping, framing, hidden faces, overlays covering things,
    weak frame 0, lighting). If something can be better, improve it without asking. Show only the best version.
 8. After the stills ask only: "Do you want to change anything, or should I go on?" When the owner OKs: `bash ../../../engine/approve.sh` (saves what they approved; the gate then lists every later change).
