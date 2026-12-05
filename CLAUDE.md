@@ -24,6 +24,10 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
 4. A question only the last line answers; twist planted early (rewatch pays); end on the twist (no CTA).
 5. (owner, 3 Dec 2026) Standalone, out-of-the-box, absurd stories; no series knowledge needed, sense optional, the hook is everything.
    Patch narrates in first person; no spoken update line; end card 1 s max. Research: `eu/research-2026-12-03.md`.
+6. (owner, 5 Dec 2026) Shorts algorithm (`hq/research-2026-12-05-shorts-algorithm.md`): retention beats every other stat (smallest first dip, flattest line).
+   Every idea passes the "anyone test" (zero interest in the topic still gets it at frame 0). No call to action in the video (gate: hookcheck `cta`);
+   post pack = ONE ask, the question in the pinned comment; never reward/require subscribing. One Short every day, never a weak one
+   (keep 1-2 GREEN videos ready). Same cast back; series parts back to back. Never delete/re-upload a Short that stalls.
 Hooks **90+** (owner, 5 Dec 2026) on `.claude/skills/yt-script/hookscore.py --hook "..."`, 14 words or fewer (the gate scores only the first 5 s); never hand over a WEAK one; say honestly where it is weak.
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 

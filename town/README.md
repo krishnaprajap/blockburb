@@ -7,6 +7,7 @@ Job: take a share of the views from a proven viral format.
 - 40–50 s, one complete story with a twist, ending on a comment question.
 - Same blocky world and quality bar as EU (see `eu/README.md` → Quality checklist). Patch can appear, but the town is the star.
 - Warning: the format is crowded (many tutorials teach people to make it), so every rule must be fresh. Avoid ideas a big channel already did (e.g. VoidCast's "worry turns Mom's hair grey", so drop "Grey Hair").
+- 5 Dec 2026 (`hq/research-2026-12-05-shorts-algorithm.md`): in a crowded format YouTube favours the most trusted channels, so a new channel needs a premise nobody has done.
 
 ## Status
 Ep01 "Memory Shop" script APPROVED (3 Dec 2026): `episodes/ep01-memory-shop/script.md`. Earlier TOWN work on the old laptop is abandoned.

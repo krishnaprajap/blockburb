@@ -44,11 +44,11 @@ everyone gets superpowers at 13, superpower at 13, super power at 13, everyone h
 - Visibility: schedule for **6 PM US Eastern (4:30 AM IST)**.
 - Music: "Fallen Down" (Toby Fox, Undertale) is copyrighted. A Content ID claim is likely: the video stays up (under 60 s), the ad money may go to the music owner. Not a strike. Toby Fox publicly asked creators to dispute claims on Undertale music.
 
-**Pinned comment (post right after upload, pin it):**
+**Pinned comment (post right after upload, pin it):** (5 Dec: "Subscribe, then" removed: YouTube doesn't allow tying a reward to subscribing. Already posted? Edit the pinned comment.)
 ```
 Everyone who laughed lost their power. Everyone. So what broke out of the lake? Guess before Part 2 👇
 
-Want to be in Blockburb? Subscribe, then comment your username and a short story idea. We pick one fan story every week and turn it into an episode, and we'll add the twist.
+Want to be in Blockburb? Comment your username and a short story idea. We pick one fan story every week and turn it into an episode, and we'll add the twist.
 Want your own look? DM your Roblox avatar to @blockburb.tv on Instagram. By commenting, you're letting Blockburb use and change your idea.
 ```
 

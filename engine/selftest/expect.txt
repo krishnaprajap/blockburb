@@ -34,6 +34,8 @@ captions "ONE TWO .*" wrap to [3-9] lines
 ^hook scores \d+ \w+ on hookscore\.py
 ^end 4\.00 s after the last word
 ^NOTE the voice says "banana"
+^cta the voice says "Subscribe"
+^cta on-screen text "FOLLOW FOR PART 2"
 ^hook no sound hit in the first 0\.5 s
 ^captions start late
 ^captions 1 spoken words never captioned: else\.

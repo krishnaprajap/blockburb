@@ -15,6 +15,12 @@ ONE TIME ONLY PER PC (already done on that PC? skip)
   (Only the PC that runs render.cmd gets updated, and only when you run it.)
   Want the latest without rendering? Go to the project and type:  git pull
 
+ONE TIME ONLY (YouTube account, 2 minutes)
+  YouTube Studio -> Settings -> Channel -> Feature eligibility -> Advanced features.
+  Not "Enabled"? Press ACCESS FEATURES and verify (phone, then ID or a short face video).
+  Why: it proves the channel is a real person, so YouTube trusts it with bigger audiences.
+  Also paste the fan-story invite into the channel description (text in hq/research-2026-12-05-shorts-algorithm.md).
+
 EVERY EPISODE
   1. New chat in Claude: type  /blockburb EU   (or TOWN, LAB, GAME, HQ)
   2. Say "give me ideas"      -> Claude sends a scored list. Pick one.
@@ -33,7 +39,9 @@ EVERY EPISODE
      At the end it checks the finished video itself:
        VIDEO CHECK GREEN = ready to post.   RED = don't post, send Claude a screenshot.
   7. Say "post pack"          -> title, description, tags. Then post.
-  8. After a few days, tell Claude the "Stayed to watch" % from YouTube.
+  8. After 2 days, send Claude a screenshot of the Short's analytics: "Stayed to watch" %,
+     average % viewed, views, returning viewers. Never delete a Short that stops growing.
+  9. Aim for one Short EVERY day: while one is posted, ask Claude for the next.
 
 HANDY
   Only redo captions/audio (no re-render):

@@ -2,6 +2,7 @@
 // gate.sh runs it (cached by the engine hash): if a check ever stops catching a planted mistake, every gate goes red.
 // Never "fix" this scene. Add a shot here for every new kind of mistake the owner finds.
 import { begin } from "/eplib.js";
+const PLANTED_CTA = "FOLLOW FOR PART 2"; // planted for hookcheck: an on-screen call to action (expect.txt "cta on-screen")
 import { canvasTex } from "/ui.js";
 import { trashBin } from "/props.js";
 

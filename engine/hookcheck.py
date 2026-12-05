@@ -8,6 +8,7 @@ Prints one line per problem ("hook ...", "end ...", "captions ...") and a last l
   - ends on the last line: the voice is not cut off and the tail after it (end card) is <= 1.3 s
   - captions: work/captions.ass exists, starts at frame 0 and covers every spoken word
   - the owner's notes on the voice: checks.txt lines  nosay "<regex>"  # note
+  - no call to action in the video: the voice or any text in story.js asking to subscribe / like / comment / follow ("cta ...")
 The hook text at frame 0 (3-6 words), motion in the first 0.5 s and the end card on screen <= 1 s are measured by clipcheck.mjs.
 --final (render gate): the SFX stem must exist."""
 import json, os, re, subprocess, sys, wave
@@ -60,6 +61,17 @@ for l in (rd("checks.txt") or "").splitlines():
     if m and W:
         hit = re.search(m.group(1), " ".join(w["w"] for w in W), re.I)
         if hit: P.append(f'NOTE the voice says "{hit.group(0)}" (owner note: {m.group(2) or "checks.txt"})')
+
+# no call to action in the video (owner, 5 Dec 2026, hq/research-2026-12-05-shorts-algorithm.md): spammy CTAs cost YouTube's trust and
+# rewarding likes/subs breaks its fake-engagement rules. The one question goes in the pinned comment, never in the video.
+CTA = re.compile(r"\b(subscribe|like (?:and|&) (?:subscribe|share|comment)|(?:hit|smash|tap) (?:the|that) like(?: button)?|(?:drop|leave) (?:a|us a) like|"
+                 r"like this video|comment (?:below|down|for|if)|follow (?:for more|for part|us for)|turn on (?:the |post )?notifications?|"
+                 r"(?:hit|tap|click|smash) the (?:notification )?bell|link in (?:the |my )?bio|share this (?:video|short) with)\b", re.I)
+if W and (hit := CTA.search(" ".join(w["w"] for w in W))):
+    P.append(f'cta the voice says "{hit.group(0)}": no call to action in the video (the question goes in the pinned comment)')
+for s in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'|`([^`]*)`', rd("story.js") or ""):
+    if (hit := CTA.search(t := "".join(s))):
+        P.append(f'cta on-screen text "{t[:40]}" says "{hit.group(0)}": no call to action in the video'); break
 
 v, sr = wav("work/voice48.wav")
 if v is not None and len(v):

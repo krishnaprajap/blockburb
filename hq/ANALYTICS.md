@@ -15,3 +15,7 @@ Target: "Stayed to watch" 75-80%+ (see GO VIRAL in CLAUDE.md).
 - A twist nobody sees coming earns likes and subs; a joke people know (dad + milk) earns a smile.
 - Search works for searchable titles: 179 views (2.7%) from search on "It Rained 300 Dads Today". Title = the phrase people type.
 - Log the retention graph (when it unlocks) and the Instagram insights here too.
+
+## Log for every post (from v1.04; Shorts-algorithm lesson, `hq/research-2026-12-05-shorts-algorithm.md`)
+Stayed to watch % (viewed vs swiped away), average % viewed, views at 24 h / 48 h / 7 d (where the line went flat: in the thousands,
+10-20k or ~30k), likes, subs, new vs returning viewers. A Short that goes flat is never deleted or re-uploaded.
