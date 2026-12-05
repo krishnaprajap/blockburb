@@ -1,4 +1,4 @@
-# You Laugh, You Lose (EU, 3 parts) — ALL THREE PARTS LOCKED (owner, 5 Dec 2026)
+# You Laugh, You Lose (its OWN NEW SERIES, not Earth Update (owner, 5 Dec 2026); files kept in eu/ for now; 3 parts) — ALL THREE PARTS LOCKED (owner, 5 Dec 2026)
 
 Don't change the locked text without the owner's OK.
 - **Part 1** = v1.04 "You Laughed? You Lost." Script: `episodes/v1.04-you-laughed/script.md`.
