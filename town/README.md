@@ -2,18 +2,43 @@
 
 Job: take a share of the views from a proven viral format.
 
+## What TOWN is (owner, 6 Dec 2026)
+- Independent "In this town..." videos: every video one complete standalone story, inspired by a web series, TV show, anime or movie.
+  Use the trope or premise people feel (a time loop, a notebook of deaths, a chosen one, a game with one rule); never name, recreate or copy
+  a specific show, film or character: our own story, characters and look (copyright + the anyone test, CLAUDE.md rule 8).
+- **Never mixed with EU.** TOWN has its own face: a new main character (not designed yet: waiting for the owner's go) who narrates and stars
+  in every video, plus new characters each story needs. Never EU's cast (Patch, the Developer, Grandpa + shadow, Ava, Sam, the Boss),
+  EU's world (Earth updates, patch notes) or EU's rooms (Patch's room, the dev office). Shared and fine: the engine, the locked town,
+  props, the hallway set, the motion pack. EU ideas stay in EU, TOWN ideas stay in TOWN.
+
 ## Format
-- Hook: "In this town, [strange rule]… but mine…"
-- 55–59 s (owner, 6 Dec 2026), ONE complete story with a twist, no series/parts; the question goes in the pinned comment, not the video. Style 2 visuals (`hq/STYLE-GUIDE.md`).
-- Same blocky world and quality bar as EU (see `eu/README.md` → Quality checklist). Patch can appear, but the town is the star.
+- Hook: "In this town, [strange rule]... but mine..." as a plain fact (no question), done by ~4 s.
+- 55-59 s, ONE complete story with a twist, no series/parts; the question goes in the pinned comment, not the video.
+  Style 2 visuals + the reel formula (`hq/STYLE-GUIDE.md`, `hq/research-2026-12-06-viral-reels.md`).
+- Voice: ElevenLabs Adam, made young + fast by `engine/voice.py` (only in town/ episodes) or by the owner in the Voice FX tab of `Kokoro_Voice_Studio.html`.
+- Same quality bar as EU (`eu/README.md` -> Quality checklist).
 - Warning: the format is crowded (many tutorials teach people to make it), so every rule must be fresh. Avoid ideas a big channel already did (e.g. VoidCast's "worry turns Mom's hair grey", so drop "Grey Hair").
 - 5 Dec 2026 (`hq/research-2026-12-05-shorts-algorithm.md`): in a crowded format YouTube favours the most trusted channels, so a new channel needs a premise nobody has done.
 
-## Status
-Ep01 "Memory Shop" script APPROVED (3 Dec 2026): `episodes/ep01-memory-shop/script.md`. Earlier TOWN work on the old laptop is abandoned.
+## Content plan (owner, 6 Dec 2026)
+First 15 videos = 3 groups of 5, then keep what wins:
+- **Anime-inspired**: powers, emotional sacrifices, betrayals, tournament arcs, impossible battles.
+- **Movie / TV-inspired**: time loops, mind-bending mysteries, survival games, alternate realities, supernatural mysteries,
+  secret organisations, parallel worlds, hidden identities, unexpected endings.
+- **Original In This Town.**
+Only the group changes: same face character, length, hook style, music type and posting time. Compare viewed vs swiped away,
+average % viewed, subscribers, shares + comments, returning viewers (start each TOWN row's Notes in `hq/ANALYTICS.md` with [anime] / [movie-tv] / [original]).
+5 per group shows a direction, not proof. Being recognisable doesn't guarantee retention: the hook still decides.
+Starting premises (tropes, not the shows): letters from the future arrive 30 years late (Dad's came today); a notebook that predicts deaths
+writes my name in my handwriting; something under the town says every kid's name at night and skipped mine; the wall nobody touches is warm
+and breathes; the school game's one rule; I woke up and everyone remembered a different, nicer me.
 
-**Next step:** Ep01 Memory Shop is RENDERED + APPROVED (3 Dec 2026), post pack ready (`episodes/ep01-memory-shop/post.md`). Owner posts it, then log "stayed to watch" in hq/ANALYTICS.md. Then pitch Ep02.
-**Ep02 The 11:11 Rule** (owner's brief, 6 Dec 2026): script DRAFT `episodes/ep02-1111-rule/script.md`, waiting for the owner's OK + 3 voice files. Then build (the girl, Patch's bedroom inside the west house, the 11:11 clock) -> stills -> gate.
+## Status
+- Ep01 "Memory Shop": RENDERED + APPROVED (3 Dec 2026), post pack ready (`episodes/ep01-memory-shop/post.md`). Owner posts it, then log
+  "stayed to watch" in hq/ANALYTICS.md. (Earlier TOWN work on the old laptop is abandoned.)
+- Ep02 "The 11:11 Rule": ON HOLD, don't build or render (owner, 6 Dec 2026). The draft used Patch + Patch's bedroom (EU).
+- **Next step:** the owner decides on the TOWN face character and how new characters get made (they asked about time + credits first,
+  6 Dec 2026). Build nothing until they say.
 
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).
