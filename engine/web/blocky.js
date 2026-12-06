@@ -34,7 +34,7 @@ const SIDES = ["side", "side", "top", "bottom", "front", "back"];
 function mats6(w, h, d, painter, res = 220) {
   return SIDES.map((face, i) => {
     const [fw, fh] = i < 2 ? [d, h] : i < 4 ? [w, d] : [w, h];
-    return plastic({ map: ctex(Math.max(16, Math.round(fw * res)), Math.max(16, Math.round(fh * res)), (g, W, H) => painter(g, W, H, face)) });
+    return plastic({ map: ctex(Math.max(16, Math.round(fw * res)), Math.max(16, Math.round(fh * res)), (g, W, H) => painter(g, W, H, face, i)) });
   });
 }
 const fill = (g, W, H, c) => { g.fillStyle = c; g.fillRect(0, 0, W, H); };
@@ -170,13 +170,17 @@ function lowerTorsoPainter(o) {
 const sleevePainter = (o, which) => (g, W, H, face) => {
   const S = o.shirt, base = S.base, dark = shade(base, 0.78);
   const longSleeve = S.type !== "tee" && S.type !== "cute" && S.type !== "polo" && S.type !== "hawaii";
-  if (which === "upper") { vgrad(g, W, H, shade(base, 1.06), base); if (S.type === "hawaii" && face !== "top") flowers(g, W, H, S); if (face !== "top" && !longSleeve) { g.fillStyle = dark; g.fillRect(0, H * 0.82, W, H * 0.18); } return; }
-  if (which === "lower") { if (longSleeve) { fill(g, W, H, base); if (face !== "top") { g.fillStyle = S.rib || dark; g.fillRect(0, H * 0.74, W, H * 0.26); if (S.rib) { g.fillStyle = "rgba(255,255,255,0.08)"; for (let x = 0; x < W; x += W / 14) g.fillRect(x, H * 0.74, W / 50, H * 0.26); } } } else fill(g, W, H, o.skin); return; }
+  const stripes = (h1) => { if (S.stripes && face === "side") { g.fillStyle = S.stripes; for (const x of [0.34, 0.56]) g.fillRect(W * x, 0, W * 0.1, h1); } };   // TOWN hero: track stripes
+  if (which === "upper") { vgrad(g, W, H, shade(base, 1.06), base); if (S.type === "hawaii" && face !== "top") flowers(g, W, H, S); if (face !== "top" && !longSleeve) { g.fillStyle = dark; g.fillRect(0, H * 0.82, W, H * 0.18); } stripes(H); return; }
+  if (which === "lower") { if (longSleeve) { fill(g, W, H, base); stripes(H * 0.74); if (face !== "top") { g.fillStyle = S.rib || dark; g.fillRect(0, H * 0.74, W, H * 0.26); if (S.rib) { g.fillStyle = "rgba(255,255,255,0.08)"; for (let x = 0; x < W; x += W / 14) g.fillRect(x, H * 0.74, W / 50, H * 0.26); } } } else fill(g, W, H, o.skin); return; }
   fill(g, W, H, o.skin); // hand
+  if (o.gloves && face !== "bottom") { g.fillStyle = o.gloves; g.fillRect(0, 0, W, face === "top" ? H : H * 0.58); if (face !== "top") { g.fillStyle = shade(o.gloves, 1.9); g.fillRect(0, H * 0.1, W, H * 0.1); } }   // fingerless gloves + wrist strap
   if (face === "front" || face === "back") { g.fillStyle = "rgba(0,0,0,0.08)"; for (const x of [0.33, 0.5, 0.67]) g.fillRect(W * x, H * 0.55, W * 0.02, H * 0.45); }
 };
-const legPainter = (o, which) => (g, W, H, face) => {
+const legPainter = (o, which, leg = 0) => (g, W, H, face, fi) => {
   const P = o.pants.base, dark = shade(P, 0.75);
+  const hightop = () => { if (!o.hightops || which !== "lower" || face === "top" || face === "bottom") return; g.fillStyle = o.shoes; g.fillRect(0, H * 0.76, W, H * 0.24);   // TOWN hero: high-tops
+    g.fillStyle = "#f4f4f2"; g.fillRect(0, H * 0.76, W, H * 0.04); if (face === "front") { g.strokeStyle = "#f4f4f2"; g.lineWidth = W * 0.03; for (const y of [0.85, 0.93]) { g.beginPath(); g.moveTo(W * 0.38, H * y); g.lineTo(W * 0.62, H * y); g.stroke(); } } };
   if (o.pants.shorts && which === "upper") { fill(g, W, H, P); g.fillStyle = dark; g.fillRect(0, H * 0.9, W, H * 0.1);   // cargo shorts to the knee
     if (face === "side") { g.fillStyle = shade(P, 0.88); rr(g, W * 0.18, H * 0.35, W * 0.64, H * 0.4, W * 0.05); g.fill(); g.fillStyle = dark; g.fillRect(W * 0.18, H * 0.35, W * 0.64, H * 0.08); }
     return; }
@@ -190,7 +194,7 @@ const legPainter = (o, which) => (g, W, H, face) => {
     if (face === "side") { g.fillStyle = shade(P, 1.15); g.fillRect(W * 0.46, 0, W * 0.08, H); }
     if (face === "front" && which === "upper") { g.strokeStyle = "#e0b04a"; g.lineWidth = W * 0.025; g.setLineDash([W * 0.05, W * 0.04]); g.beginPath(); g.moveTo(W * 0.1, H * 0.08); g.quadraticCurveTo(W * 0.35, H * 0.3, W * 0.35, 0); g.stroke(); g.setLineDash([]); }
     if (which === "lower" && face !== "top" && face !== "bottom") { g.fillStyle = shade(P, 1.25); g.fillRect(0, H * 0.74, W, H * 0.26); g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, H * 0.74, W, H * 0.03); }
-    return;
+    hightop(); return;
   }
   if (which !== "foot") {
     fill(g, W, H, P);
@@ -198,7 +202,10 @@ const legPainter = (o, which) => (g, W, H, face) => {
     if (o.pants.seams && (face === "front" || face === "back")) { g.strokeStyle = shade(P, 0.8); g.lineWidth = W * 0.025; for (const x of [0.2, 0.8]) { g.beginPath(); g.moveTo(W * x, 0); g.lineTo(W * x, H); g.stroke(); } }
     if (face === "front" && which === "upper" && !o.pants.seams) { g.strokeStyle = dark; g.lineWidth = W * 0.03; g.beginPath(); g.moveTo(W * 0.5, 0); g.lineTo(W * 0.5, H); g.stroke(); }
     if (which === "lower" && face !== "top" && face !== "bottom") { g.fillStyle = dark; g.fillRect(0, H * 0.84, W, H * 0.16); }
-    return;
+    if (o.pants.chain && which === "upper" && face === "side" && leg === 1 && fi === 0) {   // TOWN hero: wallet chain on one hip
+      g.strokeStyle = "#c9ccd4"; g.lineWidth = W * 0.018; for (let k = 0; k <= 16; k++) { const t = k / 16, x = W * (0.1 + 0.8 * t), y = H * (0.1 + 0.55 * 4 * t * (1 - t));
+        g.beginPath(); g.ellipse(x, y, W * 0.028, W * 0.017, Math.atan2(H * 0.55 * 4 * (1 - 2 * t), W * 0.8) + (k % 2 ? Math.PI / 2 : 0), 0, 7); g.stroke(); } }
+    hightop(); return;
   }
   const sh = o.shoes; fill(g, W, H, sh);
   if (face === "bottom") { fill(g, W, H, "#2c2c33"); return; }
@@ -215,15 +222,62 @@ const EXPR = { // [eyes, browTilt, browY, defaultMouth]
   smug: ["half", 0, 0.3, "smirk"], wink: ["wink", -0.3, 0.25, "grin"], suspicious: ["squint", -0.6, 0.29, "flat"], sleep: ["closed", 0, 0.3, "o"],
 };
 export const EXPRESSIONS = Object.keys(EXPR), VISEMES = ["A", "E", "O", "M", "F"];
-export function drawFace(g, w, h, expr, blink = 0, freckles = false, mouth = null, girl = false) {
+/** anime eyes + brows (TOWN hero, 6 Dec 2026; opt-in o.anime = { iris, lash }): big eyes, a coloured iris (dark top -> light bottom), pupil,
+ *  2 highlights from one light, a thick upper lash line with a flick at the outer corner, sharp tapered brows. Every EXPR eye type has an
+ *  anime version (happy arcs, shock = tiny irises in big whites, angry = slanted lids, sad = glossy + lids tilted, smug = half lids). */
+function animeEyes(g, w, h, E, expr, eyes, blink, A, ex, ey) {
+  const ink = A.lash || "#16141c", iris = A.iris || "#c8861e", sad = /^(sad|cry|teary|worried)$/.test(expr);
+  const ew0 = w * 0.06, eh0 = h * 0.1;
+  ex.forEach((x, i) => {
+    const s = i ? 1 : -1;   // +1 = the screen-right eye (outer corner at +x)
+    g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = ink; g.fillStyle = ink;
+    if (eyes === "closed" || (eyes === "wink" && i === 1)) {   // a soft lid arc + lash flick
+      g.lineWidth = h * 0.032; g.beginPath(); g.moveTo(x - ew0, ey + h * 0.01); g.quadraticCurveTo(x, ey + h * 0.06, x + ew0, ey + h * 0.01); g.stroke();
+      g.lineWidth = h * 0.022; g.beginPath(); g.moveTo(x + s * ew0 * 0.85, ey + h * 0.015); g.lineTo(x + s * ew0 * 1.3, ey - h * 0.015); g.stroke();
+    } else if (eyes === "happy") {   // ^ ^
+      g.lineWidth = h * 0.04; g.beginPath(); g.moveTo(x - ew0, ey + h * 0.045); g.quadraticCurveTo(x, ey - h * 0.08, x + ew0, ey + h * 0.045); g.stroke();
+    } else {
+      const big = eyes === "big" || eyes === "small", k = big ? 1.12 : 1, ew = ew0 * k, eh = eh0 * k;
+      let ui = -0.55, uo = -0.74, uc = -1.32, lc = 1.08;   // lid shape (fractions of eh): upper inner / outer corner, arch; lower arch
+      if (eyes === "half") { ui += 0.72; uo += 0.72; uc += 1.05; }
+      else if (eyes === "squint") { ui += 0.62; uo += 0.62; uc += 0.92; lc = 0.62; }
+      else if (eyes === "angry") { ui += 0.58; uo += 0.02; uc += 0.5; }
+      else if (sad) { ui -= 0.12; uo += 0.28; uc += 0.08; }
+      if (blink > 0.2 && blink <= 0.5 && eyes !== "half" && eyes !== "squint") { ui += 0.5; uo += 0.5; uc += 0.72; }
+      const xi = x - s * ew, xo = x + s * ew, yi = ey + eh * ui, yo = ey + eh * uo, yc = ey + eh * uc;
+      const shape = () => { g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(x, yc, xo, yo); g.bezierCurveTo(xo + s * ew * 0.08, ey + eh * 0.55, x + s * ew * 0.45, ey + eh * lc, x, ey + eh * lc);
+        g.bezierCurveTo(x - s * ew * 0.55, ey + eh * lc, xi, ey + eh * 0.35, xi, yi); g.closePath(); };
+      shape(); g.fillStyle = "#fff"; g.fill(); g.save(); shape(); g.clip();
+      const is = eyes === "small" ? 0.36 : eyes === "big" ? 0.56 : 1, ix = x + s * ew * 0.04, iy = ey + eh * 0.12, irx = ew * 0.8 * is, iry = eh * 0.84 * is;
+      const gr = g.createLinearGradient(0, iy - iry, 0, iy + iry); gr.addColorStop(0, shade(iris, 0.32)); gr.addColorStop(0.45, iris); gr.addColorStop(1, shade(iris, 1.45));
+      g.fillStyle = gr; g.beginPath(); g.ellipse(ix, iy, irx, iry, 0, 0, 7); g.fill(); g.lineWidth = h * 0.009; g.strokeStyle = shade(iris, 0.3); g.stroke();
+      g.fillStyle = shade(iris, 0.18); g.beginPath(); g.ellipse(ix, iy + iry * 0.06, irx * 0.42, iry * 0.48, 0, 0, 7); g.fill();
+      if (!big) { g.fillStyle = "rgba(20,10,30,0.28)"; g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(x, yc, xo, yo); g.lineTo(xo, yo + eh * 0.3); g.quadraticCurveTo(x, yc + eh * 0.55, xi, yi + eh * 0.3); g.closePath(); g.fill(); }
+      g.restore();
+      g.fillStyle = "#fff"; g.beginPath(); g.ellipse(ix - irx * 0.36, iy - iry * 0.34, irx * (big ? 0.3 : 0.34), iry * (big ? 0.24 : 0.27), -0.3, 0, 7); g.fill();
+      g.beginPath(); g.arc(ix + irx * 0.34, iy + iry * 0.42, irx * 0.15, 0, 7); g.fill();
+      if (sad) { g.globalAlpha = 0.85; g.beginPath(); g.arc(ix + irx * 0.05, iy - iry * 0.05, irx * 0.11, 0, 7); g.fill(); g.globalAlpha = 1; }
+      g.strokeStyle = ink; g.lineWidth = h * 0.034; g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(x, yc, xo, yo); g.stroke();   // upper lash line + flick
+      g.lineWidth = h * 0.024; g.beginPath(); g.moveTo(xo - s * ew * 0.15, yo + eh * 0.02); g.lineTo(xo + s * ew * 0.42, yo - eh * 0.24); g.stroke();
+      g.lineWidth = h * 0.01; g.beginPath(); g.moveTo(xo + s * ew * 0.02, yo + eh * 0.5); g.quadraticCurveTo(xo, ey + eh * 0.8, x + s * ew * 0.35, ey + eh * (lc - 0.04)); g.stroke();   // lower lash, outer half
+    }
+    // brows: tapered blades, thick at the inner end; tilt E[1] (+ = inner ends up), height E[2]; smug lifts one
+    const t = E[1] * (eyes === "angry" ? 1.25 : 1), by = h * E[2] - (eyes === "half" && i === 1 ? h * 0.035 : 0), bl = w * 0.068, bx = x + s * w * 0.008;
+    const yIn = by - t * h * 0.034 + (eyes === "angry" ? h * 0.02 : 0), yOut = by + t * h * 0.034, xIn = bx - s * bl, xOut = bx + s * bl;
+    g.fillStyle = ink; g.beginPath(); g.moveTo(xIn, yIn - h * 0.026); g.quadraticCurveTo(bx, (yIn + yOut) / 2 - h * 0.05, xOut, yOut - h * 0.012);
+    g.quadraticCurveTo(bx, (yIn + yOut) / 2 - h * 0.012, xIn, yIn + h * 0.024); g.closePath(); g.fill();
+  });
+}
+export function drawFace(g, w, h, expr, blink = 0, freckles = false, mouth = null, girl = false, anime = null) {
   g.clearRect(0, 0, w, h);
-  const E = EXPR[expr] || EXPR.smile, ink = "#1b1b22", ey = h * 0.44, ex = [w * 0.37, w * 0.63];
+  const E = EXPR[expr] || EXPR.smile, ink = "#1b1b22", ey = h * 0.44, ex = anime ? [w * 0.36, w * 0.64] : [w * 0.37, w * 0.63];
   if (freckles) { g.fillStyle = "rgba(150,80,50,0.55)"; for (const [x, y] of [[0.27, 0.56], [0.3, 0.6], [0.24, 0.6], [0.29, 0.53], [0.73, 0.56], [0.7, 0.6], [0.76, 0.6], [0.71, 0.53]]) { g.beginPath(); g.arc(w * x, h * y, w * 0.009, 0, 7); g.fill(); } }
   g.strokeStyle = ink; g.fillStyle = ink; g.lineCap = "round"; g.lineJoin = "round";
   const lid = (x, y) => { g.lineWidth = h * 0.035; g.beginPath(); g.moveTo(x - w * 0.045, y); g.quadraticCurveTo(x, y + h * 0.035, x + w * 0.045, y); g.stroke(); };
   const dot = (x, y, sx = 1, sy = 1) => { g.fillStyle = ink; g.beginPath(); g.ellipse(x, y, w * 0.042 * sx, h * 0.1 * sy, 0, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(x + w * 0.012, y - h * 0.035 * sy, w * 0.014, 0, 7); g.fill(); };
   const eyes = blink > 0.5 && E[0] !== "closed" ? "closed" : E[0];
-  ex.forEach((x, i) => {
+  if (anime) animeEyes(g, w, h, E, expr, eyes, blink, anime, ex, ey);
+  else ex.forEach((x, i) => {
     if (eyes === "closed" || (eyes === "wink" && i === 1)) lid(x, ey);
     else if (eyes === "happy") { g.lineWidth = h * 0.04; g.beginPath(); g.arc(x, ey + h * 0.03, w * 0.045, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
     else if (eyes === "big" || eyes === "small") { g.fillStyle = "#fff"; g.beginPath(); g.ellipse(x, ey, w * 0.06, h * 0.13, 0, 0, 7); g.fill(); g.lineWidth = h * 0.025; g.stroke(); g.fillStyle = ink; g.beginPath(); g.arc(x, ey + h * 0.01, w * (eyes === "big" ? 0.022 : 0.012), 0, 7); g.fill(); }
@@ -337,13 +391,17 @@ function headAt(a, s) {
 }
 /** one chunky hair lock lying on the head: through the surface points pts = [[a, s], ...] (root first); w = half width, d = half depth,
  *  base = gap under it (the cap), flick = how far the tip lifts off. Lens section, tapered root, pointed tip, strands along it. */
-function hairLock(mat, pts, w, d, base = 0.03, flick = 0) {
+function hairLock(mat, pts, w, d, base = 0.03, flick = 0, shape = "lock") {   // pts may carry a lift: [a, s, lift] = height off the head there (spikes)
   const curve = new THREE.CatmullRomCurve3(pts.map(([a, s]) => headAt(a, s))), N = 44, M = 18, C = [], NN = [], pos = [], uv = [], idx = [];
-  const prof = (t) => (0.5 + 0.5 * sm01(0, 0.18, t)) * Math.pow(1 - t ** 2.4, 0.6) * (1 + 0.3 * t * (1 - t));
-  for (let i = 0; i <= N; i++) { const t = i / N, [P, n] = headProj(curve.getPointAt(t)); C.push(P.addScaledVector(n, base + d * Math.pow(prof(t), 0.6) + flick * t ** 3)); NN.push(n); }
+  const hs = pts.map((p) => p[2] || 0), hc = hs.some((v) => v) ? new THREE.CatmullRomCurve3(hs.map((v, i) => new THREE.Vector3(v, i, 0)), false, "catmullrom") : null;
+  const prof = shape === "wedge" ? (t) => Math.pow(1 - t, 0.9)                                              // a cone growing out of the hair
+    : shape === "spike" ? (t) => (0.7 + 0.3 * sm01(0, 0.12, t)) * Math.pow(1 - t ** 1.7, 0.85)                 // wide blade, sharp tip
+    : (t) => (0.5 + 0.5 * sm01(0, 0.18, t)) * Math.pow(1 - t ** 2.4, 0.6) * (1 + 0.3 * t * (1 - t)), de = shape === "lock" ? 0.6 : shape === "wedge" ? 1 : 0.85;
+  for (let i = 0; i <= N; i++) { const t = i / N, u = curve.getUtoTmapping(t), [P, n] = headProj(curve.getPoint(u)), lift = hc ? Math.max(0, hc.getPoint(u).x) : 0;
+    C.push(P.addScaledVector(n, base + d * Math.pow(prof(t), de) + flick * t ** 3 + lift)); NN.push(n); }
   for (let i = 0; i <= N; i++) {
     const t = i / N, T = C[Math.min(N, i + 1)].clone().sub(C[Math.max(0, i - 1)]).normalize();
-    const B = new THREE.Vector3().crossVectors(T, NN[i]).normalize(), U = new THREE.Vector3().crossVectors(B, T).normalize(), pw = w * prof(t), pd = d * Math.pow(prof(t), 0.6);
+    const B = new THREE.Vector3().crossVectors(T, NN[i]).normalize(), U = new THREE.Vector3().crossVectors(B, T).normalize(), pw = w * prof(t), pd = d * Math.pow(prof(t), de);
     for (let j = 0; j < M; j++) { const th = (2 * Math.PI * j) / M, s = Math.sin(th);
       const v = C[i].clone().addScaledVector(B, pw * Math.cos(th)).addScaledVector(U, pd * Math.sign(s) * Math.pow(Math.abs(s), 0.8));
       pos.push(v.x, v.y, v.z); uv.push(j / M, 1 - t); }
@@ -459,6 +517,31 @@ function hairGroup(o) {
       L([[m, 0.62], [m, 0.95], [m + (i % 2 ? 0.08 : -0.08), 1.36]], 0.19, 0.08, 0.07);
     return g;
   }
+  if (st === "spiky") { // TOWN hero, anime (6 Dec 2026): a full mass of wide blade locks with sharp tips: chunky bangs (one between the eyes; brows
+    // clear: tips over |a| < 0.45 stay above y 0.37), volume on top, spikes up + back from the crown, an ahoge, sides + nape flicked out.
+    // o.hair.streak = the colour of one bang (the streak). Waypoints [a, s, lift] (lift = height off the head).
+    const hm = mat.clone(); hm.roughness = 0.45; hm.envMapIntensity = 0.6;
+    const lm = hm.clone(); lm.map = strandTex(); lm.side = THREE.DoubleSide;
+    let km = lm; if (o.hair.streak) { km = lm.clone(); km.color = new THREE.Color(o.hair.streak); }
+    const capB = (a) => { const A = Math.abs(a), f = 0.56 - 0.3 * sm01(0.15, 0.95, A), s = sm01(0.85, 1.1, A); return (1 - s) * f + s * (0.34 - 0.1 * sm01(1.8, 2.6, A)); };
+    g.add(hairShell(hm, capB, () => 0.04));
+    const L = (pts, w, d, m = lm, flick = 0) => g.add(hairLock(m, pts, w, d, 0.03, flick, "spike"));
+    for (const [m, ta, ts, w, k] of [[0.0, 0.03, 1.0, 0.17, 0], [-0.3, -0.4, 0.82, 0.22, 1], [0.3, 0.42, 0.81, 0.22, 0], [-0.62, -0.8, 1.02, 0.23, 0],
+                                     [0.62, 0.82, 1.04, 0.23, 0], [-0.93, -1.02, 1.16, 0.21, 0], [0.93, 1.03, 1.16, 0.21, 0]])   // flat bangs, volume over the top
+      L([[m + Math.PI, 0.12, 0.08], [m, 0.16, 0.2], [m, 0.5, 0.1], [(m + ta) / 2, 0.7, 0.02], [ta, ts, 0.0]], w, 0.065, k ? km : lm);
+    for (const [m, s0, s1, up, w] of [[Math.PI - 0.42, 0.1, 0.45, 0.68, 0.34], [Math.PI + 0.28, 0.08, 0.46, 0.76, 0.36], [Math.PI - 1.2, 0.22, 0.47, 0.45, 0.3],
+        [Math.PI + 1.1, 0.22, 0.46, 0.43, 0.3], [Math.PI, 0.32, 0.66, 0.4, 0.34], [-0.75, 0.16, 0.3, 0.38, 0.27], [0.7, 0.16, 0.3, 0.36, 0.27]])
+      g.add(hairLock(lm, [[m, s0, 0.06], [m, s1, up]], w, 0.15, 0.03, 0, "wedge"));   // crown: big cone spikes up, back + out (the anime silhouette)
+    L([[0.5 + Math.PI, 0.05, 0.1], [0.45, 0.12, 0.24], [0.38, 0.26, 0.4]], 0.12, 0.05);   // ahoge
+    for (const sg of [-1, 1]) { L([[sg * 1.2, 0.05], [sg * 1.18, 0.5], [sg * 1.12, 0.86, 0.03], [sg * 1.03, 1.16, 0.07]], 0.2, 0.09);   // sides
+      L([[sg * 1.58, 0.05], [sg * 1.58, 0.5], [sg * 1.62, 0.88, 0.07], [sg * 1.72, 1.1, 0.22]], 0.21, 0.09);
+      L([[sg * 1.95, 0.05], [sg * 1.95, 0.5], [sg * 1.98, 0.88, 0.06], [sg * 2.05, 1.12, 0.2]], 0.22, 0.09); }
+    for (const [i, m] of [Math.PI - 0.95, Math.PI - 0.48, Math.PI, Math.PI + 0.48, Math.PI + 0.95].entries())   // back, flicked out
+      L([[m, 0.02, 0.1], [m, 0.42, 0.12], [m, 0.82, 0.05], [m + (i % 2 ? 0.07 : -0.07), 1.14, 0.2]], 0.29, 0.08);
+    for (const [i, m] of [Math.PI - 0.72, Math.PI - 0.24, Math.PI + 0.24, Math.PI + 0.72].entries())   // nape
+      L([[m, 0.62], [m, 0.96, 0.03], [m + (i % 2 ? 0.08 : -0.08), 1.32, 0.15]], 0.21, 0.08);
+    return g;
+  }
   // cap hugs the head from just above the brows; a back panel covers the nape
   add(profileGeo(R, (top) * 2, 0.32, 0.3, top), 0, 0, 0);
   const backH = st === "bob" ? 1.0 : 0.75;
@@ -571,9 +654,9 @@ export function makeChar(o) {
   };
   const leg = (side) => {
     const hp = new THREE.Group(); hp.position.set(side * 0.5, 0, 0); hip.add(hp);
-    const up = part(1, 1.12, 1, mats6(1, 1.12, 1, legPainter(o, "upper")), 0.08); up.position.y = -0.5; hp.add(up);
+    const up = part(1, 1.12, 1, mats6(1, 1.12, 1, legPainter(o, "upper", side)), 0.08); up.position.y = -0.5; hp.add(up);
     const kn = new THREE.Group(); kn.position.y = -0.95; hp.add(kn);
-    const lo = part(0.97, 0.88, 0.97, mats6(0.97, 0.88, 0.97, legPainter(o, "lower")), 0.08); lo.position.y = -0.38; if (o.pants.baggy) lo.scale.set(1.12, 1, 1.12); kn.add(lo);
+    const lo = part(0.97, 0.88, 0.97, mats6(0.97, 0.88, 0.97, legPainter(o, "lower", side)), 0.08); lo.position.y = -0.38; if (o.pants.baggy) lo.scale.set(1.12, 1, 1.12); kn.add(lo);
     const an = new THREE.Group(); an.position.y = -0.78; kn.add(an);
     const ft = part(1.0, 0.3, 1.18, mats6(1.0, 0.3, 1.18, legPainter(o, "foot")), 0.12); ft.position.set(0, -0.12, 0.08); an.add(ft);
     return { hp, kn, an };
@@ -597,7 +680,7 @@ export function makeChar(o) {
   }
   let lastFace = null;
   const C = { hat, root, hip, waist, neck, headG, L, R, LL, RL, phone, phoneScreen: ps,
-    setFace(expr, blink = 0, mouth = null) { const k = expr + (blink > 0.5 ? "b" : blink > 0.2 ? "h" : "") + (mouth || ""); if (k !== lastFace) { drawFace(fg, 512, 460, expr, blink, !!o.freckles, mouth, !!o.girl);
+    setFace(expr, blink = 0, mouth = null) { const k = expr + (blink > 0.5 ? "b" : blink > 0.2 ? "h" : "") + (mouth || ""); if (k !== lastFace) { drawFace(fg, 512, 460, expr, blink, !!o.freckles, mouth, !!o.girl, o.anime || null);
         if (o.stubble) { fg.fillStyle = o.stubble; fg.globalAlpha = 0.2; for (let i = 0; i < 260; i++) { const x = 512 * (0.3 + 0.4 * ((i * 0.618) % 1)), y = 460 * (0.6 + 0.24 * ((i * 0.377) % 1)); if (Math.abs(x - 256) < 56 && Math.abs(y - 460 * 0.69) < 26) continue; fg.fillRect(x, y, 5, 5); } fg.globalAlpha = 1; }
         if (o.mustache) { fg.fillStyle = o.mustache; fg.beginPath(); fg.ellipse(512 * 0.44, 460 * 0.6, 46, 18, -0.25, 0, 7); fg.ellipse(512 * 0.56, 460 * 0.6, 46, 18, 0.25, 0, 7); fg.fill(); }
         if (o.glasses) { fg.strokeStyle = "#3a2f28"; fg.lineWidth = 9; for (const x of [0.37, 0.63]) { fg.beginPath(); fg.arc(512 * x, 460 * 0.44, 52, 0, 7); fg.stroke(); } fg.beginPath(); fg.moveTo(512 * 0.37 + 52, 460 * 0.42); fg.lineTo(512 * 0.63 - 52, 460 * 0.42); fg.stroke(); }
