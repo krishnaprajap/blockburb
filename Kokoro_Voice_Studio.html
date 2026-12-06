@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokoro Voice Studio</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --text:#e9ecf2; --mute:#9aa3b2; --acc:#ffd23f; --acc2:#4cc9f0; --bad:#ff6b6b; --ok:#5ee6a0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 24px 8px}
+  h1{margin:0;font-size:22px;letter-spacing:.2px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--mute);font-size:13px;margin-top:4px}
+  main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:16px 24px 32px;max-width:1300px}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);font-weight:600}
+  textarea{width:100%;min-height:230px;resize:vertical;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:15px;line-height:1.5}
+  .meta{display:flex;gap:14px;color:var(--mute);font-size:13px;margin-top:8px;flex-wrap:wrap}
+  .meta b{color:var(--text)}
+  label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+  select,input[type=text]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+  .row{display:flex;align-items:center;gap:10px}
+  .row input[type=range]{flex:1;accent-color:var(--acc)}
+  .val{min-width:64px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .chip:hover{border-color:var(--acc)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button.main{background:var(--acc);color:#141414;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
+  button.sec{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .status{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:13px;color:var(--mute);min-height:40px}
+  .status.err{color:var(--bad)} .status.ok{color:var(--ok)}
+  .bar{height:6px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}
+  .bar>div{height:100%;width:0;background:var(--acc2);transition:width .2s}
+  audio{width:100%;margin-top:12px}
+  .out{display:none;margin-top:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--text)}
+  .voices{display:flex;flex-direction:column;gap:8px;max-height:620px;overflow:auto;padding-right:4px}
+  .v{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .v.sel{border-color:var(--acc)}
+  .v .n{font-weight:600}
+  .v .d{color:var(--mute);font-size:12px}
+  .v button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+  .v button.use{border-color:var(--acc);color:var(--acc)}
+  .tag{font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px}
+  .tips{color:var(--mute);font-size:13px;margin:0;padding-left:18px}
+  .tips li{margin:4px 0}
+  code{background:var(--panel2);padding:1px 5px;border-radius:5px;color:var(--acc)}
+  .twin{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .take{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+  .take b{color:var(--acc)} .take audio{margin-top:8px} .take button{margin-top:8px;padding:8px 12px}
+  @media (max-width:700px){.twin{grid-template-columns:1fr}}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .filters .chip.on{background:var(--acc);color:#141414;border-color:var(--acc)}
+  /* ---- tabs + Voice FX tab ---- */
+  [hidden]{display:none !important}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px 0;max-width:1300px}
+  .tab{background:var(--panel);border:1px solid var(--line);color:var(--mute);border-radius:12px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .tab:hover{border-color:var(--acc);color:var(--text)}
+  .tab.on{background:var(--acc);border-color:var(--acc);color:#141414}
+  .drop{border:2px dashed var(--line);border-radius:12px;padding:20px 14px;text-align:center;color:var(--mute);cursor:pointer;background:var(--panel2);font-size:14px}
+  .drop b{color:var(--text);font-size:15px}
+  .drop:hover,.drop.over{border-color:var(--acc);color:var(--text)}
+  .radio{display:flex;gap:16px;flex-wrap:wrap;margin-top:2px}
+  .radio label{display:flex;align-items:center;gap:6px;margin:0;color:var(--text);font-size:14px;cursor:pointer}
+  .row .lab{color:var(--mute);font-size:13px;min-width:104px}
+  canvas.wave{display:block;width:100%;height:54px;margin-top:8px;background:#12151b;border-radius:8px}
+  .facts{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px 14px;margin-top:12px;font-size:13px;font-variant-numeric:tabular-nums;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .facts .h{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+  .facts .k{color:var(--mute)}
+  .facts .good{color:var(--ok)} .facts .warn{color:var(--bad)}
+  .note{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--panel2);font-size:13px;color:var(--mute)}
+  .note.ok{color:var(--ok)} .note.warn{color:var(--bad)}
+  .note b{color:inherit}
+  @media (max-width:700px){#fxPlayers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kokoro <span>Voice Studio</span></h1>
+  <div class="sub">Free text-to-speech that runs on your own laptop. Nothing to install: the first click downloads the voice model once, then it works offline.</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab" data-tab="kokoro">🗣 Make a voice (Kokoro)</button>
+  <button class="tab" data-tab="fx">🎚 Voice FX: pitch &amp; speed</button>
+</nav>
+
+<main id="tabKokoro">
+  <!-- LEFT: script + controls -->
+  <section class="card">
+    <h2>1 · Script</h2>
+    <textarea id="text">Earth just installed update one point zero four.
+New feature: everyone's thoughts now show up as subtitles.
+Day one, every first date ended in four seconds.
+Max found a loophole.
+If you think in another language, nobody can read it.
+So he learned Korean in a week.
+Known issue: his boss learned it in three days.
+Max's subtitle today: "Please don't fire me."
+The Developer turned his own subtitles off.</textarea>
+    <div class="meta"><span>Words: <b id="wc">0</b></span><span>Estimated length: <b id="est">0 s</b></span><span>Voice: <b id="curVoice">-</b></span></div>
+
+    <h2 style="margin-top:20px">2 · Sound</h2>
+    <label>Quick presets</label>
+    <div class="presets">
+      <button class="chip" data-preset="reel">⚡ Fast reel</button>
+      <button class="chip" data-preset="natural">🙂 Natural</button>
+      <button class="chip" data-preset="young">🧢 Younger</button>
+      <button class="chip" data-preset="adult">🎙 Adult / deeper</button>
+      <button class="chip" data-preset="trailer">🎬 Movie trailer</button>
+    </div>
+
+    <label>Speed <span style="color:var(--mute)">(1.0 = normal)</span></label>
+    <div class="row"><input id="speed" type="range" min="0.6" max="1.8" step="0.05" value="1.15"><span class="val" id="speedV"></span></div>
+
+    <label>Pitch <span style="color:var(--mute)">(up = younger and brighter, down = older and deeper)</span></label>
+    <div class="row"><input id="pitch" type="range" min="-5" max="5" step="0.5" value="0"><span class="val" id="pitchV"></span></div>
+
+    <label>Pause between sentences</label>
+    <div class="row"><input id="gap" type="range" min="0" max="800" step="20" value="120"><span class="val" id="gapV"></span></div>
+
+    <div class="grid2">
+      <div>
+        <label>Quality</label>
+        <select id="dtype">
+          <option value="q8">Fast (92 MB download)</option>
+          <option value="fp32">Best quality (326 MB download)</option>
+        </select>
+      </div>
+      <div>
+        <label>Engine</label>
+        <select id="device">
+          <option value="auto">Auto (CPU, most stable)</option>
+          <option value="webgpu">GPU (WebGPU)</option>
+          <option value="wasm">CPU</option>
+        </select>
+      </div>
+    </div>
+    <label class="check"><input id="norm" type="checkbox" checked> Make it loud and even (normalise volume)</label>
+
+    <div class="btns">
+      <button class="main" id="go">▶ Generate voice</button>
+      <button class="sec" id="dl" disabled>⬇ Download WAV</button>
+      <button class="sec" id="toFx" disabled>🎚 Open in Voice FX</button>
+    </div>
+    <div class="status" id="status">Pick a voice on the right, then press <b>Generate voice</b>.</div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="out" id="out"><audio id="player" controls></audio></div>
+
+    <h2 style="margin-top:22px">✨ Two versions at once</h2>
+    <div class="grid2">
+      <div><label style="margin-top:0">Version A</label><select id="styleA"></select></div>
+      <div><label style="margin-top:0">Version B</label><select id="styleB"></select></div>
+    </div>
+    <div class="btns"><button class="main" id="go2">✨ Generate 2 versions</button></div>
+    <div class="twin" id="twin">
+      <div class="take"><b id="labA">Version A</b><audio id="playerA" controls></audio><button class="sec" id="dlA" disabled>⬇ Download A</button></div>
+      <div class="take"><b id="labB">Version B</b><audio id="playerB" controls></audio><button class="sec" id="dlB" disabled>⬇ Download B</button></div>
+    </div>
+  </section>
+
+  <!-- RIGHT: voices -->
+  <section class="card">
+    <h2>3 · Voices (all 28)</h2>
+    <label style="margin-top:0">Test line for "Preview"</label>
+    <input id="testLine" type="text" value="Earth just got an update, and nobody asked for it.">
+    <div class="filters" style="margin-top:12px" id="filters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="m">Male</button>
+      <button class="chip" data-f="f">Female</button>
+      <button class="chip" data-f="a">American</button>
+      <button class="chip" data-f="b">British</button>
+    </div>
+    <div class="btns" style="margin:0 0 12px">
+      <button class="sec" id="previewAll">🔊 Preview all voices (one after another)</button>
+    </div>
+    <div class="voices" id="voices"></div>
+
+    <h2 style="margin-top:18px">Tips for a punchier read</h2>
+    <ul class="tips">
+      <li>Short sentences sound fastest. Full stops make the clean pauses.</li>
+      <li>Write numbers as words: <code>one point zero four</code>, not <code>1.04</code>.</li>
+      <li>Speed 1.15 to 1.25 plus pitch +1 gives an energetic young narrator.</li>
+      <li>For an adult or deeper narrator, try <code>am_onyx</code>, <code>am_fenrir</code>, <code>bm_george</code> or <code>bm_lewis</code> with pitch −1 to −2.</li>
+      <li>Keep pitch within ±3. Beyond that, voices start sounding robotic.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- VOICE FX TAB: make any voice file (ElevenLabs, Kokoro, your own) younger + faster like the viral reels. Runs in the page, nothing uploaded. -->
+<main id="tabFx" hidden>
+  <section class="card">
+    <h2>1 · Your voice file</h2>
+    <div class="drop" id="fxDrop" tabindex="0" role="button"><b>Drop your voice file here</b><br>ElevenLabs mp3, wav, m4a… or click to choose one</div>
+    <input type="file" id="fxFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.webm" hidden>
+    <div class="presets" id="fxTakes" style="margin-top:10px"></div>
+    <div class="meta" id="fxSrcMeta"></div>
+
+    <h2 style="margin-top:20px">2 · Pitch &amp; speed</h2>
+    <label>Quick presets</label>
+    <div class="presets">
+      <button class="chip" data-fx="viral">🔥 Viral reel (auto 165 Hz · 1.15×)</button>
+      <button class="chip" data-fx="plus5">⬆ +5 st · 1.15×</button>
+      <button class="chip" data-fx="young">🧢 Younger (+3 st · 1.1×)</button>
+      <button class="chip" data-fx="natural">🙂 No change</button>
+      <button class="chip" data-fx="deeper">🎙 Deeper (−3 st)</button>
+    </div>
+
+    <label>Pitch</label>
+    <div class="radio">
+      <label><input type="radio" name="fxMode" value="auto"> Auto: move the voice to a target pitch</label>
+      <label><input type="radio" name="fxMode" value="manual"> Manual semitones</label>
+    </div>
+    <div id="fxAutoBox">
+      <label>Target pitch <span style="color:var(--mute)">(the viral reel narrators ≈ 165 Hz)</span></label>
+      <div class="row"><input id="fxTarget" type="range" min="110" max="230" step="1" value="165"><span class="val" id="fxTargetV"></span></div>
+      <div class="meta" id="fxAutoHint"></div>
+    </div>
+    <div id="fxManBox">
+      <label>Semitones <span style="color:var(--mute)">(+12 = one octave up)</span></label>
+      <div class="row"><input id="fxSemis" type="range" min="-12" max="12" step="0.5" value="5"><span class="val" id="fxSemisV"></span></div>
+    </div>
+
+    <label>Speed <span style="color:var(--mute)">(the pitch stays the same)</span></label>
+    <div class="row"><input id="fxSpeed" type="range" min="0.7" max="1.6" step="0.01" value="1.15"><span class="val" id="fxSpeedV"></span></div>
+
+    <h2 style="margin-top:20px">3 · Clean-up</h2>
+    <label class="check"><input id="fxHp" type="checkbox" checked> Remove low rumble and mic thumps (under 70 Hz)</label>
+    <label class="check"><input id="fxTrim" type="checkbox" checked> Cut the silence at the start and the end</label>
+    <label class="check"><input id="fxTight" type="checkbox" checked> Shorten long pauses (the reels have almost none)</label>
+    <div class="row" id="fxPauseRow" style="margin-top:6px"><span class="lab">Longest pause</span><input id="fxPause" type="range" min="120" max="800" step="10" value="300"><span class="val" id="fxPauseV"></span></div>
+    <label class="check"><input id="fxNorm" type="checkbox" checked> Make it loud and even (peak −1 dB)</label>
+
+    <div class="btns">
+      <button class="main" id="fxGo" disabled>🎚 Apply</button>
+      <button class="sec" id="fxDl" disabled>⬇ Download WAV</button>
+      <button class="sec" id="fxFit" hidden>⏱ Fit to 58.5 s</button>
+    </div>
+    <div class="status" id="fxStatus"></div>
+    <div class="bar"><div id="fxBar"></div></div>
+
+    <div class="grid2" id="fxPlayers" style="margin-top:12px" hidden>
+      <div class="take"><b>Before</b><audio id="fxA" controls></audio><canvas class="wave" id="fxWaveA"></canvas></div>
+      <div class="take"><b>After</b><audio id="fxB" controls></audio><canvas class="wave" id="fxWaveB"></canvas></div>
+    </div>
+    <div class="facts" id="fxFacts" hidden></div>
+    <div id="fxNotes"></div>
+  </section>
+
+  <section class="card">
+    <h2>How to use it</h2>
+    <ol class="tips">
+      <li>ElevenLabs: voice <b>Adam</b>, Multilingual v2, speed 1.0, stability ~40%, similarity ~75%, style 0. Generate and download.</li>
+      <li>Drop the file here. With <b>🔥 Viral reel</b> it's ready in about a second.</li>
+      <li>Listen to <b>Before</b> and <b>After</b>, then press <b>Download WAV</b>.</li>
+      <li>Send that file to Claude. It's marked inside, so Claude's voice tool won't change it a second time. (The original ElevenLabs file works too: Claude's tool does the same thing.)</li>
+    </ol>
+
+    <h2 style="margin-top:18px">What the settings do</h2>
+    <ul class="tips">
+      <li><b>Pitch</b> moves the whole voice up or down, like the viral reels do: it sounds younger and "smaller". <b>Auto</b> measures your file and picks the semitones for you.</li>
+      <li><b>Speed</b> makes it faster without changing the pitch. 1.15× = 15% faster.</li>
+      <li>A narrator sounds best between +3 and +8 st. Past +9 it turns chipmunk.</li>
+      <li>A Short with the channel songs must stay under 59 s. The page warns you and can speed the voice up to fit.</li>
+      <li>Nothing is uploaded: it all runs here on your laptop, even offline.</li>
+    </ul>
+
+    <h2 style="margin-top:18px">Measured (6 Dec 2026)</h2>
+    <ul class="tips">
+      <li>The viral reel narrators: about <b>165 Hz</b>.</li>
+      <li>Kokoro <code>am_adam</code> with Viral reel: 113 → 165 Hz (+6.6 st), 13.6 s → 10.8 s with the clean-up, and a speech-to-text check still heard every word.</li>
+      <li><code>am_adam</code> at +5 st: about 150 Hz, a bit older-sounding than the reels.</li>
+    </ul>
+  </section>
+</main>
+
+<script type="module">
+const VOICES = [
+  // id, gender, accent, description, grade note
+  ["af_heart","f","a","Warm, expressive, the best overall","★ top"],
+  ["af_bella","f","a","Energetic, bright","★ top"],
+  ["af_nicole","f","a","Soft, close-up, whispery",""],
+  ["af_nova","f","a","Clear, modern",""],
+  ["af_sarah","f","a","Friendly, natural",""],
+  ["af_sky","f","a","Light, young-sounding",""],
+  ["af_alloy","f","a","Neutral, steady",""],
+  ["af_aoede","f","a","Smooth, calm",""],
+  ["af_jessica","f","a","Casual",""],
+  ["af_kore","f","a","Confident",""],
+  ["af_river","f","a","Relaxed",""],
+  ["am_michael","m","a","Adult, solid narrator","★ adult"],
+  ["am_fenrir","m","a","Deep, strong","adult"],
+  ["am_onyx","m","a","Deep, serious","adult"],
+  ["am_adam","m","a","Adult, plain",""],
+  ["am_echo","m","a","Mid, clear",""],
+  ["am_eric","m","a","Confident, mid",""],
+  ["am_liam","m","a","Younger, casual",""],
+  ["am_puck","m","a","Playful, upbeat","young"],
+  ["am_santa","m","a","Jolly, older (novelty)",""],
+  ["bf_emma","f","b","British, polished","★ top"],
+  ["bf_isabella","f","b","British, warm",""],
+  ["bf_alice","f","b","British, crisp",""],
+  ["bf_lily","f","b","British, soft",""],
+  ["bm_george","m","b","British, adult, rich","★ adult"],
+  ["bm_fable","m","b","British, storyteller",""],
+  ["bm_lewis","m","b","British, deep","adult"],
+  ["bm_daniel","m","b","British, calm",""],
+];
+
+const $ = (id) => document.getElementById(id);
+const store = { get(k,d){ try{ const v=localStorage.getItem("kvs_"+k); return v===null?d:v; }catch{ return d; } },
+                set(k,v){ try{ localStorage.setItem("kvs_"+k,v); }catch{} } };
+
+let voice = store.get("voice","af_heart");
+let tts = null, loadedKey = "", lastWav = null, busy = false, filter = "all";
+
+// ---------- UI wiring ----------
+const sliders = { speed:[v=>v.toFixed(2)+"×"], pitch:[v=>(v>0?"+":"")+v+" st"], gap:[v=>v+" ms"] };
+for (const k of Object.keys(sliders)) {
+  const el = $(k); el.value = store.get(k, el.value);
+  const upd = () => { $(k+"V").textContent = sliders[k][0](parseFloat(el.value)); store.set(k, el.value); estimate(); };
+  el.addEventListener("input", upd); upd();
+}
+for (const k of ["dtype","device"]) { const el=$(k); el.value = store.get(k, el.value); el.addEventListener("change",()=>store.set(k,el.value)); }
+$("norm").checked = store.get("norm","1")==="1"; $("norm").addEventListener("change",()=>store.set("norm",$("norm").checked?"1":"0"));
+$("text").value = store.get("text", $("text").value);
+$("text").addEventListener("input", ()=>{ store.set("text",$("text").value); estimate(); });
+
+const PRESETS = {
+  reel:    {speed:1.2,  pitch:0.5, gap:80},
+  natural: {speed:1.0,  pitch:0,   gap:200},
+  young:   {speed:1.15, pitch:1.5, gap:100},
+  adult:   {speed:1.05, pitch:-1.5,gap:180},
+  trailer: {speed:0.9,  pitch:-3,  gap:420},
+};
+document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
+  const p = PRESETS[b.dataset.preset];
+  for (const k in p) { $(k).value = p[k]; $(k).dispatchEvent(new Event("input")); }
+});
+
+function estimate(){
+  const words = ($("text").value.match(/\S+/g)||[]).length;
+  $("wc").textContent = words;
+  const sec = words / (2.5 * parseFloat($("speed").value)) ;
+  $("est").textContent = "≈ " + sec.toFixed(0) + " s";
+  $("curVoice").textContent = voice;
+}
+
+function renderVoices(){
+  const box = $("voices"); box.innerHTML = "";
+  for (const [id,g,acc,desc,tag] of VOICES) {
+    if (filter!=="all" && filter!==g && filter!==acc) continue;
+    const row = document.createElement("div");
+    row.className = "v" + (id===voice ? " sel" : "");
+    row.innerHTML = `<div><div class="n">${id}${tag?`<span class="tag">${tag}</span>`:""}</div><div class="d">${g==="m"?"Male":"Female"} · ${acc==="a"?"American":"British"} · ${desc}</div></div>
+      <button data-a="prev">▶ Preview</button><button data-a="use" class="${id===voice?"use":""}">${id===voice?"✓ Using":"Use"}</button>`;
+    row.querySelector('[data-a="prev"]').onclick = () => preview(id);
+    row.querySelector('[data-a="use"]').onclick = () => { voice=id; store.set("voice",id); renderVoices(); estimate(); };
+    box.appendChild(row);
+  }
+}
+document.querySelectorAll("#filters .chip").forEach(c => c.onclick = () => {
+  filter = c.dataset.f; document.querySelectorAll("#filters .chip").forEach(x=>x.classList.toggle("on",x===c)); renderVoices();
+});
+
+function status(msg, cls=""){ const s=$("status"); s.className="status "+cls; s.innerHTML=msg; }
+function progress(p){ $("bar").style.width = Math.max(0,Math.min(100,p)) + "%"; }
+
+// ---------- model ----------
+async function loadModel(){
+  const dtypeSel = $("dtype").value;
+  let device = $("device").value;
+  if (device==="auto") device = "wasm";
+  const dtype = device==="webgpu" ? "fp32" : dtypeSel;
+  const key = device+"|"+dtype;
+  if (tts && loadedKey===key) return tts;
+
+  status("Loading the Kokoro library…"); progress(2);
+  let mod;
+  try { mod = await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.0/dist/kokoro.web.js"); }
+  catch(e){ mod = await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.0/+esm"); }
+  const { KokoroTTS } = mod;
+
+  const files = {};
+  const opts = { dtype, device, progress_callback: (p) => {
+      if (p && p.file && typeof p.loaded==="number" && p.total) {
+        files[p.file] = [p.loaded, p.total];
+        let l=0,t=0; for (const f in files){ l+=files[f][0]; t+=files[f][1]; }
+        progress(100*l/t);
+        status(`Downloading the voice model (first time only): ${(l/1e6).toFixed(0)} / ${(t/1e6).toFixed(0)} MB`);
+      }
+  }};
+  try {
+    tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", opts);
+  } catch (e) {
+    if (device==="webgpu") {             // GPU failed, so fall back to the CPU
+      status("GPU not available, switching to CPU…");
+      tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {...opts, device:"wasm", dtype: dtypeSel});
+      loadedKey = "wasm|"+dtypeSel; return tts;
+    }
+    throw e;
+  }
+  loadedKey = key;
+  return tts;
+}
+
+// ---------- audio helpers ----------
+// Kokoro stutters on very short pieces ("One day.") and on a dangling "...".
+// So: an ellipsis stays inside its sentence as a pause, and sentences under 4 words are joined with their neighbour on the same line.
+function splitSentences(text){
+  const words = (t) => (t.match(/[\p{L}\p{N}'’]+/gu) || []).length;
+  return text.replace(/\r/g,"").replace(/\.{2,}/g,"…").split(/\n+/).flatMap(line => {
+    const parts = (line.match(/[^.!?]+(?:[.!?]+["”’')\]]*|$)/g) || []).map(s=>s.trim()).filter(Boolean);
+    const out = [];
+    for (const s of parts) {
+      if (out.length && (words(out[out.length-1]) < 4 || words(s) < 4)) out[out.length-1] += " " + s;
+      else out.push(s);
+    }
+    return out;
+  }).map(s => s.replace(/…(?=\s*["”’')\]]*$)/, ".")).filter(s => words(s) > 0);
+}
+// Pitch shift: we generate at speed/p, then resample by p. The speed stays as chosen and the pitch moves by p.
+function resample(x, factor){
+  if (Math.abs(factor-1) < 1e-4) return x;
+  const n = Math.floor(x.length / factor), y = new Float32Array(n);
+  for (let i=0;i<n;i++){ const t=i*factor, i0=t|0, f=t-i0; y[i] = (x[i0]||0)*(1-f) + (x[i0+1]||0)*f; }
+  return y;
+}
+function trimSilence(x, thr=0.004){
+  let a=0,b=x.length-1; while(a<b && Math.abs(x[a])<thr) a++; while(b>a && Math.abs(x[b])<thr) b--;
+  a=Math.max(0,a-240); b=Math.min(x.length-1,b+480); return x.slice(a,b+1);
+}
+function normalise(x){
+  let pk=0; for (const v of x) pk=Math.max(pk,Math.abs(v));
+  if (pk<1e-6) return x; const g=0.89/pk; const y=new Float32Array(x.length); for(let i=0;i<x.length;i++) y[i]=x[i]*g; return y;
+}
+function toWav(samples, sr){
+  const buf = new ArrayBuffer(44 + samples.length*2), v = new DataView(buf);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,"RIFF"); v.setUint32(4,36+samples.length*2,true); w(8,"WAVE"); w(12,"fmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true);
+  v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,samples.length*2,true);
+  for (let i=0;i<samples.length;i++){ const s=Math.max(-1,Math.min(1,samples[i])); v.setInt16(44+i*2, s<0?s*0x8000:s*0x7fff, true); }
+  return new Blob([buf],{type:"audio/wav"});
+}
+
+// --- glitch fix helpers ---
+function fadeEdges(x, sr, ms=8){ const n=Math.min(Math.floor(sr*ms/1000), x.length>>1); for(let i=0;i<n;i++){ const g=i/n; x[i]*=g; x[x.length-1-i]*=g; } return x; }
+function syllables(t){ let n=0; for (let w of t.toLowerCase().split(/\s+/)) { w=w.replace(/[^a-z0-9]/g,""); if(!w) continue;
+  let k=(w.match(/[aeiouy]+/g)||[]).length; if (w.endsWith("e")&&k>1&&!w.endsWith("le")) k--; n+=Math.max(1,k); } return Math.max(1,n); }
+// Spots a stuck/buzzing stretch, a long dead gap, or a stretched/cut take. 0 = fine.
+function glitchScore(x, sr, text, speed){
+  const hop=Math.round(sr*0.02), n=Math.floor(x.length/hop); if (n<3) return 5;
+  const rms=new Float32Array(n); let pk=0;
+  for (let i=0;i<n;i++){ let s=0; for (let j=i*hop;j<(i+1)*hop;j++) s+=x[j]*x[j]; rms[i]=Math.sqrt(s/hop); pk=Math.max(pk,rms[i]); }
+  if (pk<1e-4) return 10;
+  let run=0,maxSil=0,flat=0,maxFlat=0;
+  for (let i=0;i<n;i++){ if (rms[i]<pk*0.05){ run++; maxSil=Math.max(maxSil,run); } else run=0;
+    if (i>=2){ const a=rms[i],b=rms[i-1],c=rms[i-2],m=(a+b+c)/3,d=(Math.abs(a-m)+Math.abs(b-m)+Math.abs(c-m))/(3*m+1e-9);
+      if (a>pk*0.2 && d<0.035){ flat++; maxFlat=Math.max(maxFlat,flat); } else flat=0; } }
+  const sp=Math.max(0.5,speed), dur=x.length/sr, perSyl=dur*sp/syllables(text); let score=0;
+  if (maxFlat*0.02*sp>0.45) score+=3; if (maxSil*0.02*sp>0.6) score+=2; if (perSyl>0.45 && dur>0.9) score+=2; if (perSyl<0.07) score+=2;
+  return score;
+}
+const JITTER=[0,0.035,-0.035,0.07];
+let genCount=0;
+async function speakOne(model, part, voiceId, speed, p){
+  let best=null;
+  for (let t=0;t<JITTER.length;t++){
+    await new Promise(r=>setTimeout(r,0));                       // let the page breathe between takes
+    const a = await model.generate(part, { voice: voiceId, speed: Math.max(0.3, speed/p*(1+JITTER[t])) });
+    genCount++;
+    const sr = a.sampling_rate || 24000;
+    let x = trimSilence(new Float32Array(a.audio));            // own copy of the audio
+    x = resample(x, p); fadeEdges(x, sr);
+    const sc = glitchScore(x, sr, part, speed);
+    if (!best || sc<best.sc) best={x, sr, sc};
+    if (sc===0) break;                                         // clean take: keep it
+  }
+  return best;
+}
+function stopAllAudio(){ for (const id of ["player","playerA","playerB"]) { try{ $(id).pause(); }catch{} } try{ previewAudio.pause(); }catch{} }
+let urlPlayer=null, urlPreview=null;
+function swapURL(old, blob){ if (old) URL.revokeObjectURL(old); return URL.createObjectURL(blob); }
+
+// Delivery styles for the two-version mode. Kokoro has no emotion control, so each style changes
+// speed, pitch, pauses and punctuation (Kokoro reads "!" with more energy and "." more calmly).
+const STYLES = {
+  normal:   { name:"Normal (your settings)", speed:1,    pitch:0,    gapMul:1,   gapAdd:0,   text:(t)=>t },
+  excited:  { name:"Excited",                speed:1.08, pitch:1,    gapMul:0.6, gapAdd:0,   text:(t)=>t.replace(/\.(["”’')\]]*)$/, (m,q)=>"!"+q) },
+  calm:     { name:"Calm",                   speed:0.94, pitch:-0.5, gapMul:1.4, gapAdd:120, text:(t)=>t.replace(/!/g,".") },
+  dramatic: { name:"Dramatic",               speed:0.9,  pitch:-1.5, gapMul:2,   gapAdd:250, text:(t)=>t.replace(/!/g,".").replace(/, /g,"… ") },
+  fast:     { name:"Fast reel",              speed:1.15, pitch:0.5,  gapMul:0.45,gapAdd:0,   text:(t)=>t },
+  deep:     { name:"Deep & serious",         speed:0.97, pitch:-2.5, gapMul:1.2, gapAdd:60,  text:(t)=>t.replace(/!/g,".") },
+  bright:   { name:"Bright & young",         speed:1.1,  pitch:2,    gapMul:0.8, gapAdd:0,   text:(t)=>t },
+};
+async function synth(text, voiceId, onStep, styleKey="normal"){
+  const ST = STYLES[styleKey] || STYLES.normal;
+  stopAllAudio();
+  if (genCount > 150) { tts = null; loadedKey = ""; genCount = 0; }   // fresh engine in long sessions (reloads from browser cache)
+  const model = await loadModel();
+  const speed = parseFloat($("speed").value)*ST.speed, st = parseFloat($("pitch").value)+ST.pitch;
+  const p = Math.pow(2, st/12);
+  const gapMs = parseFloat($("gap").value)*ST.gapMul + ST.gapAdd;
+  const parts = splitSentences(text).map(ST.text);
+  const out = []; let sr = 24000;
+  for (let i=0;i<parts.length;i++){
+    onStep && onStep(i, parts.length, parts[i]);
+    const best = await speakOne(model, parts[i], voiceId, speed, p);
+    sr = best.sr;
+    out.push(best.x);
+    if (i < parts.length-1) out.push(new Float32Array(Math.round(sr*gapMs/1000)));
+  }
+  let total = out.reduce((n,x)=>n+x.length,0), y = new Float32Array(total), o=0;
+  for (const x of out){ y.set(x,o); o+=x.length; }
+  if ($("norm").checked) y = normalise(y);
+  return { samples:y, sr };
+}
+
+function lock(b){ busy=b; $("go").disabled=b; $("go2").disabled=b; $("previewAll").disabled=b; }
+
+// ---------- two versions ----------
+for (const id of ["styleA","styleB"]) {
+  const sel=$(id); for (const [k,v] of Object.entries(STYLES)) sel.add(new Option(v.name, k));
+  sel.value = store.get(id, id==="styleA" ? "normal" : "excited"); if (!STYLES[sel.value]) sel.value = id==="styleA" ? "normal" : "excited";
+  sel.addEventListener("change", ()=>store.set(id, sel.value));
+}
+const twin = { A:{wav:null,url:null}, B:{wav:null,url:null} };
+$("go2").onclick = async () => {
+  if (busy) return; lock(true);
+  try {
+    const text = $("text").value.trim(); if (!text) { status("Type or paste a script first.","err"); return; }
+    try { $("playerA").pause(); $("playerB").pause(); } catch {}
+    const t0 = performance.now();
+    for (const k of ["A","B"]) {
+      const sk = $("style"+k).value;
+      const { samples, sr } = await synth(text, voice, (i,n,s)=>{ progress(((k==="A"?0:50)+50*i/n)); status(`Version ${k} (${STYLES[sk].name}): line ${i+1} of ${n}`); }, sk);
+      twin[k].wav = toWav(samples, sr); twin[k].url = swapURL(twin[k].url, twin[k].wav);
+      window.dispatchEvent(new CustomEvent("kvs:take", { detail: { slot: k, wav: twin[k].wav, name: `kokoro_${voice}_${sk}`, kokoro: { speed: $("speed").value * STYLES[sk].speed, pitch: +$("pitch").value + STYLES[sk].pitch } } }));   // for the Voice FX tab
+      $("player"+k).src = twin[k].url; $("dl"+k).disabled = false;
+      $("lab"+k).textContent = `Version ${k} · ${STYLES[sk].name} · ${(samples.length/sr).toFixed(1)} s`;
+    }
+    $("twin").style.display = "grid"; progress(100);
+    status(`Both versions ready in ${((performance.now()-t0)/1000).toFixed(0)} s. Play them and download the one you like.`,"ok");
+    $("playerA").play().catch(()=>{});
+  } catch (e) { console.error(e); status("Something went wrong: "+(e.message||e)+". Check your internet for the first download, or switch Engine to CPU.","err"); }
+  finally { lock(false); }
+};
+// playing one version pauses the other
+$("playerA").addEventListener("play", ()=>{ try{ $("playerB").pause(); $("player").pause(); }catch{} });
+$("playerB").addEventListener("play", ()=>{ try{ $("playerA").pause(); $("player").pause(); }catch{} });
+for (const k of ["A","B"]) $("dl"+k).onclick = () => { const w=twin[k].wav; if (!w) return; const a=document.createElement("a"), u=URL.createObjectURL(w);
+  a.href=u; a.download=`voice_${voice}_${$("style"+k).value}.wav`; a.click(); setTimeout(()=>URL.revokeObjectURL(u),3000); };
+
+$("go").onclick = async () => {
+  if (busy) return; lock(true);
+  try {
+    const text = $("text").value.trim(); if (!text) { status("Type or paste a script first.","err"); return; }
+    const t0 = performance.now();
+    const { samples, sr } = await synth(text, voice, (i,n,s)=>{ progress(100*i/n); status(`Speaking line ${i+1} of ${n}: “${s.slice(0,60)}”`); });
+    lastWav = toWav(samples, sr);
+    window.dispatchEvent(new CustomEvent("kvs:take", { detail: { slot: "main", wav: lastWav, name: `kokoro_${voice}`, kokoro: { speed: +$("speed").value, pitch: +$("pitch").value } } }));   // for the Voice FX tab
+    urlPlayer = swapURL(urlPlayer, lastWav); $("player").src = urlPlayer; $("out").style.display="block"; $("player").play().catch(()=>{});
+    $("dl").disabled = false; progress(100);
+    status(`Done: ${(samples.length/sr).toFixed(1)} seconds of audio in ${((performance.now()-t0)/1000).toFixed(0)} s. Press <b>Download WAV</b> to save it.`,"ok");
+  } catch (e) { console.error(e); status("Something went wrong: "+(e.message||e)+". Check your internet for the first download, or switch Engine to CPU.","err"); }
+  finally { lock(false); }
+};
+
+$("dl").onclick = () => {
+  if (!lastWav) return;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(lastWav);
+  a.download = `voice_${voice}_${$("speed").value}x_${$("pitch").value}st.wav`; a.click();
+};
+
+let previewAudio = new Audio();
+async function preview(id){
+  if (busy) return; lock(true);
+  try {
+    status(`Previewing ${id}…`);
+    const { samples, sr } = await synth($("testLine").value || "Hello there.", id);
+    urlPreview = swapURL(urlPreview, toWav(samples,sr)); previewAudio.src = urlPreview; await previewAudio.play().catch(()=>{});
+    status(`Previewing <b>${id}</b>. Press <b>Use</b> on that row to pick it.`,"ok"); progress(100);
+  } catch(e){ console.error(e); status("Preview failed: "+(e.message||e),"err"); }
+  finally { lock(false); }
+}
+
+$("previewAll").onclick = async () => {
+  if (busy) return; lock(true);
+  try {
+    const list = VOICES.filter(v => filter==="all" || filter===v[1] || filter===v[2]);
+    for (let i=0;i<list.length;i++){
+      const id=list[i][0];
+      status(`Preview ${i+1} of ${list.length}: <b>${id}</b>`); progress(100*i/list.length);
+      const { samples, sr } = await synth($("testLine").value || "Hello there.", id);
+      urlPreview = swapURL(urlPreview, toWav(samples,sr)); previewAudio.src = urlPreview;
+      await new Promise(res => { previewAudio.onended = res; previewAudio.play().catch(res); });
+      await new Promise(r=>setTimeout(r,250));
+    }
+    status("Finished previewing all voices. Press <b>Use</b> on the one you liked.","ok"); progress(100);
+  } catch(e){ console.error(e); status("Preview failed: "+(e.message||e),"err"); }
+  finally { lock(false); }
+};
+
+renderVoices(); estimate();
+</script>
+
+<script type="module">
+// ---- Voice FX DSP: pure functions, no libraries (tested in Node against Praat + whisper, 6 Dec 2026) ----
+// Pitch up/down = resample (shifts the voice's "size" too, the young/cartoon sound the viral reels use).
+// Speed = WSOLA time-stretch (keeps the pitch). Both together: stretch by pitch/speed, then resample by pitch.
+const FX = (() => {
+  function biquad(x, c) {
+    const [b0, b1, b2, a1, a2] = c, y = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let i = 0; i < x.length; i++) { const xi = x[i], yi = b0 * xi + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = xi; y2 = y1; y1 = yi; y[i] = yi; }
+    return y;
+  }
+  function coefs(type, sr, fc, Q) {
+    const w = 2 * Math.PI * Math.min(fc, sr * 0.49) / sr, cs = Math.cos(w), al = Math.sin(w) / (2 * Q);
+    const b = type === "lp" ? [(1 - cs) / 2, 1 - cs, (1 - cs) / 2] : [(1 + cs) / 2, -(1 + cs), (1 + cs) / 2], a0 = 1 + al;
+    return [b[0] / a0, b[1] / a0, b[2] / a0, (-2 * cs) / a0, (1 - al) / a0];
+  }
+  const butter4 = (x, sr, fc, type) => biquad(biquad(x, coefs(type, sr, fc, 0.5412)), coefs(type, sr, fc, 1.3066));   // 4th-order Butterworth
+  const highpass = (x, sr, fc) => biquad(x, coefs("hp", sr, fc, Math.SQRT1_2));
+
+  // Median speaking pitch (YIN on a 1 kHz low-passed, ~8 kHz copy). Returns { hz, n } (n = voiced frames used).
+  // Checked 6 Dec 2026: synthetic voices exact; 7 real voices within 2.5% of Praat (what engine/voice.py uses).
+  function estimateF0(x, sr, fmin = 65, fmax = 420) {
+    const k = Math.max(1, Math.floor(sr / 8000)), fs = sr / k, lp = butter4(x, sr, Math.min(1000, fs * 0.45), "lp");
+    const n = Math.floor(lp.length / k), d = new Float32Array(n); for (let i = 0; i < n; i++) d[i] = lp[i * k];
+    const W = Math.round(fs * 0.03), tMin = Math.max(2, Math.floor(fs / fmax)), tMax = Math.ceil(fs / fmin), hop = Math.round(fs * 0.02);
+    const starts = [], rms = [];
+    for (let s = 0; s + W + tMax < n; s += hop) { let e = 0; for (let j = 0; j < W; j++) e += d[s + j] * d[s + j]; starts.push(s); rms.push(Math.sqrt(e / W)); }
+    if (!starts.length) return { hz: 0, n: 0 };
+    const sorted = [...rms].sort((a, b) => a - b), gate = Math.max(1e-4, (sorted[Math.floor(sorted.length * 0.9)] || 0) * 0.15);
+    const df = new Float32Array(tMax + 1), cm = new Float32Array(tMax + 1), f0s = [];
+    for (let fi = 0; fi < starts.length; fi++) {
+      if (rms[fi] < gate) continue;
+      const s = starts[fi];
+      for (let t = 1; t <= tMax; t++) { let sum = 0; for (let j = 0; j < W; j++) { const v = d[s + j] - d[s + j + t]; sum += v * v; } df[t] = sum; }
+      let run = 0; cm[0] = 1;
+      for (let t = 1; t <= tMax; t++) { run += df[t]; cm[t] = run > 0 ? (df[t] * t) / run : 1; }
+      let tau = -1;
+      for (let t = tMin; t <= tMax; t++) if (cm[t] < 0.15) { while (t + 1 <= tMax && cm[t + 1] < cm[t]) t++; tau = t; break; }
+      if (tau < 0) { let m = tMin; for (let t = tMin + 1; t <= tMax; t++) if (cm[t] < cm[m]) m = t; if (cm[m] < 0.6) tau = m; }   // weaker voiced frame: its best dip (matches Praat within 2.5%)
+      if (tau < 0) continue;
+      let tt = tau;
+      if (tau > 1 && tau < tMax) { const a = cm[tau - 1], b = cm[tau], c = cm[tau + 1], den = a - 2 * b + c; if (Math.abs(den) > 1e-9) tt = tau + (0.5 * (a - c)) / den; }
+      f0s.push(fs / tt);
+    }
+    if (!f0s.length) return { hz: 0, n: 0 };
+    f0s.sort((a, b) => a - b);
+    return { hz: f0s[Math.floor(f0s.length / 2)], n: f0s.length };
+  }
+
+  // WSOLA time-stretch: output length = input length x r, same pitch. 40 ms frames, 50% overlap, +-9 ms search.
+  function wsola(x, sr, r) {
+    if (Math.abs(r - 1) < 0.002) return Float32Array.from(x);
+    const N = 2 * Math.round(sr * 0.02), Hs = N / 2, Ha = Hs / r, tol = Math.round(sr * 0.009), L = Hs;
+    const win = new Float32Array(N); for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N);
+    const outLen = Math.round(x.length * r), y = new Float32Array(outLen + N), ws = new Float32Array(outLen + N);
+    const pad = tol + N, xp = new Float32Array(x.length + 2 * pad); xp.set(x, pad);
+    let prev = pad;
+    for (let k = 0; ; k++) {
+      const o = k * Hs; if (o >= outLen) break;
+      const nom = pad + Math.round(k * Ha); let pos = nom;
+      if (k > 0) {
+        const tgt = prev + Hs; let best = -Infinity, bd = 0;
+        for (let dl = -tol; dl <= tol; dl += 3) { let c = 0; const p = nom + dl; for (let j = 0; j < L; j += 4) c += xp[p + j] * xp[tgt + j]; if (c > best) { best = c; bd = dl; } }
+        const lo = Math.max(-tol, bd - 3), hi = Math.min(tol, bd + 3); best = -Infinity; let b2 = bd;
+        for (let dl = lo; dl <= hi; dl++) { let c = 0; const p = nom + dl; for (let j = 0; j < L; j++) c += xp[p + j] * xp[tgt + j]; if (c > best) { best = c; b2 = dl; } }
+        pos = nom + b2;
+      }
+      for (let j = 0; j < N; j++) { const w = win[j]; y[o + j] += xp[pos + j] * w; ws[o + j] += w; }
+      prev = pos;
+    }
+    const out = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) out[i] = ws[i] > 1e-3 ? y[i] / ws[i] : 0;
+    return out;
+  }
+
+  // Read the input f times faster (Catmull-Rom): pitch x f, length / f.
+  function resample(x, f) {
+    if (Math.abs(f - 1) < 1e-4) return Float32Array.from(x);
+    const n = Math.floor((x.length - 1) / f), y = new Float32Array(n), last = x.length - 1;
+    for (let i = 0; i < n; i++) {
+      const t = i * f, i1 = t | 0, u = t - i1, a = x[Math.max(0, i1 - 1)], b = x[i1], c = x[Math.min(last, i1 + 1)], d = x[Math.min(last, i1 + 2)];
+      y[i] = b + 0.5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a)));
+    }
+    return y;
+  }
+
+  // 10 ms frame loudness + the "silence" level (30 dB under the loud speech)
+  function frames(x, sr) {
+    const F = Math.max(1, Math.round(sr * 0.01)), n = Math.floor(x.length / F), r = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let e = 0; for (let j = i * F; j < (i + 1) * F; j++) e += x[j] * x[j]; r[i] = Math.sqrt(e / F); }
+    const s = Array.from(r).sort((a, b) => a - b), loud = s[Math.floor(s.length * 0.95)] || 0;
+    return { F, r, thr: Math.max(0.002, loud * 0.03) };
+  }
+  function fade(y, n) { n = Math.min(n, y.length >> 1); for (let i = 0; i < n; i++) { const g = i / n; y[i] *= g; y[y.length - 1 - i] *= g; } return y; }
+  function trimEdges(x, sr) {
+    const { F, r, thr } = frames(x, sr); let a = 0, b = r.length - 1;
+    while (a < r.length && r[a] < thr) a++; while (b > a && r[b] < thr) b--;
+    if (a >= r.length) return { y: Float32Array.from(x), cut: [0, 0] };
+    const s = Math.max(0, a * F - Math.round(sr * 0.015)), e = Math.min(x.length, (b + 1) * F + Math.round(sr * 0.12));
+    return { y: fade(x.slice(s, e), Math.round(sr * 0.004)), cut: [s / sr, (x.length - e) / sr] };
+  }
+  // Shorten every pause between words/sentences to maxPause seconds (keeps half on each side, short fades at the joins).
+  function tightenPauses(x, sr, maxPause) {
+    const { F, r, thr } = frames(x, sr), keep = Math.round((maxPause * sr) / 2), cuts = [];
+    let i = 0; while (i < r.length && r[i] < thr) i++;
+    while (i < r.length) {
+      if (r[i] >= thr) { i++; continue; }
+      let j = i; while (j < r.length && r[j] < thr) j++;
+      if (j >= r.length) break;   // trailing silence: not a pause
+      const s0 = i * F, s1 = j * F; if (s1 - s0 > 2 * keep + F) cuts.push([s0 + keep, s1 - keep]);
+      i = j;
+    }
+    if (!cuts.length) return { y: Float32Array.from(x), count: 0, saved: 0 };
+    const parts = []; let p = 0, saved = 0, fd = Math.round(sr * 0.004);
+    for (const [a, b] of cuts) { parts.push(x.slice(p, a)); p = b; saved += b - a; }
+    parts.push(x.slice(p));
+    const y = new Float32Array(parts.reduce((n, q) => n + q.length, 0)); let o = 0;
+    parts.forEach((q, k) => { if (k > 0) for (let m = 0; m < Math.min(fd, q.length); m++) q[m] *= m / fd; if (k < parts.length - 1) for (let m = 0; m < Math.min(fd, q.length); m++) q[q.length - 1 - m] *= m / fd; y.set(q, o); o += q.length; });
+    return { y, count: cuts.length, saved: saved / sr };
+  }
+  function normalisePeak(x, peak = 0.891) { let pk = 0; for (const v of x) pk = Math.max(pk, Math.abs(v)); if (pk < 1e-6) return x; const g = peak / pk, y = new Float32Array(x.length); for (let i = 0; i < x.length; i++) y[i] = x[i] * g; return y; }
+  function analyse(x, sr) {
+    const { F, r, thr } = frames(x, sr); let a = 0; while (a < r.length && r[a] < thr) a++;
+    let b = r.length - 1; while (b > a && r[b] < thr) b--;
+    let longest = 0, run = 0; for (let i = a; i <= b; i++) { if (r[i] < thr) { run++; longest = Math.max(longest, run); } else run = 0; }
+    let pk = 0; for (const v of x) pk = Math.max(pk, Math.abs(v));
+    return { seconds: x.length / sr, voiceStart: (a * F) / sr, longestPause: (longest * F) / sr, peakDb: 20 * Math.log10(Math.max(pk, 1e-9)) };
+  }
+  // The whole chain. o = { semitones, speed, highpass, trim, maxPause (s or 0), normalise }
+  function processVoice(x0, sr, o = {}) {
+    const p = Math.pow(2, (o.semitones || 0) / 12), s = o.speed || 1, info = {};
+    let x = o.highpass === false ? Float32Array.from(x0) : highpass(x0, sr, 70);
+    x = wsola(x, sr, p / s);
+    if (p > 1.0001) x = butter4(x, sr, (0.45 * sr) / p, "lp");   // no aliasing when the pitch goes up
+    x = resample(x, p);
+    if (o.trim !== false) { const t = trimEdges(x, sr); x = t.y; info.trimmed = t.cut; }
+    if (o.maxPause) { const t = tightenPauses(x, sr, o.maxPause); x = t.y; info.pauses = t.count; info.saved = t.saved; }
+    if (o.normalise !== false) x = normalisePeak(x, 0.891);
+    return { y: x, info: Object.assign(info, analyse(x, sr)) };
+  }
+  // 16-bit mono WAV with a LIST/INFO note (the pipeline's voice.py reads it and never shifts the file twice)
+  function encodeWav(x, sr, note = "") {
+    const str = (s) => { const b = new TextEncoder().encode(s + "\0"); return b.length % 2 ? new Uint8Array([...b, 0]) : b; };
+    const sub = (id, s) => { const d = str(s); const o = new Uint8Array(8 + d.length); o.set(new TextEncoder().encode(id), 0); new DataView(o.buffer).setUint32(4, d.length, true); o.set(d, 8); return o; };
+    const isft = sub("ISFT", "Blockburb Voice FX v1"), icmt = sub("ICMT", note), listLen = 4 + isft.length + icmt.length;
+    const dataLen = x.length * 2, total = 12 + 24 + 8 + listLen + 8 + dataLen, buf = new ArrayBuffer(total), v = new DataView(buf), u8 = new Uint8Array(buf);
+    let o = 0; const w4 = (s) => { u8.set(new TextEncoder().encode(s), o); o += 4; }, u32 = (n) => { v.setUint32(o, n, true); o += 4; }, u16 = (n) => { v.setUint16(o, n, true); o += 2; };
+    w4("RIFF"); u32(total - 8); w4("WAVE");
+    w4("fmt "); u32(16); u16(1); u16(1); u32(sr); u32(sr * 2); u16(2); u16(16);
+    w4("LIST"); u32(listLen); w4("INFO"); u8.set(isft, o); o += isft.length; u8.set(icmt, o); o += icmt.length;
+    w4("data"); u32(dataLen);
+    for (let i = 0; i < x.length; i++) { const s = Math.max(-1, Math.min(1, x[i])); v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true); o += 2; }
+    return buf;
+  }
+  // Auto pitch: semitones that take the measured voice to the target (0..+9, never lower: same rule as engine/voice.py)
+  const autoSemitones = (hz, target) => (hz > 0 ? Math.max(0, Math.min(9, 12 * Math.log2(target / hz))) : 0);
+  return { estimateF0, wsola, resample, highpass, butter4, trimEdges, tightenPauses, normalisePeak, analyse, processVoice, encodeWav, autoSemitones };
+})();
+
+// ---- Voice FX tab: the page part (the sound work is the FX functions above) ----
+const $ = (id) => document.getElementById(id);
+const fxStore = { get(k, d) { try { const v = localStorage.getItem("kvsfx_" + k); return v === null ? d : v; } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem("kvsfx_" + k, v); } catch {} } };
+const SR = 48000, FIT_TO = 58.5, MAX_LEN = 59, WORDS_PER_S = 2.9;   // Shorts with the channel songs: under 59 s
+const tick = () => new Promise((r) => setTimeout(r, 30));          // let the page draw the status before heavy work
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtSt = (v) => (Math.abs(v) < 0.05 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(1)) + " st";
+const fileSt = (v) => (v < -0.05 ? "-" : "+") + Math.abs(v).toFixed(1) + "st";
+const hzTxt = (hz) => (hz > 0 ? hz.toFixed(0) + " Hz" : "–");
+
+// ---- tabs ----
+function showTab(t) {
+  if (t !== "fx") t = "kokoro";
+  $("tabKokoro").hidden = t !== "kokoro"; $("tabFx").hidden = t !== "fx";
+  document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+  fxStore.set("tab", t);
+  if (t === "fx") requestAnimationFrame(drawWaves);
+}
+document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+window.addEventListener("hashchange", () => { if (location.hash === "#fx" || location.hash === "#kokoro") showTab(location.hash.slice(1)); });
+
+// ---- settings ----
+const DEF = { mode: "auto", target: 165, semis: 5, speed: 1.15, hp: true, trim: true, tight: true, pause: 300, norm: true };
+const S = { ...DEF }; try { Object.assign(S, JSON.parse(fxStore.get("settings", "{}"))); } catch {}
+const save = () => fxStore.set("settings", JSON.stringify(S));
+const RANGES = { target: ["fxTarget", (v) => v.toFixed(0) + " Hz"], semis: ["fxSemis", fmtSt], speed: ["fxSpeed", (v) => v.toFixed(2) + "×"], pause: ["fxPause", (v) => v.toFixed(0) + " ms"] };
+const CHECKS = { hp: "fxHp", trim: "fxTrim", tight: "fxTight", norm: "fxNorm" };
+const PRESETS = {
+  viral:   { mode: "auto", target: 165, speed: 1.15, tight: true, pause: 300 },
+  plus5:   { mode: "manual", semis: 5, speed: 1.15 },
+  young:   { mode: "manual", semis: 3, speed: 1.1 },
+  natural: { mode: "manual", semis: 0, speed: 1.0 },
+  deeper:  { mode: "manual", semis: -3, speed: 1.0 },
+};
+let src = null, out = null, busy = false, again = false, pending = null;
+const takes = {}, urls = {};
+const semitones = () => (S.mode === "auto" ? (src && src.hz > 0 ? FX.autoSemitones(src.hz, S.target) : 0) : S.semis);
+
+function paint() {   // settings -> controls
+  for (const [k, [id, f]] of Object.entries(RANGES)) { $(id).value = S[k]; $(id + "V").textContent = f(+S[k]); }
+  for (const [k, id] of Object.entries(CHECKS)) $(id).checked = !!S[k];
+  document.querySelectorAll('input[name="fxMode"]').forEach((r) => (r.checked = r.value === S.mode));
+  $("fxAutoBox").hidden = S.mode !== "auto"; $("fxManBox").hidden = S.mode !== "manual";
+  $("fxPause").disabled = !S.tight; $("fxPauseRow").style.opacity = S.tight ? 1 : 0.4;
+  autoHint();
+}
+function autoHint() {
+  const st = semitones();
+  $("fxAutoHint").innerHTML = !src ? "<span>Load a voice: the page measures its pitch and picks the semitones.</span>"
+    : src.hz > 0 ? `<span>This voice: <b>${hzTxt(src.hz)}</b> → <b>${fmtSt(st)}</b> → about <b>${hzTxt(src.hz * 2 ** (st / 12))}</b>${st === 0 && S.target < src.hz ? " (auto never makes a voice deeper)" : ""}</span>`
+    : "<span>No clear voice found in this file, so auto does nothing. Use Manual.</span>";
+}
+for (const [k, [id, f]] of Object.entries(RANGES)) {
+  $(id).addEventListener("input", () => { S[k] = parseFloat($(id).value); $(id + "V").textContent = f(S[k]); save(); autoHint(); });
+  $(id).addEventListener("change", rerun);
+}
+for (const [k, id] of Object.entries(CHECKS)) $(id).addEventListener("change", () => { S[k] = $(id).checked; save(); paint(); rerun(); });
+document.querySelectorAll('input[name="fxMode"]').forEach((r) => r.addEventListener("change", () => { if (r.checked) { S.mode = r.value; save(); paint(); rerun(); } }));
+document.querySelectorAll("[data-fx]").forEach((b) => (b.onclick = () => { Object.assign(S, PRESETS[b.dataset.fx]); save(); paint(); rerun(); }));
+
+function fxStatus(m, c = "") { const s = $("fxStatus"); s.className = "status " + c; s.innerHTML = m; }
+function fxProgress(p) { $("fxBar").style.width = Math.max(0, Math.min(100, p)) + "%"; }
+function lockFx() { $("fxGo").disabled = busy || !src; $("fxDl").disabled = busy || !out; $("fxFit").disabled = busy; }
+function setURL(k, blob) { if (urls[k]) URL.revokeObjectURL(urls[k]); return (urls[k] = URL.createObjectURL(blob)); }
+
+// ---- load: any file the browser can play -> 48 kHz mono ----
+async function decodeMono(buf) {
+  const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const ab = await new AC(1, 1, SR).decodeAudioData(buf);
+  const n = ab.length, ch = ab.numberOfChannels, x = new Float32Array(n);
+  for (let c = 0; c < ch; c++) { const d = ab.getChannelData(c); for (let i = 0; i < n; i++) x[i] += d[i] / ch; }
+  return x;
+}
+function next() {   // after a job: a file that came in meanwhile goes first, then a settings change
+  if (pending) { const [b, n, x] = pending; pending = null; again = false; setTimeout(() => load(b, n, x), 0); return true; }
+  if (again) { again = false; setTimeout(run, 0); return true; }
+  return false;
+}
+async function load(blob, name, extra = {}) {   // extra.kokoro = the speed/pitch a Kokoro voice was already made with
+  if (busy) { pending = [blob, name, extra]; return; }
+  busy = true; lockFx();
+  try {
+    fxStatus(`Reading <b>${esc(name)}</b>…`); fxProgress(10); await tick();
+    const buf = await blob.arrayBuffer();
+    const already = new TextDecoder("latin1").decode(new Uint8Array(buf, 0, Math.min(buf.byteLength, 4096))).includes("Blockburb Voice FX");
+    let x; try { x = await decodeMono(buf); } catch (e) { throw new Error("this browser can't read that file. Use mp3 or wav"); }
+    if (x.length < SR * 0.2) throw new Error("the file is empty or shorter than 0.2 s");
+    fxStatus("Measuring the voice…"); fxProgress(30); await tick();
+    const base = String(name).replace(/\.[^.]+$/, "").replace(/[^\w.+-]+/g, "_").slice(0, 60) || "voice";
+    src = { x, name: base, label: name, hz: FX.estimateF0(x, SR).hz, info: FX.analyse(x, SR), already, kokoro: extra.kokoro || null };
+    out = null;
+    try { $("fxA").pause(); $("fxB").pause(); } catch {}
+    $("fxA").src = setURL("a", blob); $("fxB").removeAttribute("src");
+    $("fxSrcMeta").innerHTML = `<span>Loaded: <b>${esc(name)}</b></span><span>Length: <b>${src.info.seconds.toFixed(1)} s</b></span><span>Pitch: <b>${hzTxt(src.hz)}</b></span>`;
+    $("fxPlayers").hidden = false; $("fxFacts").hidden = true; $("fxNotes").innerHTML = ""; $("fxFit").hidden = true;
+    drawWaves(); autoHint();
+  } catch (e) {
+    console.error(e); fxStatus("Couldn't load it: " + esc(e.message || e) + ".", "err"); fxProgress(0);
+    busy = false; lockFx(); next(); return;
+  }
+  busy = false; lockFx();
+  if (!next()) await run();
+}
+
+// ---- process ----
+function rerun() { if (!src) return; if (busy) { again = true; return; } run(); }
+async function run() {
+  if (!src || busy) return;
+  busy = true; lockFx();
+  try {
+    const st = semitones(), sp = S.speed;
+    fxStatus(`Working: ${fmtSt(st)}, ${sp.toFixed(2)}× (about 1 s per minute of voice)…`); fxProgress(45); await tick();
+    const t0 = performance.now();
+    const r = FX.processVoice(src.x, SR, { semitones: st, speed: sp, highpass: S.hp, trim: S.trim, maxPause: S.tight ? S.pause / 1000 : 0, normalise: S.norm });
+    fxProgress(85); await tick();
+    const hz = FX.estimateF0(r.y, SR).hz;
+    const note = `${fileSt(st)} ${sp.toFixed(2)}x from ${src.name} (${src.hz.toFixed(0)} Hz -> ${hz.toFixed(0)} Hz)`;
+    out = { y: r.y, info: r.info, hz, st, sp, wav: new Blob([FX.encodeWav(r.y, SR, note)], { type: "audio/wav" }) };
+    $("fxB").src = setURL("b", out.wav);
+    facts(); drawWaves(); fxProgress(100);
+    fxStatus(`Done in ${((performance.now() - t0) / 1000).toFixed(1)} s: <b>${r.info.seconds.toFixed(1)} s</b> at <b>${hzTxt(hz)}</b>. Press <b>Download WAV</b> to save it.`, "ok");
+  } catch (e) { console.error(e); fxStatus("Something went wrong: " + esc(e.message || e), "err"); }
+  finally { busy = false; lockFx(); next(); }
+}
+$("fxGo").onclick = () => run();
+
+function facts() {
+  const a = src.info, b = out.info, L = b.seconds, auto = S.mode === "auto";
+  const row = (k, x, y, c = "") => `<div class="k">${k}</div><div>${x}</div><div class="${c}">${y}</div>`;
+  $("fxFacts").innerHTML = `<div class="h"></div><div class="h">Before</div><div class="h">After</div>` +
+    row("Length", a.seconds.toFixed(1) + " s", L.toFixed(1) + " s", L > MAX_LEN ? "warn" : L >= 55 ? "good" : "") +
+    row("Pitch", hzTxt(src.hz), hzTxt(out.hz) + (auto ? ` <span class="k">(target ${S.target})</span>` : ""), auto && out.hz > 0 && Math.abs(out.hz - S.target) / S.target < 0.06 ? "good" : "") +
+    row("Change", "", `${fmtSt(out.st)} · ${out.sp.toFixed(2)}×`) +
+    row("Voice starts at", a.voiceStart.toFixed(2) + " s", b.voiceStart.toFixed(2) + " s") +
+    row("Longest pause", a.longestPause.toFixed(2) + " s", b.longestPause.toFixed(2) + " s") +
+    row("Peak level", a.peakDb.toFixed(1) + " dB", b.peakDb.toFixed(1) + " dB");
+  $("fxFacts").hidden = false;
+  const n = [];
+  if (src.already) n.push(["warn", "This file was already made here (Voice FX). Doing it again changes the pitch and speed twice: load the original file instead."]);
+  const k = src.kokoro;
+  if (k && (Math.abs(k.speed - 1) > 0.01 || Math.abs(k.pitch) > 0.01))
+    n.push(["warn", `This Kokoro voice was already made at ${(+k.speed).toFixed(2)}× and ${fmtSt(+k.pitch)}. Voice FX adds its own speed and pitch on top (total ${(k.speed * out.sp).toFixed(2)}×). To keep only the Kokoro settings, press <b>🙂 No change</b>.`]);
+  if (L > MAX_LEN) n.push(["warn", `Too long for a Short with the channel songs: <b>${L.toFixed(1)} s</b> (max 59 s). Press <b>⏱ Fit to 58.5 s</b>, or cut about <b>${Math.ceil((L - FIT_TO) * WORDS_PER_S)} words</b> from the script.`]);
+  else if (L >= 55) n.push(["ok", `Fits a Short: ${L.toFixed(1)} s (episodes run 55–59 s).`]);
+  if (out.sp > 1.3) n.push(["warn", `${out.sp.toFixed(2)}× is very fast and gets hard to follow. Cutting a few words is better than going past 1.3×.`]);
+  if (auto && src.hz > 0 && out.st >= 8.95 && src.hz * 2 ** 0.75 < S.target * 0.94) n.push(["", `Auto stops at +9 st (more turns chipmunk), so this deep voice ends near ${hzTxt(out.hz)}. A higher voice (like Adam) reaches the target.`]);
+  if (auto && src.hz >= 150) n.push(["", `This voice is already high (${hzTxt(src.hz)}), so auto only adds ${fmtSt(out.st)}.`]);
+  const done = [];
+  if (b.pauses) done.push(`${b.pauses} long pause${b.pauses > 1 ? "s" : ""} shortened (−${b.saved.toFixed(1)} s)`);
+  if (b.trimmed && (b.trimmed[0] > 0.02 || b.trimmed[1] > 0.02)) done.push(`silence cut: ${b.trimmed[0].toFixed(2)} s at the start, ${b.trimmed[1].toFixed(2)} s at the end`);
+  if (done.length) n.push(["", "Cleaned: " + done.join("; ") + "."]);
+  $("fxNotes").innerHTML = n.map(([c, t]) => `<div class="note ${c}">${t}</div>`).join("");
+  $("fxFit").hidden = !(L > MAX_LEN);
+}
+
+// Fit: raise the speed until the voice ends at about 58.5 s (pauses don't shrink with speed, so it takes 2-3 rounds)
+$("fxFit").onclick = async () => {
+  if (!out || busy) return;
+  for (let i = 0; i < 4 && out && out.info.seconds > FIT_TO + 0.4 && S.speed < 1.6; i++) {
+    const sp = Math.min(1.6, Math.ceil(((S.speed * out.info.seconds) / FIT_TO) * 100) / 100);
+    if (sp <= S.speed) break;
+    S.speed = sp; save(); paint();
+    await run();
+  }
+  if (out && out.info.seconds > MAX_LEN) fxStatus(`Even at ${S.speed.toFixed(2)}× it's ${out.info.seconds.toFixed(1)} s: cut about <b>${Math.ceil((out.info.seconds - FIT_TO) * WORDS_PER_S)} words</b> from the script.`, "err");
+};
+
+$("fxDl").onclick = () => {
+  if (!out) return;
+  const a = document.createElement("a"); a.href = urls.b;
+  a.download = `${src.name}_voicefx_${fileSt(out.st)}_${out.sp.toFixed(2)}x.wav`;
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+// ---- waveforms (same time scale, so the After one shows how much shorter it got) ----
+function wave(cv, x, total, color) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  if (!x) return;
+  g.fillStyle = color; const per = total / w, mid = h / 2;
+  for (let i = 0; i < w; i++) {
+    const a = Math.floor(i * per), b = Math.min(x.length, Math.floor((i + 1) * per)); if (a >= x.length) break;
+    let mn = 0, mx = 0; for (let j = a; j < b; j++) { const v = x[j]; if (v < mn) mn = v; else if (v > mx) mx = v; }
+    g.fillRect(i, mid - mx * mid, 1, Math.max(1, (mx - mn) * mid));
+  }
+}
+function drawWaves() {
+  if ($("tabFx").hidden || !src) return;
+  const total = Math.max(src.x.length, out ? out.y.length : 0);
+  wave($("fxWaveA"), src.x, total, "#9aa3b2"); wave($("fxWaveB"), out ? out.y : null, total, "#ffd23f");
+}
+window.addEventListener("resize", () => requestAnimationFrame(drawWaves));
+$("fxA").addEventListener("play", () => { try { $("fxB").pause(); } catch {} });
+$("fxB").addEventListener("play", () => { try { $("fxA").pause(); } catch {} });
+
+// ---- file in: click, keyboard or drag and drop (only while this tab is open) ----
+const drop = $("fxDrop");
+drop.onclick = () => $("fxFile").click();
+drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("fxFile").click(); } };
+$("fxFile").onchange = () => { const f = $("fxFile").files[0]; $("fxFile").value = ""; if (f) load(f, f.name); };
+for (const t of ["dragenter", "dragover"]) window.addEventListener(t, (e) => { if ($("tabFx").hidden) return; e.preventDefault(); drop.classList.add("over"); });
+window.addEventListener("dragleave", (e) => { if (!e.relatedTarget) drop.classList.remove("over"); });
+window.addEventListener("drop", (e) => {
+  if ($("tabFx").hidden) return;
+  e.preventDefault(); drop.classList.remove("over");
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) load(f, f.name);
+});
+
+// ---- voices made in the Kokoro tab ----
+const TAKE_NAMES = { main: "the last Kokoro voice", A: "Kokoro version A", B: "Kokoro version B" };
+window.addEventListener("kvs:take", (e) => {
+  const d = (e && e.detail) || {}; if (!d.wav) return;
+  const slot = TAKE_NAMES[d.slot] ? d.slot : "main"; takes[slot] = d;
+  const box = $("fxTakes"); box.innerHTML = "";
+  for (const k of Object.keys(TAKE_NAMES)) if (takes[k]) {
+    const b = document.createElement("button"); b.className = "chip"; b.textContent = "⤵ Use " + TAKE_NAMES[k];
+    b.onclick = () => load(takes[k].wav, (takes[k].name || "kokoro") + ".wav", takes[k]); box.appendChild(b);
+  }
+  if (slot === "main") $("toFx").disabled = false;
+});
+$("toFx").onclick = () => { if (!takes.main) return; showTab("fx"); load(takes.main.wav, (takes.main.name || "kokoro") + ".wav", takes.main); };
+
+paint(); lockFx();
+fxStatus("Drop a voice file above, or make one in the Kokoro tab. Everything runs here on your laptop: nothing is uploaded.");
+showTab(location.hash === "#fx" ? "fx" : location.hash === "#kokoro" ? "kokoro" : fxStore.get("tab", "kokoro"));
+</script>
+</body>
+</html>

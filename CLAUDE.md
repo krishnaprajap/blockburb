@@ -39,6 +39,7 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
 9. (owner, 6 Dec 2026) **Length: 55-59 s, ONE complete story per video, no series / no parts.** Music = one of the owner's 6 songs (under 60 s because they're copyrighted).
    **Voice = ElevenLabs "Adam"**, made young + fast by `python3 engine/voice.py <file>` (auto pitch to ~165 Hz like the reference narrators, x1.15 speed; `--pitch 5`
    to force semitones, `--raw` for the owner's own voice). ~150-170 words of narration in 55 s.
+   Or the owner does it in `Kokoro_Voice_Studio.html` (repo root) -> Voice FX tab: voice.py sees its marker (or 150+ Hz) and never shifts twice (`--force` overrides).
 10. (owner, 6 Dec 2026) **Visual style 2** (engine): every shot `H.move` (camera always moving, auto background blur) + `H.mood` (night | mystery | fear | amber | sunset | day:
    one motivated light, rim, grade, glow); faces act on every emotional line (`cry`, `teary`); episode.json `"style": 2` (gate flags a still camera > 1 s). `engine/STAGING.md`.
 Hooks **90+** (owner, 5 Dec 2026) on `.claude/skills/yt-script/hookscore.py --hook "..."`, 14 words or fewer (the gate scores only the first 5 s); never hand over a WEAK one; say honestly where it is weak.

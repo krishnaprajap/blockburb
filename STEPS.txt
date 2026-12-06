@@ -27,9 +27,11 @@ EVERY EPISODE
   3. Say "write the script"   -> script comes in chat. Approve or ask for changes.
   4. Make the voice in ElevenLabs and send the file to Claude:
        Voice: Adam. Model: Multilingual v2. Speed slider: 1.0. Stability ~40%, Similarity ~75%, Style 0.
-       Paste the whole script (narrator lines), Generate, Download (mp3 is fine). Do NOT change pitch or speed yourself:
+       Paste the whole script (narrator lines), Generate, Download (mp3 is fine). Don't change pitch or speed in ElevenLabs:
        Claude's voice tool makes it young + fast like the viral reels (pitch up to ~165 Hz, about +5 to +7 semitones, and 1.15x faster)
        and keeps your original file.
+       Want to hear it first? Open Kokoro_Voice_Studio.html (project folder) -> tab "Voice FX" -> drop the file ->
+       "Viral reel" -> Download WAV. Send that file instead: Claude's tool sees it's done and won't change it twice.
      Other characters (e.g. a dad): Kokoro, voice + speed are in the script.
      One file per character (voice.wav, dad.wav...). Claude joins them.
   5. Claude sends stills (already fixed) and asks "change anything or go on?"
