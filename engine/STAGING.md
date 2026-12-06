@@ -13,6 +13,16 @@ H.lieInBed / H.hatLift / H.cam). Write only the shots.
 - Blink: `(f + k) % 97 > 92` so nobody blinks on frame 0.
 - A pose that moves an arm across the body or toward a neighbour: run the exact clip check before rendering.
 
+## STYLE 2 helpers (6 Dec 2026, `hq/STYLE-GUIDE.md`): use on EVERY shot of a new episode (episode.json `"style": 2`)
+- `H.move(f0, f1, pos, look, fov, { push: 0.08, drift: 0.8, rise: 0, fovTo, blur })`: the camera moves over the shot (push-in toward the look point,
+  sideways drift, + = screen right), auto background blur focused on the look point (close shots blur more; `blur: 0` = none). The gate flags a still camera > 1 s.
+- `H.mood("night" | "mystery" | "fear" | "amber" | "sunset" | "day")`: call AFTER `H.move` and after `H.night()/H.bedroom()/H.day()`.
+  Sets the rim (back light, follows the camera), the front fill, the grade (exposure, vignette, tint) and glow on lights. `night/mystery/fear/sunset` also set the look.
+  Raw fields if you need them: `S.grade = { expo, sat, vig, tint }` (multipliers on the look), `S.bloom` (0 = off), `S.bloomT` (threshold).
+- Faces: `cry` (tears down the cheeks), `teary` (wet eyes) next to smile, grin, laugh, sad, angry, worried, shock, horror, smug, wink, suspicious, sleep.
+- Measured on the bedroom (6 Dec): sitting Patch `A.bedSit` at (RX+9.5, 0.35, -9.6) with neckX 0.3 = head tilted down, so a camera above him sees only his beanie.
+  Eye-level medium close-up: `H.move(f0, f1, [RX+7.4, 4.3, -2.6], [RX+9.5, 4.5, -9.6], 42)`. Night street MCU: `[X-11.0, 4.6, -19.0] -> [X-13.0, 4.6, -26]`, fov 46.
+
 ## Camera rules (vertical 1080x1920)
 - Visible width at distance d: about **0.53 x d** (fov 50), 0.59 x d (fov 56). Height about 0.93 x d.
 - Two people side by side need visible width >= their spread + 4. One person medium shot: d 7-9. Two people: d 11-14. **Under 8 = too close.**

@@ -27,15 +27,20 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
 6. (owner, 5 Dec 2026) Shorts algorithm (`hq/research-2026-12-05-shorts-algorithm.md`): retention beats every other stat (smallest first dip, flattest line).
    Every idea passes the "anyone test" (zero interest in the topic still gets it at frame 0). No call to action in the video (gate: hookcheck `cta`);
    post pack = ONE ask, the question in the pinned comment; never reward/require subscribing. One Short every day, never a weak one
-   (keep 1-2 GREEN videos ready). Same cast back; series parts back to back. Never delete/re-upload a Short that stalls.
+   (keep 1-2 GREEN videos ready). Same cast back. Never delete/re-upload a Short that stalls.
 7. (6 Dec 2026, v1.04 got 1.4K: `hq/MISTAKES.md` F2) Open with the strange thing as a plain fact a stranger gets with zero context: no question,
    no "If" first sentence (gate: hookcheck), no "you" riddle. Cold-viewer test before any script: write what a stranger knows after 2 s;
    not the premise = rewrite (hookscore alone rewards riddles). Frame 0 = ONE idea, big. The picture shows what the voice says.
-   Every video pays off its own question before the end (series parts too: tease the next part after the payoff). One story per video.
+   Every video pays off its own question before the end. One story per video.
 8. (owner, 6 Dec 2026) **Learned from 8 viral reference reels: `hq/STYLE-GUIDE.md` (lighting, camera, faces, sets) + `hq/research-2026-12-06-viral-reels.md` (script formula).
    Read both before any script or staging.** Rule + "mine" by 4 s, 3-4 funny proofs of the rule, exact numbers, a day-by-day countdown, clues disguised as details,
    payoff lists them back and flips them, last line echoes the first. Every shot: one motivated light + rim, darker background, the camera always moving.
    Tropes from anime/movies/shows are fine; never name, recreate or copy a specific show, film or character.
+9. (owner, 6 Dec 2026) **Length: 55-59 s, ONE complete story per video, no series / no parts.** Music = one of the owner's 6 songs (under 60 s because they're copyrighted).
+   **Voice = ElevenLabs "Adam"**, made young + fast by `python3 engine/voice.py <file>` (auto pitch to ~165 Hz like the reference narrators, x1.15 speed; `--pitch 5`
+   to force semitones, `--raw` for the owner's own voice). ~150-170 words of narration in 55 s.
+10. (owner, 6 Dec 2026) **Visual style 2** (engine): every shot `H.move` (camera always moving, auto background blur) + `H.mood` (night | mystery | fear | amber | sunset | day:
+   one motivated light, rim, grade, glow); faces act on every emotional line (`cry`, `teary`); episode.json `"style": 2` (gate flags a still camera > 1 s). `engine/STAGING.md`.
 Hooks **90+** (owner, 5 Dec 2026) on `.claude/skills/yt-script/hookscore.py --hook "..."`, 14 words or fewer (the gate scores only the first 5 s); never hand over a WEAK one; say honestly where it is weak.
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 
@@ -74,7 +79,7 @@ Physics auto-use: anything that falls/bounces/tumbles or a character slipping ->
 
 ## Must-check every episode
 - 🔴 The gate (`engine/gate.sh`; details + every check in `hq/MISTAKES.md`): fix every line. Allowed only via `allow.txt` + script.md notes (sitting/lying on the seat/bed used, hand-holding). Never edit the selftest to make it pass.
-- Quality bar = v1.01-town render: dressed sets, lighting, framing, motion. Medium/wide shots with the town in frame beat face-filling close-ups.
+- Quality bar = v1.01-town render + style 2 (`hq/STYLE-GUIDE.md`): dressed sets, motivated light, the camera always moving. Emotional beats in medium close-up (face out of the caption band), wides for place/scale only (replaces the old "medium/wide beats close-ups" rule, owner 6 Dec 2026).
 - 🎵 Music (owner, 5 Dec 2026): EVERY episode's background music = ONE of the owner's 6 songs, picked for the script: numbers, fallen_down, 7_weeks_3_days, hey_kids, comfort_chain, school_rooftop (`engine/music/README.md` = mood, sections, copyright; `python3 engine/music.py`). Copy `engine/template/audio.py`, set `TRACK` (`bed()` from `engine/music.py`, entrances on its downbeat; it may stop for a sad beat/crash, synth only as short stings in those gaps; pitched SFX through `in_key()`); say which song + why in script.md. hey_kids has sung lyrics: never under the narration. All 6 are copyrighted: keep videos under 60 s (claimed Shorts over 1 min get blocked). No new synth scores. v1.03 keeps its own score.
 - Night: sun high (sunFrom about [8, 70, -34]). Wide cameras low (~10 up). Shadow figure fully opaque. Sleeping = lying under the blanket.
 - Phone/UI text fits its screen; panels never cover faces or tags; captions sit at ~71% height (keep panels out of 0.6-0.8).

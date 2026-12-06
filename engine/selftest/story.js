@@ -74,9 +74,9 @@ export function shot(f, A) {
   if (f < 234) { // S: the owner's notes broken: Sam in frame (absent), no Ava (present), Patch's back (face), SECRET sign (notext)
     patch(X - 14.5, 0.5, -26, Math.PI); placeChar(CH.sam, [X - 11.2, 0.5, -27], 0, idle, "smile", 0);
     T.secret.visible = true; T.secret.position.set(X - 12.6, 7.8, -27.5); T.secret.rotation.y = 0.17; cam0(); return S; }
-  // T (f234-257): CLEAN control shot, nothing may be flagged here. U (f258-299): end card 1.4 s (max 1 s).
+  // T (f234-257): CLEAN control shot, nothing may be flagged here. U (f258-299): end card 1.4 s (max 1 s) + the camera stands still (style 2: max 1 s).
   placeChar(CH.patch, [X - 13.5, 0.5, -26], 0, POSES.idle(f), "smile", H.blink(3)); H.feet(CH.patch, 0.5);
-  H.cam([X - 10.8, 5.4, -17.2 - 0.01 * (f - 234)], [X - 12.3, 4.1, -26], 50, [1.0, 9]);
+  H.cam([X - 10.8, 5.4, -17.2 - 0.01 * (Math.min(f, 258) - 234)], [X - 12.3, 4.1, -26], 50, [1.0, 9]);   // U: the camera stops at f258 (planted: still camera 1.4 s, style 2)
   if (f >= 258) H.card("END", "CARD", 258);
   return S;
 }

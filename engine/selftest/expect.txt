@@ -28,6 +28,8 @@
 captions "SUPERCALIFRAGILISTICEXPIALIDOCIOUS" run under the Like/Share buttons
 captions "ONE TWO .*" wrap to [3-9] lines
 ^f258 end card shows 1\.40 s
+^f258 camera stands still for 1\.[34] s
+^length 10\.0 s: style 2 episodes run 55-59\.5 s
 ^hook voice starts late
 ^hook first sentence ends at 3\.00 s
 ^hook first sentence is a question

@@ -7,8 +7,30 @@ has it, else "1.03"), copies word spelling from script.md where they match (name
 import sys, os, re, json, shutil, subprocess
 import numpy as np
 E = os.path.dirname(os.path.abspath(__file__))
-src = sys.argv[1]; os.makedirs("work", exist_ok=True)
-if os.path.abspath(src) != os.path.abspath("voice.wav"): shutil.copy(src, "voice.wav")
+args = sys.argv[1:]; src = args[0]; os.makedirs("work", exist_ok=True)
+def opt(k, d):
+    return args[args.index(k) + 1] if k in args else d
+# Narrator voice (owner, 6 Dec 2026): ElevenLabs "Adam" made young + fast like the viral reels (narrators ~165 Hz (121-183, Praat), 3.1-4.5 words/s;
+# measured hq/research-2026-12-06-viral-reels.md). --pitch auto = shift to ~165 Hz (0-9 semitones), or a number of semitones;
+# --speed 1.15 = faster with the same pitch; --raw = use the file as it is (owner's own voice). The untouched file is kept as work/voice_raw.wav.
+RAW = "--raw" in args
+def f0(path):   # median speaking pitch (Praat)
+    try:
+        import parselmouth
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "praat-parselmouth"], check=True); import parselmouth
+    f = parselmouth.Sound(path).to_pitch(pitch_floor=70, pitch_ceiling=400).selected_array["frequency"]; f = f[f > 0]
+    return float(np.median(f)) if len(f) else 0.0
+if os.path.abspath(src) == os.path.abspath("voice.wav") and os.path.exists("work/voice_raw.wav"): src = "work/voice_raw.wav"   # re-run: never shift twice
+if not (os.path.abspath(src) == os.path.abspath("work/voice_raw.wav")): shutil.copy(src, "work/voice_raw.wav")
+if RAW:
+    shutil.copy("work/voice_raw.wav", "voice.wav")
+else:
+    hz = f0("work/voice_raw.wav"); p = opt("--pitch", "auto"); sp = float(opt("--speed", "1.15"))
+    st = max(0.0, min(9.0, 12 * np.log2(165 / hz))) if p == "auto" and hz > 0 else (0.0 if p == "auto" else float(p))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "work/voice_raw.wav", "-af",
+                    f"rubberband=pitch={2 ** (st / 12):.5f}:tempo={sp}:formant=shifted:pitchq=quality,aresample=48000", "voice.wav"], check=True)
+    print(f"narrator voice: {hz:.0f} Hz -> +{st:.1f} semitones, x{sp} speed -> {f0('voice.wav'):.0f} Hz  (work/voice_raw.wav kept; --raw to skip)")
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "voice.wav"], capture_output=True, text=True).stdout)
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 try:

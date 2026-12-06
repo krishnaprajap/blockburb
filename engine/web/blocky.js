@@ -187,6 +187,7 @@ const legPainter = (o, which) => (g, W, H, face) => {
 const EXPR = { // [eyes, browTilt, browY, defaultMouth]
   smile: ["dot", 0, 0.25, "smile"], grin: ["dot", -0.5, 0.25, "grin"], laugh: ["happy", -0.3, 0.22, "laugh"], sad: ["dot", 0.9, 0.27, "frown"],
   angry: ["angry", -1.1, 0.27, "snarl"], worried: ["dot", 0.8, 0.22, "wavy"], shock: ["big", 0.6, 0.18, "O"], horror: ["small", 0.9, 0.15, "teeth"],
+  cry: ["dot", 1.0, 0.25, "frown"], teary: ["dot", 0.85, 0.24, "wavy"],   // style 2 (6 Dec 2026): tears on sad beats
   smug: ["half", 0, 0.3, "smirk"], wink: ["wink", -0.3, 0.25, "grin"], suspicious: ["squint", -0.6, 0.29, "flat"], sleep: ["closed", 0, 0.3, "o"],
 };
 export const EXPRESSIONS = Object.keys(EXPR), VISEMES = ["A", "E", "O", "M", "F"];
@@ -218,6 +219,13 @@ export function drawFace(g, w, h, expr, blink = 0, freckles = false, mouth = nul
   });
   if (girl && eyes !== "closed" && eyes !== "happy") ex.forEach((x, i) => { if (eyes === "wink" && i === 1) return; const s2 = i ? 1 : -1; g.strokeStyle = ink; g.lineWidth = h * 0.02; g.lineCap = "round";
     for (const [dx, dy, ex2, ey2] of [[0.06, -0.12, 0.085, -0.15], [0.045, -0.13, 0.062, -0.165]]) { g.beginPath(); g.moveTo(x + s2 * w * dx, ey + h * dy); g.lineTo(x + s2 * w * ex2, ey + h * ey2); g.stroke(); } });
+  if (expr === "cry" || expr === "teary") { const cry = expr === "cry";   // wet eyes + tear streams down the cheeks (teary = welling only)
+    ex.forEach((x) => { g.fillStyle = "rgba(150,210,255,0.55)"; g.beginPath(); g.ellipse(x, ey + h * 0.1, w * 0.05, h * 0.03, 0, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,255,255,0.9)"; g.beginPath(); g.arc(x - w * 0.014, ey + h * 0.02, w * 0.01, 0, 7); g.fill();
+      if (cry) { const gr = g.createLinearGradient(0, ey + h * 0.1, 0, h * 0.86); gr.addColorStop(0, "rgba(120,195,255,0.85)"); gr.addColorStop(1, "rgba(120,195,255,0.15)");
+        g.fillStyle = gr; g.beginPath(); g.moveTo(x - w * 0.018, ey + h * 0.1); g.quadraticCurveTo(x - w * 0.03, h * 0.7, x - w * 0.012, h * 0.86); g.lineTo(x + w * 0.012, h * 0.86);
+        g.quadraticCurveTo(x + w * 0.0, h * 0.7, x + w * 0.018, ey + h * 0.1); g.closePath(); g.fill();
+        g.fillStyle = "rgba(140,205,255,0.9)"; g.beginPath(); g.ellipse(x - w * 0.006, h * 0.8, w * 0.016, h * 0.03, 0, 0, 7); g.fill(); } }); }
   if (girl || expr === "smile" || expr === "grin" || expr === "laugh" || expr === "wink") { g.fillStyle = girl ? "rgba(255,110,140,0.34)" : "rgba(255,120,120,0.28)"; for (const x of [0.27, 0.73]) { g.beginPath(); g.ellipse(w * x, h * 0.62, w * 0.05, h * 0.04, 0, 0, 7); g.fill(); } }
   const m = mouth || E[3], mx = w * 0.5, my = h * 0.68; g.fillStyle = ink; g.strokeStyle = girl ? "#d4456a" : ink; g.lineWidth = h * (girl ? 0.05 : 0.045);
   const open = (rw, rh, teeth = true, tongue = true) => { g.fillStyle = "#3a1418"; g.beginPath(); g.ellipse(mx, my, w * rw, h * rh, 0, 0, 7); g.fill();

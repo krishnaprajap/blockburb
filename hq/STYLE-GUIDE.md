@@ -52,3 +52,9 @@ Every noun gets its own picture. About 1 in 4 shots is an insert of something wi
 
 ## 7. Not to copy
 In-video calls to action ("Comment A or B", "check my profile"), unanswered endings, any character/creature that looks like a famous one.
+
+## How it's built into the engine (6 Dec 2026)
+- `H.move` (camera always moving + auto background blur) and `H.mood` (light + rim + grade + glow) in `engine/web/eplib.js`; glow pass + grade in `main.js`;
+  `cry` / `teary` faces in `blocky.js`; the template uses all of them; the gate flags a still camera > 1 s on `"style": 2` episodes and a video over 59.5 s.
+- Voice: `engine/voice.py` makes ElevenLabs Adam young + fast (auto pitch to ~165 Hz = the reference narrators' median, x1.15 speed).
+- Old (posted / approved) episodes are untouched: none of this is on unless an episode calls it.

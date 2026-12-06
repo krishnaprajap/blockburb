@@ -144,6 +144,28 @@ const dofMat = new THREE.ShaderMaterial({
 });
 // the composite already applied ACES in display space: treat it as linear for the sRGB encode
 function pass(mat, target) { fsQuad.material = mat; renderer.setRenderTarget(target); renderer.render(fsScene, fsCam); }
+// glow (bloom) for lights, windows, the moon (style 2, hq/STYLE-GUIDE.md): S.bloom = strength (0 = off, the old look), S.bloomT = threshold
+const rtDof = new THREE.WebGLRenderTarget(WIDTH, HEIGHT, { type: THREE.HalfFloatType });
+const qW = Math.max(1, Math.round(WIDTH / 4)), qH = Math.max(1, Math.round(HEIGHT / 4));
+const rtB1 = new THREE.WebGLRenderTarget(qW, qH, { type: THREE.HalfFloatType }), rtB2 = new THREE.WebGLRenderTarget(qW, qH, { type: THREE.HalfFloatType });
+const brightMat = new THREE.ShaderMaterial({ uniforms: { tCol: { value: rtDof.texture }, px: { value: new THREE.Vector2(1 / WIDTH, 1 / HEIGHT) }, thr: { value: 0.72 } }, vertexShader: VS,
+  fragmentShader: `uniform sampler2D tCol; uniform vec2 px; uniform float thr; varying vec2 vUv;
+    void main(){ vec3 c = vec3(0.); for (int i = 0; i < 4; i++) { vec2 o = vec2(float(i - (i / 2) * 2) - 0.5, float(i / 2) - 0.5) * px * 2.; c += texture2D(tCol, vUv + o).rgb; } c *= 0.25;
+      float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(thr, thr + 0.2, l), 1.); }`, depthTest: false, depthWrite: false });
+const blurMat = new THREE.ShaderMaterial({ uniforms: { tCol: { value: null }, dir: { value: new THREE.Vector2(1 / qW, 0) } }, vertexShader: VS,
+  fragmentShader: `uniform sampler2D tCol; uniform vec2 dir; varying vec2 vUv;
+    void main(){ vec3 c = texture2D(tCol, vUv).rgb * 0.2270; float w[4]; w[0] = 0.1945; w[1] = 0.1216; w[2] = 0.0540; w[3] = 0.0162;
+      for (int i = 0; i < 4; i++) { vec2 o = dir * float(i + 1) * 1.6; c += (texture2D(tCol, vUv + o).rgb + texture2D(tCol, vUv - o).rgb) * w[i]; } gl_FragColor = vec4(c, 1.); }`, depthTest: false, depthWrite: false });
+const glowMat = new THREE.ShaderMaterial({ uniforms: { tCol: { value: rtDof.texture }, tB: { value: rtB1.texture }, k: { value: 0 } }, vertexShader: VS,
+  fragmentShader: `uniform sampler2D tCol, tB; uniform float k; varying vec2 vUv;
+    void main(){ vec3 c = texture2D(tCol, vUv).rgb, b = texture2D(tB, vUv).rgb; gl_FragColor = linearToOutputTexel(vec4(1. - (1. - c) * (1. - clamp(b * k, 0., 1.)), 1.)); }`, depthTest: false, depthWrite: false });
+function glowPass(S) {
+  brightMat.uniforms.thr.value = S.bloomT ?? 0.72;   // threshold in linear light (the dof pass writes linear into rtDof)
+  pass(brightMat, rtB1);
+  for (let it = 0; it < 2; it++) { blurMat.uniforms.tCol.value = rtB1.texture; blurMat.uniforms.dir.value.set((1 + it) / qW, 0); pass(blurMat, rtB2);
+    blurMat.uniforms.tCol.value = rtB2.texture; blurMat.uniforms.dir.value.set(0, (1 + it) / qH); pass(blurMat, rtB1); }
+  glowMat.uniforms.k.value = S.bloom; pass(glowMat, null);
+}
 
 // ---------------- shots
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -235,6 +257,8 @@ function applyLook(S) {
   hemi.color.setHex(L.hemi[0]); hemi.groundColor.setHex(L.hemi[1]); hemi.intensity = S.hemiI ?? L.hemi[2];
   sun.color.setHex(L.sun[0]); sun.intensity = S.sunI ?? L.sun[1];
   compMat.uniforms.expo.value = L.expo; compMat.uniforms.sat.value = L.sat; compMat.uniforms.tint.value.set(...L.tint);
+  { const G = S.grade || {}; if (G.expo) compMat.uniforms.expo.value *= G.expo; if (G.sat) compMat.uniforms.sat.value *= G.sat;   // style 2 grade (multipliers)
+    if (G.tint) compMat.uniforms.tint.value.set(L.tint[0] * G.tint[0], L.tint[1] * G.tint[1], L.tint[2] * G.tint[2]); compMat.uniforms.vig.value = G.vig ?? 0.18; }
   for (const lp of W.lamps) { lp.L.intensity = (L.lamps || 0) * (S.lampMul ? S.lampMul(lp) : 1); lp.head.material.emissiveIntensity = L.lamps ? 2.2 * (S.lampMul ? S.lampMul(lp) : 1) : 0.4; }
   W.roomLamp.intensity = L.room || 0; W.lampShade.material.emissiveIntensity = L.room ? 1.4 : 0.35;
   W.hallLight.intensity = L.hall || 0; W.bathLight.intensity = L.hall ? 55 : 0;
@@ -539,7 +563,7 @@ window.renderFrame = (f, qual = 0.95) => {
   compMat.uniforms.tanHalf.value = Math.tan((camera.fov * Math.PI) / 360);
   pass(compMat, rtPost);
   dofMat.uniforms.cInf.value = S.dof[0] * SC; dofMat.uniforms.focus.value = S.dof[1]; dofMat.uniforms.maxR.value = Math.max(1, S.dof[0] * SC * 1.5);
-  pass(dofMat, null);
+  if (S.bloom > 0) { pass(dofMat, rtDof); glowPass(S); } else pass(dofMat, null);
   renderer.autoClear = false; renderer.render(uiScene, camera); renderer.autoClear = true;
   return canvas.toDataURL("image/jpeg", qual);
 };

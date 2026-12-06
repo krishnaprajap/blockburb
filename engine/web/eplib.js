@@ -144,6 +144,30 @@ export function begin(f, A, look = "day") {
   H.bedroom = () => { H.room(true); S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [RX + 6, 0, -5]; S.shadowR = 20; };
   H.frozen = (t = 11.59) => { S.motion = true; S.t = t; };   // the world stops: birds, fountain, cars, trees all hold still
   H.cam = (pos, look, fov = 50, dof = [0.9, 12]) => { S.cam = { pos, look, fov }; S.dof = dof; };
+  // ── STYLE 2 (6 Dec 2026, hq/STYLE-GUIDE.md: learned from 8 viral reels). New episodes use H.move + H.mood on EVERY shot. ──
+  // H.move(f0, f1, pos, look, fov, o): the camera never stands still. Over the shot (frames f0..f1) it pushes in (o.push, part of the way to
+  // the look point, default 0.08), drifts sideways (o.drift, units, default 0.8, + = to screen right) and rises (o.rise). o.fovTo zooms.
+  // Background blur is automatic (focus on the look point): close shots blur more. o.blur overrides the strength (0 = none).
+  const rimAt = () => { if (!S.__mood || !S.cam) return; const [px, , pz] = S.cam.pos, [lx, , lz] = S.cam.look, dx = lx - px, dz = lz - pz, n = Math.hypot(dx, dz) || 1;
+    S.center = S.center || [lx, 0, lz]; S.rimFrom = [dx / n * 30 + (dz / n) * 8 - (S.center[0] - lx), 24, dz / n * 30 - (dx / n) * 8 - (S.center[2] - lz)]; };
+  H.move = (f0, f1, pos, look, fov = 50, o = {}) => { const k = ss(ramp(f, f0, Math.max(f0 + 1, f1))), d = [look[0] - pos[0], look[1] - pos[1], look[2] - pos[2]];
+    const n = Math.hypot(d[0], d[2]) || 1, side = [-d[2] / n, 0, d[0] / n], push = o.push ?? 0.08, drift = o.drift ?? 0.8, rise = o.rise ?? 0, m = k - 0.5;
+    const P = [0, 1, 2].map((i) => pos[i] + d[i] * push * k + side[i] * drift * m + (i === 1 ? rise * m : 0)), L = look.map((v, i) => v + side[i] * drift * m * 0.35);
+    const dist = Math.hypot(L[0] - P[0], L[1] - P[1], L[2] - P[2]), F = fov + ((o.fovTo ?? fov) - fov) * k;
+    S.cam = { pos: P, look: L, fov: F }; S.dof = [o.blur ?? (dist < 14 ? 7 : dist < 26 ? 4 : 1.5), dist]; rimAt(); };
+  // H.mood(name): ONE motivated light + a rim (back light) that follows the camera + a colour grade + glow on lights. Call it with the shot's look.
+  //   night (blue, lamps/moon glow) | mystery (purple night) | amber (warm memory / indoor lamp) | sunset (sad ending) | fear (dark, cold) | day (bright, still separated)
+  const MOODS = {
+    day:     { rim: 1.1, fill: 0.2, grade: { expo: 0.96, sat: 1.04, vig: 0.26 }, bloom: 0.25, bloomT: 0.85 },
+    night:   { look: "night", rim: 1.8, fill: 0.3, grade: { expo: 0.78, sat: 1.05, vig: 0.42 }, bloom: 0.75, bloomT: 0.7 },
+    mystery: { look: "night", rim: 1.7, fill: 0.25, grade: { expo: 0.74, sat: 1.0, vig: 0.45, tint: [1.02, 0.9, 1.12] }, bloom: 0.8, bloomT: 0.6 },
+    fear:    { look: "night", rim: 1.4, fill: 0.12, grade: { expo: 0.64, sat: 0.82, vig: 0.5, tint: [0.92, 0.98, 1.08] }, bloom: 0.55, bloomT: 0.62 },
+    amber:   { rim: 1.3, fill: 0.32, grade: { expo: 0.84, sat: 1.06, vig: 0.4, tint: [1.08, 0.98, 0.84] }, bloom: 0.6, bloomT: 0.66 },
+    sunset:  { look: "sunset", rim: 2.2, fill: 0.25, grade: { expo: 0.92, sat: 1.06, vig: 0.34 }, bloom: 0.7, bloomT: 0.68 },
+  };
+  H.mood = (name) => { const M = MOODS[name]; if (!M) throw new Error("H.mood: unknown mood " + name);
+    if (M.look) S.look = M.look; S.rim = M.rim; S.fill = M.fill; S.fillFrom = [0, 10, 0]; S.grade = M.grade; S.bloom = M.bloom; S.bloomT = M.bloomT; S.__mood = name; rimAt();
+    if (S.cam) { const [px, py, pz] = S.cam.pos, c = S.center || [0, 0, 0]; S.fillFrom = [px - c[0], py + 4, pz - c[2]]; } };
   // overlays
   H.hook = (lines, pop = true) => S.ov.push(() => { paintHook(U.hook, lines); const p = pop ? 1 + 0.12 * (1 - ss(ramp(f, 0, 8))) : 1; overlay(U.hook, 0, 0.70, 0.12 * p); });   // cy 0.70: text below the Shorts/Reels top bar (top 8%; was 0.82, moved 4 Dec 2026)
   H.phone = (spec, f0, cx = 0.46, cy = -0.22, h = 0.46) => S.ov.push(() => { paintPhone(W, spec, f - f0 - 6); overlay(W.ov.phone, cx, cy - 0.6 * (1 - ss(ramp(f, f0 + 2, f0 + 12))), h); });
