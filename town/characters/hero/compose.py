@@ -17,7 +17,7 @@ BODY, PORT, HEAD, SHOT = (0, 180, 1080, 1560), (0, 0, 1080, 1300), (60, 380, 960
 p, b = fr(3, PORT, 760), fr(0, BODY, 600); n, dd = fr(30, SHOT, 670), fr(31, SHOT, 670)
 Wd = 1400; H = 100 + max(p.height, b.height) + 30 + n.height + 60
 S = Image.new("RGB", (Wd, H), BG); d = ImageDraw.Draw(S)
-text(d, (Wd // 2, 50), "TOWN hero: the anime look", 52)
+text(d, (Wd // 2, 50), "TOWN hero", 52)
 S.paste(p, (13, 100)); S.paste(b, (13 + 760 + 14, 100 + (p.height - b.height) // 2))
 y = 100 + max(p.height, b.height) + 30
 for i, im in enumerate([n, dd]): S.paste(im, (20 + i * 690, y)); text(d, (20 + i * 690 + 335, y + im.height + 28), ["in town at night", "in town by day"][i], 24, DIM)
