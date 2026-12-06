@@ -36,6 +36,9 @@ db = lambda v: 20 * np.log10(max(v, 1e-9))
 epj = json.loads(rd("episode.json") or "{}")
 secs = epj.get("seconds") or (epj.get("frames", 0) / 30) or None
 W = json.loads(rd("work/words.json") or "[]")
+# 🔴 length (owner, 6 Dec 2026): under 60 s, the 6 songs are copyrighted (claimed Shorts over 1 min are blocked). style 2 episodes: 55-59.5 s, one story.
+if secs and secs > 59.5: P.append(f"length {secs:.1f} s: max 59.5 s (the songs are copyrighted; claimed Shorts over 1 min get blocked)")
+if secs and epj.get("style", 1) >= 2 and secs < 50: P.append(f"length {secs:.1f} s: style 2 episodes run 55-59.5 s (owner, 6 Dec 2026: one full story)")
 
 if not W: P.append("hook no work/words.json (run voice.py on the voice first)")
 else:

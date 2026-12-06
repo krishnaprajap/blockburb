@@ -14,10 +14,14 @@
 // 🔴 6c faces out of the caption band (height 0.6-0.72) and the app UI (top 8%, right 11% below 0.4, bottom 20%).
 //      Intended contacts/poses only (hand-holding, sitting on the bed used) go in allow.txt (one regex per line) + script.md notes.
 // 🔴 7 end card 1 s max, no spoken update line, no CTA (GO VIRAL rules in CLAUDE.md).
+// 🔴 8 STYLE 2 (6 Dec 2026, hq/STYLE-GUIDE.md): EVERY shot = H.move (the camera pushes in / drifts, auto background blur) + H.mood
+//      (one motivated light + rim + grade + glow: night | mystery | fear | amber | sunset | day). Emotional beats in medium close-up,
+//      wides only for place/scale. A face acts on every emotional line (cry / teary on sad beats). episode.json gets "style": 2
+//      (the gate then flags a camera standing still > 1 s). 55-59 s, ONE story, no series (owner, 6 Dec 2026).
 // Shared helpers: /eplib.js (hook text, end card, looks, windows, blanket, H.actor / H.hold / H.feet). Places + cameras: engine/STAGING.md.
 import { begin, endEp } from "/eplib.js";
 
-const END = 750;   // voice length + the end card (1 s max), x 30 fps
+const END = 1740;   // voice length + the end card (1 s max), x 30 fps. Keep it UNDER 60 s (1800): the 6 songs are copyrighted (claimed Shorts over 1 min are blocked)
 
 export function shot(f, A) {
   if (f >= END) return endEp(A);
@@ -28,20 +32,20 @@ export function shot(f, A) {
     H.night([X - 20.6, 0, -111.2]); H.frozen();
     H.windows((w) => (H.houseIs(w, X - 30, -109) ? 4 : 0));   // only Patch's house lit
     placeChar(CH.shadow, [X - 20.6, 0, -111.2], -Math.PI / 2 + 0.22, addPose(POSES.idle(f), { neckX: -0.38 }), "smile");
-    H.cam([X - 14.2, 3.0, -105.4 - 0.01 * f], [X - 22.6, 7.2, -111.8], 52, [0.8, 15]);
+    H.move(0, 59, [X - 14.2, 3.0, -105.4], [X - 22.6, 7.2, -111.8], 52, { push: 0.12 }); H.mood("night");
     H.hook([["NEVER STAY", "#ffffff"], ["AWAKE", "#ffd84a"]]);
     return S;
   }
   if (f < 140) { // 2: Patch sitting on his bed (bedSit: root y = mattress top 2.0 - 1.65)
     H.bedroom();
-    placeChar(CH.patch, [RX + 9.5, 0.35, -9.6], 0, addPose(A.bedSit, { neckX: 0.3 }), "shock", H.blink(3));
-    H.cam([RX + 7.5, 7.4, 2.0], [RX + 10.9, 4.3, -9.6], 50, [0.8, 12]);
+    placeChar(CH.patch, [RX + 9.5, 0.35, -9.6], 0, addPose(A.bedSit, { neckX: 0.3 }), "teary", H.blink(3));
+    H.move(60, 139, [RX + 7.4, 4.3, -2.6], [RX + 9.5, 4.5, -9.6], 42); H.mood("amber");   // eye level: his face, not the top of his beanie
     return S;
   }
   // last shot + the end card in the last second
   H.day(); S.center = [X - 13, 0, -24]; S.shadowR = 16;
   placeChar(CH.patch, [X - 13.5, 0.5, -26], 0, POSES.idle(f), "smile", H.blink(3)); H.feet(CH.patch, 0.5);   // feet exactly on the sidewalk
-  H.cam([X - 10.8, 5.4, -17.2], [X - 12.3, 4.1, -26], 50, [1.0, 9]);
+  H.move(140, END, [X - 10.8, 5.4, -17.2], [X - 12.3, 4.1, -26], 50); H.mood("day");
   if (f >= END - 30) H.card("END QUESTION", "GOES HERE?", END - 30);
   return S;
 }

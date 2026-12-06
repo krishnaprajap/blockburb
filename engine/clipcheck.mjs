@@ -21,6 +21,7 @@ const server = http.createServer((q, r) => { const u = decodeURIComponent(q.url.
 await new Promise((r) => server.listen(0, r));
 const rd = (f) => { try { return fs.readFileSync(path.join(ep, f), "utf8"); } catch { return null; } };
 let NF = 0; try { NF = JSON.parse(rd("episode.json")).frames || 0; } catch { NF = 0; }
+let STYLE = 1; try { STYLE = JSON.parse(rd("episode.json")).style || 1; } catch { STYLE = 1; }   // style 2 (6 Dec 2026, hq/STYLE-GUIDE.md): the camera never stands still
 const frames = []; for (const part of (process.env.FRAMES || `0-${(NF || 840) - 1}:2`).split(",")) { const [rng, st] = part.split(":"); if (rng.includes("-")) { const [a, b] = rng.split("-").map(Number); for (let f = a; f <= b; f += Number(st || 1)) frames.push(f); } else frames.push(Number(rng)); }
 const RULES = (rd("checks.txt") || "").split("\n").map((l) => { const i = l.indexOf("#"), body = (i < 0 ? l : l.slice(0, i)).trim(), note = i < 0 ? "" : l.slice(i + 1).trim();
   const q = body.match(/^(\w+)\s+"([^"]+)"\s*(.*)$/), t = q ? [q[1], q[2], ...q[3].split(/\s+/).filter(Boolean)] : body.split(/\s+/);
@@ -51,7 +52,7 @@ await pg.addInitScript(TEXT_SPY);
 pg.on("pageerror", (e) => console.log("PAGEERROR", e.message));
 await pg.goto(`http://127.0.0.1:${server.address().port}/index.html`); await pg.waitForFunction("window.ready === true", null, { timeout: 180000 });
 
-const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES]) => {
+const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE]) => {
   const { THREE, camera: cam, uiScene, W } = window.CHK, CH = window.CH, sc = window.CHK.scene, V = THREE.Vector3, B3 = THREE.Box3, out = [];
   // remember each character's expression (for the noexpr owner notes): wrap setFace once
   for (const c of Object.values(CH)) if (c && c.setFace && !c.__exprWrap) { const sf = c.setFace; c.setFace = (e, ...r) => { c.__expr = e; return sf.call(c, e, ...r); }; c.__exprWrap = true; }
@@ -108,8 +109,9 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES]) => {
   const lastY = {}, hov = {}, RUN = {}; let prevF = -1e9, hookSeen = null;
   const persist = (key, on, f, n) => { if (!on) { delete RUN[key]; return false; } const r = RUN[key]; if (r && r.last === prevF) r.last = f; else RUN[key] = { s: f, last: f }; return f - RUN[key].s >= n; };
   window.CLIPDETAIL = DETAIL; window.CLIPFACES = FACES;   // FACES=1: debug, print every face rect (placing cameras by numbers)
+  const camLog = [];
   for (const f of fs) {
-    const S = window.stageFrame(f); sc.updateMatrixWorld(true); uiScene.updateMatrixWorld(true); const ovName = new Map(Object.entries(W.ov || {}).map(([n, m]) => [m, n]));
+    const S = window.stageFrame(f); camLog.push([f, cam.position.clone(), cam.quaternion.clone(), cam.fov]); sc.updateMatrixWorld(true); uiScene.updateMatrixWorld(true); const ovName = new Map(Object.entries(W.ov || {}).map(([n, m]) => [m, n]));
     const own = new Set(), ownerOf = new Map(); for (const [k, c] of Object.entries(CH)) c.root.traverse((o) => { own.add(o); ownerOf.set(o, k); });
     const acts = (window.EPACTORS || []).filter(vis), actSet = new Set(); acts.forEach((a) => a.traverse((o) => actSet.add(o)));
     const nm = (o) => o.userData.name || "prop";
@@ -268,8 +270,15 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES]) => {
     if (c.n > 2) out.push(`f${Math.round(c.s * 30)} captions "${c.t}" wrap to ${c.n} lines (max 2)`); }
   if (LOOK && NF > 0 && W.ov.card) { let first = -1; for (let f = Math.max(0, NF - 60); f < NF; f++) { window.stageFrame(f); if (vis(W.ov.card)) { first = f; break; } }
     if (first >= 0 && (NF - first) / 30 > 1.04) out.push(`f${first} end card shows ${((NF - first) / 30).toFixed(2)} s (max 1 s)`); }
+  // 🔴 style 2: the camera keeps moving (push-in / drift on every shot). A still camera for more than 1 s = flagged.
+  if (LOOK && STYLE >= 2) { let s0 = null;
+    const flush = (fe) => { if (s0 !== null && fe - s0 > 30) out.push(`f${s0} camera stands still for ${((fe - s0) / 30).toFixed(1)} s (style 2: every shot pushes in or drifts, H.move)`); };
+    for (let i = 1; i < camLog.length; i++) { const [f, p, q, fov] = camLog[i], [, p0, q0, fov0] = camLog[i - 1];
+      const still = p.distanceTo(p0) < 0.004 * (f - camLog[i - 1][0]) && q.angleTo(q0) < 0.0004 && Math.abs(fov - fov0) < 0.01;
+      if (still) { if (s0 === null) s0 = camLog[i - 1][0]; } else { flush(camLog[i - 1][0]); s0 = null; } }
+    flush(camLog.length ? camLog[camLog.length - 1][0] : 0); }
   return out.length + " problems\n" + out.join("\n"); };
-const args = [frames, Number(process.env.MIN || 0.25), process.env.DETAIL === "1", process.env.LOOK !== "0", NF, RULES, CAPS, process.env.FACES === "1"];
+const args = [frames, Number(process.env.MIN || 0.25), process.env.DETAIL === "1", process.env.LOOK !== "0", NF, RULES, CAPS, process.env.FACES === "1", STYLE];
 await pg.evaluate(async (font) => { if (!document.fonts.check(`20px ${font}`)) { try { const ff = new FontFace(font, `url(/${font}.ttf)`); await ff.load(); document.fonts.add(ff); } catch (e) { console.log(e); } } }, CAPS.font);
 console.log(await pg.evaluate(check, args));
 await b.close(); server.close();

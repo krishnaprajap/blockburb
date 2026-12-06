@@ -25,7 +25,11 @@ EVERY EPISODE
   1. New chat in Claude: type  /blockburb EU   (or TOWN, LAB, GAME, HQ)
   2. Say "give me ideas"      -> Claude sends a scored list. Pick one.
   3. Say "write the script"   -> script comes in chat. Approve or ask for changes.
-  4. Record the voice in ElevenLabs and send the file to Claude.
+  4. Make the voice in ElevenLabs and send the file to Claude:
+       Voice: Adam. Model: Multilingual v2. Speed slider: 1.0. Stability ~40%, Similarity ~75%, Style 0.
+       Paste the whole script (narrator lines), Generate, Download (mp3 is fine). Do NOT change pitch or speed yourself:
+       Claude's voice tool makes it young + fast like the viral reels (pitch up to ~165 Hz, about +5 to +7 semitones, and 1.15x faster)
+       and keeps your original file.
      Other characters (e.g. a dad): Kokoro, voice + speed are in the script.
      One file per character (voice.wav, dad.wav...). Claude joins them.
   5. Claude sends stills (already fixed) and asks "change anything or go on?"

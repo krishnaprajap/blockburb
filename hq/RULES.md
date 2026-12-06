@@ -78,7 +78,7 @@ not strikes): keep every video under 60 s, because YouTube blocks claimed Shorts
 ## Rules learned
 - No clipping anywhere: walk paths avoid props/cars, seat heights from the rig (hip = root + 2), check close-ups.
 - Shadow figure must be fully opaque (any transparency turns it brown in linear light).
-- Medium/wide shots with the town in frame beat face-filling close-ups; in-world props and small UI cards; end question in a bubble.
+- (replaced 6 Dec 2026, hq/STYLE-GUIDE.md) Emotional beats in medium close-up, wides for place/scale only; in-world props and small UI cards; end question in a bubble.
 - Patch's hair: short black cut tucked under a snug beanie. Spikes, long shaggy hair and blob fringes were all rejected.
 - High top-down wide shots make standing people look like they are lying in the road: keep wide cameras low (about 10 up).
 - A low moon/sun throws long body shadows that read as a person lying on the road: keep night light high (sunFrom about [8, 70, -34]).
