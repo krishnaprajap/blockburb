@@ -30,3 +30,5 @@ engine/selftest/out/
 **/work/hook.txt
 # character sheet renders (rebuild: node ../../../engine/render.mjs in the character folder)
 town/characters/*/work/
+hq/cast/work/
+hq/town/work/

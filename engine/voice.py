@@ -15,10 +15,12 @@ def opt(k, d):
 # --speed 1.15 = faster with the same pitch; --raw = use the file as it is (owner's own voice). The untouched file is kept as work/voice_raw.wav.
 # Never twice: a file the Voice FX tab of Kokoro_Voice_Studio.html made (marker inside, or "voicefx" in the name) or a voice already at
 # 150+ Hz (Adam is ~110) is used as it is. --force processes it anyway; an explicit --pitch / --speed always processes.
-# TOWN only (owner, 6 Dec 2026: never mix EU with TOWN): outside town/episodes/ the voice is used as it is (EU keeps Patch's own voice)
-# unless --pitch / --speed / --force is given.
-TOWN = "/town/episodes/" in os.path.abspath(".").replace("\\", "/") + "/"
-RAW = "--raw" in args or not (TOWN or any(k in args for k in ("--pitch", "--speed", "--force")))
+# Hex narrates EU + TOWN (owner, 6 Dec 2026): the Adam voice is processed in town/episodes/ and in new eu/episodes/ (v1.05 on).
+# The posted EU episodes v1.01-v1.04 keep Patch's own voice as it is. Anywhere else: as it is unless --pitch / --speed / --force.
+HERE = os.path.abspath(".").replace("\\", "/") + "/"
+LEGACY = re.search(r"/eu/episodes/v1\.0[1-4][-/]", HERE) is not None
+HEX = "/town/episodes/" in HERE or ("/eu/episodes/" in HERE and not LEGACY)
+RAW = "--raw" in args or not (HEX or any(k in args for k in ("--pitch", "--speed", "--force")))
 def f0(path):   # median speaking pitch (Praat)
     try:
         import parselmouth
@@ -30,7 +32,7 @@ if os.path.abspath(src) == os.path.abspath("voice.wav") and os.path.exists("work
 if not (os.path.abspath(src) == os.path.abspath("work/voice_raw.wav")): shutil.copy(src, "work/voice_raw.wav")
 if RAW:
     shutil.copy("work/voice_raw.wav", "voice.wav")
-    if "--raw" not in args: print("voice used as it is (not a TOWN episode: no pitch/speed change; --pitch / --speed to change it)")
+    if "--raw" not in args: print("voice used as it is (a posted EU episode v1.01-v1.04 or not an episode folder: no pitch/speed change; --pitch / --speed to change it)")
 else:
     hz = f0("work/voice_raw.wav"); p = opt("--pitch", "auto"); sp = float(opt("--speed", "1.15"))
     with open("work/voice_raw.wav", "rb") as fh:

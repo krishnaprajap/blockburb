@@ -2,6 +2,7 @@
 import * as THREE from "./three.module.js";
 import * as P from "./props.js";
 import { plastic, ctex } from "./blocky.js";
+import { buildDetail } from "./detail.js";   // the town detail pass (owner, 6 Dec 2026): additive only
 
 export const SHOW = { SX: -4000, RX: -5000, lamps: [], room: [] };
 const tex = (w, h, draw, rx = 1, ry = 1) => { const t = ctex(w, h, draw); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
@@ -117,6 +118,7 @@ export function buildShowcase(scene) {
   for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, r = 300 + (i % 3) * 18; put(scene, i % 3 ? P.pine(1.4 + (i % 4) * 0.2) : P.tree(1.3), X + Math.cos(a) * r, 0, CZ + Math.sin(a) * r); }
   for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + 0.2; put(scene, P.hill(1.4 + (i % 3) * 0.3), X + Math.cos(a) * 370, 0, CZ + Math.sin(a) * 370, a); }
   for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + 0.5; put(scene, P.mountain(1.4 + (i % 3) * 0.35), X + Math.cos(a) * 470, 0, CZ + Math.sin(a) * 470); }
+  buildDetail(scene, lamps, X, CZ);   // street clutter, signs, flyers, festoon lights, park life (engine/web/detail.js)
   for (const g of lamps) { const L2 = new THREE.PointLight(0xffc979, 0, 40, 1.6); L2.position.set(g.position.x, g.position.y + 11.4, g.position.z); scene.add(L2); SHOW.lamps.push(L2); }
   SHOW.CZ = CZ; SHOW.scene = scene;
 

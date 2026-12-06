@@ -280,56 +280,67 @@ export const EXPRESSIONS = Object.keys(EXPR), VISEMES = ["A", "E", "O", "M", "F"
 /** anime eyes + brows (TOWN hero, 6 Dec 2026; opt-in o.anime = { iris, lash }): big eyes, a coloured iris (dark top -> light bottom), pupil,
  *  2 highlights from one light, a thick upper lash line with a flick at the outer corner, sharp tapered brows. Every EXPR eye type has an
  *  anime version (happy arcs, shock = tiny irises in big whites, angry = slanted lids, sad = glossy + lids tilted, smug = half lids). */
+const AE = {   // anime eye presets (owner, 6 Dec 2026: the whole cast in Hex's style; o.anime.style). ew/eh = eye size; ui/uo/uc/lc = lids (fractions of eh:
+  // upper inner, upper outer, upper arch, lower arch); flick + lower = lash flick, lower lash (alpha); lash = line width; ir/pu = iris/pupil size; hl = shine;
+  // bw/bt/by = brow weight, tilt (+ = inner ends up), drop; crow = laugh lines. o.anime.cool (Hex) has its own path.
+  girl: { ew: 0.06, eh: 0.1, ui: -0.55, uo: -0.74, uc: -1.32, lc: 1.08, flick: 1, lower: 1, lash: 0.034, ir: [0.8, 0.84], pu: [0.42, 0.48], hl: 1, bw: 1, bt: 0, by: 0 },
+  boy: { ew: 0.062, eh: 0.1, ui: -0.6, uo: -0.66, uc: -1.3, lc: 1.04, flick: 0, lower: 0, lash: 0.036, ir: [0.8, 0.86], pu: [0.4, 0.46], hl: 1.1, bw: 1.25, bt: 0, by: 0 },
+  man: { ew: 0.056, eh: 0.078, ui: -0.42, uo: -0.62, uc: -1.02, lc: 0.94, flick: 0, lower: 0.5, lash: 0.034, ir: [0.72, 0.92], pu: [0.36, 0.5], hl: 0.75, bw: 1.35, bt: -0.15, by: 0.02 },
+  old: { ew: 0.05, eh: 0.064, ui: -0.32, uo: -0.5, uc: -0.82, lc: 0.9, flick: 0, lower: 0.5, lash: 0.03, ir: [0.72, 0.95], pu: [0.36, 0.5], hl: 0.7, bw: 1.4, bt: 0.1, by: 0.035, crow: 1 },
+};
 function animeEyes(g, w, h, E, expr, eyes, blink, A, ex, ey) {
   const ink = A.lash || "#16141c", iris = A.iris || "#c8861e", sad = /^(sad|cry|teary|worried)$/.test(expr), cool = !!A.cool;   // cool = the boy version (owner, 6 Dec 2026)
-  const ew0 = w * (cool ? 0.064 : 0.06), eh0 = h * (cool ? 0.084 : 0.1);
+  const P = AE[A.style] || AE.girl, bt = A.bt != null ? A.bt : P.bt, kk = cool ? 1 : (P.lc - P.uc) / 2.4;   // kk: expression lid moves scale with the eye opening
+  const ew0 = w * (cool ? 0.064 : P.ew), eh0 = h * (cool ? 0.084 : P.eh);
   ex.forEach((x, i) => {
     const s = i ? 1 : -1;   // +1 = the screen-right eye (outer corner at +x)
     g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = ink; g.fillStyle = ink;
     if (eyes === "closed" || (eyes === "wink" && i === 1)) {   // a soft lid arc + lash flick
       g.lineWidth = h * 0.032; g.beginPath(); g.moveTo(x - ew0, ey + h * 0.01); g.quadraticCurveTo(x, ey + h * 0.06, x + ew0, ey + h * 0.01); g.stroke();
-      if (!cool) { g.lineWidth = h * 0.022; g.beginPath(); g.moveTo(x + s * ew0 * 0.85, ey + h * 0.015); g.lineTo(x + s * ew0 * 1.3, ey - h * 0.015); g.stroke(); }
+      if (!cool && P.flick) { g.lineWidth = h * 0.022; g.beginPath(); g.moveTo(x + s * ew0 * 0.85, ey + h * 0.015); g.lineTo(x + s * ew0 * 1.3, ey - h * 0.015); g.stroke(); }
     } else if (eyes === "happy") {   // ^ ^
       g.lineWidth = h * 0.04; g.beginPath(); g.moveTo(x - ew0, ey + h * 0.045); g.quadraticCurveTo(x, ey - h * 0.08, x + ew0, ey + h * 0.045); g.stroke();
     } else {
       const big = eyes === "big" || eyes === "small", k = big ? 1.12 : 1, ew = ew0 * k, eh = eh0 * (big && cool ? 1.25 : k);
       let ui = -0.55, uo = -0.74, uc = -1.32, lc = 1.08;   // lid shape (fractions of eh): upper inner / outer corner, arch; lower arch
       if (cool && !big) { ui = -0.3; uo = -0.66; uc = -0.98; lc = 0.98; }   // cool: the inner corner lower, a flat heavy lid
-      if (eyes === "half") { if (cool) { ui += 0.42; uo += 0.5; uc += 0.7; } else { ui += 0.72; uo += 0.72; uc += 1.05; } }
-      else if (eyes === "squint") { if (cool) { ui += 0.4; uo += 0.42; uc += 0.6; lc = 0.66; } else { ui += 0.62; uo += 0.62; uc += 0.92; lc = 0.62; } }
-      else if (eyes === "angry") { if (cool) { ui += 0.32; uo -= 0.04; uc += 0.25; } else { ui += 0.58; uo += 0.02; uc += 0.5; } }
-      else if (sad) { if (cool) { ui -= 0.36; uo += 0.26; uc -= 0.02; } else { ui -= 0.12; uo += 0.28; uc += 0.08; } }
-      if (blink > 0.2 && blink <= 0.5 && eyes !== "half" && eyes !== "squint") { ui += 0.5; uo += 0.5; uc += 0.72; }
+      else if (!cool && !big) { ui = P.ui; uo = P.uo; uc = P.uc; lc = P.lc; }
+      if (eyes === "half") { if (cool) { ui += 0.42; uo += 0.5; uc += 0.7; } else { ui += 0.72 * kk; uo += 0.72 * kk; uc += 1.05 * kk; } }
+      else if (eyes === "squint") { if (cool) { ui += 0.4; uo += 0.42; uc += 0.6; lc = 0.66; } else { ui += 0.62 * kk; uo += 0.62 * kk; uc += 0.92 * kk; lc *= 0.574; } }
+      else if (eyes === "angry") { if (cool) { ui += 0.32; uo -= 0.04; uc += 0.25; } else { ui += 0.58 * kk; uo += 0.02 * kk; uc += 0.5 * kk; } }
+      else if (sad) { if (cool) { ui -= 0.36; uo += 0.26; uc -= 0.02; } else { ui -= 0.12 * kk; uo += 0.28 * kk; uc += 0.08 * kk; } }
+      if (blink > 0.2 && blink <= 0.5 && eyes !== "half" && eyes !== "squint") { ui += 0.5 * kk; uo += 0.5 * kk; uc += 0.72 * kk; }
       const xi = x - s * ew, xo = x + s * ew, yi = ey + eh * ui, yo = ey + eh * uo, yc = ey + eh * uc;
       const shape = () => { g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(x, yc, xo, yo); g.bezierCurveTo(xo + s * ew * 0.08, ey + eh * 0.55, x + s * ew * 0.45, ey + eh * lc, x, ey + eh * lc);
         g.bezierCurveTo(x - s * ew * 0.55, ey + eh * lc, xi, ey + eh * 0.35, xi, yi); g.closePath(); };
       shape(); g.fillStyle = "#fff"; g.fill(); g.save(); shape(); g.clip();
-      const is = eyes === "small" ? 0.36 : eyes === "big" ? 0.56 : 1, ix = x + s * ew * (cool ? 0.02 : 0.04), iy = ey + eh * 0.12, irx = ew * (cool ? 0.74 : 0.8) * is, iry = eh * (cool ? 1.02 : 0.84) * is;
+      const is = eyes === "small" ? 0.36 : eyes === "big" ? 0.56 : 1, ix = x + s * ew * (cool ? 0.02 : 0.04), iy = ey + eh * 0.12, irx = ew * (cool ? 0.74 : P.ir[0]) * is, iry = eh * (cool ? 1.02 : P.ir[1]) * is;
       const gr = g.createLinearGradient(0, iy - iry, 0, iy + iry); gr.addColorStop(0, shade(iris, 0.32)); gr.addColorStop(0.45, iris); gr.addColorStop(1, shade(iris, 1.45));
       g.fillStyle = gr; g.beginPath(); g.ellipse(ix, iy, irx, iry, 0, 0, 7); g.fill(); g.lineWidth = h * 0.009; g.strokeStyle = shade(iris, 0.3); g.stroke();
-      g.fillStyle = shade(iris, 0.18); g.beginPath(); g.ellipse(ix, iy + iry * (cool ? 0.1 : 0.06), irx * (cool ? 0.3 : 0.42), iry * (cool ? 0.52 : 0.48), 0, 0, 7); g.fill();
+      g.fillStyle = shade(iris, 0.18); g.beginPath(); g.ellipse(ix, iy + iry * (cool ? 0.1 : 0.06), irx * (cool ? 0.3 : P.pu[0]), iry * (cool ? 0.52 : P.pu[1]), 0, 0, 7); g.fill();
       if (!big) { g.fillStyle = "rgba(20,10,30,0.28)"; g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(x, yc, xo, yo); g.lineTo(xo, yo + eh * 0.3); g.quadraticCurveTo(x, yc + eh * 0.55, xi, yi + eh * 0.3); g.closePath(); g.fill(); }
       g.restore();
-      const hl = cool ? 0.75 : 1; g.fillStyle = "#fff"; g.beginPath(); g.ellipse(ix - irx * 0.36, iy - iry * (cool ? 0.18 : 0.34), irx * (big ? 0.3 : 0.34) * hl, iry * (big ? 0.24 : 0.27) * hl, -0.3, 0, 7); g.fill();
+      const hl = cool ? 0.75 : P.hl; g.fillStyle = "#fff"; g.beginPath(); g.ellipse(ix - irx * 0.36, iy - iry * (cool ? 0.18 : 0.34), irx * (big ? 0.3 : 0.34) * hl, iry * (big ? 0.24 : 0.27) * hl, -0.3, 0, 7); g.fill();
       g.beginPath(); g.arc(ix + irx * 0.34, iy + iry * 0.42, irx * 0.15 * hl, 0, 7); g.fill();
       if (sad) { g.globalAlpha = 0.85; g.beginPath(); g.arc(ix + irx * 0.05, iy - iry * 0.05, irx * 0.11, 0, 7); g.fill(); g.globalAlpha = 1; }
-      g.strokeStyle = ink; g.lineWidth = h * (cool ? 0.042 : 0.034); g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(x, yc, xo, yo); g.stroke();   // upper lash line + flick
+      g.strokeStyle = ink; g.lineWidth = h * (cool ? 0.042 : P.lash); g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(x, yc, xo, yo); g.stroke();   // upper lash line + flick
       if (cool) { g.lineWidth = h * 0.03; g.beginPath(); g.moveTo(xo - s * ew * 0.1, yo); g.lineTo(xo + s * ew * 0.22, yo + eh * 0.2); g.stroke();   // cool: a short sharp tail down, no flick
         g.globalAlpha = 0.7; g.lineWidth = h * 0.008; g.beginPath(); g.moveTo(xo - s * ew * 0.05, yo + eh * 0.6); g.quadraticCurveTo(xo - s * ew * 0.1, ey + eh * 0.85, x + s * ew * 0.3, ey + eh * (lc - 0.03)); g.stroke(); g.globalAlpha = 1; }
-      else { g.lineWidth = h * 0.024; g.beginPath(); g.moveTo(xo - s * ew * 0.15, yo + eh * 0.02); g.lineTo(xo + s * ew * 0.42, yo - eh * 0.24); g.stroke();
-        g.lineWidth = h * 0.01; g.beginPath(); g.moveTo(xo + s * ew * 0.02, yo + eh * 0.5); g.quadraticCurveTo(xo, ey + eh * 0.8, x + s * ew * 0.35, ey + eh * (lc - 0.04)); g.stroke(); }   // lower lash, outer half
+      else { if (P.flick) { g.lineWidth = h * 0.024; g.beginPath(); g.moveTo(xo - s * ew * 0.15, yo + eh * 0.02); g.lineTo(xo + s * ew * 0.42, yo - eh * 0.24); g.stroke(); }
+        if (P.lower) { g.globalAlpha = P.lower; g.lineWidth = h * 0.01; g.beginPath(); g.moveTo(xo + s * ew * 0.02, yo + eh * 0.5); g.quadraticCurveTo(xo, ey + eh * 0.8, x + s * ew * 0.35, ey + eh * (lc - 0.04)); g.stroke(); g.globalAlpha = 1; }   // lower lash, outer half
+        if (P.crow) { g.globalAlpha = 0.45; g.lineWidth = h * 0.007; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(xo + s * ew * 0.3, yo + eh * 0.35); g.lineTo(xo + s * ew * 0.75, yo + eh * (0.35 + 0.35 * d)); g.stroke(); } g.globalAlpha = 1; } }   // laugh lines
     }
     // brows: tapered blades, thick at the inner end; tilt E[1] (+ = inner ends up), height E[2]; smug lifts one
-    const t = (E[1] - (cool ? 0.35 : 0)) * (eyes === "angry" ? 1.25 : 1), by = h * E[2] + (cool ? h * 0.012 : 0) - (eyes === "half" && i === 1 ? h * 0.035 : 0), bl = w * (cool ? 0.072 : 0.068), bx = x + s * w * 0.008, bw = cool ? 1.3 : 1;
+    const t = (E[1] + (cool ? -0.35 : bt)) * (eyes === "angry" ? 1.25 : 1), by = h * E[2] + h * (cool ? 0.012 : P.by) - (eyes === "half" && i === 1 ? h * 0.035 : 0), bl = w * (cool ? 0.072 : 0.068), bx = x + s * w * 0.008, bw = cool ? 1.3 : P.bw;
     const yIn = by - t * h * 0.034 + (eyes === "angry" ? h * 0.02 : 0), yOut = by + t * h * 0.034, xIn = bx - s * bl, xOut = bx + s * bl;
-    g.fillStyle = ink; g.beginPath(); g.moveTo(xIn, yIn - h * 0.026 * bw); g.quadraticCurveTo(bx, (yIn + yOut) / 2 - h * (cool ? 0.04 : 0.05), xOut, yOut - h * 0.012 * bw);
+    g.fillStyle = A.brow || ink; g.beginPath(); g.moveTo(xIn, yIn - h * 0.026 * bw); g.quadraticCurveTo(bx, (yIn + yOut) / 2 - h * (cool ? 0.04 : 0.05), xOut, yOut - h * 0.012 * bw);
     g.quadraticCurveTo(bx, (yIn + yOut) / 2 - h * 0.012 * (cool ? -0.4 : 1), xIn, yIn + h * 0.024 * bw); g.closePath(); g.fill();
   });
 }
 export function drawFace(g, w, h, expr, blink = 0, freckles = false, mouth = null, girl = false, anime = null) {
   g.clearRect(0, 0, w, h);
   const E = EXPR[expr] || EXPR.smile, ink = "#1b1b22", ey = h * 0.44, ex = anime ? [w * 0.36, w * 0.64] : [w * 0.37, w * 0.63];
-  if (freckles) { g.fillStyle = "rgba(150,80,50,0.55)"; for (const [x, y] of [[0.27, 0.56], [0.3, 0.6], [0.24, 0.6], [0.29, 0.53], [0.73, 0.56], [0.7, 0.6], [0.76, 0.6], [0.71, 0.53]]) { g.beginPath(); g.arc(w * x, h * y, w * 0.009, 0, 7); g.fill(); } }
+  if (freckles) { const fy = anime ? 0.05 : 0; g.fillStyle = "rgba(150,80,50,0.55)"; for (const [x, y] of [[0.27, 0.56], [0.3, 0.6], [0.24, 0.6], [0.29, 0.53], [0.73, 0.56], [0.7, 0.6], [0.76, 0.6], [0.71, 0.53]]) { g.beginPath(); g.arc(w * x, h * (y + fy), w * 0.009, 0, 7); g.fill(); } }
   g.strokeStyle = ink; g.fillStyle = ink; g.lineCap = "round"; g.lineJoin = "round";
   const lid = (x, y) => { g.lineWidth = h * 0.035; g.beginPath(); g.moveTo(x - w * 0.045, y); g.quadraticCurveTo(x, y + h * 0.035, x + w * 0.045, y); g.stroke(); };
   const dot = (x, y, sx = 1, sy = 1) => { g.fillStyle = ink; g.beginPath(); g.ellipse(x, y, w * 0.042 * sx, h * 0.1 * sy, 0, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(x + w * 0.012, y - h * 0.035 * sy, w * 0.014, 0, 7); g.fill(); };
@@ -362,7 +373,7 @@ export function drawFace(g, w, h, expr, blink = 0, freckles = false, mouth = nul
         g.fillStyle = gr; g.beginPath(); g.moveTo(x - w * 0.018, ey + h * 0.1); g.quadraticCurveTo(x - w * 0.03, h * 0.7, x - w * 0.012, h * 0.86); g.lineTo(x + w * 0.012, h * 0.86);
         g.quadraticCurveTo(x + w * 0.0, h * 0.7, x + w * 0.018, ey + h * 0.1); g.closePath(); g.fill();
         g.fillStyle = "rgba(140,205,255,0.9)"; g.beginPath(); g.ellipse(x - w * 0.006, h * 0.8, w * 0.016, h * 0.03, 0, 0, 7); g.fill(); } }); }
-  if ((girl || expr === "smile" || expr === "grin" || expr === "laugh" || expr === "wink") && !(anime && anime.cool)) { g.fillStyle = girl ? "rgba(255,110,140,0.34)" : "rgba(255,120,120,0.28)"; for (const x of [0.27, 0.73]) { g.beginPath(); g.ellipse(w * x, h * 0.62, w * 0.05, h * 0.04, 0, 0, 7); g.fill(); } }
+  if ((girl || expr === "smile" || expr === "grin" || expr === "laugh" || expr === "wink") && !(anime && (anime.cool || /^(boy|man|old)$/.test(anime.style || "")))) { g.fillStyle = girl ? "rgba(255,110,140,0.34)" : "rgba(255,120,120,0.28)"; for (const x of [0.27, 0.73]) { g.beginPath(); g.ellipse(w * x, h * 0.62, w * 0.05, h * 0.04, 0, 0, 7); g.fill(); } }
   const m = mouth || E[3], mx = w * 0.5, my = h * 0.68; g.fillStyle = ink; g.strokeStyle = girl ? "#d4456a" : ink; g.lineWidth = h * (girl ? 0.05 : 0.045);
   const open = (rw, rh, teeth = true, tongue = true) => { g.fillStyle = "#3a1418"; g.beginPath(); g.ellipse(mx, my, w * rw, h * rh, 0, 0, 7); g.fill();
     if (tongue) { g.fillStyle = "#e86a7a"; g.beginPath(); g.ellipse(mx, my + h * rh * 0.45, w * rw * 0.6, h * rh * 0.4, 0, 0, Math.PI); g.fill(); }
@@ -479,6 +490,16 @@ function hairLock(mat, pts, w, d, base = 0.03, flick = 0, shape = "lock") {   //
   const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
   const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; return m;
 }
+/** the cast upgrade (owner, 6 Dec 2026): anime clumps on top of a hairShell(bottom, thick). Returns clump(th, s0, s1, curl, w, d, tipLift, rootSink):
+ *  a leaf lock from s0 to s1 along azimuth th (curling by curl rad) that lies on the shell, its tip lifted off by tipLift. */
+function shellClumps(g, mat, bottom, thick, dome = 0.1) {
+  const lm = mat.clone(); lm.map = strandTex(); lm.side = THREE.DoubleSide; lm.roughness = Math.min(lm.roughness ?? 0.6, 0.55);
+  const top = HEAD_H / 2, lift = (a, s) => { if (s < 0) { a += Math.PI; s = -s; } a = Math.atan2(Math.sin(a), Math.cos(a));
+    if (s <= 0.4) { const v = s / 2; return thick(a, v) + dome * (1 - (s / 0.4) ** 2); }
+    const y = headAt(a, s).y, yb = bottom(a), v = Math.min(1, 0.2 + 0.8 * (top - y) / Math.max(0.05, top - yb)); return thick(a, v); };
+  return (th, s0, s1, curl, w, d, tl = 0, sk = 0.012) => g.add(hairLock(lm, [0, 0.3, 0.62, 1].map((q, i) => { const a = th + curl * q * q, s = s0 + (s1 - s0) * q;
+    return [a, s, Math.max(0, lift(a, s) - sk + (i === 3 ? tl : 0))]; }), w, d, 0.0, 0, "leaf"));
+}
 let _strand = null;
 function strandTex() { if (_strand) return _strand; _strand = ctex(512, 128, (c, w, h) => { c.fillStyle = "#ffffff"; c.fillRect(0, 0, w, h);
   for (let i = 0; i < 260; i++) { const x = (i * 197) % w, v = 0.78 + ((i * 53) % 22) / 100; c.strokeStyle = `rgb(${v * 255 | 0},${v * 255 | 0},${v * 255 | 0})`; c.lineWidth = 2 + (i % 3); c.beginPath(); c.moveTo(x, 0); c.quadraticCurveTo(x + 6, h / 2, x - 4, h); c.stroke(); } });
@@ -494,7 +515,11 @@ function hairGroup(o) {
   if (st === "neat") { // neat side part (Boss, Developer): hairline above the brows, swept volume on one side
     const fr = (a) => sm01(0.45, 1.0, Math.abs(a));
     g.add(hairShell(mat, (a) => 0.42 - 0.4 * fr(a) - 0.18 * sm01(2.2, 3.1, Math.abs(a)), (a, v) => 0.05 + 0.07 * (1 - v) + (a < 0 ? 0.03 : 0)));
-    const q = add(new THREE.SphereGeometry(1, 28, 16), -0.12, 0.62, 0.22, -0.35, 0.2, 0.25); q.scale.set(0.46, 0.16, 0.36);
+    if (!o.anime) { const q = add(new THREE.SphereGeometry(1, 28, 16), -0.12, 0.62, 0.22, -0.35, 0.2, 0.25); q.scale.set(0.46, 0.16, 0.36); return g; }
+    const bot = (a) => 0.42 - 0.4 * fr(a) - 0.18 * sm01(2.2, 3.1, Math.abs(a)), C = shellClumps(g, mat, bot, (a, v) => 0.05 + 0.07 * (1 - v) + (a < 0 ? 0.03 : 0));
+    for (let i = 0; i < 12; i++) { const th = Math.PI - 1.9 + (3.8 * i) / 11; C(th, 0.05, 0.75 + 0.35 * sm01(1.0, 2.6, Math.abs(Math.atan2(Math.sin(th), Math.cos(th)))), 0.12 * Math.sin(i * 1.7), 0.17, 0.035, 0.01); }   // combed back
+    for (const [th, s1, cu] of [[-0.75, 0.62, 0.55], [-0.4, 0.66, 0.6], [-0.05, 0.7, 0.62], [0.3, 0.72, 0.55], [0.62, 0.74, 0.4], [0.95, 0.86, 0.3]])   // the swept fringe: off the part, across + up
+      C(th - 0.35, 0.08, s1, cu, 0.16, 0.04, 0.05);
     return g;
   }
   if (st === "long") { // long flowing hair (Ava): centre part, frames the face, falls past the shoulders; white headband + star clips
@@ -502,8 +527,17 @@ function hairGroup(o) {
     const bottom = (a) => 0.47 * (1 - side(a)) + (-1.45 + 0.05 * Math.sin(a * 9) - 0.12 * sm01(2.4, 3.1, Math.abs(a))) * side(a);
     const thick = (a, v) => 0.04 + 0.025 * (1 - v) + side(a) * (0.03 + 0.16 * v * v);
     g.add(hairShell(mat, bottom, thick));
-    const band = new THREE.Mesh(new THREE.TorusGeometry(HEAD_R + 0.12, 0.055, 8, 40, Math.PI), plastic({ color: "#f4f4f2", roughness: 0.35 })); band.position.set(0, 0.3, 0.16); band.rotation.set(-0.25, 0, 0); band.scale.set(1.0, 0.72, 1); g.add(band);
-    for (const [x, y, z, r] of [[0.5, 0.5, 0.4, 0.9], [-0.48, 0.42, 0.44, -0.6]]) { const st2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.1, 0), plastic({ color: "#e8eaee", metalness: 0.6, roughness: 0.25 })); st2.position.set(x, y, z); st2.scale.set(1, 1.4, 0.45); st2.rotation.set(0, r, 0.6); g.add(st2); }
+    if (o.anime) { const C = shellClumps(g, mat, bottom, thick, 0.03);   // the cast upgrade: bangs, long locks, a pointed hem
+      for (let i = 0; i < 7; i++) { const th = -0.56 + (1.12 * i) / 6; C(th, 0.18, 0.9 + 0.03 * Math.sin(i * 2.3) - 0.04 * (Math.abs(th) < 0.1 ? 1 : 0), 0.1 * Math.sign(th) + 0.04 * Math.sin(i * 1.3), 0.11, 0.035, 0.02); }
+      for (const sg of [-1, 1]) for (let i = 0; i < 6; i++) { const th = sg * (0.62 + (1.15 * i) / 5); C(th, 0.3, 2.55 + 0.12 * Math.sin(i * 1.9), sg * 0.08 * Math.sin(i * 2.1), 0.16, 0.04, 0.03); }
+      for (let i = 0; i < 8; i++) { const th = Math.PI - 1.25 + (2.5 * i) / 7; C(th, 0.15, 2.6 + 0.12 * Math.sin(i * 2.7), 0.06 * Math.sin(i * 1.3), 0.18, 0.045, 0.03); } }
+    const band = new THREE.Mesh(new THREE.TorusGeometry(HEAD_R + 0.12, 0.055, 8, 40, Math.PI), plastic({ color: "#f4f4f2", roughness: 0.35 })); band.position.set(0, 0.3, 0.16); band.rotation.set(-0.25, 0, 0); band.scale.set(1.0, 0.72, 1);
+    if (o.anime) { const P = []; for (let i = 0; i <= 40; i++) { const u = (i / 40) * 2 - 1, s = Math.abs(u) * 1.08, [p, n] = headProj(headAt(Math.sign(u || 1) * Math.PI / 2, s));
+        P.push(p.addScaledVector(n, 0.165 - 0.1 * sm01(0.45, 0.98, s)).add(new THREE.Vector3(0, 0, 0.1))); }
+      band.geometry.dispose(); band.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 80, 0.05, 10, false); band.position.set(0, 0, 0); band.rotation.set(0, 0, 0); band.scale.set(1, 1, 1); } g.add(band);
+    for (const [x, y, z, r] of [[0.5, 0.5, 0.4, 0.9], [-0.48, 0.42, 0.44, -0.6]]) { const st2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.1, 0), plastic({ color: "#e8eaee", metalness: 0.6, roughness: 0.25 })); st2.position.set(x, y, z); st2.scale.set(1, 1.4, 0.45); st2.rotation.set(0, r, 0.6);
+      if (o.anime) { const [p, n] = headProj(new THREE.Vector3(x, y, z)); st2.position.copy(p.addScaledVector(n, 0.15));   // lies flat on the hair
+        st2.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), 0.6)); } g.add(st2); }
     return g;
   }
   if (st === "bob2") { // soft bob (Ava): side-swept bangs, ends curl under at the jaw, wavy edge, star clip
@@ -540,6 +574,18 @@ function hairGroup(o) {
     for (let j = 0; j < rows; j++) for (let i = 0; i < seg; i++) { const k = j * (seg + 1) + i; idx.push(k, k + seg + 1, k + 1, k + 1, k + seg + 1, k + seg + 2); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
     const band = new THREE.Mesh(geo, mat.clone()); band.material.side = THREE.DoubleSide; band.castShadow = band.receiveShadow = true; g.add(band);
+    if (o.hair.tufts) {   // the cast upgrade (owner, 6 Dec 2026): a jagged anime fringe out from under the beanie, sidelocks to the cheeks, flat over the band at the back
+      const lm = mat.clone(); lm.map = strandTex(); lm.side = THREE.DoubleSide; lm.roughness = 0.5;
+      const T = [[0.02, 1.17, -0.08, 0.055, 0.005]];   // [angle, tip s, curl, half-width, tip lift]; eyes sit at |a| 0.15-0.38, their tops at y 0.13 (s 1.04)
+      for (const sg of [-1, 1]) T.push([sg * 0.17, 1.045, sg * 0.02, 0.06, 0], [sg * 0.3, 1.04, -sg * 0.02, 0.065, 0], [sg * 0.45, 1.15, -sg * 0.06, 0.07, 0.005],
+        [sg * 0.6, 1.25, -sg * 0.09, 0.075, 0.01], [sg * 0.76, 1.36, -sg * 0.1, 0.08, 0.012], [sg * 0.93, 1.4, -sg * 0.06, 0.085, 0.015],
+        [sg * 1.12, 1.33, sg * 0.04, 0.09, 0.02], [sg * 1.34, 1.36, sg * 0.06, 0.095, 0.025], [sg * 1.58, 1.31, sg * 0.08, 0.095, 0.03], [sg * 1.82, 1.34, sg * 0.06, 0.1, 0.03],
+        [sg * 2.08, 1.28, sg * 0.05, 0.1, 0.03], [sg * 2.36, 1.31, sg * 0.04, 0.1, 0.03], [sg * 2.64, 1.27, sg * 0.03, 0.1, 0.03], [sg * 2.92, 1.3, sg * 0.02, 0.1, 0.03]);
+      T.push([Math.PI, 1.27, 0.03, 0.1, 0.03]);
+      const old = o.hair.tufts === "sides";   // Grandpa: only the wispy sides + back under the hat brim, rooted higher, shorter
+      for (const [th, s1, curl, w, tl] of T) { const band = Math.abs(th) > 1.05; if (old && !band) continue;
+        const s0 = old ? 0.8 : 0.975, L = band ? [0.02, 0.05, 0.055, 0.055 + tl] : [0, 0.008, 0.01, 0.01 + tl];
+        g.add(hairLock(lm, [0, 0.3, 0.62, 1].map((q, i) => [th + (old ? 1.6 : 1) * curl * q * q, s0 + ((old ? s1 - 0.08 : s1) - s0) * q, L[i]]), old ? w * 0.8 : w, old ? 0.022 : 0.028, 0.01, 0, "leaf")); } }
     return g;
   }
   if (st === "fringe") { // one sculpted shell: swept locks across the forehead, sideburns, short nape; top tucked under the beanie
@@ -790,7 +836,7 @@ export function makeChar(o) {
     setFace(expr, blink = 0, mouth = null) { const k = expr + (blink > 0.5 ? "b" : blink > 0.2 ? "h" : "") + (mouth || ""); if (k !== lastFace) { drawFace(fg, 512, 460, expr, blink, !!o.freckles, mouth, !!o.girl, o.anime || null);
         if (o.stubble) { fg.fillStyle = o.stubble; fg.globalAlpha = 0.2; for (let i = 0; i < 260; i++) { const x = 512 * (0.3 + 0.4 * ((i * 0.618) % 1)), y = 460 * (0.6 + 0.24 * ((i * 0.377) % 1)); if (Math.abs(x - 256) < 56 && Math.abs(y - 460 * 0.69) < 26) continue; fg.fillRect(x, y, 5, 5); } fg.globalAlpha = 1; }
         if (o.mustache) { fg.fillStyle = o.mustache; fg.beginPath(); fg.ellipse(512 * 0.44, 460 * 0.6, 46, 18, -0.25, 0, 7); fg.ellipse(512 * 0.56, 460 * 0.6, 46, 18, 0.25, 0, 7); fg.fill(); }
-        if (o.glasses) { fg.strokeStyle = "#3a2f28"; fg.lineWidth = 9; for (const x of [0.37, 0.63]) { fg.beginPath(); fg.arc(512 * x, 460 * 0.44, 52, 0, 7); fg.stroke(); } fg.beginPath(); fg.moveTo(512 * 0.37 + 52, 460 * 0.42); fg.lineTo(512 * 0.63 - 52, 460 * 0.42); fg.stroke(); }
+        if (o.glasses) { const gx = o.anime ? [0.36, 0.64] : [0.37, 0.63]; fg.strokeStyle = "#3a2f28"; fg.lineWidth = 9; for (const x of gx) { fg.beginPath(); fg.arc(512 * x, 460 * 0.44, 52, 0, 7); fg.stroke(); } fg.beginPath(); fg.moveTo(512 * gx[0] + 52, 460 * 0.42); fg.lineTo(512 * gx[1] - 52, 460 * 0.42); fg.stroke(); }
         if (o.plaster) { fg.save(); fg.translate(512 * 0.72, 460 * 0.585); fg.rotate(-0.4); fg.fillStyle = o.plaster === true ? "#f0dcc0" : o.plaster; fg.beginPath(); fg.roundRect(-42, -14, 84, 28, 13); fg.fill();   // TOWN face: plaster
           fg.fillStyle = "rgba(255,255,255,0.4)"; fg.fillRect(-14, -11, 28, 22); fg.fillStyle = "rgba(120,80,50,0.35)"; for (const [x, y] of [[-31, -5], [-25, 5], [25, -5], [31, 5]]) { fg.beginPath(); fg.arc(x, y, 2.4, 0, 7); fg.fill(); } fg.restore(); }
         ftex.needsUpdate = true; lastFace = k; } },
@@ -840,28 +886,28 @@ export function makeShadow(o) {
 }
 
 export const OUTFITS = {
-  grandpa: { skin: "#e8c09a", shirt: { type: "cardigan", base: "#7d6b4c", inner: "#efe7d6" }, pants: { base: "#4b4f5c" }, shoes: "#5a3a24",
-    hair: { color: "#c9ccd2", style: "short", top: 0.48 }, fedora: { color: "#6b4a2e", band: "#2a2018" }, mustache: "#c9ccd2", glasses: true },
-  dev: { skin: "#d9a77c", shirt: { type: "hoodie", base: "#6a4fb0" }, pants: { base: "#2e3140" }, shoes: "#f4f4f2", hair: { color: "#1c1a22", style: "neat" }, headphones: "#e2453c" },
-  patch: { skin: "#eccaa4", freckles: true, shirt: { type: "bomber", base: "#ea7a38", tee: "#1c1c20", rib: "#2a2a30" }, pants: { base: "#3c3c44", seams: true }, shoes: "#f4f4f2",
-    hair: { color: "#1d1b21", style: "short" }, beanie: "#c9962c", lanyard: true },
+  grandpa: { anime: { style: "old", iris: "#7a6250", brow: "#c9ccd2" }, skin: "#e8c09a", shirt: { type: "cardigan", base: "#7d6b4c", inner: "#efe7d6" }, pants: { base: "#4b4f5c" }, shoes: "#5a3a24",
+    hair: { color: "#c9ccd2", style: "short", top: 0.48, tufts: "sides" }, fedora: { color: "#6b4a2e", band: "#2a2018" }, mustache: "#c9ccd2", glasses: true },
+  dev: { anime: { style: "man", iris: "#6650a8", brow: "#1c1a22" }, skin: "#d9a77c", shirt: { type: "hoodie", base: "#6a4fb0" }, pants: { base: "#2e3140" }, shoes: "#f4f4f2", hair: { color: "#1c1a22", style: "neat" }, headphones: "#e2453c" },
+  patch: { anime: { style: "boy", iris: "#c07a22", brow: "#1d1b21" }, skin: "#eccaa4", freckles: true, shirt: { type: "bomber", base: "#ea7a38", tee: "#1c1c20", rib: "#2a2a30" }, pants: { base: "#3c3c44", seams: true }, shoes: "#f4f4f2",
+    hair: { color: "#1d1b21", style: "short", tufts: true }, beanie: "#c9962c", lanyard: true },
   max: { skin: "#f2c79a", shirt: { type: "hoodie", base: "#2fa3b5" }, pants: { base: "#3d5fa8" }, shoes: "#f4f4f2", hair: { color: "#5a3a24", style: "swoop" } },
-  ava: { skin: "#c98d5e", girl: true, shirt: { type: "cute", base: "#ffb0c8", accent: "#ff5c8a" }, pants: { base: "#8fb0dc", denim: true, baggy: true }, shoes: "#ffd0dc", hair: { color: "#5a3420", style: "long" } },
-  boss: { skin: "#f0c8a8", shirt: { type: "suit", base: "#2c3550", tie: "#c62f35" }, pants: { base: "#2c3550" }, shoes: "#1c1c22", hair: { color: "#a2a8b0", style: "neat" }, mustache: "#a2a8b0" },
+  ava: { anime: { style: "girl", iris: "#8a5a32", brow: "#5a3420" }, skin: "#c98d5e", girl: true, shirt: { type: "cute", base: "#ffb0c8", accent: "#ff5c8a" }, pants: { base: "#8fb0dc", denim: true, baggy: true }, shoes: "#ffd0dc", hair: { color: "#5a3420", style: "long" } },
+  boss: { anime: { style: "man", iris: "#4a6a8a", brow: "#8a9098", bt: -0.45 }, skin: "#f0c8a8", shirt: { type: "suit", base: "#2c3550", tie: "#c62f35" }, pants: { base: "#2c3550" }, shoes: "#1c1c22", hair: { color: "#a2a8b0", style: "neat" }, mustache: "#a2a8b0" },
   hex: { skin: "#e8b98f", plaster: true, anime: { iris: "#e8325f", cool: true }, hightops: true,   // LOCKED 6 Dec 2026 (owner): Hex, the TOWN face, also in EU
     shirt: { type: "zip", base: "#1a1a1f", tee: "#f2f2ee", print: "#a3a5ad", chain: true, tag: "HEX" },
     pants: { base: "#1e1e24", denim: true, ripped: true, stitch: "#3a3a42" }, shoes: "#232328", hair: { color: "#141318", style: "messy" } },
-  sam: { skin: "#8d5a3b", shirt: { type: "hoodie", base: "#f0c23a" }, pants: { base: "#5a4636" }, shoes: "#2f6fd6", hair: { color: "#17141b", style: "curls" } },
+  sam: { anime: { style: "boy", iris: "#6a3c1e", brow: "#17141b" }, skin: "#8d5a3b", shirt: { type: "hoodie", base: "#f0c23a" }, pants: { base: "#5a4636" }, shoes: "#2f6fd6", hair: { color: "#17141b", style: "curls" } },
   // v1.03 "It Rained 300 Dads Today": generic dads + Patch's dad (pending the owner's OK)
-  dad1: { skin: "#e9c19c", shirt: { type: "polo", base: "#2f4f7a", collar: "#e8ecf2" }, pants: { base: "#c8b48a", shorts: true }, socks: "#f4f4f2", sandals: "#6b4a2e", shoes: "#6b4a2e",
+  dad1: { anime: { style: "man", iris: "#5a3a24", brow: "#5a3a24" }, skin: "#e9c19c", shirt: { type: "polo", base: "#2f4f7a", collar: "#e8ecf2" }, pants: { base: "#c8b48a", shorts: true }, socks: "#f4f4f2", sandals: "#6b4a2e", shoes: "#6b4a2e",
     hair: { color: "#5a3a24", style: "short", top: 0.3 }, cap: { color: "#c8372d", logo: "#f4f4f2" }, mustache: "#5a3a24", belly: true },
-  dad2: { skin: "#d6a27a", shirt: { type: "polo", base: "#4f8a4b", collar: "#3c6e3a" }, pants: { base: "#6b6f78", shorts: true }, socks: "#f4f4f2", shoes: "#f4f4f2",
+  dad2: { anime: { style: "man", iris: "#4a6a5a", brow: "#7a7a82" }, skin: "#d6a27a", shirt: { type: "polo", base: "#4f8a4b", collar: "#3c6e3a" }, pants: { base: "#6b6f78", shorts: true }, socks: "#f4f4f2", shoes: "#f4f4f2",
     hair: { color: "#9a9aa2", style: "short", top: 0.3 }, glasses: true, stubble: "#7a7a82", belly: true },
-  dad3: { skin: "#8d5a3b", shirt: { type: "hawaii", base: "#e86a3a", flower: "#ffd84a", leaf: "#2f7a4a" }, pants: { base: "#d9c79c", shorts: true }, sandals: "#3a2a20", shoes: "#3a2a20",
+  dad3: { anime: { style: "man", iris: "#5a3420", brow: "#2a2228" }, skin: "#8d5a3b", shirt: { type: "hawaii", base: "#e86a3a", flower: "#ffd84a", leaf: "#2f7a4a" }, pants: { base: "#d9c79c", shorts: true }, sandals: "#3a2a20", shoes: "#3a2a20",
     hair: { color: "#2a2228", style: "curly" }, mustache: "#1c1a22", belly: true },
-  dad4: { skin: "#f0c8a8", shirt: { type: "polo", base: "#8fc3e8", collar: "#f4f4f2" }, pants: { base: "#b49a6e" }, shoes: "#5a3a24", hair: { color: "#7a5a3a", style: "sidepart" }, stubble: "#7a5a3a" },
-  dad5: { skin: "#c98d5e", shirt: { type: "tee", base: "#9aa0a8", stripe: "#2f6fd6" }, pants: { base: "#2c3550", shorts: true }, socks: "#f4f4f2", shoes: "#f4f4f2",
+  dad4: { anime: { style: "man", iris: "#3a6a9a", brow: "#7a5a3a" }, skin: "#f0c8a8", shirt: { type: "polo", base: "#8fc3e8", collar: "#f4f4f2" }, pants: { base: "#b49a6e" }, shoes: "#5a3a24", hair: { color: "#7a5a3a", style: "neat" }, stubble: "#7a5a3a" },
+  dad5: { anime: { style: "man", iris: "#5a3a24", brow: "#1c1a22" }, skin: "#c98d5e", shirt: { type: "tee", base: "#9aa0a8", stripe: "#2f6fd6" }, pants: { base: "#2c3550", shorts: true }, socks: "#f4f4f2", shoes: "#f4f4f2",
     hair: { color: "#1c1a22", style: "short" }, cap: { color: "#2f6fd6", back: true }, mustache: "#1c1a22", belly: true },
-  patchdad: { skin: "#eccaa4", freckles: true, shirt: { type: "jacket", base: "#6b4a33", tee: "#8a8f98" }, pants: { base: "#2f3f5c", denim: true }, shoes: "#4a3428",
+  patchdad: { anime: { style: "man", iris: "#c07a22", brow: "#1d1b21" }, skin: "#eccaa4", freckles: true, shirt: { type: "jacket", base: "#6b4a33", tee: "#8a8f98" }, pants: { base: "#2f3f5c", denim: true }, shoes: "#4a3428",
     hair: { color: "#1d1b21", style: "short" }, cap: { color: "#b8963e", logo: "#e2453c" }, stubble: "#1d1b21" },
 };
