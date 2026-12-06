@@ -23,7 +23,7 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
 3. Big hook text at frame 0 (3-6 words) + motion + a sound hit in the first 0.5 s.
 4. A question only the last line answers; twist planted early (rewatch pays); end on the twist (no CTA).
 5. (owner, 3 Dec 2026) Standalone, out-of-the-box, absurd stories; no series knowledge needed, sense optional, the hook is everything.
-   Patch narrates in first person; no spoken update line; end card 1 s max. Research: `eu/research-2026-12-03.md`.
+   **Hex narrates in first person in EU + TOWN; Patch = his goofy best friend in EU** (owner, 6 Dec 2026); no spoken update line; end card 1 s max. Research: `eu/research-2026-12-03.md`.
 6. (owner, 5 Dec 2026) Shorts algorithm (`hq/research-2026-12-05-shorts-algorithm.md`): retention beats every other stat (smallest first dip, flattest line).
    Every idea passes the "anyone test" (zero interest in the topic still gets it at frame 0). No call to action in the video (gate: hookcheck `cta`);
    post pack = ONE ask, the question in the pinned comment; never reward/require subscribing. One Short every day, never a weak one
@@ -37,7 +37,7 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
    payoff lists them back and flips them, last line echoes the first. Every shot: one motivated light + rim, darker background, the camera always moving.
    Tropes from anime/movies/shows are fine; never name, recreate or copy a specific show, film or character.
 9. (owner, 6 Dec 2026) **Length: 55-59 s, ONE complete story per video, no series / no parts.** Music = one of the owner's 6 songs (under 60 s because they're copyrighted).
-   **TOWN voice = ElevenLabs "Adam"** (EU keeps Patch's own voice: voice.py changes voices only in town/episodes/), made young + fast by `python3 engine/voice.py <file>` (auto pitch to ~165 Hz like the reference narrators, x1.15 speed; `--pitch 5`
+   **Narrator voice (Hex) = ElevenLabs "Adam" in EU + TOWN** (owner, 6 Dec 2026; posted EU v1.01-v1.04 keep Patch's own voice, voice.py leaves them as they are), made young + fast by `python3 engine/voice.py <file>` (auto pitch to ~165 Hz like the reference narrators, x1.15 speed; `--pitch 5`
    to force semitones, `--raw` for the owner's own voice). ~150-170 words of narration in 55 s.
    Or the owner does it in `Kokoro_Voice_Studio.html` (repo root) -> Voice FX tab: voice.py sees its marker (or 150+ Hz) and never shifts twice (`--force` overrides).
 10. (owner, 6 Dec 2026) **Visual style 2** (engine): every shot `H.move` (camera always moving, auto background blur) + `H.mood` (night | mystery | fear | amber | sunset | day:
@@ -62,11 +62,11 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 - Commit + push important work to `main` (not re-rendered frames or temp files).
 
 ## Codewords (ask if none is given)
-EU = Earth Update (Patch), main series, `eu/` | TOWN = In This Town (standalone stories inspired by web series/shows/anime/movies; its face = **Hex**, also used in EU (owner, 6 Dec 2026), + its own cast; otherwise never mixed with EU), `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
+EU = Earth Update (narrator Hex + his best friend Patch), main series, `eu/` | TOWN = In This Town (standalone stories inspired by web series/shows/anime/movies; its face = **Hex**, also used in EU (owner, 6 Dec 2026), + its own cast; otherwise never mixed with EU), `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
 Each folder's `README.md` has format, rules, status and the next step. Tests: EU-TEST 1, TOWN-TEST 1 (no version numbers).
 
 ## Engine (shared, never copy into an episode) `engine/`
-- `web/`: `blocky.js` characters, `props.js` props, `showcase.js` LOCKED town (x=-4000) + Patch's room (x=-5000), `sets.js` LOCKED hallway (x=-6000) + dev office (x=-7000),
+- `web/`: `blocky.js` characters, `props.js` props, `showcase.js` LOCKED town (x=-4000) + Patch's room (x=-5000), `detail.js` town detail pass (street props, flyers, string lights; additive), `sets.js` LOCKED hallway (x=-6000) + dev office (x=-7000),
   `motion.js`, `physics.js`, `main.js` renderer, **`eplib.js` the shared episode toolkit** (hook, phone, issue card, end card, tags, dev office, looks, windows, blanket).
 - New episode: copy **`engine/template/story.js`** (uses eplib; write only the shots) + **`engine/template/audio.py`** (the channel music + SFX library). Places + cameras: **`engine/STAGING.md`** (never read main/showcase/props for coordinates).
 - Tools: `gate.sh` (EVERY check; `hookcheck.py`, `clipcheck.mjs`, selftest, allow, changes), `approve.sh`, `videocheck.py` (final video, PC), `hooks/gate-hook.mjs`, `selftest/` (planted mistakes), `voice.py` (voice -> words/mouth/captions + frame list), `stills.sh` (stills with captions + UI zones + gate), `render.mjs`, `verify.mjs`, `clipcheck.mjs`,
@@ -74,7 +74,7 @@ Each folder's `README.md` has format, rules, status and the next step. Tests: EU
 - An episode folder: `script.md`, `voice.wav`, `story.js`, `audio_vXXX.py`, `episode.json`, `post.md`, `work/`, `frames/`, `out/`.
 
 ## Locked (details in hq/RULES.md)
-Town, props (real scale: 1 m = 3.1 units, Patch 5.3 tall), characters (Patch v3, the Developer, Grandpa + shadow, Ava, Sam, the Boss, Hex), motion pack,
+Town, props (real scale: 1 m = 3.1 units, Patch 5.3 tall), characters (Patch v3, the Developer, Grandpa + shadow, Ava, Sam, the Boss, Hex; the cast's anime faces + clump hair 6 Dec 2026: `hq/cast/sheet_cast.jpg`), motion pack,
 physics add-on, indoor sets, v1.01. Don't move/remove anything in the town without the owner's OK; new places go on empty land.
 Physics auto-use: anything that falls/bounces/tumbles or a character slipping -> `S.physics` for that shot only.
 

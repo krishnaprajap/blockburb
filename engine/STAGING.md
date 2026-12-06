@@ -40,6 +40,13 @@ H.lieInBed / H.hatLift / H.cam). Write only the shots.
 ### Main St, west sidewalk (shops)
 - 🔴 MEASURED (3 Dec 2026): west sidewalk slab x X-17..X-8, y 0.5 (the CURB EDGE is X-8, not X-9.5); road x X-8..X+8, y 0.01; east sidewalk X+8..X+17, y 0.5; cross street road z -68..-52. Lamps stand at X-9.5 ON the sidewalk. Anything at x between X-9.5 and X-8 is ON THE SIDEWALK (y 0.5). Shop fronts face +x at x X-23: CAFE z -32, PIZZA -18, BAKERY -4, BOOKS 10, TOYS 24.
 - Obstacles: lamps (X-9.5, z -26 / 4 / 34), vending machine (X-15, -11), bike (X-14, 3.5), bench (X-14, 17), hydrant (X-9.8, 18), bus stop (X+12.2, 9).
+- 🔴 Town detail (6 Dec 2026, `engine/web/detail.js`, more obstacles): west fronts (x X-16): cafe sets z -31.4 / -42.2, chalkboards z -38.4 / -24.9 / -5.3,
+  notice board (X-16.4, 2.6) facing +x, book cart z 9.6. West curb (X-8.9): parking meters z -44 -36 -14 -2 13.5 22.5 40 46, news boxes (X-9.4, 30).
+  East curb (X+8.9): meters z -46 -32 -22 -16 2 18 32 40, news box (X+9.4, 15). East fronts (X+16.2): flower stand z 15.6, fruit stand z -17.5.
+  String lights y 8.6-9.9 from lamp to lamp along both curbs (X±9.5). The middle lane X-15..X-10 (east X+10..X+15) stays free for staging.
+  Elsewhere: manholes (Main St lanes X±4, Park Ave z CZ±4), drains (X±7.35); house street bins (X-18.4, lot z-11.9 / east X+18.4, lot z+11.9),
+  flower beds (X-23.5, lot z+6.2 and z-0.2), a gnome (X-22, -130.4); plaza pigeons (FX+7.2, FZ+0.6); picnic tables (X-62, -88) (X-80, -92);
+  ducks (X-92, -157) (X-111, -165), lily pads (X-122, -160), reeds (X-84.8, -145.9) (X-128, -151.1); roof units (shop roofs, y 20.8); school sign (X-40, CZ+9.9).
 - Spots used: Patch (X-13.5, -26) with phone, cam (X-10.8, 5.4, -17.2) -> (X-12.3, 4.1, -26). Two talking at PIZZA: Patch (X-14.9, -17.2, ry PI/2-0.5),
   Sam (X-11.2, -17.2, ry -PI/2+0.5), cam (X-11.4, 5.8, -5.5) -> (X-13.05, 4.7, -17.2) (clears the vending machine). Street wide: cam (X-10.2, 6.2, 9) -> (X-14, 3.8, -10).
 ### Lake dock (park, north-west)
