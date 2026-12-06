@@ -32,6 +32,10 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
    no "If" first sentence (gate: hookcheck), no "you" riddle. Cold-viewer test before any script: write what a stranger knows after 2 s;
    not the premise = rewrite (hookscore alone rewards riddles). Frame 0 = ONE idea, big. The picture shows what the voice says.
    Every video pays off its own question before the end (series parts too: tease the next part after the payoff). One story per video.
+8. (owner, 6 Dec 2026) **Learned from 8 viral reference reels: `hq/STYLE-GUIDE.md` (lighting, camera, faces, sets) + `hq/research-2026-12-06-viral-reels.md` (script formula).
+   Read both before any script or staging.** Rule + "mine" by 4 s, 3-4 funny proofs of the rule, exact numbers, a day-by-day countdown, clues disguised as details,
+   payoff lists them back and flips them, last line echoes the first. Every shot: one motivated light + rim, darker background, the camera always moving.
+   Tropes from anime/movies/shows are fine; never name, recreate or copy a specific show, film or character.
 Hooks **90+** (owner, 5 Dec 2026) on `.claude/skills/yt-script/hookscore.py --hook "..."`, 14 words or fewer (the gate scores only the first 5 s); never hand over a WEAK one; say honestly where it is weak.
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 
