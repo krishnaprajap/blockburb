@@ -1,4 +1,4 @@
-// TOWN face: the hero, character sheet (6 Dec 2026). NOT an episode (no episode.json). The main character of every TOWN video.
+// Hex: character sheet (LOCKED 6 Dec 2026). NOT an episode (no episode.json). The face of every TOWN video, also used in EU (owner, 6 Dec 2026).
 // Owner, 6 Dec 2026: "use the reference as it is, just make some changes": the e-boy look from the owner's reference avatar. Messy black hair,
 // sharp red eyes + toothy grin (boy face: no lashes, no blush), black zip hoodie over a white tee with our own grey graffiti ("TOWN", never the
 // reference's brand word), chain necklace, ripped black jeans, black high-tops, the plaster on the cheek (signature item).
@@ -8,16 +8,11 @@
 // pants.denim + ripped + stitch, hightops, plaster.
 import { begin } from "/eplib.js";
 
-export const HERO = { skin: "#e8b98f", plaster: true, anime: { iris: "#e8325f", cool: true }, hightops: true,
-  shirt: { type: "zip", base: "#1a1a1f", tee: "#f2f2ee", print: "#a3a5ad", chain: true },
-  pants: { base: "#1e1e24", denim: true, ripped: true, stitch: "#3a3a42" }, shoes: "#232328", hair: { color: "#141318", style: "messy" } };
 export const FACES = ["smile", "grin", "laugh", "shock", "horror", "sad", "cry", "angry", "smug", "suspicious", "wink", "worried"];
-let made = false;
 
 export function shot(f, A) {
-  const { CH, POSES, addPose, placeChar, makeChar, scene, SX } = A;
-  if (!made) { const c = makeChar(HERO); c.root.visible = false; scene.add(c.root); CH.hero = c; made = true; }
-  const H = begin(f, A, "day"), S = H.S, X = H.X, me = CH.hero;
+  const { CH, POSES, addPose, placeChar, SX } = A;
+  const H = begin(f, A, "day"), S = H.S, X = H.X, me = CH.hex;   // Hex = OUTFITS.hex (LOCKED, engine/web/blocky.js), CH.hex in every episode
   const studio = (cam, r = 14) => Object.assign(S, { studio: true, look: "day", center: [SX, 0, -10], shadowR: r, sunFrom: [-35, 50, 40], hemiI: 0.22, dof: [0, 10], cam });
   const body = { pos: [SX, 2.9, 2.2], look: [SX, 2.85, -10], fov: 34 }, head = { pos: [SX + 0.4, 4.95, -3.0], look: [SX, 4.85, -10], fov: 34 };
   if (f === 0) { placeChar(me, [SX, 0, -10], 0.42, POSES.idle(0), "grin"); return studio(body); }
