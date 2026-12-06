@@ -28,3 +28,5 @@ eu/episodes/v1.01-town/work/finish.log
 **/work/fonts/
 engine/selftest/out/
 **/work/hook.txt
+# character sheet renders (rebuild: node ../../../engine/render.mjs in the character folder)
+town/characters/*/work/
