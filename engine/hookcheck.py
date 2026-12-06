@@ -2,6 +2,7 @@
 """hookcheck.py <episode> [--final]: the GO VIRAL first-seconds rules (CLAUDE.md) as numbers.
 Prints one line per problem ("hook ...", "end ...", "captions ...") and a last line "N problems"; "note: ..." lines are info only.
   - voice from frame 0: first word starts < 0.15 s and work/voice48.wav is already loud in the first 0.2 s
+  - the first sentence states the strange thing as a plain fact: not a question, not "If ..." (v1.04 / v1.02 flopped)
   - first sentence done by ~2 s (<= 2.2 s), no dead air (> 0.8 s silence in the first 3 s, > 1.5 s anywhere)
   - the hook (everything spoken in the first 5 s) scores 65+ on hookscore.py
   - a sound hit in the first 0.5 s (work/sfx.wav; before the stems exist: the S(..., frame) calls in audio_vXXX.py)
@@ -41,6 +42,13 @@ else:
     if W[0]["s"] > 0.15: P.append(f"hook voice starts late: first word '{W[0]['w']}' at {W[0]['s']:.2f} s (must be frame 0, < 0.15 s)")
     end1 = next((w["e"] for w in W if re.search(r"[.!?…]+[\"')]*$", w["w"])), W[-1]["e"])
     if end1 > 2.2: P.append(f"hook first sentence ends at {end1:.2f} s (must be done by ~2 s)")
+    # v1.04 "You laughed?" (1.4K views) and v1.02 "If your Grandpa..." (21.7%) flopped; v1.01 / v1.03 opened with a plain fact (hq/MISTAKES.md F2)
+    first = []
+    for w in W:
+        first.append(w["w"])
+        if re.search(r"[.!?…]+[\"')]*$", w["w"]): break
+    first = " ".join(first); kind = "question" if re.search(r"\?[\"')]*$", first) else "condition" if re.match(r"(?i)if\b", first) else None
+    if kind: P.append(f'hook first sentence is a {kind}: "{first}": open with the strange thing as a plain fact a stranger gets with zero context')
     for a, b in zip(W, W[1:]):
         g = b["s"] - a["e"]
         if (a["e"] < 3 and g > 0.8) or g > 1.5: P.append(f"hook dead air {g:.2f} s after '{a['w']}' at {a['e']:.2f} s")

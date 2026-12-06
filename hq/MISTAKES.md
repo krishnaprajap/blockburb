@@ -118,6 +118,12 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 - Why: frame 0 was a calm two-shot with number tags, and the voice opened with "If your...".
 - Fix: niche research (`eu/research-2026-12-03.md`) and the GO VIRAL rules in CLAUDE.md.
 - Rule: **frame 0 = the strange thing already happening. Hook 65+ on hookscore. Never hand over a weak hook; say where it is weak.**
+**🔴 F2. v1.04 (You Laugh, You Lose, Part 1) got 1.4K views (v1.03: 6.5K in 24 h). My mistakes:**
+- I trusted hookscore's 96 for a riddle ("You laughed? You lost your powers. All 300."): a stranger can't tell who, what or why. hookscore doesn't predict our results (`hq/ANALYTICS.md`, "v1.04 flop").
+- I knew frame 0 broke the v1.03 lesson (five small things, no big face) and wrote it in post.md as a risk instead of fixing it.
+- The hook's question was never answered (cliffhanger), the ending switched to a second story (clock + monster), and the premise line played over an empty clock tower.
+- Fix: hookcheck "hook first sentence is a question / condition" (planted in the selftest; it flags exactly v1.02 + v1.04). CLAUDE.md GO VIRAL point 7.
+- Rule: **open with the strange thing as a plain fact; frame 0 = ONE idea, big; the picture shows what the voice says; every video pays off its own question; a risk I can name before posting gets fixed, never noted.**
 
 ## 🔴 H. FOUND BY THE NEW CHECKS (4 Dec 2026, in the already-rendered v1.03)
 **🔴 H1. Captions over faces.** Stills never showed the captions, so nobody saw "THE ONE THAT BROKE" across the Boss's face, "HE WAS HOLDING

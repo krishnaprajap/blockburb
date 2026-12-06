@@ -32,3 +32,4 @@
 - Never place props by eye: held = at the wrist (`hold()`), landed = raycast the surface and only flat support, on the ground = exact height + half thickness. Falling extras only over open road, far from the camera, real scale.
 - Crowd/wide shots: every character's feet in view (a far character whose legs hide behind a near one reads as floating), nobody sitting on a curb (reads as lying/dead), nobody cut by the frame edge.
 - PC setup: check/install every requirement at once (render.ps1 step 0). Never hand the owner one error at a time.
+- v1.04 (1.4K views): a riddle hook scored 96 on hookscore and flopped. Test every hook on a stranger: after 2 s they must know the strange thing. A risk I can name before posting is a fix, not a note (hq/MISTAKES.md F2).

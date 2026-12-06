@@ -1,5 +1,7 @@
 # You Laugh, You Lose (its OWN NEW SERIES, not Earth Update (owner, 5 Dec 2026); files kept in eu/ for now; 3 parts) — ALL THREE PARTS LOCKED (owner, 5 Dec 2026)
 
+**6 Dec 2026: Part 1 flopped (1.4K views, `hq/MISTAKES.md` F2).** Parts 2-3 open with riddles too ("Not the monster." / "You laugh.") and end on cliffhangers: rewrite them with CLAUDE.md GO VIRAL point 7 (plain-fact opener, each part pays off its own question) once the owner OKs.
+
 Don't change the locked text without the owner's OK.
 - **Part 1** = v1.04 "You Laughed? You Lost." Script: `episodes/v1.04-you-laughed/script.md`.
 - **Part 2** = v1.05 and **Part 3** = v1.06 (below). Their episode folders get made when their turn comes.

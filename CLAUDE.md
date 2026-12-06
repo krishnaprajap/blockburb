@@ -28,6 +28,10 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
    Every idea passes the "anyone test" (zero interest in the topic still gets it at frame 0). No call to action in the video (gate: hookcheck `cta`);
    post pack = ONE ask, the question in the pinned comment; never reward/require subscribing. One Short every day, never a weak one
    (keep 1-2 GREEN videos ready). Same cast back; series parts back to back. Never delete/re-upload a Short that stalls.
+7. (6 Dec 2026, v1.04 got 1.4K: `hq/MISTAKES.md` F2) Open with the strange thing as a plain fact a stranger gets with zero context: no question,
+   no "If" first sentence (gate: hookcheck), no "you" riddle. Cold-viewer test before any script: write what a stranger knows after 2 s;
+   not the premise = rewrite (hookscore alone rewards riddles). Frame 0 = ONE idea, big. The picture shows what the voice says.
+   Every video pays off its own question before the end (series parts too: tease the next part after the payoff). One story per video.
 Hooks **90+** (owner, 5 Dec 2026) on `.claude/skills/yt-script/hookscore.py --hook "..."`, 14 words or fewer (the gate scores only the first 5 s); never hand over a WEAK one; say honestly where it is weak.
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 

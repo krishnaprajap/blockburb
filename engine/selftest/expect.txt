@@ -30,6 +30,7 @@ captions "ONE TWO .*" wrap to [3-9] lines
 ^f258 end card shows 1\.40 s
 ^hook voice starts late
 ^hook first sentence ends at 3\.00 s
+^hook first sentence is a question
 ^hook dead air
 ^hook scores \d+ \w+ on hookscore\.py
 ^end 4\.00 s after the last word
