@@ -6,13 +6,14 @@ Job: take a share of the views from a proven viral format.
 - Independent "In this town..." videos: every video one complete standalone story, inspired by a web series, TV show, anime or movie.
   Use the trope or premise people feel (a time loop, a notebook of deaths, a chosen one, a game with one rule); never name, recreate or copy
   a specific show, film or character: our own story, characters and look (copyright + the anyone test, CLAUDE.md rule 8).
-- **Never mixed with EU.** TOWN has its own face: a new main character (not designed yet: waiting for the owner's go) who narrates and stars
-  in every video, plus new characters each story needs. Never EU's cast (Patch, the Developer, Grandpa + shadow, Ava, Sam, the Boss),
+- **Never mixed with EU.** TOWN has its own face: the hero (`characters/hero/`, built 6 Dec 2026), who narrates in first person and stars
+  in every video, whatever show, anime or movie inspired it, plus new characters each story needs. Never EU's cast (Patch, the Developer, Grandpa + shadow, Ava, Sam, the Boss),
   EU's world (Earth updates, patch notes) or EU's rooms (Patch's room, the dev office). Shared and fine: the engine, the locked town,
   props, the hallway set, the motion pack. EU ideas stay in EU, TOWN ideas stay in TOWN.
 
 ## Format
-- Hook: "In this town, [strange rule]... but mine..." as a plain fact (no question), done by ~4 s.
+- Hook (owner, 6 Dec 2026): EVERY video opens with "In this world," / "In this town," / "In my town," + the strange rule as a plain fact
+  (no question, no "If"), then "...but mine..." by ~4 s. E.g. "In my town, everyone gets a letter from the future at 13. Mine came 30 years late."
 - 55-59 s, ONE complete story with a twist, no series/parts; the question goes in the pinned comment, not the video.
   Style 2 visuals + the reel formula (`hq/STYLE-GUIDE.md`, `hq/research-2026-12-06-viral-reels.md`).
 - Voice: ElevenLabs Adam, made young + fast by `engine/voice.py` (only in town/ episodes) or by the owner in the Voice FX tab of `Kokoro_Voice_Studio.html`.
@@ -37,8 +38,11 @@ and breathes; the school game's one rule; I woke up and everyone remembered a di
 - Ep01 "Memory Shop": RENDERED + APPROVED (3 Dec 2026), post pack ready (`episodes/ep01-memory-shop/post.md`). Owner posts it, then log
   "stayed to watch" in hq/ANALYTICS.md. (Earlier TOWN work on the old laptop is abandoned.)
 - Ep02 "The 11:11 Rule": ON HOLD, don't build or render (owner, 6 Dec 2026). The draft used Patch + Patch's bedroom (EU).
-- **Next step:** the owner decides on the TOWN face character and how new characters get made (they asked about time + credits first,
-  6 Dec 2026). Build nothing until they say.
+- TOWN face (6 Dec 2026): the hero is built: chunky curtain-lock hair, open utility jacket over a hoodie, cargo pants, a plaster on the cheek
+  (the signature item), 8 acting faces. 3 looks to pick from: `characters/hero/sheet_pick.jpg` (+ `sheet_A.jpg`, the look in detail).
+- **Next step:** the owner picks look A, B or C (or changes) -> lock it as `OUTFITS.hero` (+ CH entry), then the first TOWN script
+  (only when the owner asks). New characters per story are built the same way (an opt-in look in engine/web/blocky.js + a sheet).
 
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).
+`town/characters/<name>/`: a character sheet: `story.js` (the looks + sheet frames; render command in its header), `compose.py` (review sheets).
