@@ -1,6 +1,6 @@
 // Hex: character sheet (LOCKED 6 Dec 2026). NOT an episode (no episode.json). The face of every TOWN video, also used in EU (owner, 6 Dec 2026).
 // Owner, 6 Dec 2026: "use the reference as it is, just make some changes": the e-boy look from the owner's reference avatar. Messy black hair,
-// sharp red eyes + toothy grin (boy face: no lashes, no blush), black zip hoodie over a white tee with our own grey graffiti ("TOWN", never the
+// sharp red eyes + toothy grin (boy face: no lashes, no blush), black zip hoodie over a white tee with his grey graffiti tag ("HEX", never the
 // reference's brand word), chain necklace, ripped black jeans, black high-tops, the plaster on the cheek (signature item).
 // Frames: 0 full body, 3 portrait, 10-14 turnaround, 30-31 in real TOWN shots (style 2: night, day), 40-44 head turnaround close-up, 50-61 faces.
 // Render (in this folder): node ../../../engine/render.mjs work/sheet "0,3,10-14,30,31,40-44,50-61"   then: python3 compose.py
