@@ -41,7 +41,7 @@ and breathes; the school game's one rule; I woke up and everyone remembered a di
 - Ep02 "The 11:11 Rule": ON HOLD, don't build or render (owner, 6 Dec 2026). The draft used Patch + Patch's bedroom (EU).
 - **Hex** (LOCKED 6 Dec 2026, the TOWN face, also used in EU): built from the owner's reference avatar ("use the reference as it is, just
   make some changes"): messy black hair, sharp red eyes + toothy grin (boy face: no lashes, no blush), black zip hoodie over a white tee with
-  his grey graffiti tag "HEX" (never the reference's brand word) + lightning bolts on the sleeves, chain necklace, ripped black jeans, black
+  his grey graffiti tag "HEX" (never the reference's brand word), plain sleeves (owner: no graffiti on the shoulders), chain necklace, ripped black jeans, black
   high-tops, the plaster on the cheek (signature item), 12 acting faces. `OUTFITS.hex` / `CH.hex` (never change without the owner's OK).
   Sheets: `characters/hex/sheet_hex.jpg` + `sheet_hex_detail.jpg`.
 - **Next step:** the first TOWN script with Hex (only when the owner asks). New characters per story are built the same way (an opt-in look

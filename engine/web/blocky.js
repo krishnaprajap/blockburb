@@ -49,7 +49,6 @@ const GLY = {
   H: [["M", 0.18, 0.05], ["L", 0.18, 0.95], ["M", 0.82, 0.05], ["L", 0.82, 0.95], ["M", 0.18, 0.5], ["L", 0.82, 0.48]],
   E: [["M", 0.8, 0.06], ["L", 0.2, 0.06], ["L", 0.2, 0.94], ["L", 0.82, 0.94], ["M", 0.2, 0.5], ["L", 0.68, 0.5]],
   X: [["M", 0.12, 0.06], ["L", 0.88, 0.94], ["M", 0.88, 0.06], ["L", 0.12, 0.94]],
-  Z: [["M", 0.6, 0.04], ["L", 0.26, 0.52], ["L", 0.7, 0.46], ["L", 0.36, 0.96]],   // a lightning bolt (sleeves)
 };
 function graffiti(g, x, y, sz, lw, pc, text, rot = [0], dy = [0], gap = 0.8) {
   const draw = (k) => { g.beginPath(); for (const [c, ...p] of GLY[k]) { const q = p.map((v) => v * sz);
@@ -220,11 +219,7 @@ const sleevePainter = (o, which) => (g, W, H, face) => {
   const S = o.shirt, base = S.base, dark = shade(base, 0.78);
   const longSleeve = S.type !== "tee" && S.type !== "cute" && S.type !== "polo" && S.type !== "hawaii";
   const stripes = (h1) => { if (S.stripes && face === "side") { g.fillStyle = S.stripes; for (const x of [0.34, 0.56]) g.fillRect(W * x, 0, W * 0.1, h1); } };   // TOWN hero: track stripes
-  if (which === "upper") { vgrad(g, W, H, shade(base, 1.06), base); if (S.type === "hawaii" && face !== "top") flowers(g, W, H, S);
-    if (S.type === "zip" && (face === "front" || face === "side")) { const pc = S.print || "#a3a5ad";   // the graffiti goes on down the sleeves
-      graffiti(g, W * 0.12, H * 0.08, W * 0.76, W * 0.13, pc, "Z", [face === "front" ? 0 : 0.25]);
-      g.fillStyle = pc; for (const [x, l] of [[0.38, 0.12], [0.62, 0.2]]) { g.fillRect(W * (x - 0.025), H * 0.62, W * 0.05, H * l); g.beginPath(); g.arc(W * x, H * (0.62 + l), W * 0.035, 0, 7); g.fill(); }
-      g.fillStyle = base; for (let i = 0; i < 40; i++) g.fillRect(W * (0.1 + 0.8 * ((i * 0.618) % 1)), H * (0.12 + 0.8 * ((i * 0.377) % 1)), W * 0.02, H * 0.01); } if (face !== "top" && !longSleeve) { g.fillStyle = dark; g.fillRect(0, H * 0.82, W, H * 0.18); } stripes(H); return; }
+  if (which === "upper") { vgrad(g, W, H, shade(base, 1.06), base); if (S.type === "hawaii" && face !== "top") flowers(g, W, H, S); if (face !== "top" && !longSleeve) { g.fillStyle = dark; g.fillRect(0, H * 0.82, W, H * 0.18); } stripes(H); return; }
   if (which === "lower") { if (longSleeve) { fill(g, W, H, base); stripes(H * 0.74); if (face !== "top") { g.fillStyle = S.rib || dark; g.fillRect(0, H * 0.74, W, H * 0.26); if (S.rib) { g.fillStyle = "rgba(255,255,255,0.08)"; for (let x = 0; x < W; x += W / 14) g.fillRect(x, H * 0.74, W / 50, H * 0.26); } } } else fill(g, W, H, o.skin); return; }
   fill(g, W, H, o.skin); // hand
   if (o.gloves && face !== "bottom") { g.fillStyle = o.gloves; g.fillRect(0, 0, W, face === "top" ? H : H * 0.58); if (face !== "top") { g.fillStyle = shade(o.gloves, 1.9); g.fillRect(0, H * 0.1, W, H * 0.1); } }   // fingerless gloves + wrist strap
