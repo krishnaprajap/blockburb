@@ -46,6 +46,9 @@ const GLY = {
   O: [["M", 0.5, 0.06], ["C", 0.96, 0.06, 0.96, 0.94, 0.5, 0.94], ["C", 0.04, 0.94, 0.04, 0.06, 0.5, 0.06]],
   W: [["M", 0.04, 0.06], ["L", 0.26, 0.94], ["L", 0.5, 0.4], ["L", 0.74, 0.94], ["L", 0.96, 0.06]],
   N: [["M", 0.16, 0.95], ["L", 0.16, 0.06], ["L", 0.84, 0.94], ["L", 0.84, 0.05]],
+  H: [["M", 0.18, 0.05], ["L", 0.18, 0.95], ["M", 0.82, 0.05], ["L", 0.82, 0.95], ["M", 0.18, 0.5], ["L", 0.82, 0.48]],
+  E: [["M", 0.8, 0.06], ["L", 0.2, 0.06], ["L", 0.2, 0.94], ["L", 0.82, 0.94], ["M", 0.2, 0.5], ["L", 0.68, 0.5]],
+  X: [["M", 0.12, 0.06], ["L", 0.88, 0.94], ["M", 0.88, 0.06], ["L", 0.12, 0.94]],
   Z: [["M", 0.6, 0.04], ["L", 0.26, 0.52], ["L", 0.7, 0.46], ["L", 0.36, 0.96]],   // a lightning bolt (sleeves)
 };
 function graffiti(g, x, y, sz, lw, pc, text, rot = [0], dy = [0], gap = 0.8) {
@@ -149,8 +152,10 @@ function upperTorsoPainter(o) {
         if (S.chain) { g.strokeStyle = zp; g.lineWidth = W * 0.008; g.setLineDash([W * 0.012, W * 0.006]); g.beginPath(); g.moveTo(W * 0.41, 0); g.quadraticCurveTo(W * 0.5, H * 0.5, W * 0.59, 0); g.stroke(); g.setLineDash([]);
           g.fillStyle = zp; g.beginPath(); g.arc(W * 0.5, H * 0.29, W * 0.018, 0, 7); g.fill(); g.fillStyle = shade(S.tee, 0.85); g.beginPath(); g.arc(W * 0.5, H * 0.29, W * 0.008, 0, 7); g.fill();   // key pendant
           g.fillStyle = zp; g.fillRect(W * 0.495, H * 0.29, W * 0.01, H * 0.09); g.fillRect(W * 0.505, H * 0.34, W * 0.014, H * 0.014); g.fillRect(W * 0.505, H * 0.365, W * 0.01, H * 0.012); }
-        graffiti(g, W * 0.075, H * 0.49, W * 0.25, W * 0.06, pc, "TOWN", [-0.1, 0.07, -0.05, 0.09], [0, 0.07, -0.02, 0.05]);   // the print: grey graffiti "TOWN" across the chest (the zip cuts it)
-        g.fillStyle = pc; for (const [x, y, l] of [[0.21, 0.79, 0.09], [0.4, 0.82, 0.06], [0.66, 0.79, 0.1], [0.89, 0.8, 0.07]]) { g.fillRect(W * (x - 0.008), H * y, W * 0.016, H * l); g.beginPath(); g.arc(W * x, H * (y + l), W * 0.012, 0, 7); g.fill(); }   // drips
+        const tag = S.tag || "TOWN", n = tag.length, sz = Math.min(W * 0.3, (W * 0.85) / (1 + 0.8 * (n - 1))), x0 = (W - sz * (1 + 0.8 * (n - 1))) / 2, y0 = H * 0.47;
+        graffiti(g, x0, y0, sz, sz * 0.24, pc, tag, [-0.1, 0.07, -0.05, 0.09], [0, 0.07, -0.02, 0.05]);   // the print: his graffiti tag (S.tag) across the chest (the zip cuts it)
+        g.fillStyle = pc; for (let i = 0; i < n; i++) { const x = x0 + i * 0.8 * sz + sz * (0.3 + 0.4 * ((i * 0.37 + 0.2) % 1)), y = y0 + sz * 0.88, l = sz * (0.18 + 0.12 * ((i * 0.53) % 1));   // drips
+          g.fillRect(x - W * 0.008, y, W * 0.016, l); g.beginPath(); g.arc(x, y + l, W * 0.012, 0, 7); g.fill(); }
         g.fillStyle = base; for (let i = 0; i < 160; i++) g.fillRect(W * (0.04 + 0.92 * ((i * 0.618) % 1)), H * (0.42 + 0.56 * ((i * 0.377) % 1)), W * 0.007, H * 0.006);   // worn print
         g.strokeStyle = zp; g.lineWidth = W * 0.01; g.beginPath(); g.moveTo(W * 0.5, H * 0.44); g.lineTo(W * 0.5, H); g.stroke();   // zipper + pull
         g.fillStyle = zp; rr(g, W * 0.487, H * 0.43, W * 0.026, H * 0.08, W * 0.008); g.fill();
@@ -848,6 +853,9 @@ export const OUTFITS = {
   max: { skin: "#f2c79a", shirt: { type: "hoodie", base: "#2fa3b5" }, pants: { base: "#3d5fa8" }, shoes: "#f4f4f2", hair: { color: "#5a3a24", style: "swoop" } },
   ava: { skin: "#c98d5e", girl: true, shirt: { type: "cute", base: "#ffb0c8", accent: "#ff5c8a" }, pants: { base: "#8fb0dc", denim: true, baggy: true }, shoes: "#ffd0dc", hair: { color: "#5a3420", style: "long" } },
   boss: { skin: "#f0c8a8", shirt: { type: "suit", base: "#2c3550", tie: "#c62f35" }, pants: { base: "#2c3550" }, shoes: "#1c1c22", hair: { color: "#a2a8b0", style: "neat" }, mustache: "#a2a8b0" },
+  hex: { skin: "#e8b98f", plaster: true, anime: { iris: "#e8325f", cool: true }, hightops: true,   // LOCKED 6 Dec 2026 (owner): Hex, the TOWN face, also in EU
+    shirt: { type: "zip", base: "#1a1a1f", tee: "#f2f2ee", print: "#a3a5ad", chain: true, tag: "HEX" },
+    pants: { base: "#1e1e24", denim: true, ripped: true, stitch: "#3a3a42" }, shoes: "#232328", hair: { color: "#141318", style: "messy" } },
   sam: { skin: "#8d5a3b", shirt: { type: "hoodie", base: "#f0c23a" }, pants: { base: "#5a4636" }, shoes: "#2f6fd6", hair: { color: "#17141b", style: "curls" } },
   // v1.03 "It Rained 300 Dads Today": generic dads + Patch's dad (pending the owner's OK)
   dad1: { skin: "#e9c19c", shirt: { type: "polo", base: "#2f4f7a", collar: "#e8ecf2" }, pants: { base: "#c8b48a", shorts: true }, socks: "#f4f4f2", sandals: "#6b4a2e", shoes: "#6b4a2e",

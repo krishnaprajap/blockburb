@@ -6,10 +6,11 @@ Job: take a share of the views from a proven viral format.
 - Independent "In this town..." videos: every video one complete standalone story, inspired by a web series, TV show, anime or movie.
   Use the trope or premise people feel (a time loop, a notebook of deaths, a chosen one, a game with one rule); never name, recreate or copy
   a specific show, film or character: our own story, characters and look (copyright + the anyone test, CLAUDE.md rule 8).
-- **Never mixed with EU.** TOWN has its own face: the hero (`characters/hero/`, built 6 Dec 2026), who narrates in first person and stars
-  in every video, whatever show, anime or movie inspired it, plus new characters each story needs. Never EU's cast (Patch, the Developer, Grandpa + shadow, Ava, Sam, the Boss),
-  EU's world (Earth updates, patch notes) or EU's rooms (Patch's room, the dev office). Shared and fine: the engine, the locked town,
-  props, the hallway set, the motion pack. EU ideas stay in EU, TOWN ideas stay in TOWN.
+- **Never mixed with EU, except Hex** (owner, 6 Dec 2026). TOWN's face is **Hex** (`characters/hex/`, `CH.hex`, outfit `hex`): he narrates in
+  first person and stars in every TOWN video, whatever show, anime or movie inspired it, and the owner uses him in EU too. Plus new characters
+  each story needs. Never EU's other cast (Patch, the Developer, Grandpa + shadow, Ava, Sam, the Boss), EU's world (Earth updates, patch notes)
+  or EU's rooms (Patch's room, the dev office). Shared and fine: Hex, the engine, the locked town, props, the hallway set, the motion pack.
+  EU ideas stay in EU, TOWN ideas stay in TOWN.
 
 ## Format
 - Hook (owner, 6 Dec 2026): EVERY video opens with "In this world," / "In this town," / "In my town," + the strange rule as a plain fact
@@ -38,12 +39,13 @@ and breathes; the school game's one rule; I woke up and everyone remembered a di
 - Ep01 "Memory Shop": RENDERED + APPROVED (3 Dec 2026), post pack ready (`episodes/ep01-memory-shop/post.md`). Owner posts it, then log
   "stayed to watch" in hq/ANALYTICS.md. (Earlier TOWN work on the old laptop is abandoned.)
 - Ep02 "The 11:11 Rule": ON HOLD, don't build or render (owner, 6 Dec 2026). The draft used Patch + Patch's bedroom (EU).
-- TOWN face (6 Dec 2026): the hero, built from the owner's reference avatar ("use the reference as it is, just make some changes"):
-  messy black hair, sharp red eyes + toothy grin (boy face: no lashes, no blush), black zip hoodie over a white tee with our own grey graffiti
-  "TOWN" (never the reference's brand word) + lightning bolts on the sleeves, chain necklace, ripped black jeans, black high-tops, the plaster on
-  the cheek (signature item), 12 acting faces. Sheets: `characters/hero/sheet_hero.jpg` + `sheet_hero_detail.jpg`.
-- **Next step:** the owner OKs the hero (or asks for changes) -> lock it as `OUTFITS.hero` (+ CH entry), then the first TOWN script
-  (only when the owner asks). New characters per story are built the same way (an opt-in look in engine/web/blocky.js + a sheet).
+- **Hex** (LOCKED 6 Dec 2026, the TOWN face, also used in EU): built from the owner's reference avatar ("use the reference as it is, just
+  make some changes"): messy black hair, sharp red eyes + toothy grin (boy face: no lashes, no blush), black zip hoodie over a white tee with
+  his grey graffiti tag "HEX" (never the reference's brand word) + lightning bolts on the sleeves, chain necklace, ripped black jeans, black
+  high-tops, the plaster on the cheek (signature item), 12 acting faces. `OUTFITS.hex` / `CH.hex` (never change without the owner's OK).
+  Sheets: `characters/hex/sheet_hex.jpg` + `sheet_hex_detail.jpg`.
+- **Next step:** the first TOWN script with Hex (only when the owner asks). New characters per story are built the same way (an opt-in look
+  in engine/web/blocky.js + a sheet).
 
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).

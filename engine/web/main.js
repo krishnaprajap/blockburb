@@ -75,7 +75,7 @@ const SX = -2000;
 // extra lights used per shot: rim (back light) and fill (soft front light, no shadows)
 const rim = new THREE.DirectionalLight(0xdfe9ff, 0); scene.add(rim); scene.add(rim.target);
 const fill = new THREE.DirectionalLight(0xffeedd, 0); scene.add(fill); scene.add(fill.target);
-const CH = { grandpa: makeChar(OUTFITS.grandpa), dev: makeChar(OUTFITS.dev), shadow: makeShadow(OUTFITS.grandpa), kid: makeChar(OUTFITS.patch), patch: makeChar(OUTFITS.patch), max: makeChar(OUTFITS.max), ava: makeChar(OUTFITS.ava), boss: makeChar(OUTFITS.boss), sam: makeChar(OUTFITS.sam) };
+const CH = { grandpa: makeChar(OUTFITS.grandpa), dev: makeChar(OUTFITS.dev), shadow: makeShadow(OUTFITS.grandpa), kid: makeChar(OUTFITS.patch), patch: makeChar(OUTFITS.patch), max: makeChar(OUTFITS.max), ava: makeChar(OUTFITS.ava), boss: makeChar(OUTFITS.boss), sam: makeChar(OUTFITS.sam), hex: makeChar(OUTFITS.hex) };
 for (const c of Object.values(CH)) scene.add(c.root);
 CH.kid.root.scale.setScalar(0.72); window.CH = CH;
 

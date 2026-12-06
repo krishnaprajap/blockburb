@@ -62,7 +62,7 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 - Commit + push important work to `main` (not re-rendered frames or temp files).
 
 ## Codewords (ask if none is given)
-EU = Earth Update (Patch), main series, `eu/` | TOWN = In This Town (standalone stories inspired by web series/shows/anime/movies; its own face character + cast, never mixed with EU), `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
+EU = Earth Update (Patch), main series, `eu/` | TOWN = In This Town (standalone stories inspired by web series/shows/anime/movies; its face = **Hex**, also used in EU (owner, 6 Dec 2026), + its own cast; otherwise never mixed with EU), `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
 Each folder's `README.md` has format, rules, status and the next step. Tests: EU-TEST 1, TOWN-TEST 1 (no version numbers).
 
 ## Engine (shared, never copy into an episode) `engine/`
@@ -74,7 +74,7 @@ Each folder's `README.md` has format, rules, status and the next step. Tests: EU
 - An episode folder: `script.md`, `voice.wav`, `story.js`, `audio_vXXX.py`, `episode.json`, `post.md`, `work/`, `frames/`, `out/`.
 
 ## Locked (details in hq/RULES.md)
-Town, props (real scale: 1 m = 3.1 units, Patch 5.3 tall), characters (Patch v3, the Developer, Grandpa + shadow, Ava, Sam, the Boss), motion pack,
+Town, props (real scale: 1 m = 3.1 units, Patch 5.3 tall), characters (Patch v3, the Developer, Grandpa + shadow, Ava, Sam, the Boss, Hex), motion pack,
 physics add-on, indoor sets, v1.01. Don't move/remove anything in the town without the owner's OK; new places go on empty land.
 Physics auto-use: anything that falls/bounces/tumbles or a character slipping -> `S.physics` for that shot only.
 
