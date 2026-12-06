@@ -38,9 +38,10 @@ and breathes; the school game's one rule; I woke up and everyone remembered a di
 - Ep01 "Memory Shop": RENDERED + APPROVED (3 Dec 2026), post pack ready (`episodes/ep01-memory-shop/post.md`). Owner posts it, then log
   "stayed to watch" in hq/ANALYTICS.md. (Earlier TOWN work on the old laptop is abandoned.)
 - Ep02 "The 11:11 Rule": ON HOLD, don't build or render (owner, 6 Dec 2026). The draft used Patch + Patch's bedroom (EU).
-- TOWN face (6 Dec 2026): the hero is built: chunky curtain-lock hair, open utility jacket over a hoodie, cargo pants, a plaster on the cheek
-  (the signature item), 8 acting faces. 3 looks to pick from: `characters/hero/sheet_pick.jpg` (+ `sheet_A.jpg`, the look in detail).
-- **Next step:** the owner picks look A, B or C (or changes) -> lock it as `OUTFITS.hero` (+ CH entry), then the first TOWN script
+- TOWN face (6 Dec 2026): the hero. Owner: "red is good but i want a anime character look" -> anime eyes (amber iris, highlights,
+  lash flick), spiky black hair with a red streak, red track jacket (white stripes) over a black hoodie, fingerless gloves, wallet chain,
+  red high-tops, the plaster on the cheek (signature item), 12 acting faces. Sheets: `characters/hero/sheet_hero.jpg` + `sheet_hero_detail.jpg`.
+- **Next step:** the owner OKs the hero (or asks for changes) -> lock it as `OUTFITS.hero` (+ CH entry), then the first TOWN script
   (only when the owner asks). New characters per story are built the same way (an opt-in look in engine/web/blocky.js + a sheet).
 
 ## Folder plan
