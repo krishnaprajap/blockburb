@@ -13,6 +13,7 @@ Job: take a share of the views from a proven viral format.
 Ep01 "Memory Shop" script APPROVED (3 Dec 2026): `episodes/ep01-memory-shop/script.md`. Earlier TOWN work on the old laptop is abandoned.
 
 **Next step:** Ep01 Memory Shop is RENDERED + APPROVED (3 Dec 2026), post pack ready (`episodes/ep01-memory-shop/post.md`). Owner posts it, then log "stayed to watch" in hq/ANALYTICS.md. Then pitch Ep02.
+**Ep02 The 11:11 Rule** (owner's brief, 6 Dec 2026): script DRAFT `episodes/ep02-1111-rule/script.md`, waiting for the owner's OK + 3 voice files. Then build (the girl, Patch's bedroom inside the west house, the 11:11 clock) -> stills -> gate.
 
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).
