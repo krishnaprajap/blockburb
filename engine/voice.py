@@ -15,7 +15,10 @@ def opt(k, d):
 # --speed 1.15 = faster with the same pitch; --raw = use the file as it is (owner's own voice). The untouched file is kept as work/voice_raw.wav.
 # Never twice: a file the Voice FX tab of Kokoro_Voice_Studio.html made (marker inside, or "voicefx" in the name) or a voice already at
 # 150+ Hz (Adam is ~110) is used as it is. --force processes it anyway; an explicit --pitch / --speed always processes.
-RAW = "--raw" in args
+# TOWN only (owner, 6 Dec 2026: never mix EU with TOWN): outside town/episodes/ the voice is used as it is (EU keeps Patch's own voice)
+# unless --pitch / --speed / --force is given.
+TOWN = "/town/episodes/" in os.path.abspath(".").replace("\\", "/") + "/"
+RAW = "--raw" in args or not (TOWN or any(k in args for k in ("--pitch", "--speed", "--force")))
 def f0(path):   # median speaking pitch (Praat)
     try:
         import parselmouth
@@ -27,6 +30,7 @@ if os.path.abspath(src) == os.path.abspath("voice.wav") and os.path.exists("work
 if not (os.path.abspath(src) == os.path.abspath("work/voice_raw.wav")): shutil.copy(src, "work/voice_raw.wav")
 if RAW:
     shutil.copy("work/voice_raw.wav", "voice.wav")
+    if "--raw" not in args: print("voice used as it is (not a TOWN episode: no pitch/speed change; --pitch / --speed to change it)")
 else:
     hz = f0("work/voice_raw.wav"); p = opt("--pitch", "auto"); sp = float(opt("--speed", "1.15"))
     with open("work/voice_raw.wav", "rb") as fh:

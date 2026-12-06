@@ -37,7 +37,7 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
    payoff lists them back and flips them, last line echoes the first. Every shot: one motivated light + rim, darker background, the camera always moving.
    Tropes from anime/movies/shows are fine; never name, recreate or copy a specific show, film or character.
 9. (owner, 6 Dec 2026) **Length: 55-59 s, ONE complete story per video, no series / no parts.** Music = one of the owner's 6 songs (under 60 s because they're copyrighted).
-   **Voice = ElevenLabs "Adam"**, made young + fast by `python3 engine/voice.py <file>` (auto pitch to ~165 Hz like the reference narrators, x1.15 speed; `--pitch 5`
+   **TOWN voice = ElevenLabs "Adam"** (EU keeps Patch's own voice: voice.py changes voices only in town/episodes/), made young + fast by `python3 engine/voice.py <file>` (auto pitch to ~165 Hz like the reference narrators, x1.15 speed; `--pitch 5`
    to force semitones, `--raw` for the owner's own voice). ~150-170 words of narration in 55 s.
    Or the owner does it in `Kokoro_Voice_Studio.html` (repo root) -> Voice FX tab: voice.py sees its marker (or 150+ Hz) and never shifts twice (`--force` overrides).
 10. (owner, 6 Dec 2026) **Visual style 2** (engine): every shot `H.move` (camera always moving, auto background blur) + `H.mood` (night | mystery | fear | amber | sunset | day:
@@ -62,7 +62,7 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 - Commit + push important work to `main` (not re-rendered frames or temp files).
 
 ## Codewords (ask if none is given)
-EU = Earth Update (Patch), main series, `eu/` | TOWN = In This Town, `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
+EU = Earth Update (Patch), main series, `eu/` | TOWN = In This Town (standalone stories inspired by web series/shows/anime/movies; its own face character + cast, never mixed with EU), `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
 Each folder's `README.md` has format, rules, status and the next step. Tests: EU-TEST 1, TOWN-TEST 1 (no version numbers).
 
 ## Engine (shared, never copy into an episode) `engine/`
