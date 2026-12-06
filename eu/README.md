@@ -12,7 +12,7 @@ viewer stop. No series knowledge needed; it does not have to make sense, it has 
 Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses it → a "Known issue" backfires → the Developer closes it.
 
 ## Characters
-- **Patch** (locked 1 Dec 2026): `hq/patch/patch_v3_APPROVED.jpg`. Mustard ribbed beanie with a red stitched warning badge, short black hair, freckles, burnt-orange bomber with black ribbed cuffs/hem, black tee, red lanyard with a cracked blue phone, charcoal joggers, white sneakers. Outfit key `patch` in `web/blocky.js`. Since 6 Dec 2026: Hex's goofy best friend; anime amber eyes + a messy black fringe under the beanie (`hq/cast/sheet_cast.jpg`).
+- **Patch** (locked 1 Dec 2026): `hq/patch/patch_v3_APPROVED.jpg`. Mustard ribbed beanie with a red stitched warning badge, short black hair, freckles, burnt-orange bomber with black ribbed cuffs/hem, black tee, red lanyard with a cracked blue phone, charcoal joggers, white sneakers. Outfit key `patch` in `web/blocky.js`. Since 6 Dec 2026: Hex's goofy best friend; anime amber eyes + a messy black fringe under the beanie (`hq/cast/sheet_cast.jpg`, locked 6 Dec 2026).
 - **The Developer**: purple hoodie, red headphones, works at a standing desk with a bug tracker. Outfit `dev`.
 - **Hex** (LOCKED 6 Dec 2026, owner: used in EU and TOWN; TOWN's face): messy black hair, red eyes + toothy grin, black zip hoodie with his
   grey graffiti tag "HEX", ripped black jeans, the plaster on the cheek. Outfit `hex`, `CH.hex`. Sheets: `town/characters/hex/`.

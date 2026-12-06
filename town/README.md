@@ -17,7 +17,7 @@ Job: take a share of the views from a proven viral format.
   (no question, no "If"), then "...but mine..." by ~4 s. E.g. "In my town, everyone gets a letter from the future at 13. Mine came 30 years late."
 - 55-59 s, ONE complete story with a twist, no series/parts; the question goes in the pinned comment, not the video.
   Style 2 visuals + the reel formula (`hq/STYLE-GUIDE.md`, `hq/research-2026-12-06-viral-reels.md`).
-- Voice: ElevenLabs Adam, made young + fast by `engine/voice.py` (only in town/ episodes) or by the owner in the Voice FX tab of `Kokoro_Voice_Studio.html`.
+- Voice: ElevenLabs Adam, made young + fast by `engine/voice.py` (TOWN + new EU episodes) or by the owner in the Voice FX tab of `Kokoro_Voice_Studio.html`.
 - Same quality bar as EU (`eu/README.md` -> Quality checklist).
 - Warning: the format is crowded (many tutorials teach people to make it), so every rule must be fresh. Avoid ideas a big channel already did (e.g. VoidCast's "worry turns Mom's hair grey", so drop "Grey Hair").
 - 5 Dec 2026 (`hq/research-2026-12-05-shorts-algorithm.md`): in a crowded format YouTube favours the most trusted channels, so a new channel needs a premise nobody has done.

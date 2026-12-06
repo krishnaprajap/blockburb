@@ -18,7 +18,7 @@
 
 ## Cast plan (decided 2 Dec 2026)
 - **Main (owner, 6 Dec 2026)**: **Hex** narrates EU + TOWN (Adam voice); **Patch** is his goofy best friend in EU (posted v1.01-v1.04 keep Patch as narrator). **The Developer** closes every EU episode.
-- **Cast upgrade (6 Dec 2026, owner: "upgrade everything")**: anime eyes for everyone in Hex's style + clump hair (Patch's fringe, Ava's bangs, Dev/Boss combed, Grandpa's wisps); Hex unchanged.
+- **Cast upgrade (6 Dec 2026, owner: "upgrade everything")**: anime eyes for everyone in Hex's style + clump hair (Patch's fringe, Ava's bangs, Dev/Boss combed, Grandpa's wisps); Hex unchanged. **LOCKED (owner OK 6 Dec 2026).**
   Review sheets: `hq/cast/sheet_cast.jpg`, `hq/cast/sheet_faces.jpg`. Town detail pass: `hq/town/sheet_town.jpg` (`engine/web/detail.js`).
 - **Recurring side cast (approved, NOT designed yet)**: Patch's **Mom**, a **sibling**, a **best friend**, a **neighbour**.
   Design each one only when the first script that needs them is approved, show the owner a turnaround, lock the look, then reuse forever.

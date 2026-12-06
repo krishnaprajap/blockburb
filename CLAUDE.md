@@ -66,7 +66,7 @@ EU = Earth Update (narrator Hex + his best friend Patch), main series, `eu/` | T
 Each folder's `README.md` has format, rules, status and the next step. Tests: EU-TEST 1, TOWN-TEST 1 (no version numbers).
 
 ## Engine (shared, never copy into an episode) `engine/`
-- `web/`: `blocky.js` characters, `props.js` props, `showcase.js` LOCKED town (x=-4000) + Patch's room (x=-5000), `detail.js` town detail pass (street props, flyers, string lights; additive), `sets.js` LOCKED hallway (x=-6000) + dev office (x=-7000),
+- `web/`: `blocky.js` characters, `props.js` props, `showcase.js` LOCKED town (x=-4000) + Patch's room (x=-5000), `detail.js` LOCKED town detail pass (owner OK 6 Dec 2026: street props, flyers, string lights), `sets.js` LOCKED hallway (x=-6000) + dev office (x=-7000),
   `motion.js`, `physics.js`, `main.js` renderer, **`eplib.js` the shared episode toolkit** (hook, phone, issue card, end card, tags, dev office, looks, windows, blanket).
 - New episode: copy **`engine/template/story.js`** (uses eplib; write only the shots) + **`engine/template/audio.py`** (the channel music + SFX library). Places + cameras: **`engine/STAGING.md`** (never read main/showcase/props for coordinates).
 - Tools: `gate.sh` (EVERY check; `hookcheck.py`, `clipcheck.mjs`, selftest, allow, changes), `approve.sh`, `videocheck.py` (final video, PC), `hooks/gate-hook.mjs`, `selftest/` (planted mistakes), `voice.py` (voice -> words/mouth/captions + frame list), `stills.sh` (stills with captions + UI zones + gate), `render.mjs`, `verify.mjs`, `clipcheck.mjs`,
@@ -74,7 +74,7 @@ Each folder's `README.md` has format, rules, status and the next step. Tests: EU
 - An episode folder: `script.md`, `voice.wav`, `story.js`, `audio_vXXX.py`, `episode.json`, `post.md`, `work/`, `frames/`, `out/`.
 
 ## Locked (details in hq/RULES.md)
-Town, props (real scale: 1 m = 3.1 units, Patch 5.3 tall), characters (Patch v3, the Developer, Grandpa + shadow, Ava, Sam, the Boss, Hex; the cast's anime faces + clump hair 6 Dec 2026: `hq/cast/sheet_cast.jpg`), motion pack,
+Town, props (real scale: 1 m = 3.1 units, Patch 5.3 tall), characters (Patch v3, the Developer, Grandpa + shadow, Ava, Sam, the Boss, Hex; the cast's anime faces + clump hair, LOCKED by the owner 6 Dec 2026: `hq/cast/sheet_cast.jpg`), motion pack,
 physics add-on, indoor sets, v1.01. Don't move/remove anything in the town without the owner's OK; new places go on empty land.
 Physics auto-use: anything that falls/bounces/tumbles or a character slipping -> `S.physics` for that shot only.
 
