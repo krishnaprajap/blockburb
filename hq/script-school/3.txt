@@ -1,0 +1,52 @@
+How to Train Claude to Write Better Scripts for YouTube Videos — Luke Scripted
+
+So, in this video, I'm going to show you how you can train Claude so that the scripts it writes actually sounds like you and not AI slot. And so, I went
+through my scripts line by line. And I checked how much of what Claude wrote that I actually ended up keeping. And on my older scripts, it was about 40%, but on my newer ones, it's about 70% now.
+And I'm going to be diving through the four steps on how you can do this, too.
+Starting with reference scripts, a voice talk that I use, different rules and workflows, as well as a brain dump that you can use before every single video.
+And so let's start with step one with the reference scripts. But first, here's what most people do. And that is they open up Claude, they type, "Write me a
+YouTube script about this." And then they get some crap back. And then they decide that AI can't write. It's garbage. And they go back to writing the
+script by hand. They don't even use a computer or keyboard. And so what I did to test this out was I typed one line into a brand new Claw Chat. There was no
+files. There was nothing about me at all. And just to see what it would give me back. And so I got this back, right?
+this little video overview. And this could be anyone's video. As you can see under the audience, it was creators with zero to 50,000 subscribers who run out
+of ideas or posts inconsistently. And also, it just doesn't know who I am or who I'm talking to or even how I talk.
+You know this feeling. It's upload day and you've got nothing. And on this channel, we make YouTube less of a grind. And so, if you ask Claude to write me a YouTube script, what do you
+expect? You're just going to get back something that's not that good. So, now let's fix this. And when I say train Claude, I don't mean building a new AI.
+I just mean giving it examples and instructions that it reads every single time that it writes. And so you want to think about Claude like a really smart
+employee. That's what Entropic, the company that made Claude, says to do.
+Just imagine it's a really smart employee who doesn't know how you do things yet. And so what you would do is you would hand any writer some scripts that you like before they start working.
+That's typically what you would do, right? So we want to do the same thing with Claude. And so step one is to give it some reference scripts. So just find old scripts that you've written and that
+you like or scripts that are in the style that you want it to copy. And so I've got five scripts I put in there that I like. And then these all live in
+one folder that Claude reads. And if you use Claude projects, you can put the same files in the project as well. Step two is the voice doc. And this is the
+file that tells Claude how you talk and who you're talking to. And so the voice doc is made from the reference scripts that we gave it earlier. And it just
+gets little, you know, phrases that you say often, things like that. And then after this, we also want claw to look at your business and your offer, your target audience, things like that as
+well. So, we got this voice and style doc right here. So, this way it knows the different words I don't like. So, certain words the AI likes to use. I
+started adding in here. So, it knows basically my speaking style. We also got this target audience, which it starts to understand who my target viewers actually are, different phrases they
+would say, things like that. And then the offer dock, which is what I'm actually selling, what my offers are, things like that. And so now with all these docs, Claude knows how you sound.
+And so now before Claude writes, it knows your voice and then it also knows who it's writing for, who your audience are. And so the output you're going to
+get back is going to be instantly way better. And by the way, if you want my free skills for writing YouTube scripts, I'll put a link to it in the description. It should take you to this
+Google doc and you can download them and plug them into your workspace so you have a decent starting base. And so now that we have those files, we want Claw to turn all of that into rules and
+processes that it can follow every single time. And so this is where the workflows come into play. And this is what stops you from explaining the same thing every single time you want to
+script. And so one of the things I have is this AI slop ban list. And so Claude reads your reference script first of all. It also looks at your writing
+rules. But then sometimes there are these AI patterns that it likes to throw in and it does this no matter what. And so we have this AI slot band list that
+it reads just to double check and make sure none of these slip through. And what we also want to do is build a workflow. And so sometimes, right, if you just tell Claude, "Hey, go and do
+this thing." What it's doing is it's just running the process randomly every single time. And so to fix this, you want to turn it into a workflow, which is basically the same steps run in the
+same order over and over again. That way you get a more consistent output. So I have other videos that dive into workflows a bit deeper, but if you have a lot of skills laying around, turning
+them into workflows, especially if there's multiple steps, is a good thing to do. So one thing that might happen is you have the initial draft it does but then you might have a quality control
+check stage or like a review stage or something like that which happens afterwards. Sometimes Claude skips that step for some reason like it just misses it or forgets to do it. By turning it
+into a workflow you can have like step one is look at the reference script and then write the first draft. Step two is do a review and check for these
+mistakes. And so you have like the second draft and then the third draft and it's done in a workflow. You might even have it check section by section or look for, you know, AI slot patterns.
+So, however you want to do your workflow is up to you. But by turning into a workflow, you may get a line of code which makes it so that Claude can't skip. So, now Claude knows how you
+write, but it still has no idea what you want to say in this particular video, right? And that's where the brain dump comes into play. While Claude can get really good at writing, you still want
+to give it your idea so that the video is actually unique and a bit different, right? Cuz if you just say, "Go write a video on this topic," it might do some research and then you get back a generic
+video. And so the brain dump before every single video, you give Claude your ideas and your take in your own words.
+You just talk. Like all I do is I turn on a voice tool and I just talk for like five minutes and then Claude can take that and then organize it into your outline. And so my message to Claude
+would typically look something like this. Write a script about blah blah blah. Here's my brain dump. And then we go from there. And so this was a rough version of an intro that you might get
+back. And here are the differences between the two. As you can see here, it's giving a lot of visual instructions of like things that go on screen. This is something I might do automatically, which could be a bit annoying sometimes.
+I don't usually need these visual cues.
+So, this is more trained on like how I would do it. By the way, if you want the workflow that I was talking about earlier, it's in my community along with the YouTube strategist and my thumbnail
+system. I'm adding content and all my systems in there as I go. And so, you'll get every single template that I use.
+And there's also a weekly call and I'm in there answering questions every single day. So, you can check it out for free. There's a 7-day free trial. I'll put a link to it in the description. And so that's how Claude writes the script,
+but it can't write a good script for a video that nobody wants to watch. And so picking the video ideas is its own job, too. And I've got a video where I plan a
+whole batch of videos with AI and then I review every single one myself. I'll show you the whole process. I'll put it up on screen right here. You can click this and it'll take you to the video.
+I'll see you there.
