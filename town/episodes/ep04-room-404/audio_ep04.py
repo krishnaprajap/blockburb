@@ -140,7 +140,7 @@ for f in (1252, 1258, 1264): S(knockw(0.55), f, p=-0.2)                         
 S(paper(0.6, 0.25), 1274); S(sob(0.28), 1295, p=0.2)                                               # the note, the crying
 S(whoosh(0.7, 150, 1200, 0.45, rev=True), 1334)                                                   # into the memory
 for f in (1346, 1352, 1358, 1380, 1386, 1392): S(knockw(0.5), f, p=-0.15)                          # six years ago it knocked for me
-S(creak(0.45, 0.8), 1410); S(boom(0.6, 44, 1.4), 1414)                                             # he opened it first
+S(creak(0.45, 0.8), 1400); S(boom(0.6, 44, 1.4), 1411)                                             # he opened it first
 S(whoosh(0.4, 300, 1800, 0.35), 1436)
 S(creak(0.4, 0.7), 1538); S(slam(1.0), 1558); S(boom(0.7, 40, 1.6), 1559)                         # I closed it (the music stops)
 S(whoosh(0.4, 300, 1800, 0.3), 1584)                                                               # back at school

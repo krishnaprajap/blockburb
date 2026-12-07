@@ -139,7 +139,8 @@ function build(A) {
   const paper = plane(reg, 3.3, 4.4, new THREE.MeshStandardMaterial({ map: regC, roughness: 0.9 }), 0, 4.21, 0); paper.rotation.x = -Math.PI / 2; paper.rotation.z = 0.04;
   const pen = box(reg, 0.12, 0.12, 2.2, std("#1a3a8a"), 2.3, 4.26, 0.9); pen.rotation.y = 0.5;
   reg.position.set(DX0, 0, 0); world(reg); scene.add(reg); R.reg = reg;
-  R.regLight = light(0xffe2b0, 30, 20, DX0 - 2, 10, 3);
+  R.regLight = light(0xffe2b0, 16, 20, DX0 - 2, 10, 3);
+  R.faceKey = light(0xd2dcff, 5, 8, 0, 0, 0);   // soft key on a face from the camera side (night shots), placed per shot by faceKey()
 
   // ---------- HEX'S BEDROOM (HB) ----------
   const room = new THREE.Group();
@@ -257,6 +258,10 @@ export function shot(f, A) {
   // 🔴 a hand that reaches a knob is MEASURED: the full-reach pose is placed once, the body shifted so the fist stops d short of the knob (no contact)
   const knobW = (d) => { const u = d.userData, a = u.piv.rotation.y, z = u.inner.position.z; u.piv.rotation.y = 0; u.inner.position.z = 0.1; d.updateMatrixWorld(true);   // measured with the door shut + at rest
     const p = u.knob.getWorldPosition(new THREE.Vector3()); u.piv.rotation.y = a; u.inner.position.z = z; d.updateMatrixWorld(true); return p; };
+  // soft key on a character's face from the camera side (side +1 = camera right, opposite the rim): call after H.move
+  const faceKey = (c, I = 5, side = 1, col = 0xd2dcff) => { c.root.updateMatrixWorld(true); const h = c.headG.getWorldPosition(new THREE.Vector3()), cp = S.cam.pos;
+    let dx = cp[0] - h.x, dz = cp[2] - h.z; const n = Math.hypot(dx, dz) || 1; dx /= n; dz /= n;
+    B.faceKey.position.set(h.x + dx * 2.4 + dz * side * 1.4, h.y + 1.2, h.z + dz * 2.4 - dx * side * 1.4); B.faceKey.color.set(col); B.faceKey.intensity = I; };
   const reachOff = (key, c, side, placeFull, t, d = 0.36) => { if (!REACH[key]) { placeFull(); c.root.updateMatrixWorld(true);
       const w = c[side].wr.localToWorld(new THREE.Vector3(0, -0.3, 0)), sh = c[side].sh.getWorldPosition(new THREE.Vector3());
       let ux = w.x - sh.x, uz = w.z - sh.z; const n = Math.hypot(ux, uz) || 1; ux /= n; uz /= n; REACH[key] = [t.x - ux * d - w.x, t.z - uz * d - w.z]; }
@@ -295,15 +300,15 @@ export function shot(f, A) {
   }
   // ---------------- 3: the register: 7 names say NOT FOUND ----------------
   if (f < 336) {
-    B.reg.visible = true; S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [DX0, 0, 0]; S.shadowR = 14; H.frozen(); B.regLight.intensity = 30;
+    B.reg.visible = true; S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [DX0, 0, 0]; S.shadowR = 14; H.frozen(); B.regLight.intensity = 16;
     B.paintReg(ss(ramp(f, 236, 286)));
     H.move(231, 335, [DX0, 11.8, 1.6], [DX0, 4.2, 0.1], 46, { push: 0.12, drift: 0.2 });
-    H.mood("mystery"); dark(0.85); return S;
+    H.mood("mystery"); dark(0.85); S.bloomT = 0.92; return S;
   }
   // ---------------- 4: kids hold their breath past room 403 (tracking with them, 403 sliding past behind) ----------------
   if (f < 416) {
     const d = (f - 336) * 0.07, zB = -16.7 + d; SCHOOL(0.85, zB);
-    for (const [k, x, dz, ph, ny] of [["kidA", 3.7, 1.75, 0, -0.45], ["kidB", 5.2, 0, 1.7, -0.1], ["kidC", 3.7, -1.95, 3.1, -0.4]])
+    for (const [k, x, dz, ph, ny] of [["kidA", 3.7, 1.75, 0, -0.85], ["kidB", 5.2, 0, 1.7, -0.55], ["kidC", 3.7, -1.95, 3.1, -0.8]])
       { placeChar(CH[k], P(x, 0, zB + dz), 0, addPose(POSES.walk(d * 1.3 + ph, 0.5), { neckY: ny, shLX: -0.1, shRX: -0.1 }), "worried", H.blink(k === "kidB" ? 3 : 6), "M"); H.feet(CH[k], 0); }
     H.move(336, 415, P(-6.1, 4.5, zB), P(4.0, 3.9, zB - 0.1), 64, { push: 0.03, drift: 0.2, blur: 2.5 });
     H.mood("fear"); dark(0.74); return S;
@@ -334,7 +339,7 @@ export function shot(f, A) {
       const kn = knocks([597, 604, 611, 633, 640, 647, 655, 662, 669]); jolt(B.door, kn); B.door.userData.light.intensity += 10 * kn;
       if (f < 632) { H.move(597, 631, Q(-1.6, 4.0, -5.6), Q(-12.6, 3.2, -1.0), 50, { push: 0.1, drift: 0.3 }); dayTag(A, H, f, 597, "TUESDAY"); }
       else { placeChar(CH.hex, Q(6, 0.35, -9.6), 0, addPose(A.bedSit, { neckX: 0.05, neckY: 0.45 }), "horror", H.blink(4));
-        H.move(632, 693, Q(8.2, 6.4, 0.6), Q(5.6, 4.4, -9.6), 46, { push: 0.08, drift: 0.5 });
+        H.move(632, 693, Q(8.2, 6.4, 0.6), Q(5.6, 4.4, -9.6), 46, { push: 0.08, drift: 0.5 }); faceKey(CH.hex, 4.5, 1);
         chip(A, H, f, 632, ["1:00 AM", "2:00 AM", "3:00 AM", "4:00 AM"][Math.min(3, Math.floor((f - 632) / 15))]); }
       H.mood("night"); dark(0.68); return S;
     }
@@ -344,12 +349,12 @@ export function shot(f, A) {
       else { const cam = Q(-2.2, 5.0, 7.2);
         hexAt(Q(-7.6, 0, 1.4), 0.5, { shRX: -1.1, elR: -0.3, neckX: 0.2, neckY: 0.45 }, "suspicious", 3);
         H.hold(B.noteH, CH.hex, "hex", "R"); B.noteH.rotation.y = faceTo(B.noteH.position.x, B.noteH.position.z, cam[0], cam[2]);
-        H.move(761, 815, cam, Q(-6.2, 3.9, 2.2), 56, { push: 0.08, drift: 0.4 }); }
+        H.move(761, 815, cam, Q(-6.2, 3.9, 2.2), 56, { push: 0.08, drift: 0.4 }); faceKey(CH.hex, 4.5, -0.7); }
       dayTag(A, H, f, 694, "WEDNESDAY"); H.mood("night"); dark(0.7); return S;
     }
     // THURSDAY: the knocking stopped. Someone was crying. (his ear toward the door)
     hexAt(Q(-10.5, 0, -0.6), faceTo(-10.5, -0.6, -8.6, 5.6), { neckY: -0.25, neckZ: 0.18, neckX: 0.05 }, f < 868 ? "worried" : "teary", 4);
-    H.move(816, 924, Q(-8.6, 5.0, 5.6), Q(-11.0, 4.3, -0.6), 44, { push: 0.1, drift: 0.4 });
+    H.move(816, 924, Q(-8.6, 5.0, 5.6), Q(-11.0, 4.3, -0.6), 44, { push: 0.1, drift: 0.4 }); faceKey(CH.hex, 3.5, 1);
     dayTag(A, H, f, 816, "THURSDAY"); H.mood("night"); dark(0.66); return S;
   }
   // ---------------- 10: FRIDAY. My bedroom door said 404. My hand opened it. ----------------
