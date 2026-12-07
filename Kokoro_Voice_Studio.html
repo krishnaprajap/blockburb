@@ -116,6 +116,7 @@ The Developer turned his own subtitles off.</textarea>
       <button class="chip" data-preset="young">🧢 Younger</button>
       <button class="chip" data-preset="adult">🎙 Adult / deeper</button>
       <button class="chip" data-preset="trailer">🎬 Movie trailer</button>
+      <button class="chip" data-preset="rant">😤 Rant</button>
     </div>
 
     <label>Speed <span style="color:var(--mute)">(1.0 = normal)</span></label>
@@ -145,6 +146,7 @@ The Developer turned his own subtitles off.</textarea>
       </div>
     </div>
     <label class="check"><input id="norm" type="checkbox" checked> Make it loud and even (normalise volume)</label>
+    <label class="check"><input id="rant" type="checkbox"> 😤 Rant delivery: every line punched ("!" endings, no breaths between lines), up-front in the mic (compressed, bright, a little drive). Best voices: am_puck, am_eric, am_michael.</label>
 
     <div class="btns">
       <button class="main" id="go">▶ Generate voice</button>
@@ -331,6 +333,7 @@ for (const k of Object.keys(sliders)) {
 }
 for (const k of ["dtype","device"]) { const el=$(k); el.value = store.get(k, el.value); el.addEventListener("change",()=>store.set(k,el.value)); }
 $("norm").checked = store.get("norm","1")==="1"; $("norm").addEventListener("change",()=>store.set("norm",$("norm").checked?"1":"0"));
+$("rant").checked = store.get("rant","0")==="1"; $("rant").addEventListener("change",()=>store.set("rant",$("rant").checked?"1":"0"));
 $("text").value = store.get("text", $("text").value);
 $("text").addEventListener("input", ()=>{ store.set("text",$("text").value); estimate(); });
 
@@ -340,10 +343,12 @@ const PRESETS = {
   young:   {speed:1.15, pitch:1.5, gap:100},
   adult:   {speed:1.05, pitch:-1.5,gap:180},
   trailer: {speed:0.9,  pitch:-3,  gap:420},
+  rant:    {speed:1.3,  pitch:1.5, gap:0, rant:true},
 };
 document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
   const p = PRESETS[b.dataset.preset];
-  for (const k in p) { $(k).value = p[k]; $(k).dispatchEvent(new Event("input")); }
+  $("rant").checked = !!p.rant;
+  for (const k in p) { if (k==="rant") continue; $(k).value = p[k]; $(k).dispatchEvent(new Event("input")); }
 });
 
 function estimate(){
@@ -501,9 +506,22 @@ const STYLES = {
   fast:     { name:"Fast reel",              speed:1.15, pitch:0.5,  gapMul:0.45,gapAdd:0,   text:(t)=>t },
   deep:     { name:"Deep & serious",         speed:0.97, pitch:-2.5, gapMul:1.2, gapAdd:60,  text:(t)=>t.replace(/!/g,".") },
   bright:   { name:"Bright & young",         speed:1.1,  pitch:2,    gapMul:0.8, gapAdd:0,   text:(t)=>t },
+  rant:     { name:"Rant",                   speed:1.12, pitch:1.5,  gapMul:0,   gapAdd:0,   text:(t)=>t.replace(/[.…]*(["”’')\]]*)$/, (m,q)=>"!"+q), rant:true },
 };
+// Rant punch: cut the mud, push 3 kHz, squash the dynamics, a touch of drive. The "shouting into the mic" sound of rant narrators.
+function bq(x,c){ const y=new Float32Array(x.length); let x1=0,x2=0,y1=0,y2=0; for(let i=0;i<x.length;i++){ const v=c[0]*x[i]+c[1]*x1+c[2]*x2-c[3]*y1-c[4]*y2; x2=x1; x1=x[i]; y2=y1; y1=v; y[i]=v; } return y; }
+function hpC(sr,f){ const w=2*Math.PI*f/sr, cs=Math.cos(w), al=Math.sin(w)/(2*Math.SQRT1_2), a0=1+al; return [(1+cs)/2/a0,-(1+cs)/a0,(1+cs)/2/a0,-2*cs/a0,(1-al)/a0]; }
+function peakC(sr,f,db,Q){ const A=Math.pow(10,db/40), w=2*Math.PI*f/sr, cs=Math.cos(w), al=Math.sin(w)/(2*Q), a0=1+al/A; return [(1+al*A)/a0,-2*cs/a0,(1-al*A)/a0,-2*cs/a0,(1-al/A)/a0]; }
+function rantFX(x, sr){
+  let y = bq(x, hpC(sr, 90)); y = bq(y, peakC(sr, 250, -2.5, 1)); y = bq(y, peakC(sr, 3200, 5, 0.9)); y = normalise(y);
+  const atk=Math.exp(-1/(sr*0.003)), rel=Math.exp(-1/(sr*0.08)), thr=0.12, ratio=4; let env=0;
+  for (let i=0;i<y.length;i++){ const a=Math.abs(y[i]); env = a>env ? atk*env+(1-atk)*a : rel*env+(1-rel)*a; if (env>thr) y[i]*=Math.pow(env/thr, 1/ratio-1); }
+  y = normalise(y); const d=1.6, k=Math.tanh(d); for (let i=0;i<y.length;i++) y[i]=Math.tanh(d*y[i])/k;
+  return normalise(y);
+}
 async function synth(text, voiceId, onStep, styleKey="normal"){
-  const ST = STYLES[styleKey] || STYLES.normal;
+  const ST0 = STYLES[styleKey] || STYLES.normal, rant = !!ST0.rant || $("rant").checked;
+  const ST = rant && !ST0.rant ? { ...ST0, gapMul:0, gapAdd:0, text:(t)=>STYLES.rant.text(ST0.text(t)) } : ST0;
   stopAllAudio();
   if (genCount > 150) { tts = null; loadedKey = ""; genCount = 0; }   // fresh engine in long sessions (reloads from browser cache)
   const model = await loadModel();
@@ -521,7 +539,8 @@ async function synth(text, voiceId, onStep, styleKey="normal"){
   }
   let total = out.reduce((n,x)=>n+x.length,0), y = new Float32Array(total), o=0;
   for (const x of out){ y.set(x,o); o+=x.length; }
-  if ($("norm").checked) y = normalise(y);
+  if (rant) y = rantFX(y, sr);
+  else if ($("norm").checked) y = normalise(y);
   return { samples:y, sr };
 }
 
