@@ -13,7 +13,7 @@ the thing from below stays a dark shape with a red glow (no famous monster look)
 
 ## Voice: read this (Hex, ElevenLabs Adam, Multilingual v2, speed 1.0)
 ```
-In my town, your upside-down twin copies you until you die. But mine stopped at 3:12. I'm not dead. Why?
+In my town, your twin copies you. Until you die. But mine stopped at 3:12. I'm not dead. Why?
 They live under the street. You see them in puddles.
 Mr. Doyle's twin has mowed an upside-down lawn for forty years.
 The mayor talked for two hours. His twin mouthed every word.
@@ -29,6 +29,11 @@ The staring. NOT YOU. The hands under my room. It was holding that thing back. F
 The puddles are empty now.
 Your twin copies you until you die. Mine stopped so I wouldn't.
 ```
+
+## Voice edit (7 Dec 2026, by Claude, from the owner's recording)
+`work/edit_voice.py` (+ rubberband tempo x1.0123 = 58.2 s): cut "upside-down" from the first line and a 0.14 s beat after "copies you"
+(first sentence done by ~2 s, CLAUDE.md rule 2; upside-down is still said at 11 s and shown at frame 0), pauses 0.3 -> 0.2 s (62.4 -> 58.2 s, under 59.5).
+Original: `work/voice_owner_original.wav`.
 
 ## Shots (times are estimates; voice.py gives the real ones)
 | ~Time | Shot | Voice |
@@ -65,4 +70,9 @@ SFX: drip + boom at 0.0, mower, crowd murmur, dog barks (echoed for the twin), l
 - Inserts: 3:12 clock, "TWIN STOPPED? 5 DAYS" notice, "NOT YOU" in the puddle, day tags MONDAY..FRIDAY.
 
 ## Notes (allow.txt)
-- Hex sits on his bed in the Thursday shot (allowed: bed contact).
+- Hex sits up on his own bed on Thursday + Friday night (allowed: `hex into bed@`, `hex sitting`; the story says so).
+- Friday: the twin grabs the thing's wrist and drags it back down through the floor; under-world payoff: the twin holds the thing up with
+  both fists (allowed: `twinup into thing@`).
+- Length: 1770 frames = 59.0 s (last word ends 58.0 s; the gate allows at most 1.3 s after it). No end card: the video ends on the twist.
+- The under-world payoff is its own upright set on empty land (x = -11000), so the gate checks its ground, feet and framing normally.
+- Inspired by a popular show's trope (kids, a town, an upside-down world under it). Never name the show (`checks.txt`).

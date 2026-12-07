@@ -1,0 +1,6 @@
+# one regex per line = an INTENDED contact (also write it in script.md notes). Everything else must be 0.
+# Thursday + Friday night: Hex sits up on his own bed (the story says so; script.md "Allowed contacts")
+hex into bed@
+hex sitting
+# Friday: the twin grabs the thing's wrist and drags it back down through the floor (script.md)
+twinup into thing@

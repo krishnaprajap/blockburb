@@ -80,7 +80,7 @@ for (const c of Object.values(CH)) scene.add(c.root);
 CH.kid.root.scale.setScalar(0.72); window.CH = CH;
 
 // ---------------- render targets + passes
-const rtColor = new THREE.WebGLRenderTarget(WIDTH, HEIGHT, { type: THREE.HalfFloatType, samples: 4 });
+const rtColor = new THREE.WebGLRenderTarget(WIDTH, HEIGHT, { type: THREE.HalfFloatType, samples: 4, stencilBuffer: true });   // stencil: episode portals (TOWN ep03 puddles, 7 Dec 2026)
 const rtND = new THREE.WebGLRenderTarget(WIDTH, HEIGHT, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 const rtPost = new THREE.WebGLRenderTarget(WIDTH, HEIGHT, { type: THREE.HalfFloatType });
 const fsScene = new THREE.Scene(), fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
