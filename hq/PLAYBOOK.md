@@ -46,7 +46,7 @@ so aim for **about 150-168 words**, not 170. Price Tag (173 words) would run abo
 ## Facts corrected (Part 2 checked against the code)
 - Hex has **14** faces. Part 2's list of faces is right; its count of "12" is not.
 - The hallway + bathroom set (`sets.js`, x = -6000) is a house's upstairs hallway. TOWN may use it (`town/README.md` calls it "shared and fine"),
-  but it isn't a school. Room 404 needs a new school corridor. New places go on empty land, with the owner's OK first.
+  but it isn't a school. Room 404 needs a new school corridor. New places go on empty land. **Owner, 7 Dec 2026: new sets may be built when the picked script needs them; everything else stays unchanged.**
 - Patch's room (x = -5000) and the dev office (x = -7000) are EU only. Part 2 has this right.
 - The school and the hospital exist only as building exteriors. The town is LOCKED: never edit it for an episode.
 - The TOWN extras (`doyle`, `mayor`, `walkA`, `walkB`, `dog`) are outfits inside ep03's `story.js`, not in `blocky.js`.

@@ -35,8 +35,9 @@ Starting premises (tropes, not the shows): letters from the future arrive 30 yea
 writes my name in my handwriting; something under the town says every kid's name at night and skipped mine; the wall nobody touches is warm
 and breathes; the school game's one rule; I woke up and everyone remembered a different, nicer me.
 Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` Part 6, which fail the gate's 65 hook floor until reworked through PROCESS.md):
+- (owner, 7 Dec 2026: build new sets when the picked script needs them; the rest stays unchanged.)
 - **The 10-Second Borrow** (9.4): snap to borrow 10 s from tomorrow; Hex owes 400 hours -> he gave them to Mom. Needs a hospital room interior + Mom (a new TOWN character).
-- **Room 404 Doesn't Exist** (9.1): the hallway ends at 403; 3 rules for door 404 -> a future, missing Hex warns him. Needs a school corridor (new set on empty land, owner's OK).
+- **Room 404 Doesn't Exist** (9.1): the hallway ends at 403; 3 rules for door 404 -> a future, missing Hex warns him. Needs a school corridor (new set on empty land).
 - Proposed reusable TOWN extras: a grumpy `clerk` and a chaotic `rival` (new characters: owner's OK first).
 
 ## Status
