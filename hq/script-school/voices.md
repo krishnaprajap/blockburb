@@ -1,0 +1,32 @@
+# Character voice sheet (owner's playbook, 7 Dec 2026, Part 7 upgrade 3)
+
+PROCESS.md step 6 checks every line and every action against this sheet. When the owner changes how a character talks,
+update this sheet and log the note in PROCESS.md.
+
+## Hex: narrator + face (EU + TOWN)
+- First person (I / my). He narrates every EU and TOWN video.
+- **Dry, punchy, fast.** Sentences of 4-10 words, nearly all of them statements. One short question at most, and never the first sentence.
+- He's the one who spots the flaw in the rule. In EU he's the deadpan straight man next to Patch. In TOWN he's the sharp, slightly
+  rebellious outsider who notices when the town's rule stops making sense.
+- He gives facts with exact numbers. His feeling comes in a short line after the fact, not in adjectives: "Five days. Alone."
+- Other characters' lines come out in Hex's own voice ("Patch said, '...'"). We only ever hear Hex.
+- Never: "Earth update one point zero X" out loud (EU), slop words (`slopcheck.py`), a CTA.
+- Sound: ElevenLabs Adam through `engine/voice.py` (about 165 Hz, x1.15). That gives 2.88 words/s (ep03), so 150-168 words fill 55-59 s.
+- Faces (14): smile, grin, laugh, shock, horror, sad, cry, teary, angry, smug, suspicious, wink, worried, sleep. He acts on every emotional line.
+
+## Patch: Hex's goofy best friend (EU only, never TOWN)
+- **Earnest, goofy, literal, big-hearted.** He takes the rule at its word, or breaks it by accident. The comedy and the heart both come from him.
+- He's on screen, not narrating (since 6 Dec 2026). His lines are short, and Hex quotes them. EU v1.01-v1.04 are posted and keep Patch's own voice.
+- His feelings show with his whole body. He's never sarcastic: Hex is the dry one.
+
+## The EU pair
+Hex spots the flaw; Patch takes the rule literally or breaks it. That gives every EU episode comedy and heart for free.
+Example (playbook): Patch's price tag says $0.01, because that's what he charges a friend.
+
+## TOWN: Hex + that story's own new characters
+- Never EU's other cast or rooms. Every new character (Mom, a classmate, a clerk, a rival...) gets ONE trait that a single line can show,
+  e.g. "Mr. Doyle's twin has mowed an upside-down lawn for forty years."
+
+## EU supporting cast (only what's on record)
+- Grandpa (+ his shadow): warm and protective, and gone. His hat is his sign: "He promised he'd always keep watching over him." (v1.01)
+- The Developer, the Boss, Ava, Sam: no voice traits on record yet. Write one the first time a script needs them, and add it here.

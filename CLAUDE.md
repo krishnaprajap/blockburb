@@ -38,16 +38,19 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
    Tropes from anime/movies/shows are fine; never name, recreate or copy a specific show, film or character.
 9. (owner, 6 Dec 2026) **Length: 55-59 s, ONE complete story per video, no series / no parts.** Music = one of the owner's 6 songs (under 60 s because they're copyrighted).
    **Narrator voice (Hex) = ElevenLabs "Adam" in EU + TOWN** (owner, 6 Dec 2026; posted EU v1.01-v1.04 keep Patch's own voice, voice.py leaves them as they are), made young + fast by `python3 engine/voice.py <file>` (auto pitch to ~165 Hz like the reference narrators, x1.15 speed; `--pitch 5`
-   to force semitones, `--raw` for the owner's own voice). ~150-170 words of narration in 55 s.
+   to force semitones, `--raw` for the owner's own voice). ~150-168 words of narration in 55-59 s (Hex speaks 2.88 words/s, measured on ep03).
    Or the owner does it in `Kokoro_Voice_Studio.html` (repo root) -> Voice FX tab: voice.py sees its marker (or 150+ Hz) and never shifts twice (`--force` overrides).
 10. (owner, 6 Dec 2026) **Visual style 2** (engine): every shot `H.move` (camera always moving, auto background blur) + `H.mood` (night | mystery | fear | amber | sunset | day:
    one motivated light, rim, grade, glow); faces act on every emotional line (`cry`, `teary`); episode.json `"style": 2` (gate flags a still camera > 1 s). `engine/STAGING.md`.
-Hooks **90+** (owner, 5 Dec 2026) on `.claude/skills/yt-script/hookscore.py --hook "..."`, 14 words or fewer (the gate scores only the first 5 s); never hand over a WEAK one; say honestly where it is weak.
+11. (owner, 7 Dec 2026) **Playbook: `hq/PLAYBOOK.md`. Read it before pitching ideas, outlining or writing any script** (its header = the repo fixes and wins over the text under it).
+   The cold-viewer test decides; hookscore is the sanity check. Outlines use the outlier bank (`hq/script-school/outliers.md`); lines match the voice sheet (`hq/script-school/voices.md`);
+   the pre-flight checklist in `hq/script-school/PROCESS.md` passes before a script reaches the owner. ~150-168 words (Hex speaks 2.88 words/s). Prefer a hard cut on the last beat (it loops) to an end card.
+Hooks (owner's playbook, 7 Dec 2026, replaces "90+"): the cold-viewer test decides. `.claude/skills/yt-script/hookscore.py --hook "<first 5 s>"` is the sanity check: everything said in the first 5 s scores **65+**, the gate's floor, never lowered (aim higher, but never with a riddle: v1.04's riddle scored 96). First sentence 14 words or fewer; never hand over a WEAK one; say honestly where it is weak.
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 
 ## Episode workflow (owner, 3 Dec 2026): ALWAYS, in this order
-1. Research the niche's top videos (`/yt-viral`). 2. Owner asks for ideas -> list with scores from that research. 3. Owner picks one.
-4. Owner asks for the script. 5. Script in chat (hook 90+), written by `hq/script-school/PROCESS.md` (outline -> draft -> review pass -> `slopcheck.py` clean; owner notes go in its log). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
+1. Research the niche's top videos (`/yt-viral`). 2. Owner asks for ideas -> list with scores from that research (+ the slate in the series README, `hq/PLAYBOOK.md`). 3. Owner picks one.
+4. Owner asks for the script. 5. Script in chat (cold-viewer test + first 5 s 65+ + the pre-flight checklist), written by `hq/script-school/PROCESS.md` (outline -> draft -> review pass -> `slopcheck.py` clean; owner notes go in its log). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
 7. Stills (`bash engine/stills.sh "frames"`), and **fix every problem yourself first** (clipping, framing, hidden faces, overlays covering things,
    weak frame 0, lighting). If something can be better, improve it without asking. Show only the best version.
 8. After the stills ask only: "Do you want to change anything, or should I go on?" When the owner OKs: `bash ../../../engine/approve.sh` (saves what they approved; the gate then lists every later change).

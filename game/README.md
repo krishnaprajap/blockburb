@@ -17,8 +17,10 @@ Pitched 1 Dec 2026:
    - Story: every Earth Update Short becomes a live in-game update event the same week (v1.01: shadows log off at midnight in every player's town, quest with Patch to find out why).
    - Money: 2x coins pass, Patch's beanie, early access to the next update, private servers.
 Later note from the owner: a tycoon + simulator + story mix.
+5. **Don't Step on the Cracks After 9 PM** (owner's playbook, 7 Dec 2026, scored 8.5; `hq/PLAYBOOK.md` Part 5): after 9 PM every sidewalk crack opens into an under-world; a co-op escape level. Needs crack decals.
 
-**Next step:** the owner chooses the concept (4 pitches above, none approved). Nothing gets built before that.
+**Next step:** the owner chooses the concept (5 pitches above, none approved). Nothing gets built before that.
+Before the first GAME Short: the "play it on Roblox" end line above is a CTA (CLAUDE.md rule 6, the gate's `cta` check). The owner decides.
 
 ## Money (no pay-to-win)
 Game passes (flashlight, 2x coins, Patch's beanie), developer products (revive, hint), private servers, Premium payouts. Robux to cash via DevEx (check Roblox's current minimum and rate).

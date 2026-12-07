@@ -31,8 +31,8 @@ here all along, without wasting time or tokens.
 5. **No setup yet.** Run `bash setup.sh` (quick tool check) only when the task actually needs to render or make
    audio; `bash setup.sh --render-test` once before the first real render; `--whisper` only when word timings are needed.
 
-## Style (6 Dec 2026)
-Before writing any script or staging any shot, read `hq/STYLE-GUIDE.md` and `hq/research-2026-12-06-viral-reels.md` once (learned from the owner's 8 viral reference reels). Every script follows `hq/script-school/PROCESS.md` (outline, review pass, slopcheck, owner-notes log).
+## Style (6 Dec 2026; playbook 7 Dec 2026)
+Before pitching ideas, writing any script or staging any shot, read `hq/PLAYBOOK.md` (the owner's playbook; its header first), `hq/STYLE-GUIDE.md` and `hq/research-2026-12-06-viral-reels.md` once (learned from the owner's 8 viral reference reels). Every script follows `hq/script-school/PROCESS.md` (outline from the outlier bank, review pass with the cold-viewer test first, slopcheck, voice sheet, pre-flight checklist, owner-notes log).
 
 ## Reading budget
 - Read each file at most once per session. Use `grep` to look something up instead of reading whole files.

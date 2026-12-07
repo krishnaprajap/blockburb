@@ -1,28 +1,40 @@
 # How I write every script (script school, 7 Dec 2026)
 
 Every series, every script, in this order. Never one-shot. Why: `ANALYSIS.md` (3 videos on writing scripts with AI).
-The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md rules 1-10 still decide the shape.
+The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md rules 1-11 still decide the shape (11 = the owner's playbook, `hq/PLAYBOOK.md`: its header first).
 
 ## Before writing
 1. **Angle = the gap.** Each pitched idea names, in one line, what the top videos in the `/yt-viral` research
-   *don't* do and this one does. No gap = don't pitch it.
-2. **Load the context.** CLAUDE.md rules, `hq/STYLE-GUIDE.md` + `hq/research-2026-12-06-viral-reels.md` (formula),
-   the notes log at the bottom of this file, and the series' last approved `script.md` as the voice reference.
+   *don't* do and this one does. No gap = don't pitch it. Plus the sends question (playbook Part 3): who forwards this to whom, and why?
+2. **Load the context.** CLAUDE.md rules, `hq/PLAYBOOK.md` (header first), `hq/STYLE-GUIDE.md` + `hq/research-2026-12-06-viral-reels.md` (formula),
+   `outliers.md` (the bank) + `voices.md` (the voice sheet), the notes log at the bottom of this file, and the series' last approved `script.md` as the voice reference.
 3. **The owner's take.** If the owner gave a brief, brain dump or voice note, build the story around their words and
    their take. That's the part a model can't invent. Don't demand one if they didn't give it.
 
 ## Writing (my side)
-4. **Outline first.** Beats with seconds: frame 0 + hook (0-2 s), the rule + "mine" by 4 s, the proofs, exact numbers,
-   countdown, clues, payoff, last line echoes the first. Every number is real or clearly part of the story.
-5. **Draft from the outline.** 150-170 words for 55 s, first person.
+4. **Outline first**, in the outlier bank's 6 slots, with seconds: [HOOK] frame 0 + the rule + "mine" by 4 s / [PROOFS] 3-4, exact numbers, 4-20 s /
+   [COUNTDOWN] 20-36 s / [CLUES] 3, dressed up as details / [FLIP] 40-52 s, music cut, the clues listed back / [ECHO] the last line echoes the first, hard cut (loops).
+   Pick 1-2 entries from `outliers.md` whose pacing fits and match their beat timing. Every number is real or clearly part of the story.
+5. **Draft from the outline.** 150-168 words (Hex speaks 2.88 words/s; the max is 59.5 s), first person, every line in `voices.md`'s voice.
 6. **Review pass, every draft** (the "meta prompt", run on my own draft):
    - Read it aloud line by line: flow, transitions, any line that's awkward to say.
    - Weak sections, confusing parts, missing elements: what doesn't a stranger get?
-   - Cold-viewer test (rule 7): what a stranger knows after 2 s.
-   - `python3 .claude/skills/yt-script/hookscore.py --hook "..."` = 90+ and
+   - **The cold-viewer test comes first and decides** (rule 7): write what a stranger knows after 2 s. Not the exact rule = rewrite, whatever hookscore says (v1.04's riddle scored 96).
+   - Sanity checks: `python3 .claude/skills/yt-script/hookscore.py --hook "<everything said in the first 5 s, ~15 words>"` = 65+, the gate's floor
+     (ep03: "In my town, your twin copies you. Until you die. But mine stopped at 3:12." = 72), and
      `python3 .claude/skills/yt-script/slopcheck.py script.md` = clean.
+   - Every line and action matches `voices.md`.
    - Fix, then run the pass again until nothing is left.
-7. **Hand over** the final script only, with the hook score and the angle in one line. Say honestly where it's still weak.
+7. **Pre-flight** (below), every box ticked, then **hand over** the final script only, with the hook score and the angle in one line. Say honestly where it's still weak.
+
+## Pre-flight (owner's playbook, 7 Dec 2026): every box, before the owner sees a script
+- [ ] The first sentence is a plain fact (no `?`, no "If..."), done by ~2 s, and it passes the cold-viewer test.
+- [ ] Frame 0 = ONE big visual idea + a strong face + 3-6 words of hook text (`H.hook`, complementing the spoken line, not repeating it) + an SFX hit in the first 0.5 s.
+- [ ] 150-168 words (55-59 s, strictly under 59.5 s at Hex's 2.88 words/s).
+- [ ] Exact numbers, 3+ proofs, a countdown or escalation, and 3 planted clues, all paid off (listed back) at the end. The last line echoes the first.
+- [ ] The EU/TOWN cast split holds 100% (TOWN = Hex + new characters only, never EU's cast or rooms).
+- [ ] `slopcheck.py` is clean, there are zero CTAs in the voice or on screen, and the first 5 s score 65+ on hookscore.
+- [ ] Sends: who forwards this to whom, and why (a friendship, a family sacrifice, a sharp dilemma)?
 
 ## After the owner's notes
 8. Every change the owner makes or asks for = one line in the log below. If it's an AI-sounding phrase, add it to

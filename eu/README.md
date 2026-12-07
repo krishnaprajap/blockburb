@@ -70,3 +70,6 @@ Next:
 - The Last Person Awake Gets Deleted (needs sibling; known issue: only counted from the group chat)
 - Mom Can See Your Search History Over Your Head (needs Mom; known issue: it works both ways)
 Older pitches: The Moon Was a FREE TRIAL; Your Reflection Is 1 Second Ahead; Gravity Checkpoints; Lies Loading Bar; NPC After 30 Days; Pets Leave Reviews.
+Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` Part 6, which fail the gate's 65 hook floor until reworked through PROCESS.md):
+- **Patch's Price Tag** (9.5): everyone has a floating price tag; Patch's says $0.01 -> it's what he charges a friend. 173 words: cut 5+. Nothing new to build.
+- **Gravity Costs $1 a Minute** (8.9): stop paying and you float; Patch has 12 cents -> he lassos rich people to make gravity free. Needs rope + broom props.
