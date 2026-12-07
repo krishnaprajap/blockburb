@@ -2,7 +2,7 @@ BLOCKBURB - YOUR STEPS (open any time:  notepad STEPS.txt  in the repo folder)
 ==========================================================================
 
 WHICH PC? (the project folder is different on each)
-  Asus PC:    cd C:\Users\asus\blockburb\blockburb
+  Asus PC (Krishna's):  cd C:\Users\asus\blockburb\blockburb
   Deepak PC:  cd C:\Users\deepak\blockburb
   Below, "go to the project" = the line for the PC you are on.
 
