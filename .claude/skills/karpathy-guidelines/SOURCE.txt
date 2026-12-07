@@ -1,0 +1,2 @@
+Source: https://github.com/multica-ai/andrej-karpathy-skills (MIT, per the SKILL.md header). Installed unchanged 7 Dec 2026.
+The Blockburb rules in CLAUDE.md win where they differ (e.g. the owner wants problems fixed first, few questions).
