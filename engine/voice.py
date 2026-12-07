@@ -67,6 +67,8 @@ for x in W:
         if num.replace(".", ":") in body: num = num.replace(".", ":")
         p["w"] = num + tail; p["e"] = x["e"]; continue
     out.append(dict(x))
+# whisper sometimes squeezes a made-up tail ("I'm sorry, I'm sorry...") into the last few ms: 3 real words never fit in 0.25 s
+while len(out) > 3 and (out[-1]["e"] - out[-3]["s"] < 0.25 or out[-1]["e"] - out[-1]["s"] < 0.02): out.pop()   # ...or a 0 ms word
 # the script is the truth for spelling + punctuation: align whisper's words to the script's words and copy the script's text
 import difflib
 # captions show digits (rule: numbers as words in the voice, digits in captions): the script's number words become digits here
