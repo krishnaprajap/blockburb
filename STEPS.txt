@@ -38,6 +38,7 @@ EVERY EPISODE
      Say "go on" or what to change.
   6. Claude tells you the episode folder. In PowerShell:
        .\render.cmd eu\episodes\<folder Claude gives you>
+     (TOWN episodes: .\render.cmd town\episodes\<folder>)
      (first: go to the project, see WHICH PC above)
      It pulls, renders, mixes, adds captions and pushes to GitHub by itself.
      Red "STOPPED at ..." = send Claude a screenshot.

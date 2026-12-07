@@ -44,8 +44,11 @@ and breathes; the school game's one rule; I woke up and everyone remembered a di
   his grey graffiti tag "HEX" (never the reference's brand word), plain sleeves (owner: no graffiti on the shoulders), chain necklace, ripped black jeans, black
   high-tops, the plaster on the cheek (signature item), 12 acting faces. `OUTFITS.hex` / `CH.hex` (never change without the owner's OK).
   Sheets: `characters/hex/sheet_hex.jpg` + `sheet_hex_detail.jpg`.
-- **Next step:** the first TOWN script with Hex (only when the owner asks). New characters per story are built the same way (an opt-in look
-  in engine/web/blocky.js + a sheet).
+- Ep03 "My Twin Stopped" (the first TOWN story with Hex, 7 Dec 2026): script + voice (ElevenLabs Adam) + stills APPROVED by the owner,
+  render gate GREEN on every frame, music 7_weeks_3_days, post pack ready (`episodes/ep03-my-twin-stopped/post.md`).
+- **Next step:** the owner renders Ep03 on the PC: `.\render.cmd town\episodes\ep03-my-twin-stopped` (VIDEO CHECK GREEN = post it),
+  then logs "stayed to watch" in hq/ANALYTICS.md. New characters per story are built the same way (an opt-in look in
+  engine/web/blocky.js + a sheet).
 
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).
