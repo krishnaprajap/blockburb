@@ -50,8 +50,9 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   Sheets: `characters/hex/sheet_hex.jpg` + `sheet_hex_detail.jpg`.
 - Ep03 "My Twin Stopped" (the first TOWN story with Hex, 7 Dec 2026): script + voice (ElevenLabs Adam) + stills APPROVED by the owner,
   render gate GREEN on every frame, music 7_weeks_3_days, post pack ready (`episodes/ep03-my-twin-stopped/post.md`).
-- **Next step:** the owner renders Ep03 on the PC: `.\render.cmd town\episodes\ep03-my-twin-stopped` (VIDEO CHECK GREEN = post it),
-  then logs "stayed to watch" in hq/ANALYTICS.md. New characters per story are built the same way (an opt-in look in
+  RENDERED on the PC (7 Dec 2026): VIDEO CHECK GREEN (59.00 s, -14.3 LUFS, 0 problems; `out/videocheck.txt`).
+- **Next step:** the owner posts Ep03 (post pack: `episodes/ep03-my-twin-stopped/post.md`), then logs "stayed to watch" in hq/ANALYTICS.md.
+  Next TOWN video: the owner picks an idea (the playbook slate under Content plan, or new ones); the script goes through `hq/script-school/PROCESS.md`. New characters per story are built the same way (an opt-in look in
   engine/web/blocky.js + a sheet).
 
 ## Folder plan
