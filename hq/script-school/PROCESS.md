@@ -30,4 +30,5 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
-- (none yet)
+- 7 Dec 2026 | TOWN ep03 | "Inspired by a popular Netflix show" = a show EVERYONE knows (Stranger Things, Wednesday...), not a
+  deep cut from a niche one (my Black Mirror "block people" draft was rejected). The viewer must feel the show at frame 0.
