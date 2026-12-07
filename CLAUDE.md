@@ -47,7 +47,7 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 
 ## Episode workflow (owner, 3 Dec 2026): ALWAYS, in this order
 1. Research the niche's top videos (`/yt-viral`). 2. Owner asks for ideas -> list with scores from that research. 3. Owner picks one.
-4. Owner asks for the script. 5. Script in chat (hook 90+). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
+4. Owner asks for the script. 5. Script in chat (hook 90+), written by `hq/script-school/PROCESS.md` (outline -> draft -> review pass -> `slopcheck.py` clean; owner notes go in its log). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
 7. Stills (`bash engine/stills.sh "frames"`), and **fix every problem yourself first** (clipping, framing, hidden faces, overlays covering things,
    weak frame 0, lighting). If something can be better, improve it without asking. Show only the best version.
 8. After the stills ask only: "Do you want to change anything, or should I go on?" When the owner OKs: `bash ../../../engine/approve.sh` (saves what they approved; the gate then lists every later change).

@@ -12,12 +12,15 @@ description: >-
 
 One idea into a script somebody finishes.
 
-Two tools live in this folder and both actually run. Use them. Do not eyeball the hook.
+Three tools live in this folder and all of them actually run. Use them. Do not eyeball the hook.
 
 ```bash
 python3 hookscore.py hooks.txt              # rank your hook options
 python3 hookscore.py --hook "one line"      # score a single one
+python3 slopcheck.py script.md              # AI-slop ban list; must say "clean"
 ```
+
+In Blockburb, the order of work is `hq/script-school/PROCESS.md` (outline -> draft -> review pass -> slopcheck).
 
 ## Before you write
 

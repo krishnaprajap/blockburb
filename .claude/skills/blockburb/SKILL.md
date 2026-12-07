@@ -32,7 +32,7 @@ here all along, without wasting time or tokens.
    audio; `bash setup.sh --render-test` once before the first real render; `--whisper` only when word timings are needed.
 
 ## Style (6 Dec 2026)
-Before writing any script or staging any shot, read `hq/STYLE-GUIDE.md` and `hq/research-2026-12-06-viral-reels.md` once (learned from the owner's 8 viral reference reels).
+Before writing any script or staging any shot, read `hq/STYLE-GUIDE.md` and `hq/research-2026-12-06-viral-reels.md` once (learned from the owner's 8 viral reference reels). Every script follows `hq/script-school/PROCESS.md` (outline, review pass, slopcheck, owner-notes log).
 
 ## Reading budget
 - Read each file at most once per session. Use `grep` to look something up instead of reading whole files.
