@@ -1,40 +1,41 @@
-# Aura Points (EU, next video) — PICKED, script not written yet
+# Aura Points (EU, next video): REBUILT 8 Dec 2026. Script DRAFT, not approved
 
-Owner picked this as the next video (8 Dec 2026). Idea + outline only; owner said hold. Next: write the full script
-through `hq/script-school/PROCESS.md` (55-59 s, ~150-168 words, Hex narrates first person, Patch = goofy best friend).
-Version number assigned when it's made (v1.05 / v1.06 are reserved for You Laugh, You Lose parts 2-3).
+Rebuilt after the owner asked for hook 95+ and viral 9.8+. **Why the rebuild:** "aura points float over your head" is saturated.
+A YouTube search (8 Dec 2026) found 15+ blocky Shorts doing it in the last 4 weeks: Emoji Rants "THE AURA WORLD" (11.7M), Blocky Tales (26K),
+Prats Creates (21K, "roast someone and their aura goes to you"), fafascene (20K), Tony's Blox Tales (17K), Gus Was Here ("-1000 Aura. On Purpose."),
+Pag Stories (Grandma with 3 aura)... They even use our old gags (waving back at the wrong person, tripping on stairs, "you too" to the waiter).
+New angle: **dad jokes cost your dad aura, and it goes to his kid.**
 
-Why this idea: modelled on our best Short, v1.03 "It Rained 300 Dads" (8.3K views, 58.9% stayed): absurd rule as a
-plain fact, funny proofs, "everyone but us", a dad-joke payoff. Owner notes: funnier, dad-joke style punchline,
-hooks 80-90+, idea ~9.7+ (see the notes log in PROCESS.md). Aura = a big meme right now; clean for every audience.
+## Script draft (164 words, slopcheck clean)
+> Dad jokes cost your dad 1,000 aura. Nobody asks why. But before 7:02, you never notice where it goes.
+> "Hi Hungry, I'm Dad." Minus 1,000.
+> "Pizza joke? Never mind. Too cheesy." Minus 1,000.
+> At minus 10 million, you fade out. Dad is 3 jokes away.
+> Monday, I tripped on the bus stairs.
+> Dad yelled, "Stair-ing contest!" Everyone stared at him.
+> Me? Plus 1,000.
+> My aura only goes up. I'm not that cool.
+> Patch's dad never tells jokes. Coolest guy in town.
+> Patch? Minus 40,000. He waved back at a mirror.
+> Wednesday. 2 jokes left.
+> Friday, 7:02. My first slow dance.
+> I stepped on her foot. Everyone saw.
+> Dad opened his mouth. One joke left.
+> The stairs. The plus 1,000s. Patch at minus 40,000.
+> Dad jokes don't lose aura. They move it. To me.
+> I grabbed the mic first.
+> "I'd tell you a joke about aura, but you wouldn't get it."
+> Minus 1,000. For me.
+> Dad jokes cost your dad 1,000 aura. Mine just retired.
 
-## Hook (first 5 s, ~14 words) — hookscore 85 STRONG
-"You lose aura when you're cringe. But before 7:02, Patch had -10,000. Until..."
-- First sentence = plain fact, 6 words (done by ~2 s). Frame 0: Patch's face, big red "-10,000" floating over his head.
-- Big hook text: "PATCH: -10,000 AURA"
+## Scores (rubric: hq/script-school/PROCESS.md "Scores"), honest
+- **Hook 95 STRONG** (first 15 words: "Dad jokes cost your dad 1,000 aura. Nobody asks why. But before 7:02, you never"). First sentence = plain fact, 7 words.
+- **Quality 88/100**: cold open 18 (needs the viewer to know "aura") · proofs 12 (all -1,000, not escalating; "Hi Hungry" is a stock joke) ·
+  clues 14 (stairs, "only goes up", Patch -40,000: listed back + flipped) · twist 17 · ending 9 · tight 8 (spoken numbers may push past 59 s) · feeling+sends 10.
+- **Uniqueness 78/100**: premise 28 (aura genre saturated; transfer = Prats Creates, sacrifice = Gus Was Here) · twist 24 · details 16 · ours 10.
+- **Under 95 on quality + uniqueness: not ready.** Stuck part = the aura frame itself. Owner decides: keep "aura" (meme reach) or swap the frame.
 
-## Rule
-Everyone has an aura score floating over their head. Hit -10,001 and you fade out, like you were never there.
-
-## Funny proofs (fast, 1 line each, number pops on screen)
-- A kid waves back at someone who was waving at somebody else: -2,000.
-- A kid trips on the stairs in front of his crush: -500.
-- Hex catches a falling phone without looking: +1,000.
-
-## Countdown (Patch has 3 days; every try makes it worse)
-- Day 1: tries to look cool on a skateboard: -3,000.
-- Day 2: gets his mom to call him "handsome" in public: -4,000.
-- Day 3: -9,999. He's see-through.
-
-## Clue (plant early, disguised as a detail)
-Hex's dad's aura is over 9,000,000 and nobody knows why.
-
-## Twist / payoff
-Hex's dad walks in and tells the worst dad joke ever. Everyone groans. Patch laughs, for real.
-Aura +1,000,000. Dad's 9 million finally makes sense.
-
-## Last line (echoes the first; hard cut so it loops)
-"Real ones laugh at dad jokes."
-
-Score (my guess): 9.6. Cast: Hex + Patch + Hex's dad (check the locked cast for a dad; else reuse the Developer/adult model).
-Music: pick from the 6 songs at script time (probably numbers or hey_kids-free comic one; say why in script.md).
+## Clues (planted, listed back, flipped)
+1. Monday: I trip on the bus stairs, Dad yells "Stair-ing contest!", everyone stares at HIM. 2. My aura only goes up. 3. Patch's dad never jokes; Patch is at -40,000.
+Twist: dad jokes don't lose aura, they move it to the kid. Payoff: Hex tells the dad joke himself. Last line echoes the first.
+Cast: Hex, Patch, Hex's dad (a dad model from v1.03), the girl at the dance (new extra). Sets: bus stop, school hall/dance.
