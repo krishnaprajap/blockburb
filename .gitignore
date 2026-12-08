@@ -12,6 +12,7 @@ hq/banner/work/
 # rebuildable render output for NEW episodes (v1.01's existing files stay tracked until the owner approves untracking)
 eu/episodes/*/frames/
 town/episodes/*/frames/
+lab/*/*/frames/
 **/work/*.wav
 **/work/test/
 **/work/turn/

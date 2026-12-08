@@ -13,8 +13,9 @@ A LAB idea that does well gets promoted to a full series.
   ElevenLabs voice -> I process it and give the PC render command. **No stills to the owner. Nothing is approved until the owner says so**
   (never `approve.sh` or "approved" without their word).
 
-**Next step:** LAB-TEST 1 White World: script drafted (`lab/tests/lab-test-1-white-world/script.md`, NOT approved). The owner records it
-(ElevenLabs Adam) and sends the voice; then I build it and give the render command. After it: LAB-TEST 2-5 (matte, line, flat, iso), one at a time.
+**Next step:** LAB-TEST 1 White World: voice in (owner's Voice Design "Noah", Eleven v4), built and render gate GREEN on every frame
+(8 Dec 2026). The owner renders it on the PC: `.\render.cmd lab\tests\lab-test-1-white-world`, then judges the video. NOT approved
+until the owner says so. After it: LAB-TEST 2-5 (matte, line, flat, iso), one at a time, only when the owner says.
 
 ## Clean styles (8 Dec 2026, round 2, not picked; same score /10)
 1. **White World + One Colour** 9.0: white town, she is the only colour ("Only my soulmate has color"). Niche: one-rule / mystery / soulmate. Our lane, fresh, cheapest.
