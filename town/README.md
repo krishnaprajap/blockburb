@@ -55,7 +55,9 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
 - Ep04 "Room 404" (7 Dec 2026, horror experiment 1 of 5): script APPROVED by the owner, voice = the owner's fish.audio "rant" voice
   (two parts joined, `--raw`), new builds on empty land (school corridor + rooms 401-403 + the moving 404 door, Hex's bedroom, the dark
   behind it, the register desk), music 7_weeks_3_days + SFX (`audio_ep04.py`), post pack ready (`post.md`). Stills APPROVED by the owner (8 Dec 2026); render gate GREEN on every frame.
-- **Next step:** the owner renders Ep04 on the PC: `.\render.cmd town\episodes\ep04-room-404`, posts only on VIDEO CHECK GREEN (post pack: `episodes/ep04-room-404/post.md`).
+  RENDERED on the PC (8 Dec 2026): VIDEO CHECK GREEN, 0 problems (56.73 s, -14.3 LUFS): `episodes/ep04-room-404/out/In_This_Town_ep04_-_Room_404.mp4`.
+- **Next step:** the owner posts Ep04 (YouTube + Instagram, post pack: `episodes/ep04-room-404/post.md`; first check the fish.audio plan allows
+  commercial use of the voice), then logs "stayed to watch" after 48 h in hq/ANALYTICS.md (horror experiment 1 of 5).
   Also: the owner posts Ep03 (post pack: `episodes/ep03-my-twin-stopped/post.md`), then logs "stayed to watch" in hq/ANALYTICS.md.
   Next TOWN video: the owner picks an idea (the playbook slate under Content plan, or new ones); the script goes through `hq/script-school/PROCESS.md`. New characters per story are built the same way (an opt-in look in
   engine/web/blocky.js + a sheet).
