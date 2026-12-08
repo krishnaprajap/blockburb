@@ -1,6 +1,7 @@
 # LAB-TEST 1: White World, "You Never See Color" (DRAFT, NOT APPROVED)
 Style: **White World + One Colour** (`lab/styles/white.js`, concept still `lab/styles/stills/white.jpg`). Niche: one-rule / mystery / soulmate.
 **Status (8 Dec 2026): script draft for the owner. Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
+8 Dec 2026: voice in, video built (`story.js`, `audio_v001.py` = fallen_down + SFX), render gate GREEN on every frame. Render on the PC: `.\render.cmd lab\tests\lab-test-1-white-world`. Still NOT approved.
 LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I process everything and give the PC render command. No stills to the owner. One test at a time.
 
 **Title:** You Never See Color In My Town… Except Your Soulmate
@@ -69,8 +70,8 @@ You never see color in my town. [gentle, small smile] I hope she sees it again.
 
 ## Music
 `fallen_down` (F# minor, 3/4): the sad, tender lullaby fits a quiet love story. Its melody-only bars sit under the hook + the funny proofs (0-26 s),
-the strings come in on the bar at 26.2 s for the clues + countdown, it cuts to silence on "So I finally read the plaque", and its last
-dying bars come back under the echo line. It ends at 57.8 s, about where the video ends.
+the strings come in on the bar at 26.2 s for the clues + countdown, it cuts to silence on "So I finally read the plaque", and its
+opening bars come back under the echo line (its dying bars are past the clean part of the file): the last line echoes the first, the music too, so the loop to frame 0 is seamless.
 
 ## Pre-flight (PROCESS.md)
 - [x] First sentence = plain fact ("You never see color in my town."), 7 words, done by ~2 s, passes the cold-viewer test.

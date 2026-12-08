@@ -38,7 +38,7 @@ if (mode === "pre") {
       if (j.type === "assistant" && Array.isArray(c)) for (let k = c.length - 1; k >= 0; k--) if (c[k].type === "text") txt = c[k].text + "\n" + txt; }
   } catch { txt = ""; } }
   const seen = new Set();
-  for (const m of txt.matchAll(/render\.(?:cmd|ps1)\S*\s+(?:-\w+\s+)*["']?((?:eu|town|lab|game)[\\/]episodes[\\/][\w.\-]+)/gi)) {
+  for (const m of txt.matchAll(/render\.(?:cmd|ps1)\S*\s+(?:-\w+\s+)*["']?((?:eu|town|lab|game)[\\/](?:episodes|tests)[\\/][\w.\-]+)/gi)) {
     const ep = path.join(path.dirname(E), m[1].replace(/\\/g, "/")); if (seen.has(ep) || !fs.existsSync(ep)) continue; seen.add(ep);
     why = verdict(ep, "render"); if (why) break;
   }
