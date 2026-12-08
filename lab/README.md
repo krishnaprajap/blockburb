@@ -13,9 +13,12 @@ A LAB idea that does well gets promoted to a full series.
   ElevenLabs voice -> I process it and give the PC render command. **No stills to the owner. Nothing is approved until the owner says so**
   (never `approve.sh` or "approved" without their word).
 
-**Next step:** LAB-TEST 1 White World: voice in (owner's Voice Design "Noah", Eleven v4), built and render gate GREEN on every frame
-(8 Dec 2026). The owner renders it on the PC: `.\render.cmd lab\tests\lab-test-1-white-world`, then judges the video. NOT approved
-until the owner says so. After it: LAB-TEST 2-5 (matte, line, flat, iso), one at a time, only when the owner says.
+- 8 Dec 2026: LAB-TEST 1 White World rendered and saved by the owner (not judged/approved yet).
+- 8 Dec 2026: LAB-TEST 2 Soft Matte script drafted: "I Ate Her Dead Husband's Dinner" (`lab/tests/lab-test-2-soft-matte/script.md`, hook 70, 165 words, comfort_chain).
+
+**Next step:** LAB-TEST 2 Soft Matte: the owner OKs the script, then makes the "Ben" voice (Voice Design prompt in its script.md, Eleven v4) and sends it.
+Then I build it (story.js + audio) to a GREEN render gate and give the PC render command. NOT approved until the owner says so.
+After it: LAB-TEST 3-5 (line, flat, iso), one at a time, only when the owner says.
 
 ## Clean styles (8 Dec 2026, round 2, not picked; same score /10)
 1. **White World + One Colour** 9.0: white town, she is the only colour ("Only my soulmate has color"). Niche: one-rule / mystery / soulmate. Our lane, fresh, cheapest.
