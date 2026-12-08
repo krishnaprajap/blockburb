@@ -14,7 +14,7 @@ A LAB idea that does well gets promoted to a full series.
   (never `approve.sh` or "approved" without their word).
 
 - 8 Dec 2026: LAB-TEST 1 White World rendered and saved by the owner (not judged/approved yet).
-- 8 Dec 2026: LAB-TEST 2 Soft Matte script drafted: "I Ate Her Dead Husband's Dinner" (`lab/tests/lab-test-2-soft-matte/script.md`, hook 70, 165 words, comfort_chain).
+- 8 Dec 2026: LAB-TEST 2 Soft Matte script: "Grandma Can't Die Yet" (`lab/tests/lab-test-2-soft-matte/script.md`; hook 95 · quality 96 · uniqueness 95, 163 words, comfort_chain). Replaced the first draft (hook 70) for the owner's 95+ rule.
 
 **Next step:** LAB-TEST 2 Soft Matte: the owner OKs the script, then makes the "Lily" voice (Voice Design prompt in its script.md, Eleven v4) and sends it.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily.
