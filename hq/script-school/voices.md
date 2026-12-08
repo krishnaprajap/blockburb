@@ -34,6 +34,9 @@ Example (playbook): Patch's price tag says $0.01, because that's what he charges
 ## LAB tests: the voice suits the niche (owner, 8 Dec 2026)
 - LAB tests are not Hex. Each test picks the ElevenLabs voice that fits its niche (not automatically Adam) and names it in its `script.md`.
 - **Free voices only** (owner, 8 Dec 2026: Theo was paid): in the Voice Library, only a voice with no lock and no $ on its row (the owner's list showed a lock even on the default Liam). Never a paid voice. When no library voice fits the niche, design one (Voice Design: free plan, costs only the preview credits, the voice is the owner's own, no lock, no 31 Dec 2026 expiry).
+- **Each style's voice is its identity (owner, 8 Dec 2026): the voice picked in a style's first test is used in EVERY video of that style.** Pick it for the niche
+  (who tells these stories, who watches them), keep the 5 voices clearly different from each other, and never a voice ElevenLabs may refuse or pull (no child voices: design "about 18, youthful").
+- Soft Matte 3D (family storytime): **"Lily"**, the owner's own Voice Design voice (a youthful, cheeky, warm girl, designed as 18, plays ~16; prompt in `lab/tests/lab-test-2-soft-matte/script.md`), Eleven v4, natural pitch.
 - LAB-TEST 1 White World (the boy, Noah): the owner's own **Voice Design** voice "Noah" (prompt in its script.md) on **Eleven v4**; ready-made backup "The Midnight Storyteller".
   The library Liams were not right for the niche (owner, 8 Dec 2026). On Multilingual v2: stability ~50%, style 0.
   Young, warm and quiet: deadpan on the jokes, soft on the flip. Natural pitch (voice.py `--pitch 0`), sped up only to fit 55-59 s.
