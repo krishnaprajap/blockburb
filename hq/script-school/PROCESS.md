@@ -45,6 +45,11 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 - 8 Dec 2026 | EU next ideas | "Funnier": the payoff should land like a dad joke (a pun / a joke everyone knows, played for real), like the dad with the milk.
 - 8 Dec 2026 | EU next ideas | Best Short so far = v1.03 "It Rained 300 Dads" (8.3K): want more like it (funny, absurd, wholesome twist),
   not only "it rained X". Aim: first 5 s (~14 words) hookscore 80-90+ (still a plain fact, no riddle) and idea score ~9.7-9.8.
+- 8 Dec 2026 | LAB-TEST 1 White World | "Still not good for this niche, give something else": design the narrator with ElevenLabs Voice Design (soft, warm, slightly sad young man ~20; prompt in script.md); backup The Midnight Storyteller.
+- 8 Dec 2026 | LAB-TEST 1 White World | "Which Liam?": the default Liam showed a lock on the owner's list -> "Liam - Viral Short-Form Storyteller" (no lock, no $). Skip any voice with a lock or $.
+- 8 Dec 2026 | LAB-TEST 1 White World | "Theo is paid, give me a free one": free ElevenLabs voices only (default voices: Liam).
+- 8 Dec 2026 | LAB-TEST 1 White World | "Give me a voice better suited to this niche": LAB tests pick the narrator voice per niche
+  (emotional soulmate story = young, warm, soft: Theo on Eleven v4), not automatically Adam.
 - 7 Dec 2026 | next 5 horror Shorts | Don't radically change the format yet. Experiment only with: a stronger first 2 s hook; no
   unnecessary intro; a mystery or threat in the first seconds; a payoff that makes the whole story worth it; an ending that connects back to the opening.
 - 7 Dec 2026 | TOWN ep03 | "Inspired by a popular Netflix show" = a show EVERYONE knows (Stranger Things, Wednesday...), not a
