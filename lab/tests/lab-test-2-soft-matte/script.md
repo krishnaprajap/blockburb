@@ -1,106 +1,109 @@
-# LAB-TEST 2: Soft Matte 3D, "I Ate Her Dead Husband's Dinner" (DRAFT, NOT APPROVED)
-Style: **Soft Matte 3D** (`lab/styles/matte.js`, concept still `lab/styles/stills/matte.jpg`): soft family-film 3D, a pendant lamp and the moon as the lights. Niche: family storytime / wholesome-emotional.
+# LAB-TEST 2: Soft Matte 3D, "Grandma Can't Die Yet" (DRAFT, NOT APPROVED)
+Style: **Soft Matte 3D** (`lab/styles/matte.js`, concept still `lab/styles/stills/matte.jpg`): soft family-film 3D, one motivated light + rim. Niche: family storytime / wholesome-emotional.
 **Status (8 Dec 2026): script draft for the owner. Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
+Replaces the first draft ("I Ate Her Dead Husband's Dinner", hook 70; in git history), rewritten for the owner's 95+ rule (hook, quality, uniqueness).
 LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I process everything and give the PC render command. No stills to the owner. One test at a time.
 
-**Title:** I Ate Her Dead Husband's Dinner
-**Length:** 165 spoken words = about 57 s at 2.88 words/s (gate max 59.5 s).
-**Narrator:** Lily, about 16, the girl next door. Her name is only heard once, from the old lady ("61 nights, Lily"). Not Hex, and nobody from EU or TOWN.
-**Voice = the Soft Matte identity** (owner, 8 Dec 2026: each style's voice is used in every video of that style): **"Lily"**, the owner's own **Voice Design** voice
-(free plan: it costs only the preview credits), on **Eleven v4**. Prompt + preview text in `## ElevenLabs Voice Design` below.
-Why her: family storytime is told by the kid who notices what the grown-ups do for love, and its audience skews young and female ("Daddy's girl for 3 seconds" = 3.7M).
-A youthful girl's voice fits every story the style can tell (Mom, Grandpa, the neighbour, a little brother), sounds nothing like White World's Noah (a soft young man),
-and is designed as 18, so it stays clear of ElevenLabs' rule against child voices (a kid voice could be refused or pulled later, and the identity has to last).
-voice.py keeps her natural pitch (`--pitch 0`) and only speeds her up to fit 55-59 s.
-**Hook (everything said in the first 5 s):** "Never eat your neighbor's dead husband's dinner. Nobody touches it. Except me. 61 nights." = **70** on hookscore (gate floor 65).
-The first sentence is a plain-fact warning (like v1.01's "Never look at your shadow after midnight."): 7 words, no question, no "If".
-**Cold-viewer test (2 s):** "An old lady cooks dinner for her dead husband, and the girl next door is eating it" (voice + frame 0: a girl stuffing his face at a place card that says ARTHUR + hook text HE DIED 9 YEARS AGO) = the exact premise.
-**Question only the end answers:** how has she not caught her in 61 nights?
-**Plants (look like details or jokes):** the plate is her favourite (mac and cheese); a juice box ("Bold, for a dead guy"); the back door is always open; a sweater in her size. In the picture only: a note in her own dark kitchen ("Night shift. Love you. Mom").
-**Twist:** she knew from night one. There was never a plate for Arthur: she cooked for the hungry girl next door and let her think she was sneaking it, so she never had to ask.
-**Last line echoes the first:** "Never eat your neighbor's dead husband's dinner." -> "...Knock first." Hard cut; it loops back to frame 0, which on a rewatch is the ending (the two of them in her kitchen).
-**Angle (the gap):** the family storytime Shorts that break out are parent-and-kid stories ("Daddy's girl for 3 seconds", "mom's pancakes"). This one opens on a funny crime anyone stops for (a girl eating a dead man's dinner) and flips it into a neighbour's quiet kindness, in a soft 3D look instead of AI-made family clips.
-**Sends:** to a grandma or neighbour "this is you", to the person who fed you when you were a broke kid or student, to a mom who works nights.
+**Title:** Grandma Can't Die Yet
+**Scores:** hook **95** (hookscore, first 17 words) · quality **96** · uniqueness **95** (breakdowns below).
+**Length:** 163 spoken words = about 57 s at 2.88 words/s (gate max 59.5 s).
+**Narrator:** Lily, about 16. Her name is only seen, on the list (DANCE AT LILY'S WEDDING). Cast: Lily, Grandma (81, cardigan, pearls), Mr. Ortiz (97), the mail lady (104). All new LAB characters, no EU/TOWN cast.
+**Voice = the Soft Matte identity** (owner, 8 Dec 2026: each style's voice is used in every video of that style): **"Lily"**, the owner's own **Voice Design** voice, on **Eleven v4**
+(free plan: costs only the preview credits). Prompt + preview text in `## ElevenLabs Voice Design` below. Why her: family storytime is told by the kid who notices what the grown-ups do for love,
+its audience skews young and female ("Daddy's girl for 3 seconds" = 3.7M), she sounds nothing like White World's Noah, and she is designed as 18 (ElevenLabs bars child-like voices from its library,
+so a kid voice could be refused or pulled, and this identity has to last). voice.py keeps her natural pitch (`--pitch 0`) and only speeds her up to fit 55-59 s.
+**Hook (first 5 s):** "You never die before your bucket list's done. Grandma has 3 left. For 9 years. But why?" = 95. First sentence = the rule as a plain fact, 8 words, no "If". The one question in the script comes after the premise, never first.
+**Cold-viewer test (2 s):** "Here you can't die until your bucket list is finished, and it's about her grandma" (voice + frame 0: an 81-year-old in a cardigan in free fall, clutching her BUCKET LIST, hook text GRANDMA CAN'T DIE YET).
+**Question only the end answers:** why has Grandma been stuck on 3 items for 9 years?
+**Plants (look like jokes or details):** she never lets Mr. Ortiz win at chess; she lives 10 minutes from the beach and takes the long way; the skydiving voucher on the fridge says "for 2"; the sticky note is "a typo"; the countdown starts the day Lily turns 16.
+**Twist:** Grandma wasn't scared. She waited 9 years for Lily to be old enough to do the ocean and the jump *with* her, and she hid item 3 because it's her loophole: "dance at Lily's wedding" (the same trick she plays on Mr. Ortiz). So Lily makes the loophole permanent: she's never getting married.
+**Last line echoes the first:** "You never die before your bucket list's done." -> "...So I'm never getting married." Hard cut; it loops to frame 0 (Grandma in free fall).
+**Angle (the gap):** bucket-list stories run on "finish it before you die". This one flips it into a rule where the unfinished list keeps you alive, so a grandma's stalling is a love story, and the payoff is a joke everyone gets (a teenager swearing off marriage to keep her grandma alive).
+**Sends:** to a grandma or grandpa ("I'm never getting married then"), to a sister or cousin, to anyone who did a bucket-list thing with a grandparent.
 
 ## Voice script
-Never eat your neighbor's dead husband's dinner. Nobody touches it. Except me. 61 nights.
-She's cooked for Arthur for 9 years.
-Everyone says she's lost it.
-She still buys him the newspaper. Zero pages read.
-She plays cards with his empty chair. He's up 400 to 6.
-She yells at it for snoring.
-Night one, I was starving. Her back door was open.
-His plate was mac and cheese. My favorite.
-And a juice box. Bold, for a dead guy.
-Monday, his plate came with a napkin.
-Tuesday, a note. Chew slower, Arthur.
-Wednesday, a sweater on his chair. My size.
-Thursday, no plate. Just her porch light on.
-Friday, she opened her front door before I knocked.
-"61 nights, Lily. Took you long enough."
-On her fridge: Lily. No onions. Mac and cheese. Mom works nights.
-The juice box. The open door. The sweater.
-There was never a plate for Arthur. It was always mine.
-Never eat your neighbor's dead husband's dinner. Knock first.
+You never die before your bucket list's done. Grandma has 3 left. For 9 years. But why?
+Mr. Ortiz, 97, has one item: beat Grandma at chess. She never lets him.
+The mail lady wants to pet every dog in town. Puppies keep happening. She's 104.
+My uncle's list said "nap." We miss him.
+Grandma's last 3: the ocean, skydiving, and one under a sticky note.
+She lives 10 minutes from the beach. Takes the long way.
+Her skydiving voucher's a fridge magnet. For 2.
+The sticky note's "a typo," she says.
+Monday, I turned 16. She drove me to the ocean. 2 left.
+Tuesday, we jumped. She screamed for 9,000 feet. 1 left.
+Wednesday, a 4-minute hug. Like goodbye.
+Thursday, I peeled off the sticky note.
+Item 3: dance at my wedding.
+The chess. The long way. The voucher for 2.
+She wasn't scared. She was waiting for me.
+You never die before your bucket list's done. So I'm never getting married.
 
 ## ElevenLabs Voice Design (make the narrator once: Voices -> Create a voice -> Voice Design). She is the voice of EVERY Soft Matte video.
 Prompt:
-A young woman about 18 with a bright, youthful American voice that still sounds a little like a teenager. Warm, cheeky and quick, like she is telling you a funny secret about her family and the old lady next door. Deadpan on the jokes, with a smile in her voice, then soft and honest when it gets emotional. Natural and real, close to the mic, not cartoonish, not breathy, not ASMR. Perfect studio audio quality.
+A young woman about 18 with a bright, youthful American voice that still sounds a little like a teenager. Warm, cheeky and quick, like she is telling you a funny secret about her family. Deadpan on the jokes, with a smile in her voice, then soft and honest when it gets emotional. Natural and real, close to the mic, not cartoonish, not breathy, not ASMR. Perfect studio audio quality.
 
 Preview text:
-Never eat your neighbor's dead husband's dinner. Nobody touches it. Except me. Sixty-one nights. His plate was mac and cheese. My favorite. And a juice box. Bold, for a dead guy. There was never a plate for Arthur. It was always mine.
+You never die before your bucket list's done. Grandma has three left. For nine years. But why? My uncle's list said nap. We miss him. Wednesday, a four-minute hug. Like goodbye. She wasn't scared. She was waiting for me. So I'm never getting married.
 
 She is the style's voice for good, so take your time: pick the preview that sounds youngest and most natural AND can be both funny and tender (Regenerate as often as needed), and save it as "Lily".
 
 ## ElevenLabs paste (Lily = the Voice Design voice, Eleven v4, stability ~40%, similarity ~75%; one take, MP3 or WAV)
 Words in [brackets] are v4 delivery tags, not spoken. On Multilingual v2 the tags would be read out loud: use the Voice script above instead.
+The first line must be quick: all of "You never die ... But why?" inside 5 seconds.
 ```
-Never eat your neighbor's dead husband's dinner. Nobody touches it. Except me. 61 nights.
-[deadpan] She's cooked for Arthur for 9 years.
-Everyone says she's lost it.
-She still buys him the newspaper. Zero pages read.
-She plays cards with his empty chair. He's up 400 to 6.
-She yells at it for snoring.
-[quietly] Night one, I was starving. Her back door was open.
-His plate was mac and cheese. My favorite.
-[smirking] And a juice box. Bold, for a dead guy.
-Monday, his plate came with a napkin.
-Tuesday, a note. Chew slower, Arthur.
-[nervous] Wednesday, a sweater on his chair. My size.
-Thursday, no plate. Just her porch light on.
-Friday, she opened her front door before I knocked.
-[warm old-lady impression] "61 nights, Lily. Took you long enough."
-[softly] On her fridge: Lily. No onions. Mac and cheese. Mom works nights.
-The juice box. The open door. The sweater.
-[holding back tears] There was never a plate for Arthur. It was always mine.
-[small smile] Never eat your neighbor's dead husband's dinner. Knock first.
+[quick] You never die before your bucket list's done. Grandma has 3 left. For 9 years. But why?
+[deadpan] Mr. Ortiz, 97, has one item: beat Grandma at chess. She never lets him.
+The mail lady wants to pet every dog in town. Puppies keep happening. She's 104.
+My uncle's list said "nap." [beat] We miss him.
+Grandma's last 3: the ocean, skydiving, and one under a sticky note.
+She lives 10 minutes from the beach. [dry] Takes the long way.
+Her skydiving voucher's a fridge magnet. For 2.
+The sticky note's "a typo," she says.
+[excited] Monday, I turned 16. She drove me to the ocean. 2 left.
+[laughing] Tuesday, we jumped. She screamed for 9,000 feet. [nervous] 1 left.
+[worried] Wednesday, a 4-minute hug. Like goodbye.
+[quietly] Thursday, I peeled off the sticky note.
+[softly] Item 3: dance at my wedding.
+The chess. The long way. The voucher for 2.
+[holding back tears] She wasn't scared. She was waiting for me.
+[small smile, determined] You never die before your bucket list's done. So I'm never getting married.
 ```
 
 ## Outline (outlier-bank slots; pacing from ep03 "My Twin Stopped" + "Words")
-- [HOOK] 0-4.5 s: frame 0 = Lily in the dead man's chair, cheeks full of mac and cheese, fork frozen, eyes on the camera; a place card ARTHUR and a juice box by the plate; behind her, soft in the blur, the old lady at the stove with her back turned. Warm pendant lamp key, blue moon rim from the window, camera pushing in. Hook text HE DIED / *9 YEARS* AGO. Sound hit at 0: fork on plate + a stove-top sizzle.
-- [PROOFS] 4.5-17 s: her table set for two, Arthur's photo (moustache, cardigan). The newspaper insert, still folded, a stack of 9 years of them. Cards with the empty chair, a score pad "ARTHUR 400 / ME 6". She waves a spoon at the chair (snoring).
-- [CLUES] 17-26 s: Lily's own kitchen, dark and cold: an empty fridge and a note "Night shift. Love you. Mom" (picture only). Over the fence, her back door ajar and warm light spilling out. The plate, the juice box ("Bold, for a dead guy": Lily toasts the photo).
-- [COUNTDOWN] 26-36 s: big day tags. MONDAY a folded napkin. TUESDAY a note in her handwriting "Chew slower, Arthur." WEDNESDAY a sweater on the chair back, small, Lily holds it up: her size (worried face). THURSDAY the empty table, the back door shut, and at the front of her house the porch light on.
-- [FLIP] 36-52 s: music cuts. Friday: her front door opens before Lily's knuckles touch it; her face, a small smile. "61 nights, Lily." Insert: the fridge list (LILY / NO ONIONS / MAC + CHEESE / MOM WORKS NIGHTS) under a magnet. The clues back in quick cuts (juice box, the door left open, the sweater). "It was always mine": Lily's face, teary, then a grin.
-- [ECHO] 52-57 s: the frame-0 shot again, but now she turns from the stove with a second plate and sits down across from her. Last line, hard cut.
+- [HOOK] 0-5 s: frame 0 = Grandma (81, cardigan, pearls flying, glasses) in free fall over soft clouds, screaming-laughing, clutching a paper list: BUCKET LIST, a tick by THE OCEAN, SKYDIVE, and a yellow sticky note over item 3. Sun key + rim, camera drifting with her. Hook text GRANDMA / CAN'T *DIE* YET. Sound hit at 0: wind roar + her scream.
+- [PROOFS] 5-17 s: Mr. Ortiz on his porch over a chessboard, Grandma sliding her queen in for the win (again). The mail lady buried in puppies, her own list in her pocket. The uncle: his list on a fridge, "1. NAP", with a tick, next to a framed photo (played light: Lily shrugs).
+- [CLUES] 17-29 s: insert of Grandma's list (2 ticks missing, the sticky note). Her car passing the beach turn-off, then the long way round (map insert). Fridge magnet voucher: SKYDIVE FOR 2. Grandma waving off the sticky note ("a typo").
+- [COUNTDOWN] 29-42 s: big day tags. MONDAY a 16 cake, then the two of them at the ocean at sunset (tick). TUESDAY the jump (frame 0's shot, now with Lily beside her; tick). WEDNESDAY the kitchen, a long hug, Lily's worried face over Grandma's shoulder. THURSDAY night, Lily's finger peeling the sticky note.
+- [FLIP] 42-52 s: music cuts. Insert: 3. DANCE AT LILY'S WEDDING. Quick list-back: the chessboard, the long-way map, the FOR 2 magnet. Grandma in the doorway, one eyebrow up: she knew. Lily, teary, then a grin.
+- [ECHO] 52-57 s: Lily straight to camera, dead serious; behind her Grandma laughs. Last line, hard cut.
 
 ## Music
-`comfort_chain` (A major, soft warm lo-fi): a cosy night kitchen and a light, cheeky crime. It sits under the hook, the proofs, the clues and the countdown
-(the file starts at its first downbeat, 2.17 s, so there's no silent lead-in), cuts to silence on "Friday, she opened her front door", and comes back on the
-downbeat under the echo line, so the loop back to frame 0 has no gap.
+`comfort_chain` (A major, soft warm lo-fi: family, comfort, "everything is fine" before it isn't). It starts at its first downbeat (2.17 s, so no silent lead-in) under the hook,
+proofs and clues, sits low under the countdown, cuts to silence on "Thursday, I peeled off the sticky note", and comes back on a downbeat under the echo line, so the loop to frame 0 has no gap.
+
+## Scores (PROCESS.md rubric, honest)
+- **Hook 95**: hookscore on the first 17 words (the whole 5 s if read quickly). The first 15 words alone score about 85, so the first line has to be fast.
+- **Quality 96**: cold open 19/20 (rule as a plain fact + frame 0 shows it; 10 syllables is tight for 2.2 s) · proofs 15/15 (97 chess, 104 puppies, "nap", each funnier) ·
+  clues 15/15 (chess, long way, voucher for 2, "typo", all listed back or paid off) · twist 18/20 (reframes the stall, fair on rewatch; some guess item 3 once "for 2" lands) ·
+  ending 10/10 (echo + hard cut, loops) · tight 9/10 (163 words, slop clean) · feeling + sends 10/10 (laugh + aww + "send to grandma").
+- **Uniqueness 95**: premise 38/40 · twist 28/30 · details 19/20 · ours 10/10. Fresh search (8 Dec 2026), the 3 closest:
+  1. "Gong Gong's Bucket List" (2025 short): a girl helps her ailing grandpa finish his list. Ours: finishing it is the danger; the unfinished list keeps you alive.
+  2. News of grandmas skydiving for their bucket list, one with her granddaughter. Ours: a rule-story where the jump is a step toward death, and the stall is love.
+  3. The bucket-list trope (finish before you die). Ours inverts it, and the twist is a loophole (the same trick as the chess), not a death.
+  Not a stock twist (no dead-all-along, dream, twin or loop); not a repeat of our posted episodes (v1.01 is also a grandparent's love, but a different rule and payoff).
 
 ## Pre-flight (PROCESS.md)
-- [x] First sentence = plain-fact warning (no `?`, no "If"), 7 words, passes the cold-viewer test.
-- [x] Frame 0 = one big idea (a girl eating a dead man's dinner) + a strong face + 5 words of hook text that complement the voice + a sound hit.
-- [x] 165 spoken words, about 57 s.
-- [x] Exact numbers (61 nights, 9 years, zero pages, 400 to 6), 3 proofs, a Monday-to-Friday countdown, 3 plants listed back, last line echoes the first.
+- [x] First sentence = plain fact (no `?`, no "If"), 8 words, passes the cold-viewer test.
+- [x] Frame 0 = one big idea (an 81-year-old in free fall holding her bucket list) + a strong face + 4 words of hook text that complement the voice + a sound hit.
+- [x] 163 spoken words, about 57 s.
+- [x] Exact numbers (3, 9, 97, 104, 10, 16, 9,000, 4), 3 proofs, a Monday-to-Thursday countdown (3 left, 2, 1), plants listed back, last line echoes the first.
 - [x] Cast: all new LAB characters (no EU/TOWN cast).
-- [x] slopcheck clean, zero CTAs, first 5 s = 70 on hookscore.
-- [x] Sends: grandma / neighbour / mom who works nights / anyone who was fed as a broke kid.
+- [x] slopcheck clean, zero CTAs, hook 95, quality 96, uniqueness 95.
+- [x] Sends: grandparents, sisters/cousins, anyone with a bucket-list grandparent.
 
 ## Weak spots (honest)
-- The first sentence has 11 syllables and must end by 2.2 s. Spoken at a natural, quick pace it takes about 2.1 s. If the take is slow, voice.py's speed-up should bring it in. If it doesn't, re-record only that line, a bit faster.
-- The hook only scores 70 if "61" is spoken before 5.0 s (it's word 12 of 13, so it should be). Without it, it's 61.
-- "Chew slower, Arthur" lets sharp viewers guess she knows. That's on purpose: they stay to see how it lands, and it pays off on a rewatch.
-- Lily is designed as 18 and plays about 16 on screen; if the previews sound too old, Regenerate (add "sounds 16" to the prompt) before saving.
-- The soft-3D family niche is crowded with AI-made channels. This test is there to see whether quality and a twist stand out.
+- The hook needs all 17 words inside 5 s. Read slowly, only about 15 fit, which scores about 85. The paste marks the first line [quick]; voice.py's speed-up helps; if it's still slow, re-record only the first line.
+- "My uncle's list said 'nap.' We miss him." is a dark joke for a family style. It's the biggest laugh and it sets up the fear. If you want it softer: "My uncle's list said 'nap.' He's taking a long one."
+- Sharp viewers may guess item 3 is about Lily once "for 2" lands. The joke in the last line still pays off.
+- New sets to build on my side: the sky, the beach, Mr. Ortiz's porch, a street full of puppies, Grandma's kitchen + fridge, her car. No new rule or engine change.
