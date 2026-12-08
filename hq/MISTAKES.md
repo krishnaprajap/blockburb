@@ -117,7 +117,7 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 **🔴 F1. v1.02 got 21.7% stayed-to-watch (v1.01: 60.7%).**
 - Why: frame 0 was a calm two-shot with number tags, and the voice opened with "If your...".
 - Fix: niche research (`eu/research-2026-12-03.md`) and the GO VIRAL rules in CLAUDE.md.
-- Rule: **frame 0 = the strange thing already happening. Hook 65+ on hookscore. Never hand over a weak hook; say where it is weak.**
+- Rule: **frame 0 = the strange thing already happening. Hook 95+ on hookscore for every new script (owner, 8 Dec 2026; the gate's hard floor is 65). Never hand over a weak hook; say where it is weak.**
 **🔴 F2. v1.04 (You Laugh, You Lose, Part 1) got 1.4K views (v1.03: 6.5K in 24 h). My mistakes:**
 - I trusted hookscore's 96 for a riddle ("You laughed? You lost your powers. All 300."): a stranger can't tell who, what or why. hookscore doesn't predict our results (`hq/ANALYTICS.md`, "v1.04 flop").
 - I knew frame 0 broke the v1.03 lesson (five small things, no big face) and wrote it in post.md as a risk instead of fixing it.

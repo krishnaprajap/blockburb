@@ -20,12 +20,15 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
    - Read it aloud line by line: flow, transitions, any line that's awkward to say.
    - Weak sections, confusing parts, missing elements: what doesn't a stranger get?
    - **The cold-viewer test comes first and decides** (rule 7): write what a stranger knows after 2 s. Not the exact rule = rewrite, whatever hookscore says (v1.04's riddle scored 96).
-   - Sanity checks: `python3 .claude/skills/yt-script/hookscore.py --hook "<everything said in the first 5 s, ~15 words>"` = 65+, the gate's floor
-     (ep03: "In my town, your twin copies you. Until you die. But mine stopped at 3:12." = 72), and
+   - Scores (owner, 8 Dec 2026): hook 95+ = `python3 .claude/skills/yt-script/hookscore.py --hook "<everything said in the first 5 s, ~15 words>"`
+     (the render gate's hard floor is 65), quality 95+ and uniqueness 95+ (rubric: "Scores" below). hookscore counts words: 95+ needs 2+ "you"
+     (one in the first 6 words), 3 stake words (never, lose, stop, before, die...), 4 curiosity words (except, until, but, before, nobody, why...),
+     2+ numbers or names and 9-24 words, still as a plain fact. Tested: "You never see color, except your soulmate. Until you lose them.
+     But mine stopped before 7:40 Monday." = 95 (ep03's opener = 72, White World's = 71: both under the new bar). And
      `python3 .claude/skills/yt-script/slopcheck.py script.md` = clean.
    - Every line and action matches `voices.md`.
    - Fix, then run the pass again until nothing is left.
-7. **Pre-flight** (below), every box ticked, then **hand over** the final script only, with the hook score and the angle in one line. Say honestly where it's still weak.
+7. **Pre-flight** (below), every box ticked, then **hand over** the final script only, with the three scores (hook · quality · uniqueness, each 95+) and the angle in one line. Say honestly where it's still weak.
 
 ## Pre-flight (owner's playbook, 7 Dec 2026): every box, before the owner sees a script
 - [ ] The first sentence is a plain fact (no `?`, no "If..."), done by ~2 s, and it passes the cold-viewer test.
@@ -33,8 +36,26 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 - [ ] 150-168 words (55-59 s, strictly under 59.5 s at Hex's 2.88 words/s).
 - [ ] Exact numbers, 3+ proofs, a countdown or escalation, and 3 planted clues, all paid off (listed back) at the end. The last line echoes the first.
 - [ ] The EU/TOWN cast split holds 100% (TOWN = Hex + new characters only, never EU's cast or rooms).
-- [ ] `slopcheck.py` is clean, there are zero CTAs in the voice or on screen, and the first 5 s score 65+ on hookscore.
+- [ ] `slopcheck.py` is clean, there are zero CTAs in the voice or on screen, and the first 5 s score 95+ on hookscore.
+- [ ] Script quality 95+ and uniqueness 95+ on the rubric (Scores), scored honestly, with the 3 closest existing videos named.
 - [ ] Sends: who forwards this to whom, and why (a friendship, a family sacrifice, a sharp dilemma)?
+
+## Scores (owner, 8 Dec 2026): hook 95+, script quality 95+, uniqueness 95+, or rewrite
+Score every part honestly; a part that breaks its rule scores 0; never round up. A script under 95 on any score is rewritten before the
+owner sees it. If it still can't reach 95, say which part is stuck and pitch a stronger angle instead of handing it over.
+**Script quality /100**
+- 20 Cold open: a stranger knows the exact premise after 2 s (plain fact, no "?", no "If"), and frame 0 shows it.
+- 15 Proofs: 3-4 funny proofs of the rule, exact numbers, each one bigger or funnier than the last.
+- 15 Clues: 3 plants disguised as details, all listed back and flipped at the end.
+- 20 Twist: reframes the whole story in one line; a surprise that is fair on a rewatch.
+- 10 Ending: the last line echoes the first; a hard cut that loops; no CTA.
+- 10 Tight: 150-168 words, every line moves the story, `slopcheck.py` clean, every line in `voices.md`'s voice.
+- 10 Feeling + sends: one real beat (a laugh, an ache or an "aww") and a clear reason to forward it to someone.
+**Uniqueness /100**
+- 40 Premise: no video in the `/yt-viral` research, `outliers.md` or a fresh search (vidIQ outliers, YouTube) does this rule. Name the 3 closest and the difference.
+- 30 Twist: not the niche's stock twist (dead all along, a dream, a twin, a time loop) unless the angle on it is new; say what's new.
+- 20 Details: specific images and numbers nobody has used (not "a girl with a secret").
+- 10 Ours: not a repeat of our own posted episodes or the series slate.
 
 ## After the owner's notes
 8. Every change the owner makes or asks for = one line in the log below. If it's an AI-sounding phrase, add it to
@@ -42,6 +63,7 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 8 Dec 2026 | all series | "Hook score should be 95+, and script quality and uniqueness should be 95+": the three scores, each 95+, before any script reaches the owner (Scores above). Replaces 65+ / 80-90+.
 - 8 Dec 2026 | EU next ideas | "Funnier": the payoff should land like a dad joke (a pun / a joke everyone knows, played for real), like the dad with the milk.
 - 8 Dec 2026 | EU next ideas | Best Short so far = v1.03 "It Rained 300 Dads" (8.3K): want more like it (funny, absurd, wholesome twist),
   not only "it rained X". Aim: first 5 s (~14 words) hookscore 80-90+ (still a plain fact, no riddle) and idea score ~9.7-9.8.
