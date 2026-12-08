@@ -5,7 +5,9 @@ LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I proc
 
 **Title:** You Never See Color In My Town… Except Your Soulmate
 **Length:** 164 spoken words = about 57 s at 2.88 words/s (gate max 59.5 s).
-**Narrator:** a new boy, never named out loud (his name, Noah, is only on the plaque). Not Hex. Same channel sound: ElevenLabs Adam through `engine/voice.py`.
+**Narrator:** a new boy, never named out loud (his name, Noah, is only on the plaque). Not Hex.
+**Voice (owner, 8 Dec 2026: a voice that suits the niche, not Adam):** ElevenLabs **Theo - Warm and Young** (Voice Library, ID `NyxenPOqNyllHIzSoPbJ`) on **Eleven v4**;
+backup **Brandon - Young Male American Voice Over** (ID `Rn9Yq7uum9irZ6RwppDN`). voice.py keeps his natural pitch (`--pitch 0`) and only speeds it up to fit 55-59 s.
 **Hook (everything said in the first 5 s):** 71 on hookscore (72 when cut at 5.0 s); gate floor 65. First sentence = a plain fact, 7 words, no question, no "If".
 **Cold-viewer test (2 s):** "In his town you never see color, and the only person in color is his soulmate" (voice + hook text + the only coloured person on screen) = the exact rule.
 **Question only the end answers:** why is she turning white, and who is the guy who never shows up?
@@ -16,7 +18,6 @@ LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I proc
 **Sends:** to a partner or best friend ("I'd want you to see color again"), or to someone who lost somebody.
 
 ## Voice script
-(ElevenLabs: voice **Adam** · model **Multilingual v2** · speed 1.0 · stability ~40% · similarity ~75% · style 0 · speaker boost on. One take, the whole text. MP3 or WAV.)
 You never see color in my town. Except your soulmate. But at seven forty today, mine went white.
 Grandpa's soulmate is his cat. Eleven years of sneezing.
 Mrs. Lee's is the mailman. Thirty packages a day.
@@ -30,6 +31,24 @@ So I finally read the plaque. It had my name.
 No hellos. The second coffee. The guy who never shows up. That was me.
 She wasn't falling out of love. She was letting me go.
 You never see color in my town. I hope she sees it again.
+
+## ElevenLabs paste (Eleven v4, Theo - Warm and Young, stability ~40%, similarity ~75%; one take, MP3 or WAV)
+Words in [brackets] are v4 delivery tags, not spoken. On Multilingual v2 the tags would be read out loud: use the Voice script above instead.
+```
+You never see color in my town. Except your soulmate. But at seven forty today, mine went white.
+[deadpan] Grandpa's soulmate is his cat. Eleven years of sneezing.
+Mrs. Lee's is the mailman. Thirty packages a day.
+The mayor's is himself. He owns sixty mirrors.
+Nobody's said hi to me in four hundred twelve days. Not even the dog. [warmly] But I had her.
+Every morning, she buys two coffees. One for some guy who never shows up. [annoyed] I hate him.
+She leaves it on the bench with the little plaque.
+Soulmates turn white when they stop loving you.
+Monday, her scarf went white. Tuesday, her coat. Wednesday, one coffee. [smug] Good. Thursday, her hair. Today... all of her.
+[quietly] So I finally read the plaque. It had my name.
+No hellos. The second coffee. The guy who never shows up. That was me.
+[softly, holding back tears] She wasn't falling out of love. She was letting me go.
+You never see color in my town. [gentle, small smile] I hope she sees it again.
+```
 
 ## Outline (outlier-bank slots; pacing from ep03 "My Twin Stopped" + "Words")
 - [HOOK] 0-5.5 s: frame 0 = her in full colour (terracotta coat, mustard scarf, sage cup) among faceless white walkers, camera pushing in. Hook text ONLY MY SOULMATE / HAS *COLOR*. Sound hit at 0 (soft colour "bloom" + café bell). On "mine went white" the colour drains off her, top to bottom.

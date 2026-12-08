@@ -30,3 +30,9 @@ Example (playbook): Patch's price tag says $0.01, because that's what he charges
 ## EU supporting cast (only what's on record)
 - Grandpa (+ his shadow): warm and protective, and gone. His hat is his sign: "He promised he'd always keep watching over him." (v1.01)
 - The Developer, the Boss, Ava, Sam: no voice traits on record yet. Write one the first time a script needs them, and add it here.
+
+## LAB tests: the voice suits the niche (owner, 8 Dec 2026)
+- LAB tests are not Hex. Each test picks the ElevenLabs voice that fits its niche (not automatically Adam) and names it in its `script.md`.
+- LAB-TEST 1 White World (the boy, Noah): **Theo - Warm and Young** on **Eleven v4** (backup Brandon - Young Male American Voice Over).
+  Young, warm and quiet: deadpan on the jokes, soft on the flip. Natural pitch (voice.py `--pitch 0`), sped up only to fit 55-59 s.
+  v4 tags in [brackets] go only in the ElevenLabs paste; `## Voice script` stays tag-free (voice.py aligns captions to it).
