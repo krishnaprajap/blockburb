@@ -4,8 +4,8 @@ export { THREE };
 export const W = 1080, H = 1920, SS = 2;
 export const rng = (seed = 1) => { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
 
-export function renderer({ exposure = 1, shadows = true, tone = THREE.ACESFilmicToneMapping } = {}) {
-  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+export function renderer({ exposure = 1, shadows = true, tone = THREE.ACESFilmicToneMapping, alpha = false } = {}) {
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha });
   r.setPixelRatio(1); r.setSize(W * SS, H * SS, false);
   r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = tone; r.toneMappingExposure = exposure;
   r.shadowMap.enabled = shadows; r.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -75,14 +75,14 @@ export function tearDrop(x, cx, cy, s) {
 }
 // final composite: 3D canvas (downscaled) + grain + vignette + hook text. Returns a JPEG data URL.
 export async function finish(o) {
-  await document.fonts.load('120px Anton'); await document.fonts.ready;
+  await document.fonts.load('120px Anton'); await document.fonts.load('900 120px "Inter Display"'); await document.fonts.ready;
   const out = cv(W, H, () => {}); const x = out.getContext('2d');
   x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
   if (o.canvas) x.drawImage(o.canvas, 0, 0, W, H);
   if (o.post2d) o.post2d(x);
   if (o.vignette ?? 0.45) { const g = x.createRadialGradient(W / 2, H * 0.45, H * 0.25, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${o.vignette ?? 0.45})`); x.fillStyle = g; x.fillRect(0, 0, W, H); }
   if (o.grain) { x.save(); x.globalAlpha = o.grain; x.globalCompositeOperation = 'overlay'; x.drawImage(noise(W, H, { seed: 3, lo: 40, hi: 215 }), 0, 0); x.restore(); }
-  if (o.hook) hook(x, o.hook, o.hookY ?? 0.115, o.hookSize ?? 112);
+  if (o.hook) (o.clean ? hookClean(x, o.hook, o.clean) : hook(x, o.hook, o.hookY ?? 0.115, o.hookSize ?? 112));
   return out.toDataURL('image/jpeg', 0.93);
 }
 // hook text: lines, *word* = yellow
@@ -98,3 +98,53 @@ export function hook(x, lines, y0, size) {
   });
   x.restore();
 }
+
+// clean hook text (Inter Display Black, no heavy stroke, soft shadow). opts: { y, size, color, accent, shadow }
+export function hookClean(x, lines, o = {}) {
+  let size = o.size ?? 104; const y0 = o.y ?? 0.11;
+  x.save(); x.font = `900 ${size}px "Inter Display", Inter, sans-serif`; try { x.letterSpacing = `${-size * 0.025}px`; } catch (e) {}
+  const widest = Math.max(...lines.map((l) => x.measureText(l.replace(/\*/g, '')).width)); if (widest > W * 0.9) { size = Math.floor(size * W * 0.9 / widest); x.font = `900 ${size}px "Inter Display", Inter, sans-serif`; } x.textBaseline = 'top'; try { x.letterSpacing = `${-size * 0.025}px`; } catch (e) {}
+  lines.forEach((ln, i) => {
+    const parts = ln.split(/(\*[^*]+\*)/).filter(Boolean).map((t) => ({ t: t.replace(/\*/g, ''), y: t.startsWith('*') }));
+    const tw = parts.reduce((a, p) => a + x.measureText(p.t).width, 0); let cx = (W - tw) / 2; const cy = H * y0 + i * size * 1.08;
+    for (const p of parts) { x.shadowColor = o.shadow ?? 'rgba(0,0,0,0.28)'; x.shadowBlur = size * 0.22; x.shadowOffsetY = size * 0.05; x.fillStyle = p.y ? (o.accent ?? '#ff7a59') : (o.color ?? '#ffffff'); x.fillText(p.t, cx, cy); cx += x.measureText(p.t).width; }
+  });
+  x.restore();
+}
+// fake tilt-shift: blur the top and bottom of the frame, sharp band in the middle
+export function tiltShift(x, { a = 0.32, b = 0.7, blur = 10 } = {}) {
+  const src = cv(W, H, (y) => { y.drawImage(x.canvas, 0, 0); }), bl = cv(W, H, (y) => { y.filter = `blur(${blur}px)`; y.drawImage(src, 0, 0); });
+  const m = cv(W, H, (y) => { const g = y.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(a, 'rgba(0,0,0,0)'); g.addColorStop(b, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)'); y.fillStyle = g; y.fillRect(0, 0, W, H); y.globalCompositeOperation = 'source-in'; y.drawImage(bl, 0, 0); });
+  x.drawImage(m, 0, 0);
+}
+// capsule as a lathe (even UVs along the profile)
+export function caps(r, len, n = 64, seg = 48) { const L = Math.PI * r + len, pts = [];
+  for (let i = 0; i <= n; i++) { const d = (i / n) * L; let px, py;
+    if (d < Math.PI * r / 2) { const a = d / r; px = Math.sin(a) * r; py = -len / 2 - Math.cos(a) * r; } else if (d < Math.PI * r / 2 + len) { px = r; py = -len / 2 + (d - Math.PI * r / 2); } else { const a = (d - Math.PI * r / 2 - len) / r; px = Math.cos(a) * r; py = len / 2 + Math.sin(a) * r; }
+    pts.push(new THREE.Vector2(Math.max(px, 1e-4), py)); }
+  return new THREE.LatheGeometry(pts, seg); }
+
+// rounded box with smooth normals; q = share of the grid lines spent on the rounded band
+export function rbox(w, h, d, r, s = 8, q = 0.4) {
+  const g = new THREE.BoxGeometry(w, h, d, s * 2, s * 2, s * 2), p = g.attributes.position, n = g.attributes.normal;
+  const map = (t, a) => { const k = (1 - q) * a, at = Math.abs(t); return Math.sign(t) * (at <= k ? at * (a - r) / k : a - r + (at - k) / (a - k) * r); };
+  const v = new THREE.Vector3(), c = new THREE.Vector3(), hw = w / 2 - r, hh = h / 2 - r, hd = d / 2 - r;
+  for (let i = 0; i < p.count; i++) {
+    v.set(map(p.getX(i), w / 2), map(p.getY(i), h / 2), map(p.getZ(i), d / 2));
+    c.set(Math.max(-hw, Math.min(hw, v.x)), Math.max(-hh, Math.min(hh, v.y)), Math.max(-hd, Math.min(hd, v.z)));
+    v.sub(c).normalize(); n.setXYZ(i, v.x, v.y, v.z); p.setXYZ(i, c.x + v.x * r, c.y + v.y * r, c.z + v.z * r);
+  }
+  return g;
+}
+// lathe from [radius, y] pairs, bottom to top
+export const lathe = (pts, seg = 48) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(r, 1e-4), y)), seg);
+
+// tapered capsule from point a (radius ra) to point b (radius rb)
+export function between(a, b, ra, rb, mat, seg = 24) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), L = d.length(), g = new THREE.Group();
+  g.position.copy(A).add(B).multiplyScalar(0.5); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  for (const [geo, y] of [[new THREE.CylinderGeometry(rb, ra, L, seg, 1, true), 0], [new THREE.SphereGeometry(ra, seg, 16), -L / 2], [new THREE.SphereGeometry(rb, seg, 16), L / 2]]) { const m = new THREE.Mesh(geo, mat); m.position.y = y; m.castShadow = m.receiveShadow = true; g.add(m); }
+  return g;
+}
+// copy a WebGL canvas to a 2D canvas, optionally blurred
+export function grab(src, blur = 0) { return cv(src.width, src.height, (x) => { x.drawImage(src, 0, 0); if (blur) { x.filter = `blur(${blur}px)`; x.drawImage(src, 0, 0); } }); }

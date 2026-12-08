@@ -6,8 +6,17 @@ A LAB idea that does well gets promoted to a full series.
 ## Status
 - 8 Dec 2026: researched new animation styles and made concept stills of 6 (`lab/styles/`, sheet `lab/styles/stills/sheet_styles.jpg`;
   research `lab/research-2026-12-08-new-styles.md`). Not approved yet.
+- 8 Dec 2026 (round 2, owner: "clean, not saturated like the blocky town" + the niche for each): 5 clean styles with concept stills
+  (sheet `lab/styles/stills/sheet_clean.jpg`; research `lab/research-2026-12-08-clean-styles.md`). Not approved yet.
 
-**Next step:** the owner picks a style (or none). A picked style becomes LAB-TEST 1: a full 55-59 s rule story in that look.
+**Next step:** the owner picks a style (or none). A picked style becomes LAB-TEST 1: a full 55-59 s story in that look, in its niche.
+
+## Clean styles (8 Dec 2026, round 2, not picked; same score /10)
+1. **White World + One Colour** 9.0: white town, she is the only colour ("Only my soulmate has color"). Niche: one-rule / mystery / soulmate. Our lane, fresh, cheapest.
+2. **Soft Matte 3D** 8.6: soft family-film 3D ("My grandma sets 2 plates every night"). Niche: family storytime. Strongest proof (3.7M at 625x), crowded.
+3. **Line Art + One Accent** 8.2: ink on paper, one red thing ("She holds an umbrella for nobody"). Niche: heartbreak / poetic. Big IG proof (1.4M at 767x).
+4. **Flat 2D Vector** 8.0: two palettes, phone light ("I stopped sleeping for 30 days"). Niche: what-if / body / survival. Proven, crowded.
+5. **Iso Miniature** 7.8: floating island town, tilt-shift ("This town shrinks 1 meter a day"). Niche: world-building / sims. No faces.
 
 ## New styles (8 Dec 2026, not picked; score /10 = viral proof + anyone test + fresh + makeable here)
 1. **Living Objects** 9.0: glossy everyday objects with anime faces ("This mug has 2 days left"). Strongest proof (object dramas 16.6M, 11x). Easiest to make.
