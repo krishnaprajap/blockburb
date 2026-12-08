@@ -9,7 +9,12 @@ A LAB idea that does well gets promoted to a full series.
 - 8 Dec 2026 (round 2, owner: "clean, not saturated like the blocky town" + the niche for each): 5 clean styles with concept stills
   (sheet `lab/styles/stills/sheet_clean.jpg`; research `lab/research-2026-12-08-clean-styles.md`). Not approved yet.
 
-**Next step:** the owner picks a style (or none). A picked style becomes LAB-TEST 1: a full 55-59 s story in that look, in its niche.
+- 8 Dec 2026 (owner): a test video for all 5 clean styles, ONE BY ONE, starting with White World. Flow per test: script -> the owner sends the
+  ElevenLabs voice -> I process it and give the PC render command. **No stills to the owner. Nothing is approved until the owner says so**
+  (never `approve.sh` or "approved" without their word).
+
+**Next step:** LAB-TEST 1 White World: script drafted (`lab/tests/lab-test-1-white-world/script.md`, NOT approved). The owner records it
+(ElevenLabs Adam) and sends the voice; then I build it and give the render command. After it: LAB-TEST 2-5 (matte, line, flat, iso), one at a time.
 
 ## Clean styles (8 Dec 2026, round 2, not picked; same score /10)
 1. **White World + One Colour** 9.0: white town, she is the only colour ("Only my soulmate has color"). Niche: one-rule / mystery / soulmate. Our lane, fresh, cheapest.
