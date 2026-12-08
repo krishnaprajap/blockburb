@@ -17,11 +17,11 @@ Below the line is the owner's playbook, word for word. The source is `blockburb_
 | Part 7 upgrade 3: voice sheet | `hq/script-school/voices.md` |
 | Part 7 pre-flight checklist | PROCESS.md "Pre-flight", run before handing over any script |
 
-## Hooks: the cold-viewer test comes first, and the gate's 65 floor stays
+## Hooks: the cold-viewer test comes first, then 95+ (the gate's 65 floor stays)
 - The cold-viewer test decides: a stranger with zero context pauses at 2 s. Do they know the exact rule? A riddle fails this test whatever
   hookscore says (the v1.04 riddle scored 96 and got 1.4K views).
-- hookscore is a sanity check, not the target. `engine/hookcheck.py` still fails a video if everything said in its first 5 s scores under **65**,
-  and the red rule says never weaken a check. So a script needs both: a plain-fact first sentence, and 65+ for its first 5 s.
+- (owner, 8 Dec 2026) Every new script's first 5 s score **95+** on hookscore, plus script quality 95+ and uniqueness 95+ (rubric: `hq/script-school/PROCESS.md`, Scores).
+  `engine/hookcheck.py` still fails a video under **65** (the hard floor, never weakened). So a script needs both: a plain-fact first sentence, and 95+ for its first 5 s.
 - One opener has passed both. In ep03 "My Twin Stopped" the first 5 s say: "In my town, your twin copies you. Until you die. But mine stopped at 3:12."
   The gate scored it **72 STRONG**. It works because, inside 5 s, it gives the rule as a plain fact, the stake ("until you die"), "but mine" and an exact number.
 - The old "hooks 90+" target (5 Dec 2026) is retired by Part 7: aim high, but never buy points with a riddle.
