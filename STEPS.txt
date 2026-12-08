@@ -32,8 +32,8 @@ EVERY EPISODE
        and 1.15x faster) and keeps your original file.
        Want to hear it first? Open Kokoro_Voice_Studio.html (project folder) -> tab "Voice FX" -> drop the file ->
        "Viral reel" -> Download WAV. Send that file instead: Claude's tool sees it's done and won't change it twice.
-     LAB tests: each test has its own voice, model + settings in its script.md (LAB-TEST 1: Liam, a free default voice, Eleven v4,
-       stability ~40%, similarity ~75%; no v4 on your plan = Multilingual v2 + the plain script). Paste the "ElevenLabs paste" block (it has [tags] for v4), not the plain voice script.
+     LAB tests: each test has its own voice, model + settings in its script.md (LAB-TEST 1: "Liam - Viral Short-Form Storyteller", Eleven v4,
+       stability ~40%, similarity ~75%; no v4 on your plan = Multilingual v2, stability ~50%, style 0 + the plain script). Free = no lock and no $ on the voice's row. Paste the "ElevenLabs paste" block (it has [tags] for v4), not the plain voice script.
      Other characters (e.g. Patch, a dad): Kokoro or ElevenLabs, voice + speed are in the script.
      One file per character (voice.wav, dad.wav...). Claude joins them.
   5. Claude sends stills (already fixed) and asks "change anything or go on?"
