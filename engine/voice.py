@@ -30,7 +30,13 @@ def f0(path):   # median speaking pitch (Praat)
     return float(np.median(f)) if len(f) else 0.0
 if os.path.abspath(src) == os.path.abspath("voice.wav") and os.path.exists("work/voice_raw.wav"): src = "work/voice_raw.wav"   # re-run: never shift twice
 if not (os.path.abspath(src) == os.path.abspath("work/voice_raw.wav")): shutil.copy(src, "work/voice_raw.wav")
-if RAW:
+# LAB tests + --fit N (owner, 8 Dec 2026: LAB-TEST 1's x1.1+ rubberband stretch + the old limiter = crackly audio): never stretch the whole
+# take. engine/voicefit.py trims the lead/tail, shortens the pauses (cuts in silence only) and adds at most a x1.08 atempo. Natural pitch.
+FIT = opt("--fit", None) or ("57.5" if "/lab/tests/" in HERE and "--raw" not in args and "--speed" not in args else None)
+if FIT:
+    sys.path.insert(0, E); import voicefit
+    voicefit.fit("work/voice_raw.wav", "voice.wav", float(FIT))
+elif RAW:
     shutil.copy("work/voice_raw.wav", "voice.wav")
     if "--raw" not in args: print("voice used as it is (a posted EU episode v1.01-v1.04 or not an episode folder: no pitch/speed change; --pitch / --speed to change it)")
 else:

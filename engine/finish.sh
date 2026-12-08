@@ -21,7 +21,7 @@ else
 fi
 mkdir -p out
 ffmpeg -y -loglevel error -framerate 30 -i frames/f%04d.jpg -i work/final.wav -map 0:v -map 1:a "${VF[@]}" \
-  -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -color_range tv -profile:v high -c:a aac -b:a 192k -ar 48000 \
+  -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -color_range tv -profile:v high -c:a aac -b:a 256k -ar 48000 \
   -frames:v "$NF" -movflags +faststart -metadata title="$TITLE" "$OUT"
 echo "encoded $OUT ($NF frames)"
 ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=nw=1 "$OUT"
