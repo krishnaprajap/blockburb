@@ -79,8 +79,19 @@ The chess. The long way. The voucher for 2.
 - [ECHO] 52-57 s: Lily straight to camera, dead serious; behind her Grandma laughs. Last line, hard cut.
 
 ## Music
-`comfort_chain` (A major, soft warm lo-fi: family, comfort, "everything is fine" before it isn't). It starts at its first downbeat (2.17 s, so no silent lead-in) under the hook,
+`comfort_chain` (A major, soft warm lo-fi: family, comfort, "everything is fine" before it isn't). It starts on a downbeat (bar 8, the main groove, so no quiet lead-in) under the hook,
 proofs and clues, sits low under the countdown, cuts to silence on "Thursday, I peeled off the sticky note", and comes back on a downbeat under the echo line, so the loop to frame 0 has no gap.
+
+## Build (8 Dec 2026)
+- Voice: Lily (ElevenLabs Voice Design), 57.5 s after `voice.py` (LAB fit: pauses tightened, x1.04, no whole-take stretch). 1740 frames (58.0 s).
+- Music in `audio_v001.py`: comfort_chain bar 8 (the main groove) from frame 0, a little lower under the countdown (Monday-Wednesday),
+  silent from "Thursday" (43.8 s), soft piano only in that gap (F#m on item 3, a falling line on the list-back, D -> E), and the track's A
+  comes back on its bar-40 downbeat with the echo line (53.37 s). SFX: whoosh + ding at frame 0, sky wind, chess clacks, puppy yips + paws,
+  paper, toy car, magnet, day-label ticks, waves, pen ticks, the Tuesday wind, the sticky-note peel.
+
+## Intended contacts (allow.txt)
+- The porch chess game: Mr. Ortiz and Grandma sit on their chairs (f167-327, and the list-back "The chess." f1434-1458).
+- Wednesday's 4-minute hug: Grandma and Lily's arms around each other (f1223-1313).
 
 ## Scores (PROCESS.md rubric, honest)
 - **Hook 95**: hookscore on the first 17 words (the whole 5 s if read quickly). The first 15 words alone score about 85, so the first line has to be fast.

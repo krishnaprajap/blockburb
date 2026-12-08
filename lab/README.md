@@ -16,7 +16,10 @@ A LAB idea that does well gets promoted to a full series.
 - 8 Dec 2026: LAB-TEST 1 White World rendered and saved by the owner (not judged/approved yet).
 - 8 Dec 2026: LAB-TEST 2 Soft Matte script: "Grandma Can't Die Yet" (`lab/tests/lab-test-2-soft-matte/script.md`; hook 95 · quality 96 · uniqueness 95, 163 words, comfort_chain). Replaced the first draft (hook 70) for the owner's 95+ rule.
 
-**Next step:** LAB-TEST 2 Soft Matte: the owner OKs the script, then makes the "Lily" voice (Voice Design prompt in its script.md, Eleven v4) and sends it.
+- 8 Dec 2026: LAB-TEST 2 voice received (Lily). Audio fix first (owner: LAB-TEST 1 rendered crackly): click-free limiter, voicefit (no whole-take stretch),
+  gate step 5 audiocheck, AAC 256k (`hq/MISTAKES.md` I1). Video built: `story.js` + `audio_v001.py` (comfort_chain), render gate GREEN. Not approved.
+
+**Next step:** the owner renders LAB-TEST 2 on the PC: `.\render.cmd lab\tests\lab-test-2-soft-matte`, watches it and says what to change. Then LAB-TEST 3.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily.
 Then I build it (story.js + audio) to a GREEN render gate and give the PC render command. NOT approved until the owner says so.
 After it: LAB-TEST 3-5 (line, flat, iso), one at a time, only when the owner says.
