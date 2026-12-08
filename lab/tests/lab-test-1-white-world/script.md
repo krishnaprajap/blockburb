@@ -6,8 +6,8 @@ LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I proc
 **Title:** You Never See Color In My Town… Except Your Soulmate
 **Length:** 164 spoken words = about 57 s at 2.88 words/s (gate max 59.5 s).
 **Narrator:** a new boy, never named out loud (his name, Noah, is only on the plaque). Not Hex.
-**Voice (owner, 8 Dec 2026: suits the niche, and FREE):** ElevenLabs Voice Library **"Liam - Viral Short-Form Storyteller"** (young, American, made for Shorts storytelling, 221K users; no lock, no $ on the owner's list)
-on **Eleven v4** if the plan shows it (else Multilingual v2, stability ~50%, style 0 + the plain Voice script); backup **"Liam - Energetic and Engaging Narrator"** (Canadian, no lock). Not used: the default Liam ("Liam - Energetic, Social Media Creator") shows a lock on the owner's list; Theo = paid. voice.py keeps his natural pitch (`--pitch 0`) and only speeds it up to fit 55-59 s.
+**Voice (owner, 8 Dec 2026: suits the niche, and FREE):** the owner's own **Voice Design** voice **"Noah"**: a soft, warm, slightly sad young man (~20). Voice Design is on the free plan and costs only the preview credits; prompt + preview text in `## ElevenLabs Voice Design` below.
+Use it on **Eleven v4** if the plan shows it (else Multilingual v2, stability ~50%, style 0 + the plain Voice script). Ready-made backup: Voice Library **"The Midnight Storyteller"** (early 20s, hushed, intimate; only if its row shows no lock/$). Not used: Theo (paid), the default Liam (lock), "Liam - Viral Short-Form Storyteller" (owner: not right for this niche), Charmion (a middle-aged British woman). voice.py keeps his natural pitch (`--pitch 0`) and only speeds it up to fit 55-59 s.
 **Hook (everything said in the first 5 s):** 71 on hookscore (72 when cut at 5.0 s); gate floor 65. First sentence = a plain fact, 7 words, no question, no "If".
 **Cold-viewer test (2 s):** "In his town you never see color, and the only person in color is his soulmate" (voice + hook text + the only coloured person on screen) = the exact rule.
 **Question only the end answers:** why is she turning white, and who is the guy who never shows up?
@@ -32,7 +32,16 @@ No hellos. The second coffee. The guy who never shows up. That was me.
 She wasn't falling out of love. She was letting me go.
 You never see color in my town. I hope she sees it again.
 
-## ElevenLabs paste (Liam - Viral Short-Form Storyteller, Eleven v4, stability ~40%, similarity ~75%; one take, MP3 or WAV)
+## ElevenLabs Voice Design (make the narrator once: Voices -> Create a voice -> Voice Design)
+Prompt:
+A soft-spoken young man, about 20, with a warm, gentle American voice. Quiet, a little shy and a little sad, like he is telling you a secret he never told anyone. Close to the mic and intimate, but clear and natural: no whisper, no drama, not deep. Steady, natural pace, with a faint smile in his voice on the funny lines. Perfect studio audio quality.
+
+Preview text:
+You never see color in my town. Except your soulmate. But at seven forty today, mine went white. Nobody's said hi to me in four hundred twelve days. Not even the dog. But I had her. She wasn't falling out of love. She was letting me go.
+
+Pick the softest, youngest of the 3 previews (Regenerate if none fits), save it as "Noah".
+
+## ElevenLabs paste (Noah = the Voice Design voice, Eleven v4, stability ~40%, similarity ~75%; one take, MP3 or WAV)
 Words in [brackets] are v4 delivery tags, not spoken. On Multilingual v2 the tags would be read out loud: use the Voice script above instead.
 ```
 You never see color in my town. Except your soulmate. But at seven forty today, mine went white.

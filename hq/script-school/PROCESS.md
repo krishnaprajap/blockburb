@@ -42,6 +42,7 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 8 Dec 2026 | LAB-TEST 1 White World | "Still not good for this niche, give something else": design the narrator with ElevenLabs Voice Design (soft, warm, slightly sad young man ~20; prompt in script.md); backup The Midnight Storyteller.
 - 8 Dec 2026 | LAB-TEST 1 White World | "Which Liam?": the default Liam showed a lock on the owner's list -> "Liam - Viral Short-Form Storyteller" (no lock, no $). Skip any voice with a lock or $.
 - 8 Dec 2026 | LAB-TEST 1 White World | "Theo is paid, give me a free one": free ElevenLabs voices only (default voices: Liam).
 - 8 Dec 2026 | LAB-TEST 1 White World | "Give me a voice better suited to this niche": LAB tests pick the narrator voice per niche

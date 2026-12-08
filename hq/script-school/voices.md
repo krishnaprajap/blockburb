@@ -33,8 +33,8 @@ Example (playbook): Patch's price tag says $0.01, because that's what he charges
 
 ## LAB tests: the voice suits the niche (owner, 8 Dec 2026)
 - LAB tests are not Hex. Each test picks the ElevenLabs voice that fits its niche (not automatically Adam) and names it in its `script.md`.
-- **Free voices only** (owner, 8 Dec 2026: Theo was paid): in the Voice Library, only a voice with no lock and no $ on its row (the owner's list showed a lock even on the default Liam). Never a paid voice.
-- LAB-TEST 1 White World (the boy, Noah): **"Liam - Viral Short-Form Storyteller"** on **Eleven v4** (backup "Liam - Energetic and Engaging Narrator").
-  His natural read is hyped: v4 tags + stability ~40% make the soft parts; on Multilingual v2 use stability ~50%, style 0.
+- **Free voices only** (owner, 8 Dec 2026: Theo was paid): in the Voice Library, only a voice with no lock and no $ on its row (the owner's list showed a lock even on the default Liam). Never a paid voice. When no library voice fits the niche, design one (Voice Design: free plan, costs only the preview credits, the voice is the owner's own, no lock, no 31 Dec 2026 expiry).
+- LAB-TEST 1 White World (the boy, Noah): the owner's own **Voice Design** voice "Noah" (prompt in its script.md) on **Eleven v4**; ready-made backup "The Midnight Storyteller".
+  The library Liams were not right for the niche (owner, 8 Dec 2026). On Multilingual v2: stability ~50%, style 0.
   Young, warm and quiet: deadpan on the jokes, soft on the flip. Natural pitch (voice.py `--pitch 0`), sped up only to fit 55-59 s.
   v4 tags in [brackets] go only in the ElevenLabs paste; `## Voice script` stays tag-free (voice.py aligns captions to it).
