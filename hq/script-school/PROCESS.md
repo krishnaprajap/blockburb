@@ -42,6 +42,8 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 8 Dec 2026 | EU next ideas | Best Short so far = v1.03 "It Rained 300 Dads" (8.3K): want more like it (funny, absurd, wholesome twist),
+  not only "it rained X". Aim: first 5 s (~14 words) hookscore 80-90+ (still a plain fact, no riddle) and idea score ~9.7-9.8.
 - 7 Dec 2026 | next 5 horror Shorts | Don't radically change the format yet. Experiment only with: a stronger first 2 s hook; no
   unnecessary intro; a mystery or threat in the first seconds; a payoff that makes the whole story worth it; an ending that connects back to the opening.
 - 7 Dec 2026 | TOWN ep03 | "Inspired by a popular Netflix show" = a show EVERYONE knows (Stranger Things, Wednesday...), not a
