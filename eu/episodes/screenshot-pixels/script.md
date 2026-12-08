@@ -1,4 +1,6 @@
-# Screenshot Pixels (EU, next video candidate): SCRIPT DRAFT 8 Dec 2026, waiting for the owner's OK
+# Screenshot Pixels (EU, NEXT VIDEO): SCRIPT LOCKED by the owner 8 Dec 2026, to make 9 Dec 2026
+
+**LOCKED (owner, 8 Dec 2026): never change without the owner's OK.** Next: owner records the voice -> `python3 engine/voice.py <file>` here, then stills.
 
 Owner picked option 3 (a non-aura idea that can reach 95 on uniqueness). Funny, general jokes. Hex narrates, Patch on screen.
 Rule: every screenshot of you costs 1 pixel; at zero you turn into a loading wheel.
