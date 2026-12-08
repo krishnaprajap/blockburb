@@ -39,5 +39,5 @@ Example (playbook): Patch's price tag says $0.01, because that's what he charges
 - Soft Matte 3D (family storytime): **"Lily"**, the owner's own Voice Design voice (a youthful, cheeky, warm girl, designed as 18, plays ~16; prompt in `lab/tests/lab-test-2-soft-matte/script.md`), Eleven v4, natural pitch.
 - LAB-TEST 1 White World (the boy, Noah): the owner's own **Voice Design** voice "Noah" (prompt in its script.md) on **Eleven v4**; ready-made backup "The Midnight Storyteller".
   The library Liams were not right for the niche (owner, 8 Dec 2026). On Multilingual v2: stability ~50%, style 0.
-  Young, warm and quiet: deadpan on the jokes, soft on the flip. Natural pitch (voice.py `--pitch 0`), sped up only to fit 55-59 s.
+  Young, warm and quiet: deadpan on the jokes, soft on the flip. Natural pitch; fitted to 55-59 s by voicefit.py (shorter pauses, max x1.08), never a whole-take stretch.
   v4 tags in [brackets] go only in the ElevenLabs paste; `## Voice script` stays tag-free (voice.py aligns captions to it).

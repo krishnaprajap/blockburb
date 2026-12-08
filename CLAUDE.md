@@ -8,6 +8,7 @@
 🔴 **The owner's notes are law.** Re-read their last messages and check every still against them; write each note into the episode's `checks.txt` (absent/present/face/notext/nosay) so the gate checks it forever. After every OK: `bash ../../../engine/approve.sh`.
 🔴 **Framing.** No face or body cut by the frame edge, no blob in front of the lens, every prop reads as itself, labels not mirrored, no face under the captions (height 0.6-0.72) or the app UI (top 8%, right 11% below 0.4, bottom 20%).
 🔴 **PC: everything at once.** Every requirement in ONE message; `render.ps1` step 0 installs it all. Never one error at a time.
+🔴 **Audio as clear as the owner's file** (8 Dec 2026, LAB-TEST 1 rendered crackly): never stretch a whole take (voice.py fits LAB voices with `voicefit.py`: trim pauses, max x1.08), the limiter never jumps (`dsp.limit_smooth`), and gate step 5 (`audiocheck.py`) builds the mix like the PC and must be GREEN. `hq/MISTAKES.md` I1.
 🔴 **Fix it all yourself first. Show only the best version.**
 
 Blocky-style story Shorts channel (YouTube Shorts + Instagram Reels). The owner posts; Claude makes everything else.

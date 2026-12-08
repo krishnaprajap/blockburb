@@ -8,6 +8,8 @@
 #                blob in front of the lens, giants, sitting/lying, feet in wide shots, void, mirrored labels, hook text 3-6 words,
 #                motion in the first 0.4 s, end card <= 1 s) + the owner's notes (checks.txt). stills = every 2nd frame, render = EVERY frame
 #   3 allow.txt  only the intended contacts/poses pass (each also written in script.md)
+#   5 audio      (8 Dec 2026, owner: LAB-TEST 1 sounded crackly) the sound built like the PC builds it: voice not clipped + fitted
+#                without a big stretch (<= x1.08), limiter click-free (no gain jumps) and <= 6 dB, no clipping, -14 LUFS, <= -1 dBTP (audiocheck.py)
 #   4 changes    since the owner's OK (approved/, made by approve.sh): every changed frame is listed + work/changes.jpg (before | after).
 #                stills gate: shown as "needs the owner's OK"; render gate: RED until the owner OKs them and approve.sh runs again.
 # Writes work/gate.txt (all lines) + gate.ok (JSON: hash, mode, green; committed). Exit 0 = GREEN.
@@ -72,6 +74,13 @@ PY
     MSG="CHANGED since the owner's OK: frames $CHG (work/changes.jpg = before | after): show the owner, get the OK, then approve.sh"
     if [ "$MODE" = render ]; then RED+=("$MSG"); else OK_NOTE+=("needs the owner's OK: $MSG"); fi
   fi
+fi
+
+# 5 audio (audiocheck.py builds the mix like render.ps1; render mode only needs it, stills runs it too once there is an audio script)
+if [ "$MODE" = render ] || python3 -c "import json,os,sys; c=json.load(open('episode.json')); sys.exit(0 if c.get('audio') and os.path.exists(c['audio']) else 1)" 2>/dev/null; then
+  python3 "$E/audiocheck.py" . > work/audio.txt 2>&1 || true
+  grep -qE "^[0-9]+ problems" work/audio.txt || RED+=("AUDIO CHECK CRASHED: $(tail -2 work/audio.txt | tr '\n' ' ')")
+  while IFS= read -r l; do case "$l" in note:*) OK_NOTE+=("$l");; *" problems") ;; "") ;; *) RED+=("$l");; esac; done < work/audio.txt
 fi
 
 # report

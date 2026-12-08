@@ -23,7 +23,10 @@ The gate runs, in order:
 4. **Changes since the owner's OK**: after the owner OKs stills run `bash ../../../engine/approve.sh` (saves `approved/`, commit it).
    From then on the gate re-renders those frames and lists every changed one + `work/changes.jpg` (before | after).
    Render gate = RED until the owner OKs the changes and approve.sh runs again. Nothing approved changes silently.
-5. **Final video** (`videocheck.py`, run by finish.sh on the PC after every render): size/fps/codec/range, length, loudness, true peak,
+5. **Audio** (`audiocheck.py`, 8 Dec 2026): builds the sound exactly like render.ps1 (audio script -> pad -> mix.py -> finish_audio.py) and fails on a
+   clipped voice, a LAB voice not fitted by voicefit.py or stretched past x1.08, a limiter gain jump (> 0.05 dB between two samples = a click),
+   more than 6 dB of limiting, clipping, loudness off -14 +-1 LUFS, true peak over -1 dBTP. It plants a gain jump on itself first (blind = red).
+6. **Final video** (`videocheck.py`, run by finish.sh on the PC after every render): size/fps/codec/range, length, loudness, true peak,
    black frames, freezes, missing/broken/stale frames, picture shifted, captions burned in, voice in sync. RED = don't post.
 Still look at every sheet yourself (captions are burned in, UI zones drawn in red): the checks catch what they know, you catch the rest.
 
@@ -139,6 +142,17 @@ a 1-frame lamp-post clip. All would have been caught by the gate.
 must sit above 0.6. Look for it on the captioned stills every round.
 **🔴 H6. One fix moves another thing.** Moving the hook text down put it over the falling dad; moving the board off the planter put it under
 Patch's pointing arm; a lower camera hid the landing behind a plant. After every fix, look at the WHOLE frame again, not only the line you fixed.
+
+## 🔴 I. AUDIO
+**🔴 I1. LAB-TEST 1 sounded crackly and distorted, not clear and crisp like the ElevenLabs file the owner sent (8 Dec 2026).**
+- Why 1: the final limiter (finish_audio.py, also mix.py's SFX cap) dropped the gain in ONE sample whenever a peak came in. Each drop is a click;
+  on a voice that hits the limiter ~9% of the time that is a crackle (measured: 51 one-sample jumps over 0.5 dB, the biggest 2.7 dB).
+- Why 2: voice.py squeezed the whole take into 57 s with a rubberband time-stretch of about x1.1-1.2. Stretching all of the speech smears it (phasey, gritty).
+- Fix: `dsp.limit_smooth` (lookahead hold + release + averaging: the gain ramps over ~5 ms, never jumps; largest step now 0.006 dB) in finish_audio.py
+  and mix.py; finish_audio.py stops with AUDIO RED on a jump or > 6 dB of limiting. `voicefit.py` (voice.py, default in lab/tests/, `--fit N` anywhere):
+  trims the lead/tail, shortens the pauses (cuts only in silence), then at most a x1.08 atempo; over that = ask for a faster take. AAC 256k.
+  Gate step 5 (`audiocheck.py`) checks all of it before the render command.
+- Rule: **the voice in the video must sound like the owner's file. Never stretch a whole take, never a limiter that jumps, never skip gate step 5.**
 
 ## 🔴 G. THE OWNER'S PC AND TIME
 **🔴 G1. Setup errors handed over one at a time (v1.03 render).**

@@ -350,3 +350,33 @@ def write_wav(path, x, bits=24):
         w.setsampwidth(sw)
         w.setframerate(SR)
         w.writeframes(data)
+
+def limit_smooth(x, ceiling, look=0.005, rel=0.12, oversample=4):
+    """Click-free lookahead peak limiter (8 Dec 2026, owner: LAB-TEST 1 sounded crackly).
+    The old limiters jumped the gain down in ONE sample whenever a peak came in: every jump = a click, and on a
+    voice that hits the limiter all the time that is a crackle. Here the gain never jumps: required gain -> held
+    (min) over the lookahead -> release -> averaged over the same window, so it ramps down over ~5 ms before every
+    peak and still never lets a (true) peak over the ceiling. Returns (y, gain)."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    x = np.atleast_2d(x)
+    if oversample and oversample > 1:
+        a = np.abs(signal.resample_poly(x, oversample, 1, axis=-1)).max(0)
+        a = a[: x.shape[1] * oversample].reshape(-1, oversample).max(1)[: x.shape[1]]
+    else:
+        a = np.abs(x).max(0)
+    need = np.minimum(1.0, ceiling / (a + 1e-12))
+    L = max(1, ns(look))
+    m = minimum_filter1d(need, size=2 * L + 1, mode="nearest")
+    r = np.exp(-1.0 / (rel * SR)); out = np.empty_like(m); cur = 1.0
+    for i in range(len(m)):
+        v = m[i]
+        cur = v if v < cur else v + (cur - v) * r
+        out[i] = cur
+    g = uniform_filter1d(out, size=2 * L + 1, mode="nearest")
+    return x * g, g
+
+
+def gain_jumps_db(g):
+    """largest gain change between two samples, in dB (a click-free limiter stays far under 0.05 dB)"""
+    d = 20 * np.log10(np.clip(np.atleast_1d(g), 1e-9, None))
+    return float(np.abs(np.diff(d)).max()) if d.size > 1 else 0.0

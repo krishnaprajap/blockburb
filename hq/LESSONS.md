@@ -33,3 +33,4 @@
 - Crowd/wide shots: every character's feet in view (a far character whose legs hide behind a near one reads as floating), nobody sitting on a curb (reads as lying/dead), nobody cut by the frame edge.
 - PC setup: check/install every requirement at once (render.ps1 step 0). Never hand the owner one error at a time.
 - v1.04 (1.4K views): a riddle hook scored 96 on hookscore and flopped. Test every hook on a stranger: after 2 s they must know the strange thing. A risk I can name before posting is a fix, not a note (hq/MISTAKES.md F2).
+- LAB-TEST 1 audio was crackly (8 Dec 2026): a one-sample-attack limiter clicks on every peak and a x1.1-1.2 stretch of the whole take smears speech. Use dsp.limit_smooth + voicefit.py (pauses first, max x1.08); gate step 5 (audiocheck.py) checks it (hq/MISTAKES.md I1).

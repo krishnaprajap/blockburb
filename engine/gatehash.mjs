@@ -6,9 +6,9 @@ import fs from "fs"; import path from "path"; import crypto from "crypto"; impor
 const E = path.dirname(fileURLToPath(import.meta.url)), ep = path.resolve(process.argv[2] || "."), engineOnly = process.argv.includes("--engine");
 const ls = (d, re) => { try { return fs.readdirSync(d).filter((f) => re.test(f)).sort().map((f) => path.join(d, f)); } catch { return []; } };
 const files = [
-  ...ls(path.join(E, "web"), /\.(js|html|ttf)$/), ...["clipcheck.mjs", "hookcheck.py", "videocheck.py", "gate.sh", "finish.sh", "captions.py"].map((f) => path.join(E, f)),
+  ...ls(path.join(E, "web"), /\.(js|html|ttf)$/), ...["clipcheck.mjs", "hookcheck.py", "videocheck.py", "gate.sh", "finish.sh", "captions.py", "audiocheck.py", "mix.py", "finish_audio.py", "dsp.py", "voicefit.py", "music.py"].map((f) => path.join(E, f)),
   ...(engineOnly ? ls(path.join(E, "selftest"), /\.(js|txt|sh|json)$/).concat(ls(path.join(E, "selftest/work"), /./))
-    : ["story.js", "episode.json", "allow.txt", "checks.txt", "voice.wav", "work/words.json", "work/mouth.json", "work/captions.ass"].map((f) => path.join(ep, f)).concat(ls(ep, /^audio_v.*\.py$/))),
+    : ["story.js", "episode.json", "allow.txt", "checks.txt", "voice.wav", "work/words.json", "work/mouth.json", "work/captions.ass", "work/voicefit.json"].map((f) => path.join(ep, f)).concat(ls(ep, /^audio_v.*\.py$/))),
 ];
 const h = crypto.createHash("sha256");
 for (const f of files) {
