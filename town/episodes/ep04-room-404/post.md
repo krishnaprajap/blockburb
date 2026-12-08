@@ -32,7 +32,7 @@ room 404, door 404, never open the door, the door that knocks, 5 days to live, d
 
 **Settings:** Not made for kids · Altered content: No (clearly animated) · Film & Animation · English · Comments On, sort by Top · Remix allowed.
 - Playlist: "In This Town".
-- Cover: pick the frame at **0 s** in the Shorts cover picker.
+- Cover: pick the frame at **0 s** in the Shorts cover picker (or upload `cover.jpg` if the app offers a custom Shorts thumbnail).
 - Visibility: schedule for **6 PM US Eastern (4:30 AM IST)**, or post now if you're catching tonight.
 - Music: "7 Weeks & 3 Days" is copyrighted (owner not identified). A Content ID claim is likely: the video stays up (56.7 s), the ad money
   may go to the music owner. A claim is not a strike.
@@ -56,7 +56,7 @@ In This Town: blocky animated stories where every town has one strange rule.
 ```
 
 **Settings:**
-- Cover: Edit cover -> pick the first frame (the hook text + Hex + the 404 door). Check the grid preview shows Hex's face.
+- Cover: Edit cover -> Add from camera roll -> `cover.jpg` (this folder: the hook text, the 404 door and Hex's face all sit inside the 3:4 grid crop).
 - Also share to feed: On.
 - Advanced -> Alt text: Blocky animated short. In a town where a door numbered 404 moves around and eats whoever opens it, it knocks for
   Hex. For five days it follows him home, knocks all night and slides out a note in almost his handwriting. On Friday he opens it and
