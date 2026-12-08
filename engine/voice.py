@@ -110,9 +110,18 @@ def to_digits(ts):
 toks = to_digits(re.findall(r"\S+", body.replace("*", ""))) if body.strip() else []
 norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
 sm = difflib.SequenceMatcher(None, [norm(x["w"]) for x in out], [norm(t) for t in toks], autojunk=False)
+def wnorm(t):   # whisper word -> digits ("four" -> "4") for the merge below
+    v, suf = nval(re.sub(r"[^A-Za-z0-9-]", "", t))
+    return (str(v) + norm(suf)) if v is not None else norm(t)
+merges = []
 for op, a0, a1, b0, b1 in sm.get_opcodes():   # equal runs + same-length swaps (whisper heard "skip", the script says "skipped")
     if op == "equal" or (op == "replace" and a1 - a0 == b1 - b0):
         for k in range(a1 - a0): out[a0 + k]["w"] = toks[b0 + k]
+    # whisper split one script word: "9" ",000" -> "9,000", "four" "minute" -> "4-minute" (LAB-TEST 2, 8 Dec 2026)
+    elif op == "replace" and b1 - b0 == 1 and a1 - a0 > 1 and "".join(wnorm(x["w"]) for x in out[a0:a1]) == norm(toks[b0]):
+        merges.append((a0, a1, toks[b0]))
+for a0, a1, t in reversed(merges):
+    out[a0:a1] = [{"w": t, "s": out[a0]["s"], "e": out[a1 - 1]["e"]}]
 json.dump(out, open("work/words.json", "w"), indent=1)
 subprocess.run([sys.executable, os.path.join(E, "lipsync.py"), "voice.wav", "work/mouth.json"], check=True)
 subprocess.run([sys.executable, os.path.join(E, "captions.py"), "work/words.json", "work/captions.ass"], check=True)
