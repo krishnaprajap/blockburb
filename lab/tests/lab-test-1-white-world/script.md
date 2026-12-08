@@ -6,8 +6,8 @@ LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I proc
 **Title:** You Never See Color In My Town… Except Your Soulmate
 **Length:** 164 spoken words = about 57 s at 2.88 words/s (gate max 59.5 s).
 **Narrator:** a new boy, never named out loud (his name, Noah, is only on the plaque). Not Hex.
-**Voice (owner, 8 Dec 2026: a voice that suits the niche, not Adam):** ElevenLabs **Theo - Warm and Young** (Voice Library, ID `NyxenPOqNyllHIzSoPbJ`) on **Eleven v4**;
-backup **Brandon - Young Male American Voice Over** (ID `Rn9Yq7uum9irZ6RwppDN`). voice.py keeps his natural pitch (`--pitch 0`) and only speeds it up to fit 55-59 s.
+**Voice (owner, 8 Dec 2026: suits the niche, and FREE):** ElevenLabs **Liam** (free default voice: young, American, articulate narration)
+on **Eleven v4** if the plan shows it (else Multilingual v2 + the plain Voice script); backup **Will** (free default, young, relaxed). Theo = paid, not used. voice.py keeps his natural pitch (`--pitch 0`) and only speeds it up to fit 55-59 s.
 **Hook (everything said in the first 5 s):** 71 on hookscore (72 when cut at 5.0 s); gate floor 65. First sentence = a plain fact, 7 words, no question, no "If".
 **Cold-viewer test (2 s):** "In his town you never see color, and the only person in color is his soulmate" (voice + hook text + the only coloured person on screen) = the exact rule.
 **Question only the end answers:** why is she turning white, and who is the guy who never shows up?
@@ -32,7 +32,7 @@ No hellos. The second coffee. The guy who never shows up. That was me.
 She wasn't falling out of love. She was letting me go.
 You never see color in my town. I hope she sees it again.
 
-## ElevenLabs paste (Eleven v4, Theo - Warm and Young, stability ~40%, similarity ~75%; one take, MP3 or WAV)
+## ElevenLabs paste (Liam, Eleven v4, stability ~40%, similarity ~75%; one take, MP3 or WAV)
 Words in [brackets] are v4 delivery tags, not spoken. On Multilingual v2 the tags would be read out loud: use the Voice script above instead.
 ```
 You never see color in my town. Except your soulmate. But at seven forty today, mine went white.

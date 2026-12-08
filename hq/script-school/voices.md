@@ -33,6 +33,7 @@ Example (playbook): Patch's price tag says $0.01, because that's what he charges
 
 ## LAB tests: the voice suits the niche (owner, 8 Dec 2026)
 - LAB tests are not Hex. Each test picks the ElevenLabs voice that fits its niche (not automatically Adam) and names it in its `script.md`.
-- LAB-TEST 1 White World (the boy, Noah): **Theo - Warm and Young** on **Eleven v4** (backup Brandon - Young Male American Voice Over).
+- **Free voices only** (owner, 8 Dec 2026: Theo was paid): ElevenLabs default voices, never paid Voice Library voices.
+- LAB-TEST 1 White World (the boy, Noah): **Liam** on **Eleven v4** (backup Will).
   Young, warm and quiet: deadpan on the jokes, soft on the flip. Natural pitch (voice.py `--pitch 0`), sped up only to fit 55-59 s.
   v4 tags in [brackets] go only in the ElevenLabs paste; `## Voice script` stays tag-free (voice.py aligns captions to it).
