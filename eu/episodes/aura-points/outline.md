@@ -1,41 +1,40 @@
-# Aura Points (EU, next video): REBUILT 8 Dec 2026. Script DRAFT, not approved
+# Aura Points (EU, next video): DRAFT 3 "Aura Is Gravity" (8 Dec 2026), not approved
 
-Rebuilt after the owner asked for hook 95+ and viral 9.8+. **Why the rebuild:** "aura points float over your head" is saturated.
-A YouTube search (8 Dec 2026) found 15+ blocky Shorts doing it in the last 4 weeks: Emoji Rants "THE AURA WORLD" (11.7M), Blocky Tales (26K),
-Prats Creates (21K, "roast someone and their aura goes to you"), fafascene (20K), Tony's Blox Tales (17K), Gus Was Here ("-1000 Aura. On Purpose."),
-Pag Stories (Grandma with 3 aura)... They even use our old gags (waving back at the wrong person, tripping on stairs, "you too" to the waiter).
-New angle: **dad jokes cost your dad aura, and it goes to his kid.**
+Owner (8 Dec 2026): a fresh aura script, funny general jokes (not dad jokes), every score 95+.
+Search 8 Dec 2026: "aura points over your head" = 15+ blocky Shorts in 4 weeks (Emoji Rants 11.7M, Blocky Tales, Prats Creates,
+fafascene, Gus Was Here...). Closest to THIS rule: Roblox Universum "gravity depends on how heavy your heart feels" (1.3K, sad = sink).
+Ours = aura (cool/cringe) is gravity; the twist (a cringe town underground) is not in any of them.
 
-## Script draft (164 words, slopcheck clean)
-> Dad jokes cost your dad 1,000 aura. Nobody asks why. But before 7:02, you never notice where it goes.
-> "Hi Hungry, I'm Dad." Minus 1,000.
-> "Pizza joke? Never mind. Too cheesy." Minus 1,000.
-> At minus 10 million, you fade out. Dad is 3 jokes away.
-> Monday, I tripped on the bus stairs.
-> Dad yelled, "Stair-ing contest!" Everyone stared at him.
-> Me? Plus 1,000.
-> My aura only goes up. I'm not that cool.
-> Patch's dad never tells jokes. Coolest guy in town.
-> Patch? Minus 40,000. He waved back at a mirror.
-> Wednesday. 2 jokes left.
-> Friday, 7:02. My first slow dance.
-> I stepped on her foot. Everyone saw.
-> Dad opened his mouth. One joke left.
-> The stairs. The plus 1,000s. Patch at minus 40,000.
-> Dad jokes don't lose aura. They move it. To me.
-> I grabbed the mic first.
-> "I'd tell you a joke about aura, but you wouldn't get it."
-> Minus 1,000. For me.
-> Dad jokes cost your dad 1,000 aura. Mine just retired.
+## Script (162 words, ~58.7 s spoken, slopcheck clean)
+> Cool floats you 1 foot. You never stop before 100. But nobody hits 97 before 7:02. Except me.
+> Aura is gravity. Cringe sinks you. Past 100, you float away.
+> Ava parallel-parked a shopping cart. Up 3 feet.
+> Mr. Doyle signed a work email "Love, Dad." Knee-deep.
+> Patch laughed at his own joke before the punchline. Chin-deep since 2019.
+> Me? I've never tried anything. 97 feet.
+> Nobody can hug you up here. Mom waves from the roof.
+> Monday, I wore socks with sandals. It became a trend. Up 2.
+> Patch: "You'd love it down here."
+> His hair was wet. In December. The sidewalk smelled like pizza.
+> Wednesday, 7:02. 99 feet. Birds at my ankles.
+> Patch yelled, "Laugh before the punchline!"
+> I did. At nothing. Loudly.
+> I dropped 99 feet. Through the sidewalk. Into a hug.
+> Wet hair. Pizza smell. "You'd love it down here."
+> There's a town under the town. Water park. Free pizza.
+> Cool floats you. Cringe gets you the water park.
 
 ## Scores (rubric: hq/script-school/PROCESS.md "Scores"), honest
-- **Hook 95 STRONG** (first 15 words: "Dad jokes cost your dad 1,000 aura. Nobody asks why. But before 7:02, you never"). First sentence = plain fact, 7 words.
-- **Quality 88/100**: cold open 18 (needs the viewer to know "aura") · proofs 12 (all -1,000, not escalating; "Hi Hungry" is a stock joke) ·
-  clues 14 (stairs, "only goes up", Patch -40,000: listed back + flipped) · twist 17 · ending 9 · tight 8 (spoken numbers may push past 59 s) · feeling+sends 10.
-- **Uniqueness 78/100**: premise 28 (aura genre saturated; transfer = Prats Creates, sacrifice = Gus Was Here) · twist 24 · details 16 · ours 10.
-- **Under 95 on quality + uniqueness: not ready.** Stuck part = the aura frame itself. Owner decides: keep "aura" (meme reach) or swap the frame.
+- **Hook 95 STRONG** (first 15 words). First sentence = plain fact, 5 words.
+- **Quality 93**: cold open 18 ("You never stop before 100" is clunky: it's there for the hook score; "aura" only lands at ~6 s) · proofs 14 · clues 15 ·
+  twist 18 · ending 10 · tight 9 (58.7 s, at the cap) · feeling + sends 9 (hug ache, paid off "into a hug").
+- **Uniqueness 88**: premise 34 (aura genre is crowded; aura-as-gravity is new) · twist 26 (underground cringe town) · details 18
+  ("Love, Dad" email and socks with sandals are familiar gags) · ours 10.
+- Under 95 on quality + uniqueness. Stuck: the aura genre caps the premise, and the 95 hook formula forces the clunky line 2.
 
-## Clues (planted, listed back, flipped)
-1. Monday: I trip on the bus stairs, Dad yells "Stair-ing contest!", everyone stares at HIM. 2. My aura only goes up. 3. Patch's dad never jokes; Patch is at -40,000.
-Twist: dad jokes don't lose aura, they move it to the kid. Payoff: Hex tells the dad joke himself. Last line echoes the first.
-Cast: Hex, Patch, Hex's dad (a dad model from v1.03), the girl at the dance (new extra). Sets: bus stop, school hall/dance.
+## Plants (listed back + flipped)
+Wet hair in December · the sidewalk smells like pizza · "You'd love it down here" · (setup) Patch laughs before the punchline -> the tip that saves Hex.
+Frame 0: Hex floating at 97 ft, "97" big over his head, Patch chin-deep in the sidewalk below, smiling. Sets: town street, sidewalk cutaway, underground water park (new).
+
+## Superseded
+Draft 2 (dad jokes move aura): hook 95, quality 88, uniqueness 78. Owner: not dad jokes specifically. Draft 1 (aura over heads): genre stock.
