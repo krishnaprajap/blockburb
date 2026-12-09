@@ -1,13 +1,14 @@
 # LAB-TEST 4: Flat 2D Vector, "30 Nights Awake" (DRAFT, NOT APPROVED)
 Style: **Flat 2D Vector** (`lab/styles/flat.js`, concept still `lab/styles/stills/flat.jpg`): muted flat shapes, cel shading, one motivated light (a phone, a night-light, a monitor), subtle grain; night palette vs lit palette. Niche: what-if / body / survival experiments.
-**Status (9 Dec 2026): script draft for the owner. Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
+**Status (9 Dec 2026): the owner sent the voice; built (story.js, audio_v001.py, episode.json), render gate run here. Not judged. Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
 LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I process everything and give the PC render command. No stills to the owner. One test at a time.
 
 **Title:** 30 Nights Awake
 **Scores:** hook **95** (hookscore, first 18 words) · quality **96** · uniqueness **95** (breakdowns below).
 **Length:** 167 spoken words = about 58 s at 2.88 words/s (gate max 59.5 s); Milo is designed fast, so expect ~52-55 s raw, then voicefit.
 **Narrator:** a boy, about 16, never named. Cast: the narrator, Benji (his baby brother, ~6 months), Mom, Dad, Mrs. Patel (bus-stop nap seller), Coach + the goalie, the cousin + his cat. All new LAB characters, no EU/TOWN cast.
-**Voice = the Flat 2D identity** (owner, 8 Dec 2026: each style's voice is used in every video of that style): **"Milo"**, a new **Voice Design** voice, on **Eleven v4**
+**Voice = the Flat 2D identity: "Roger - Laid-Back, Casual, Resonant"** (the owner's pick, 9 Dec 2026: the ElevenLabs premade voice, Eleven v4, stability 40, similarity 75; take = `roger_source.mp3`, 66.4 s raw -> voicefit x1.04 -> 57.5 s). The owner used Roger instead of the Milo design below; Milo stays as a spare.
+(Planned before the take:) **"Milo"**, a new **Voice Design** voice, on **Eleven v4**
 (free plan: costs only the preview credits). Prompt + preview text in `## ElevenLabs Voice Design` below. Why him: what-if / survival experiment Shorts are told by a fast, dry, slightly nerdy young guy reporting his own experiment day by day.
 He has to sound nothing like Noah (soft, warm, a bit sad), Lily (bright cheeky girl) or June (low husky girl): Milo is quick, crisp, a little tired-sounding, deadpan. Designed as 19. voice.py keeps his natural pitch (`--pitch 0`) and fits him with voicefit.py (max x1.08).
 **Hook (first 5 s):** "You can give your sleep away. Nobody lasts 31 nights before dying. I never stop. Night 30. Why?" = 95 (18 words). First sentence = the rule as a plain fact, 6 words, no "If". The one question comes after the premise, never first.
@@ -21,7 +22,7 @@ He has to sound nothing like Noah (soft, warm, a bit sad), Lily (bright cheeky g
 
 ## Voice script
 You can give your sleep away. Nobody lasts 31 nights before dying. I never stop. Night 30. Why?
-Mrs. Patel sells naps at the bus stop. 3 dollars a handshake.
+Mrs. Patel sells naps at the bus stop. $3 a handshake.
 Coach gives our goalie 2 hours. We still lose 9-0.
 My cousin gave his cat 10 hours. It hasn't moved since March.
 At 3 every night, I get water. Takes an hour.
@@ -100,6 +101,16 @@ SFX: alarm-clock clack + boom at frame 0, coins + a snore (Patel), a whistle + c
 - [x] Cast: all new LAB characters (no EU/TOWN cast).
 - [x] slopcheck clean, zero CTAs, hook 95, quality 96, uniqueness 95.
 - [x] Sends: new parents, older siblings.
+
+## Build (9 Dec 2026, from the owner's Roger take)
+- Voice: `roger_source.mp3` 66.4 s -> voice.py (natural pitch) -> voicefit pause-tighten + x1.04 -> `voice.wav` 57.5 s; 1736 frames (57.87 s). Captions: "$3 a handshake." (the take says "3 dollars", the caption shows $3).
+- **Hook measured on the take = 74** (gate floor 65 passes): only "You can give your sleep away. Nobody lasts 31 nights before dying. I never stop." fits the first 5 s; "Night 30. Why?" lands at 5.5-6.5 s.
+  For 95: re-record only the first line faster (all 18 words inside 5 s), then rerun voice.py.
+- Story: `story.js` (flat 2D look: toon 2-tone, no outline, muted palette, one point light per shot; looks flatnight / flatday / flatamber / flatsun). Sets on empty land at x 34000 (rooms) and 36000 (outdoor).
+  Frame 0 = the boy wide awake in bed at 3:00 (phone light, calendar with NIGHT 30 circled), hook text 30 NIGHTS. / ZERO SLEEP.
+  Night 27 = the open fridge from outside: the cereal box on the shelf beside the milk, the boy staring (the inside-the-fridge POV read as a plain room in 9:16).
+- Music: `audio_v001.py`, `numbers` from frame 0 (bar 2), a touch up from NIGHT 27 (frame 848), cut at frame 1091 ("Mom hadn't slept"): a ticking clock + the monitor hiss only,
+  back on its bar-20 downbeat at "Babies sleep 16 hours" (frame 1560) to the hard cut. SFX at frame 0: a low boom + the alarm-clock clack. audiocheck GREEN (-14.5 LUFS, -1.2 dBTP).
 
 ## Weak spots (honest)
 - The hook is 18 words: it only fits 5 s at ~3.5 words/s. Milo is designed fast-talking for that; if the first line is slow, re-record only that line.
