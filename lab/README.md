@@ -22,10 +22,12 @@ A LAB idea that does well gets promoted to a full series.
 - 9 Dec 2026: LAB-TEST 3 Line Art script: "212 Days of Rain" (`lab/tests/lab-test-3-line-art/script.md`; hook 95 · quality 97 · uniqueness 95, 161 words, school_rooftop; refined once on the owner's ask).
   Voice = "June" (new Voice Design voice, low + husky spoken-word girl, ~20). Owner moved on to it before rendering LAB-TEST 2 (renders 2 later).
 
-**Next step:** the owner designs "June" in ElevenLabs Voice Design (prompt in the LAB-TEST 3 script.md), records the paste and sends the voice. Then I build LAB-TEST 3 to a GREEN render gate. The owner still renders LAB-TEST 2: `.\render.cmd lab\tests\lab-test-2-soft-matte`.
+- 9 Dec 2026: LAB-TEST 3 voice received (June). Video built: `story.js` + `audio_v001.py` (school_rooftop; the rain bed rides in the music stem so it never covers the words),
+  render gate GREEN. Hook measured on June's timings = 77 ("Why?" at 5.6 s; re-record the first line faster for 95). Not approved.
+
+**Next step:** the owner renders LAB-TEST 3 on the PC: `.\render.cmd lab\tests\lab-test-3-line-art`. LAB-TEST 2 is rendered (owner's PC, videocheck GREEN: `lab/tests/lab-test-2-soft-matte/out/`), not judged yet.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June.
-Then I build it (story.js + audio) to a GREEN render gate and give the PC render command. NOT approved until the owner says so.
-After it: LAB-TEST 3-5 (line, flat, iso), one at a time, only when the owner says.
+After it: LAB-TEST 4-5 (flat, iso), one at a time, only when the owner says.
 
 ## Clean styles (8 Dec 2026, round 2, not picked; same score /10)
 1. **White World + One Colour** 9.0: white town, she is the only colour ("Only my soulmate has color"). Niche: one-rule / mystery / soulmate. Our lane, fresh, cheapest.
