@@ -29,7 +29,8 @@ A LAB idea that does well gets promoted to a full series.
   Voice received: the owner used ElevenLabs "Roger - Laid-Back, Casual, Resonant" (v4). Video built: `story.js` + `audio_v001.py` (numbers), render gate GREEN.
   Hook measured on Roger's timings = 74 ("Night 30. Why?" at 5.5-6.5 s; re-record the first line faster for 95). Not approved.
 
-- 9 Dec 2026: LAB-TEST 5 Iso Miniature script: "90 Steps to Grandma" (`lab/tests/lab-test-5-iso/script.md`; hook 96 · quality 95 · uniqueness 95, 165 words, fallen_down).
+- 9 Dec 2026: LAB-TEST 5 Iso Miniature script: "1 Meter Every Night" (`lab/tests/lab-test-5-iso/script.md`; hook 96 · quality 96 · uniqueness 95, 165 words, fallen_down).
+  Refined once on the owner's ask: the hook is timed to fit 5 s at the real pace of the last two takes; every clue gets a "why" line in the flip.
   Voice = "Wren" (new Voice Design voice, crisp dry young British woman, designed as 19). Waiting for the owner's take.
 
 **Next step:** the owner sends the LAB-TEST 5 voice (Wren) -> I build it. Still to render: LAB-TEST 4 on the PC: `.\render.cmd lab\tests\lab-test-4-flat`. LAB-TEST 3 is rendered (`lab/tests/lab-test-3-line-art/out/`) and LAB-TEST 2 is rendered (owner's PC, videocheck GREEN: `lab/tests/lab-test-2-soft-matte/out/`), not judged yet.

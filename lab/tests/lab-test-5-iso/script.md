@@ -1,108 +1,129 @@
-# LAB-TEST 5: Iso Miniature, "90 Steps to Grandma" (DRAFT, NOT APPROVED)
+# LAB-TEST 5: Iso Miniature, "1 Meter Every Night" (DRAFT, NOT APPROVED)
 Style: **Iso Miniature** (`lab/styles/iso.js`, concept still `lab/styles/stills/iso.jpg`): a tidy low-poly floating island town, soft sun, tilt-shift blur, pastel sky, layered soil + rock underneath. Niche: world-building / "a town where..." / how-it-works sims.
-**Status (9 Dec 2026): script only. Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
+**Status (9 Dec 2026): script only, refined once on the owner's ask ("refine the script more"). Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
 LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I process everything and give the PC render command. No stills to the owner. One test at a time.
 
-**Title:** 90 Steps to Grandma
-**Scores:** hook **96** (hookscore, first 20 words) · quality **95** · uniqueness **95** (breakdowns below).
+**Title:** 1 Meter Every Night (the rule, 4 words; it doesn't give the twist away)
+**Scores:** hook **96** (95 if the 5 s window runs into line 2) · quality **96** · uniqueness **95** (breakdowns below).
 **Length:** 165 spoken words = about 57 s at 2.88 words/s (gate max 59.5 s). voicefit fits the take (pauses first, max x1.08).
-**Narrator:** a kid, about 16, never named (Grandpa's grandchild). Cast: the narrator, Grandpa, Grandma (only at the end, a lamp at the bottom of the stairs), Mr. Okafor (one tomato). All new LAB characters, no EU/TOWN cast.
-Iso people are tiny and faceless: the emotion rides on the voice, the tilt-shift close-ups (Grandpa's back, the wheelbarrow, two teacups) and the light (the lamp below the clouds).
+**Narrator:** a kid, about 16, never named (Grandpa's grandchild). Cast: the narrator, Grandpa, Grandma (only at the end, a lamp in a lake below the clouds), Mr. Okafor (1 tomato). All new LAB characters, no EU/TOWN cast.
+Iso people are tiny and faceless: the emotion rides on the voice, the tilt-shift close-ups (Grandpa's back, the wheelbarrow, 2 teacups) and the light (the lamp below the clouds).
 **Voice = the Iso identity: "Wren"**, a new **Voice Design** voice on **Eleven v4** (free plan: costs only the preview credits). Prompt + preview text in `## ElevenLabs Voice Design` below.
 Why her: world-building / "a town where..." Shorts are told like a cosy miniature-world documentary by someone who lives inside it. Wren is a crisp, curious, dry young British woman (designed as 19, plays ~16), clearly unlike Noah (soft warm boy), Lily (bright cheeky girl), June (low husky girl) and Roger (laid-back resonant man).
 Ready-made backup (no Voice Design): the premade **"Alice"** (clear British woman), only if her row shows no lock and no $.
-**Hook (first 5 s):** "You lose 1 meter of town at 2 AM. Nobody stops it, but you never hear it land. 90 lost. Why?" = 96 (20 words). First sentence = the rule as a plain fact (9 words, no "If"). The one question comes after the premise. "2 AM" in the hook is itself a clue (Grandpa's hour).
-**Cold-viewer test (2 s):** "This floating town loses a chunk of ground every night at 2 AM" (voice + frame 0: the tiny island at night, a 1-meter slab of the edge breaking off with a lamp post on it, the church clock at 2:00; hook text 1 METER. *EVERY* NIGHT.).
-**Question only the end answers:** where does the ground go, and why does nobody hear it land?
-**Plants (look like jokes or details):** "you never hear it land" (in the hook); Grandpa's 2 AM wheelbarrow "exercise"; the star below the clouds he waves at; "Grandma's gone. He still makes two teas."
-**Twist:** the town wasn't falling. Grandpa cut 1 meter every night and laid it on the air (up here, dirt floats): a staircase, 90 steps down to the star, which was Grandma's lamp (she fell with the storm and lived). The last step was the family's own front step; Grandpa couldn't lift it, so the narrator carried it.
-**Why each clue happened (the flip explains them):** never hear it land = dirt floats, he laid it, it never fell · the wheelbarrow at 2 = carrying the meter · the star = her lamp · the second tea = hers, left on the newest step.
-**Last line echoes the first:** "You lose 1 meter of town at 2 AM." -> "...Every one was a step to Grandma." Hard cut; it loops to frame 0 (a meter breaking off at 2 AM).
+
+**Hook (first 5 s):** "You lose 1 meter of town before 2. But you never hear 1 land. Why?" = **96** (15 words, 18 syllables).
+Timed on the real pace of the last two takes (LAB 3 June + LAB 4 Roger, after voicefit: ~5.3 syllables/s inside a sentence, ~0.4 s per sentence break):
+the first sentence (10 syllables) ends at ~1.9 s (gate: by 2.2 s) and "Why?" starts at ~4 s, so all of it is inside 5 s with ~1 s to spare.
+If the window runs on into line 2, that line starts with "Nobody" on purpose: "...Why? Nobody buys edge houses." = **95**. (LAB 3 and 4 were written at 95 but measured 77 and 74 because their hooks ran to 6.5 s.)
+"1 land" is written as a digit so captions + the gate read it as a number; the voice says "one".
+**Cold-viewer test (2 s):** "This floating town loses a meter of ground every night before 2 AM" (voice + frame 0: the tiny island at night, a 1-meter slab of the edge with a lamp post on it breaking off, the church clock at 1:59; hook text 1 METER. *EVERY* NIGHT.). Rule + "mine": the slab breaks off right in front of the narrator's edge house in frame 0; "We live in one" is said at ~6 s.
+**Question only the end answers:** why does the town lose a meter every night, and why does nobody ever hear one land?
+**Plants (look like jokes or details), and the line in the flip that explains WHY each one happened:**
+| Plant | Looks like | Why (said in the flip) |
+|---|---|---|
+| "you never hear 1 land" (hook) | the town's spooky mystery | "Our whole town floats. No meter ever fell." (it was on screen in every frame) |
+| "At 1, Grandpa takes his wheelbarrow out. He calls it exercise." | an old man's habit | "He was sawing off the edge. 1 meter, all his arms could carry." (why 1 AM, why the wheelbarrow, why exactly 1 meter) |
+| "Grandpa won't move. He likes the view." | stubborn Grandpa on a $0 house | "90 steps, down to his view. Grandma's lamp." (he watched her light every night) |
+| "He still makes 2 teas." | grief | "The second tea wasn't grief. He was expecting her." |
+| "Night 88, our bench. 89, our mailbox." | our house is next (the countdown) | "The last step was our front step." (the last meter was ours) |
+**Twist:** the town wasn't losing ground. Grandpa sawed 1 meter off every night and laid it on the air (the whole town floats, so the pieces did too): 90 steps down through the clouds to Grandma, who fell in the storm, landed in a lake and waited with a lamp. On night 90 the last step was the family's own front step; his arms gave out, the kid carried it.
+**Last line echoes the first:** "You lose 1 meter of town before 2." -> "...We lost 90, and got Grandma back." Hard cut; it loops to frame 0 (a meter breaking off before 2).
 **Angle (the gap):** iso / "a town where..." Shorts are rule explainers and sims (how the economy or the disaster works) with no person to care about. This keeps the sim hook (a town that shrinks by a fixed amount, funny consequences with exact numbers) and turns the mechanic itself into a love story: the "disaster" is a staircase.
-**Sends:** to a grandparent, to a partner ("I'd cut the town for you"), to anyone who lost a grandparent.
+**Sends:** to a grandparent, to a partner ("I'd saw off a town for you"), to anyone who lost a grandparent.
 
 ## Voice script
-You lose 1 meter of town at 2 AM. Nobody stops it, but you never hear it land. 90 lost. Why?
-Mr. Okafor's garden is one tomato. He guards it with a chair.
-Our football pitch is 9 meters. Score's 40 to 39.
-The school is one room. Everyone's in fifth grade.
-At 2, Grandpa takes his wheelbarrow to the edge. "Exercise."
-Below the clouds, a star blinks. He waves.
-Grandma's gone. He still makes two teas.
-Night 88, the bench. 89, the mailbox. 90, our front step.
-I followed him. The town wasn't falling. He was cutting it.
-Up here, dirt floats. He laid each meter on the air.
-90 steps, down to the star.
-It was Grandma's lamp. She fell in the storm, and lived.
-The wheelbarrow. The silence. The second tea was hers.
-The last step was our front step. Grandpa couldn't lift it. I did.
-You lose 1 meter of town at 2 AM. Every one was a step to Grandma.
+You lose 1 meter of town before 2. But you never hear 1 land. Why?
+Nobody buys edge houses. We live in one.
+Grandpa won't move. He likes the view.
+Mr. Okafor's garden is 1 tomato. He sleeps next to it.
+Our football pitch is 9 meters. Every kick's a goal.
+At 1, Grandpa takes his wheelbarrow out. He calls it exercise.
+Grandma fell in the storm. He still makes 2 teas.
+Night 88, our bench went. 89, our mailbox. Night 90, I followed him.
+He was sawing off the edge. 1 meter, all his arms could carry.
+Our whole town floats. No meter ever fell.
+He laid each one on the air. 90 steps, down to his view.
+Grandma's lamp. She'd landed in a lake, and waited.
+The second tea wasn't grief. He was expecting her.
+The last step was our front step. His arms gave out. Mine didn't.
+You lose 1 meter of town before 2. We lost 90, and got Grandma back.
 
 ## ElevenLabs Voice Design (make the narrator once: Voices -> Create a voice -> Voice Design). She is the voice of EVERY Iso Miniature video.
 Prompt:
 A young British woman about 19 with a crisp, clear, friendly voice, fast-talking and dry, like someone giving a cosy tour of the tiny floating town she grew up in. Quick and deadpan on the jokes, curious and bright, then quiet and tender on the emotional lines. Natural and real, not a news reader, not breathy, not childish. Perfect studio audio quality.
 
 Preview text:
-You lose one meter of town at two A M. Nobody stops it, but you never hear it land. Mister Okafor's garden is one tomato. He guards it with a chair. Grandma's gone. He still makes two teas.
+You lose one meter of town before two. But you never hear one land. Mister Okafor's garden is one tomato. He sleeps next to it. Grandma fell in the storm. He still makes two teas.
 
 Pick the preview that is fast, dry and natural (Regenerate as often as needed) and save it as "Wren". She must sound clearly different from Noah, Lily, June and Roger. If every preview comes out slow, add "very fast-talking" to the prompt.
 
 ## ElevenLabs paste (Wren, Eleven v4, stability ~40%, similarity ~75%; one take, MP3 or WAV)
 Words in [brackets] are v4 delivery tags, not spoken. On Multilingual v2 the tags would be read out loud: use the Voice script above instead.
-**The first line must be quick: all of "You lose ... Why?" inside 5 seconds** (LAB-TEST 3 and 4 lost their 95 because this line ran to 6.5 s). If it's slow, regenerate only that line.
+The first line has to sound quick and flat, no long gaps: "Why?" should start by about 4 seconds. If it drags, regenerate only that line.
 ```
-[very fast] You lose 1 meter of town at 2 AM. Nobody stops it, but you never hear it land. 90 lost. Why?
-[deadpan] Mr. Okafor's garden is one tomato. He guards it with a chair.
-Our football pitch is 9 meters. [dry] Score's 40 to 39.
-The school is one room. Everyone's in fifth grade.
-At 2, Grandpa takes his wheelbarrow to the edge. [air quotes] "Exercise."
-[softer] Below the clouds, a star blinks. He waves.
-Grandma's gone. He still makes two teas.
-[quick] Night 88, the bench. 89, the mailbox. 90, our front step.
-[quietly] I followed him. The town wasn't falling. He was cutting it.
-Up here, dirt floats. He laid each meter on the air.
-[awed] 90 steps, down to the star.
-[emotional] It was Grandma's lamp. She fell in the storm, and lived.
-[slowly] The wheelbarrow. The silence. The second tea was hers.
-The last step was our front step. Grandpa couldn't lift it. [beat] I did.
-[soft smile] You lose 1 meter of town at 2 AM. Every one was a step to Grandma.
+[fast] You lose 1 meter of town before 2. But you never hear one land. Why?
+[deadpan] Nobody buys edge houses. We live in one.
+Grandpa won't move. He likes the view.
+Mr. Okafor's garden is 1 tomato. He sleeps next to it.
+Our football pitch is 9 meters. [dry] Every kick's a goal.
+At 1, Grandpa takes his wheelbarrow out. He calls it exercise.
+[softer] Grandma fell in the storm. He still makes 2 teas.
+[quick] Night 88, our bench went. 89, our mailbox. Night 90, I followed him.
+[whispers] He was sawing off the edge. 1 meter, all his arms could carry.
+[realizing] Our whole town floats. No meter ever fell.
+He laid each one on the air. [awed] 90 steps, down to his view.
+[emotional] Grandma's lamp. She'd landed in a lake, and waited.
+The second tea wasn't grief. He was expecting her.
+The last step was our front step. His arms gave out. [beat] Mine didn't.
+[soft smile] You lose 1 meter of town before 2. We lost 90, and got Grandma back.
 ```
 
-## Outline (outlier-bank slots; pacing from ep03 "My Twin Stopped" + "Words")
-- [HOOK] 0-5 s: frame 0 = the island at night, tilt-shift, a 1-meter slab of the edge (lamp post, flower box) breaking off and dropping into the clouds; the church clock at 2:00. Camera orbits in. Hook text 1 METER. *EVERY* NIGHT. Sound hit at 0: a stone crack + a low boom, then no landing sound (the clue).
-- [PROOFS] 5-17 s: Mr. Okafor on a chair beside one tomato plant at the cliff edge; a 9-meter football pitch, a ball in the net every kick, scoreboard 40-39; the school as one tiny room, kids of every size at one desk row, a FIFTH GRADE sign.
-- [CLUES] 17-27 s: Grandpa at 2 AM pushing a wheelbarrow to the edge (EXERCISE thought-tag); a soft star blinking below the clouds, Grandpa's tiny wave; the kitchen at dawn, two teacups poured.
-- [COUNTDOWN] 27-35 s: NIGHT 88 / 89 / 90 cards: the bench gone, the mailbox gone, the front step cracked off.
-- [FLIP] 35-50 s: music cuts. The narrator following Grandpa through the dark; Grandpa sawing the edge, laying the slab on the air; the camera drops below the island: a staircase of floating slabs (the bench, the mailbox, the tomato rows, a goalpost) spiralling down through the clouds to a lamp. Grandma's porch on a lower island, her lamp held up. List-back inserts: the wheelbarrow, the silent drop, the teacup on the newest step.
-- [ECHO] 50-57 s: the front step: Grandpa sits, too tired; the narrator lifts it and lays it as the last step; the stairs touch Grandma's porch; music back on its downbeat. Last line, hard cut; it loops to frame 0.
+## Outline (outlier-bank slots; pacing from ep03 "My Twin Stopped" + "Words"; seconds at 2.88 words/s)
+- [HOOK] 0-4.5 s: frame 0 = the island at night, tilt-shift, a 1-meter slab of the edge (lamp post, flower box) breaking off right in front of the narrator's house; the church clock at 1:59. Camera orbits in. Hook text 1 METER. *EVERY* NIGHT. Sound hit at 0: a stone crack + a low boom, then NO landing sound (the clue).
+- [PROOFS] 4.5-17 s: a FOR SALE sign on an edge house, price crossed out to $0; our house at the very edge, Grandpa at the window looking down at a small light below the clouds; Mr. Okafor asleep in a sleeping bag beside 1 tomato plant at the cliff; a 9-meter football pitch, every kick a goal, scoreboard ticking up.
+- [CLUES] 17-24.5 s: 1:00 on the clock, Grandpa pushing an empty wheelbarrow into the dark; the kitchen at dawn, 2 teacups poured, one untouched.
+- [COUNTDOWN] 24.5-29 s: NIGHT 88 / 89 / 90 cards: our bench gone, our mailbox gone, then the kid following Grandpa's lantern at night.
+- [FLIP] 29-46.5 s: music cuts. Grandpa sawing the edge (saw on stone), loading 1 meter into the wheelbarrow. The camera drops below the island: the slabs floating in a staircase spiralling down through the clouds (a step with tomato rows, a step with a goal line, our bench, our mailbox: a silent joke for rewatchers) to a lake and a tiny figure holding up a lamp. Inserts: the 2nd teacup on the newest step.
+- [ECHO] 46.5-57 s: night 90, the front step: Grandpa sits, out of breath; the kid lifts it into the wheelbarrow and lays it as the last step; the stairs touch the lake; Grandma's lamp climbs. Music back. Last line, hard cut; it loops to frame 0.
 
 ## Music
 `fallen_down` (Toby Fox, F# minor 3/4: a sad, tender lullaby for an old mystery and a kind gesture; it suits grandparents and the 57.8 s song length fits the video).
-Quiet melody (bars 0-15) under the hook, proofs and clues; the full section (bar 16, ~26 s) under the countdown; cut to silence on "I followed him" (only wind + a saw on stone), back on a downbeat at "The last step was our front step" to the hard cut.
-SFX: stone crack + boom at frame 0 (no landing), a chair creak (Okafor), a whistle + net swish (40-39), a school bell, wheelbarrow squeak, a soft chime on the star blink, a teacup clink, the front step cracking, footsteps on stone stairs.
+Quiet melody (bars 0-15) under the hook, proofs, clues and countdown; cut to silence on "He was sawing off the edge" (~29 s: only wind + the saw); back on a downbeat with the full section (bar 16+) at "He laid each one on the air" (~36 s) to the hard cut.
+SFX: stone crack + boom at frame 0 (no landing), a snore (Okafor), whistle + net swish x3 (every kick's a goal), wheelbarrow squeak, 2 teacup clinks, wind, a hand saw on stone, a soft chime when the lamp appears, footsteps climbing stone steps.
 
 ## Scores (PROCESS.md rubric, honest)
-- **Hook 96**: hookscore on the first 20 words. Real risk: 20 words need ~4 words/s to fit 5 s; if the take is slow it measures lower (LAB 3 = 77, LAB 4 = 74). So Wren is designed fast and the line is tagged [very fast].
-- **Quality 95**: cold open 18/20 ("lose 1 meter of town" is a slightly odd phrase; frame 0 shows it plainly) · proofs 14/15 (one tomato guarded by a chair, a 9-meter pitch at 40-39, a one-room school; the school is the weakest) ·
-  clues 15/15 (no landing sound, the 2 AM wheelbarrow, the star, the second tea: all listed back and explained) · twist 19/20 (the disaster is a staircase; fair on a rewatch; "Grandma's gone" + the star may tip a few viewers) ·
-  ending 10/10 (echo + hard cut, loops) · tight 9/10 (165 words, near the top) · feeling + sends 10/10 (laughs, then the ache of a grandpa cutting his town for her, the kid carrying the last step).
-- **Uniqueness 95**: premise 38/40 · twist 28/30 · details 19/20 · ours 10/10. Closest (8 Dec research + the outlier bank; no fresh search this round):
-  1. "My island shrinks every day" sim / survival challenges (Minecraft, Roblox). Ours keeps the fixed daily loss but a person is doing it, for love.
-  2. "Stairway to someone you lost" grief shorts. Ours builds the stairs out of the town itself, piece by piece, with numbers, and she is alive.
-  3. Bridge-builder sacrifice stories (craftee's bus over the 30-foot gap). Ours goes down, not across, and the kid finishes it.
+- **Hook 96** (95 if the window runs into "Nobody"): hookscore on the 15 words timed above. The first sentence is a plain fact, 8 words; "every night" is in the hook text and the picture, not the voice.
+- **Quality 96**: cold open 18/20 (the rule in 8 words + frame 0 shows it; "every night" only on screen) · proofs 14/15 ($0 edge houses, 1 tomato with a man asleep beside it, a 9-meter pitch where every kick's a goal; the house line is dry rather than funny) ·
+  clues 15/15 (5 plants, each with its own "why" line in the flip) · twist 19/20 (the disaster is a staircase; fair on a rewatch because the town floats in every frame; 1 AM + "before 2" may make some suspect Grandpa, but not why) ·
+  ending 10/10 (exact echo + the trade, hard cut, loops) · tight 10/10 (165 words, every line is a proof, a clue or a payoff; slop clean) · feeling + sends 10/10 (laughs, then a grandpa sawing off his town for her and a kid carrying the last step).
+- **Uniqueness 95**: premise 38/40 · twist 28/30 · details 19/20 · ours 10/10. Closest (two web searches, 9 Dec 2026, + the 8 Dec research and the outlier bank):
+  1. Pixar's "Wind" (2019 short): a grandma and her grandson in a chasm of floating junk build a way out; she sends him up and stays. Ours: a town-wide rule with comedy, the material is the town itself, the stairs go DOWN to a grandma who is alive, and the kid finishes it.
+  2. Lynn Tomlinson's sinking-island short (the last house on a sinking Chesapeake island): land loss as an elegy. Ours: a fixed nightly rate, and a person doing it for love.
+  3. "My island shrinks every day" Minecraft / Roblox survival challenges. Ours keeps the daily loss but makes it a love story.
   Not a dead-all-along, dream, twin or loop twist; not a repeat of our own episodes (LAB 1 soulmate colour, LAB 2 bucket list, LAB 3 heartbreak rain, LAB 4 giving sleep).
 
 ## Pre-flight (PROCESS.md)
-- [x] First sentence = plain fact (no `?`, no "If"), 9 words, passes the cold-viewer test.
-- [x] Frame 0 = one big idea (a meter of town breaking off at 2 AM) + 4 words of hook text that complement the voice + a sound hit. (Iso has no faces: the strong "face" rule is waived for this style, noted.)
+- [x] First sentence = plain fact (no `?`, no "If"), 8 words, ends ~1.9 s, passes the cold-viewer test.
+- [x] Timed hook: everything up to "Why?" fits 5 s at the measured pace; 96 (95 if it runs into "Nobody").
+- [x] Frame 0 = one big idea (a meter of town breaking off before 2) + 4 words of hook text that complement the voice + a sound hit. (Iso has no faces: the "strong face" rule is waived for this style, noted.)
 - [x] 165 spoken words, about 57 s at 2.88 words/s.
-- [x] Exact numbers (1, 2, 90, 9, 40-39, 88, 89), 3 proofs, a night countdown, plants listed back and explained, last line echoes the first.
+- [x] Exact numbers (1, 2, 9, 88, 89, 90), 3 proofs, a night countdown, 5 plants each explained in the flip, last line echoes the first.
+- [x] Logic: the flip uses only what was shown (the floating town), the numbers add up (90 nights = 90 steps = "we lost 90").
 - [x] Cast: all new LAB characters (no EU/TOWN cast).
-- [x] slopcheck clean, zero CTAs, hook 96, quality 95, uniqueness 95.
+- [x] slopcheck clean, zero CTAs, hook 96, quality 96, uniqueness 95.
 - [x] Sends: grandparents, partners, anyone who lost a grandparent.
 
+## Refine pass (owner: "refine the script more", 9 Dec 2026): what changed from the first draft
+- Hook: 20 words (~6 s, it would have measured ~75 like LAB 3/4) -> 15 words timed to fit 5 s; the unclear "90 lost" is gone.
+- Logic: "dirt floats" was a new rule invented at the twist -> the flip now uses what's in every frame ("Our whole town floats. No meter ever fell.").
+- Every clue now has its own "why" line (why 1 AM, why the wheelbarrow, why exactly 1 meter, why he won't move, why 2 teas).
+- Proofs clear in one listen: "Score's 40 to 39" (needed a second listen) -> "Every kick's a goal"; the one-room school (weakest) -> "Nobody buys edge houses. We live in one." (a proof that is also our stake).
+- Countdown: our bench, our mailbox, so "our house is next" is felt; the front step is said once, at the climax ("His arms gave out. Mine didn't.").
+- Ending: "Every one was a step to Grandma" -> the exact first line + the trade ("We lost 90, and got Grandma back").
+
 ## Weak spots (honest)
-- The hook is 20 words: the take must be fast or the measured hook drops (re-record only line 1).
+- "Every night" is only in the hook text and the picture; the voice says "before 2".
 - Iso people are 20 px tall with no faces: the flip needs tilt-shift close-ups and the lamp light to carry the feeling.
-- "Grandma's gone" + a star below the clouds: a few viewers will guess she's down there; the staircase made of the town is the real surprise.
-- No fresh uniqueness search this round (premise 38/40 is my estimate).
+- The 1 AM wheelbarrow right after "before 2" may make sharp viewers suspect Grandpa early; the WHY (stairs to a living Grandma) is still the surprise.
+- Pixar's "Wind" is the closest existing story (grandparent + floating pieces): different direction and purpose, but a viewer who knows it may feel the echo.

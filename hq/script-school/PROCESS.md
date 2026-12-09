@@ -39,6 +39,11 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 - [ ] `slopcheck.py` is clean, there are zero CTAs in the voice or on screen, and the first 5 s score 95+ on hookscore.
 - [ ] Script quality 95+ and uniqueness 95+ on the rubric (Scores), scored honestly, with the 3 closest existing videos named.
 - [ ] Sends: who forwards this to whom, and why (a friendship, a family sacrifice, a sharp dilemma)?
+- [ ] Timed hook (owner, 9 Dec 2026): the first sentence is 10 syllables or fewer (the gate wants it done by 2.2 s), and the hook fits 5 s at the
+      measured pace of our takes (~5.3 syllables/s inside a sentence, ~0.4 s per sentence break: about 18 syllables in 3 sentences).
+      It scores 95+ whether the 5 s window ends on its "?" or runs into the next line (start that line with a curiosity word, e.g. "Nobody").
+- [ ] Logic + refine pass: the numbers add up, the flip uses only what the viewer has already seen (no new rule at the twist),
+      every clue gets its own "why" line, every proof lands in one listen. Read the whole thing aloud twice before hand-over.
 
 ## Scores (owner, 8 Dec 2026): hook 95+, script quality 95+, uniqueness 95+, or rewrite
 Score every part honestly; a part that breaks its rule scores 0; never round up. A script under 95 on any score is rewritten before the
@@ -63,6 +68,7 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 9 Dec 2026 | LAB-TEST 5 Iso | "Refine the script more" (2nd time running): my first hand-over had a 20-word hook that can't fit 5 s (LAB 3/4 were written at 95 and measured 77/74), an unclear "90 lost", a proof that needed a second listen and a rule ("dirt floats") invented at the twist. Now the "Timed hook" + "Logic + refine pass" pre-flight boxes.
 - 9 Dec 2026 | LAB-TEST 3 Line Art | "Refine the script more": the first draft was handed over too early. Run a second full review pass before hand-over: every hook word earns its 5 s, every proof clear in one listen, the flip explains WHY each clue happened (not just lists it).
 - 8 Dec 2026 | LAB-TEST 2 Soft Matte | "The voice you select for each of the 5 will be its identity, used in every video": pick each style's voice for its niche, for good (Soft Matte = Lily, White World = Noah).
 - 8 Dec 2026 | all series | "Hook score should be 95+, and script quality and uniqueness should be 95+": the three scores, each 95+, before any script reaches the owner (Scores above). Replaces 65+ / 80-90+.
