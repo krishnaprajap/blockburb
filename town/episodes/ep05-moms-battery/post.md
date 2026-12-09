@@ -2,11 +2,12 @@
 
 Video: the .mp4 that `.\render.cmd town\episodes\ep05-moms-battery` writes to `out/` (57.4 s: under 60 s, so a music claim can't block it).
 Post only after the PC says **VIDEO CHECK GREEN**.
-Cover: the frame at **0 s** (Mom asleep at the table, red 1% over her head + "MY MOM IS ALMOST DEAD").
+Thumbnail/cover: the frame at **0 s** (Mom asleep at the table, red 1% over her head + "MY MOM IS ALMOST DEAD").
 The twist (laughing charges her) stays in the video: never in the title, description or tags.
 
 ## YouTube Shorts
-**Title:** My Mom Has Been on 1% for 12 Years
+**Title:** Mom's Been on 1% Battery for 12 Years
+(title.py with the cover text "MY MOM IS ALMOST DEAD": 98/100, 37 characters, fits mobile. Aimed at the owner's target moms 35-45; works for every age.)
 
 **Description:**
 ```
