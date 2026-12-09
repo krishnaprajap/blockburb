@@ -1,0 +1,10 @@
+# one regex per line = an INTENDED contact (also written in script.md "Allowed contacts"). Everything else must be 0.
+# Mom sits on her chair at the table + on the floor at the stair foot after a fall; Hex sits on his chair (script.md "Allowed contacts")
+mom sitting
+hex sitting
+mom into chair@
+hex into chair@
+# Friday: Mom lies in her own bed under the duvet; the end: she sits up in bed and Hex sits on its edge
+mom lying
+mom into bed@
+hex into bed@

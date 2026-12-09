@@ -122,6 +122,12 @@ for op, a0, a1, b0, b1 in sm.get_opcodes():   # equal runs + same-length swaps (
         merges.append((a0, a1, toks[b0]))
 for a0, a1, t in reversed(merges):
     out[a0:a1] = [{"w": t, "s": out[a0]["s"], "e": out[a1 - 1]["e"]}]
+# whisper split "30 percent" into "30" + "%": the script word "30%" lands on "30", the bare "%" became a caption word of its own
+# ("30% %", TOWN ep05, 9 Dec 2026). A word with no letter or digit joins the word before it.
+k = 1
+while k < len(out):
+    if not norm(out[k]["w"]): out[k - 1]["e"] = out[k]["e"]; del out[k]
+    else: k += 1
 json.dump(out, open("work/words.json", "w"), indent=1)
 subprocess.run([sys.executable, os.path.join(E, "lipsync.py"), "voice.wav", "work/mouth.json"], check=True)
 subprocess.run([sys.executable, os.path.join(E, "captions.py"), "work/words.json", "work/captions.ass"], check=True)
