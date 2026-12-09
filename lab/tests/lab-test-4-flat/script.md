@@ -112,6 +112,11 @@ SFX: alarm-clock clack + boom at frame 0, coins + a snore (Patel), a whistle + c
 - Music: `audio_v001.py`, `numbers` from frame 0 (bar 2), a touch up from NIGHT 27 (frame 848), cut at frame 1091 ("Mom hadn't slept"): a ticking clock + the monitor hiss only,
   back on its bar-20 downbeat at "Babies sleep 16 hours" (frame 1560) to the hard cut. SFX at frame 0: a low boom + the alarm-clock clack. audiocheck GREEN (-14.5 LUFS, -1.2 dBTP).
 
+## Intended contacts (allow.txt, owner rule: only these may pass the gate)
+- The boy holds Benji's hand over the crib rail in every crib shot (f1213-1735): "fboy into fbenji", hands only, depth under 0.3.
+- Benji stands in his crib: his feet are behind the crib's bottom rail and bars (f1213-1735): "fbenji feet hidden".
+- Nobody else touches or sits. Render gate GREEN on every frame (9 Dec 2026).
+
 ## Weak spots (honest)
 - The hook is 18 words: it only fits 5 s at ~3.5 words/s. Milo is designed fast-talking for that; if the first line is slow, re-record only that line.
 - 167 words is near the top of the range. If Milo runs long, voicefit can't fit past x1.08: then a faster take, not a stretch.

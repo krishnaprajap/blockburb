@@ -1,0 +1,5 @@
+# one regex per line = an INTENDED contact (also in script.md "Intended contacts"). Everything else must be 0.
+# the boy holds Benji's hand over the crib rail (the story: he gives his sleep through his hand), crib shots f1213-1735, hands only (shallow)
+^f(121[3-9]|12[2-9][0-9]|1[3-6][0-9][0-9]|17[0-3][0-9]) fboy into fbenji depth 0\.[0-2][0-9]$
+# Benji stands in his crib: his feet are behind the crib's bottom rail and bars (a baby in a crib), crib shots f1213-1735
+^f(121[3-9]|12[2-9][0-9]|1[3-6][0-9][0-9]|17[0-3][0-9]) fbenji feet hidden behind prop@0\.0,0\.0,0\.0$

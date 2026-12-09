@@ -44,7 +44,7 @@ const SHOTS = [
     cam: () => ({ pos: [OF + 1.5, 5.2, 13], look: [OF + 0.5, 6.8, -20], fov: 44, o: { push: 0.1, drift: -0.6, keyA: 0.7, center: [OF, 0, -6] } }) },
   { id: "cat", f0: 434, f1: 498, mood: "day",   // My cousin gave his cat 10 hours.
     stage: ({ f, G }) => G.cousin(f),
-    cam: (f, G) => ({ pos: [RC + 2.5, 4.6, 6.4], look: [RC + 2.5, 2.9, -5.6], fov: 40, o: { push: 0.12, drift: 0.6, keyA: 0.7, center: [RC + 2.4, 0, -5.5] } }) },
+    cam: (f, G) => ({ pos: [RC + 2.1, 4.6, 8.6], look: [RC + 2.2, 2.9, -5.6], fov: 40, o: { push: 0.1, drift: 0.3, keyA: 0.7, center: [RC + 2.0, 0, -5.5] } }) },
   { id: "march", f0: 499, f1: 545, mood: "day",   // It hasn't moved since March.
     stage: ({ f, G }) => G.cousin(f),
     cam: () => ({ pos: [RC + 3.8, 3.5, -1.8], look: [RC + 3.9, 3.4, -8.0], fov: 54, o: { push: 0.14, drift: 0.4, keyA: 0.6, center: [RC + 2, 0, -7] } }) },
@@ -65,7 +65,7 @@ const SHOTS = [
     cam: (f, G) => G.aimN(["fboy", "fbenji"], -0.25, 7, 38, 0.48, 0.1, { push: 0.12, drift: -0.5, keyA: 0.7 }) },
   { id: "best", f0: 806, f1: 847, mood: "day",   // Mom says he likes me best.
     stage: ({ f, G }) => G.kitchen(f, "best"),
-    cam: (f, G) => G.aimN(["fmom", "fboy"], 0.15, 8.5, 38, 0.47, 0.3, { push: 0.12, drift: 0.5, keyA: 0.7 }) },
+    cam: (f, G) => G.aimN(["fmom", "fboy", "fbenji"], 0.15, 10.5, 38, 0.47, 0.3, { push: 0.1, drift: 0.3, keyA: 0.7 }) },
   { id: "n27", f0: 848, f1: 940, mood: "night", day: "NIGHT 27",   // Night 27, cereal in the fridge.
     stage: ({ f, G }) => G.fridge(f),
     cam: () => ({ pos: [RK + 1.0, 4.4, 7.4], look: [RK + 1.8, 3.5, -6.6], fov: 44, o: { push: 0.12, drift: 0.4, keyA: 0.4, center: [RK + 1.7, 0, -6.4] } }) },
@@ -83,7 +83,7 @@ const SHOTS = [
     cam: (f, G) => G.aimN(["fmom", "fbenji"], 0.3, 7.5, 38, 0.47, 0.3, { push: 0.12, drift: -0.5, keyA: 0.5 }) },
   { id: "flip2", f0: 1161, f1: 1212, mood: "amber",   // Dad fell asleep at a green light.
     stage: ({ f, G }) => G.cross(f),
-    cam: (f, G) => G.aim("fdad", 0.3, 12, 40, 0.42, 1.6, { push: 0.12, drift: 0.6, keyA: 0.6, lookX: 1.4 }) },
+    cam: (f, G) => G.aim("fdad", 0.3, 15.5, 40, 0.42, 1.6, { push: 0.1, drift: 0.3, keyA: 0.6, lookX: 1.35 }) },
   { id: "crib", f0: 1213, f1: 1300, mood: "night",   // So at 3, I held Benji's hand through the crib.
     stage: ({ f, G }) => G.crib(f, "give"),
     cam: (f, G) => G.aimN(["fboy", "fbenji"], 0.35, 10, 38, 0.47, 0.6, { push: 0.12, drift: 0.5, keyA: 0.6 }) },
@@ -438,11 +438,6 @@ function build(A) {
   box(13.4, 2.8, 1.4, "#8fa3a0", [RK - 6.3, 8.4, -8.3], house); win(RK - 7.0, 5.4, -9, 3.8, 2.6, winDayT);
   const KWIN_N = plane(3.8, 2.6, new THREE.MeshBasicMaterial({ map: winNightT, toneMapped: false, fog: false }), [RK - 7.0, 5.4, -8.76], house); KWIN_N.visible = false;
   framed(RK + 9.5, 6.4, -9, 2.4, 1.8, photoT);
-  // the kitchen's front wall (only the fridge's point of view sees it): a doorway to the dark hall, a clock, a switch; no shadow
-  { const fw = mat("#e8dcc6"), z = 9.0; box(12, 18, 0.5, fw, [RK - 8, 9, z], house, false).userData.kind = "building"; box(12, 18, 0.5, fw, [RK + 10, 9, z], house, false).userData.kind = "building";
-    box(6, 10.2, 0.5, fw, [RK + 1, 12.9, z], house, false).userData.kind = "building"; box(6, 7.8, 0.2, "#2a3248", [RK + 1, 3.9, z + 0.3], house, false);
-    for (const sd of [-1, 1]) box(0.4, 7.9, 0.7, "#f4efe6", [RK + 1 + sd * 3.1, 3.95, z], house, false); box(6.6, 0.4, 0.7, "#f4efe6", [RK + 1, 7.95, z], house, false);
-    box(0.5, 0.8, 0.1, "#f4efe6", [RK - 3.0, 4.6, z - 0.3], house, false); framed(RK + 7.0, 6.2, z, 2.4, 1.8, photoT); house.children[house.children.length - 1].rotation.y = Math.PI; house.children[house.children.length - 2].rotation.y = Math.PI; }
   // the fridge: body x RK+1.2..RK+4.4, front at z -6.6; the door hinges at its right front edge and swings open toward +x
   const FX = RK + 2.8;
   box(3.2, 5.8, 0.3, "#e9ecef", [FX, 2.9, -8.85], house); for (const sd of [-1, 1]) box(0.3, 5.8, 2.2, "#e9ecef", [FX + sd * 1.45, 2.9, -7.6], house);
@@ -567,10 +562,10 @@ function build(A) {
   // -- crosswalk (OC): zebra stripes, the traffic light (green), houses
   street(OC, 80); for (let i = 0; i < 7; i++) box(0.9, 0.03, 10, "#f4ede0", [OC - 3 + i * 1.6, 0.05, 10], out, false);
   const TL = new THREE.Group(); TL.position.set(OC + 2.6, SW, 2.4); out.add(TL);
-  { box(0.3, 9.4, 0.3, "#3a3340", [0, 4.7, 0], TL); box(1.0, 2.8, 0.8, "#2b2f3d", [0, 8.6, 0.3], TL);
-    mesh(new THREE.SphereGeometry(0.3, 14, 10), mat("#4a2a2a"), [0, 9.5, 0.72], TL, false); mesh(new THREE.SphereGeometry(0.3, 14, 10), mat("#4a402a"), [0, 8.6, 0.72], TL, false);
-    mesh(new THREE.SphereGeometry(0.32, 14, 10), glow("#5ff08a"), [0, 7.7, 0.74], TL, false);
-    box(0.8, 1.0, 0.5, "#2b2f3d", [0, 5.2, 0.35], TL); box(0.5, 0.6, 0.04, glow("#5ff08a"), [0, 5.2, 0.61], TL, false); }
+  { box(0.3, 7.4, 0.3, "#3a3340", [0, 3.7, 0], TL); box(1.0, 2.8, 0.8, "#2b2f3d", [0, 6.6, 0.3], TL);   // a low crossing signal (2.6 m), so the green light stays in frame
+    mesh(new THREE.SphereGeometry(0.3, 14, 10), mat("#4a2a2a"), [0, 7.5, 0.72], TL, false); mesh(new THREE.SphereGeometry(0.3, 14, 10), mat("#4a402a"), [0, 6.6, 0.72], TL, false);
+    mesh(new THREE.SphereGeometry(0.32, 14, 10), glow("#5ff08a"), [0, 5.7, 0.74], TL, false);
+    box(0.8, 1.0, 0.5, "#2b2f3d", [0, 3.9, 0.35], TL); box(0.5, 0.6, 0.04, glow("#5ff08a"), [0, 3.9, 0.61], TL, false); }
   for (const x of [-24, -10, 14, 28]) tree(OC + x, -8); bldg(OC - 16, -20, 14, 10, 8, "#c9d6e2", "#6a7a9a"); bldg(OC + 18, -20, 16, 12, 8, "#d9b49a", "#a8705a");
 
   // =========================================================================================== props (held: H.hold-style grips) + lights
@@ -668,7 +663,8 @@ function build(A) {
 
     // ---- the bedroom: the boy by his bed at 3:00, phone at his chest lighting his face
     bed(f, face) { const P = [RB + 1.3, 0, -2.6], ry = 0.14;
-      boy.gaze = 0; GG.stand(boy, P, ry, addPose(POSES.idle(f), { shRX: -0.62, shRZ: -0.28, elR: -1.45, wrR: 0.1, neckX: -0.02 }), face, 4);
+      const jk = 1 - ss(ramp(f, 0, 12));   // frame 0: the phone snaps up to his face and his head turns to camera (motion in the first 0.4 s)
+      boy.gaze = 0; GG.stand(boy, P, ry, addPose(POSES.idle(f), { shRX: -0.62 + 0.35 * jk, shRZ: -0.28, elR: -1.45 + 0.3 * jk, wrR: 0.1, neckX: -0.02 + 0.12 * jk, neckY: 0.3 * jk }), face, 4);
       const hp = GG.hand(boy); PH.rotation.order = "YXZ"; PH.rotation.set(-1.15, ry + Math.PI - 0.35, 0); PH.updateMatrixWorld(true);
       PH.position.copy(hp).addScaledVector(new V3(0, 1, 0).applyQuaternion(PH.quaternion), 0.165).addScaledVector(new V3(0, 0, 1).applyQuaternion(PH.quaternion), 0.1); PH.userData.holder = "fboy"; G2.H.actor(PH); PH.updateMatrixWorld(true);
       const hd = boy.headG.getWorldPosition(new V3()); light(0, [hp.x + 0.1, hp.y + 0.6, hp.z + 0.9], "#cfe0ff", 9, 9); light(1, [RB - 2.6, 2.6, -7.0], "#ff8a6a", 2.5, 6); },
@@ -727,14 +723,14 @@ function build(A) {
       GG.stand(dad, [OC - 0.9, SW, 1.6], 0.25, addPose(POSES.idle(f), { neckX: nod, waistX: 0.06, shRZ: 0.08 }), "sleep", 3); GG.hold(BRIEF, dad, "fdad"); },
     // ---- the nursery. modes: give (3 a.m., he gives his sleep), me, doze (night 30), grab (Benji gives it back), morning
     crib(f, mode) { const sun = mode === "morning"; NWIN_D.visible = sun;
-      const BJ = [RN + 0.45, CR.mat, -7.55], BP = [CR.x1 + 1.55, 0, -7.2];
+      const BJ = [RN + 0.6, CR.mat, -6.95], BP = [CR.x1 + 1.55, 0, -7.2];
       benji.gaze = 0.5; boy.gaze = -0.2;
       const bF = mode === "give" ? (f > 1250 ? "sleep" : "soft") : mode === "me" ? "sleep" : mode === "doze" ? "soft" : mode === "grab" ? (f > 1500 ? "smile" : "soft") : (f > 1600 ? "laugh" : "happy");
-      GG.stand(benji, BJ, Math.PI / 2 - 0.55, addPose(POSES.idle(f), { shRX: -1.35, shRZ: 0.4, elR: -0.2, shLZ: -0.15, neckY: 0.15 }), bF, 6);
+      GG.stand(benji, BJ, Math.PI / 2 - 0.55, addPose(POSES.idle(f), { shRX: -1.6, shRZ: 0.4, elR: -0.2, shLZ: -0.15, neckY: 0.15 }), bF, 6);
       const T = GG.hand(benji).toArray();
       const lean = mode === "doze" ? ss(ramp(f, 1440, 1475)) : mode === "grab" || sun ? 1 : 0;
       const bf = mode === "give" ? "tired" : mode === "me" ? "tearsmile" : mode === "doze" ? (f > 1466 ? "sleep" : "tired") : mode === "grab" ? "sleep" : "sleepsmile";
-      GG.reach("crib" + (lean > 0.5 ? 1 : 0), boy, BP, -Math.PI / 2 + 0.6, addPose(POSES.idle(f), { waistX: 0.18 * lean, neckX: 0.3 * lean, neckZ: 0.1 * lean }), bf, T, "R", { zs: [0, -0.2, -0.4] });
+      GG.reach("crib" + (lean > 0.5 ? 1 : 0), boy, BP, -Math.PI / 2 + 0.35, addPose(POSES.idle(f), { waistX: 0.18 * lean, neckX: 0.3 * lean, neckZ: 0.1 * lean }), bf, T, "R", { zs: [0, -0.2, -0.4] });
       const hb = GG.hand(boy), hd = benji.headG.getWorldPosition(new V3()), hh = boy.headG.getWorldPosition(new V3());
       if (mode === "give" || mode === "me") GG.motes(hb.toArray(), hd.toArray(), f, 36);
       const ch = boy.waist.getWorldPosition(new V3()); ch.y += 0.5; if (mode === "grab" && f > 1500) GG.motes(ch.toArray(), T, f, 26, true);
