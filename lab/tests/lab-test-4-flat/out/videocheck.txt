@@ -1,0 +1,4 @@
+GREEN
+note: voice lined up (+0 ms, match 0.82)
+note: 1736 frames, 57.87 s, -14.5 LUFS, true peak -1.0 dBTP
+0 problems
