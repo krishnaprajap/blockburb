@@ -28,7 +28,7 @@ A LAB idea that does well gets promoted to a full series.
 - 9 Dec 2026: LAB-TEST 4 Flat 2D script: "30 Nights Awake" (`lab/tests/lab-test-4-flat/script.md`; hook 95 · quality 96 · uniqueness 95, 167 words, numbers).
   Voice = "Milo" (new Voice Design voice, fast dry young guy, ~19). Waiting for the owner's voice.
 
-**Next step:** the owner makes Milo + records LAB-TEST 4 (paste in its script.md), sends the voice. Still open: render LAB-TEST 3 on the PC: `.\render.cmd lab\tests\lab-test-3-line-art`. LAB-TEST 2 is rendered (owner's PC, videocheck GREEN: `lab/tests/lab-test-2-soft-matte/out/`), not judged yet.
+**Next step:** the owner makes Milo + records LAB-TEST 4 (paste in its script.md), sends the voice. LAB-TEST 3 is rendered (`lab/tests/lab-test-3-line-art/out/`) and LAB-TEST 2 is rendered (owner's PC, videocheck GREEN: `lab/tests/lab-test-2-soft-matte/out/`), not judged yet.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June, Flat 2D = Milo.
 After it: LAB-TEST 5 (iso), one at a time, only when the owner says.
 
