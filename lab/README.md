@@ -19,7 +19,7 @@ A LAB idea that does well gets promoted to a full series.
 - 8 Dec 2026: LAB-TEST 2 voice received (Lily). Audio fix first (owner: LAB-TEST 1 rendered crackly): click-free limiter, voicefit (no whole-take stretch),
   gate step 5 audiocheck, AAC 256k (`hq/MISTAKES.md` I1). Video built: `story.js` + `audio_v001.py` (comfort_chain), render gate GREEN. Not approved.
 
-- 9 Dec 2026: LAB-TEST 3 Line Art script: "212 Days of Rain" (`lab/tests/lab-test-3-line-art/script.md`; hook 95 · quality 96 · uniqueness 95, 161 words, school_rooftop).
+- 9 Dec 2026: LAB-TEST 3 Line Art script: "212 Days of Rain" (`lab/tests/lab-test-3-line-art/script.md`; hook 95 · quality 97 · uniqueness 95, 161 words, school_rooftop; refined once on the owner's ask).
   Voice = "June" (new Voice Design voice, low + husky spoken-word girl, ~20). Owner moved on to it before rendering LAB-TEST 2 (renders 2 later).
 
 **Next step:** the owner designs "June" in ElevenLabs Voice Design (prompt in the LAB-TEST 3 script.md), records the paste and sends the voice. Then I build LAB-TEST 3 to a GREEN render gate. The owner still renders LAB-TEST 2: `.\render.cmd lab\tests\lab-test-2-soft-matte`.
