@@ -37,6 +37,7 @@ Example (playbook): Patch's price tag says $0.01, because that's what he charges
 - **Each style's voice is its identity (owner, 8 Dec 2026): the voice picked in a style's first test is used in EVERY video of that style.** Pick it for the niche
   (who tells these stories, who watches them), keep the 5 voices clearly different from each other, and never a voice ElevenLabs may refuse or pull (no child voices: design "about 18, youthful").
 - Soft Matte 3D (family storytime): **"Lily"**, the owner's own Voice Design voice (a youthful, cheeky, warm girl, designed as 18, plays ~16; prompt in `lab/tests/lab-test-2-soft-matte/script.md`), Eleven v4, natural pitch.
+- Flat 2D Vector (what-if / survival): **"Milo"**, a new Voice Design voice (fast, dry, crisp young guy, designed as 19), Eleven v4, natural pitch; prompt in `lab/tests/lab-test-4-flat/script.md`. Not made yet (9 Dec 2026).
 - Line Art + One Accent (heartbreak / poetic): **"June"**, a new Voice Design voice (a low, warm, slightly husky spoken-word girl, designed as 20, plays ~17, calm but quick; prompt in `lab/tests/lab-test-3-line-art/script.md`), Eleven v4, natural pitch. Not made yet (9 Dec 2026).
 - LAB-TEST 1 White World (the boy, Noah): the owner's own **Voice Design** voice "Noah" (prompt in its script.md) on **Eleven v4**; ready-made backup "The Midnight Storyteller".
   The library Liams were not right for the niche (owner, 8 Dec 2026). On Multilingual v2: stability ~50%, style 0.

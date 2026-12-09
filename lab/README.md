@@ -25,9 +25,12 @@ A LAB idea that does well gets promoted to a full series.
 - 9 Dec 2026: LAB-TEST 3 voice received (June). Video built: `story.js` + `audio_v001.py` (school_rooftop; the rain bed rides in the music stem so it never covers the words),
   render gate GREEN. Hook measured on June's timings = 77 ("Why?" at 5.6 s; re-record the first line faster for 95). Not approved.
 
-**Next step:** the owner renders LAB-TEST 3 on the PC: `.\render.cmd lab\tests\lab-test-3-line-art`. LAB-TEST 2 is rendered (owner's PC, videocheck GREEN: `lab/tests/lab-test-2-soft-matte/out/`), not judged yet.
-Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June.
-After it: LAB-TEST 4-5 (flat, iso), one at a time, only when the owner says.
+- 9 Dec 2026: LAB-TEST 4 Flat 2D script: "30 Nights Awake" (`lab/tests/lab-test-4-flat/script.md`; hook 95 · quality 96 · uniqueness 95, 167 words, numbers).
+  Voice = "Milo" (new Voice Design voice, fast dry young guy, ~19). Waiting for the owner's voice.
+
+**Next step:** the owner makes Milo + records LAB-TEST 4 (paste in its script.md), sends the voice. Still open: render LAB-TEST 3 on the PC: `.\render.cmd lab\tests\lab-test-3-line-art`. LAB-TEST 2 is rendered (owner's PC, videocheck GREEN: `lab/tests/lab-test-2-soft-matte/out/`), not judged yet.
+Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June, Flat 2D = Milo.
+After it: LAB-TEST 5 (iso), one at a time, only when the owner says.
 
 ## Clean styles (8 Dec 2026, round 2, not picked; same score /10)
 1. **White World + One Colour** 9.0: white town, she is the only colour ("Only my soulmate has color"). Niche: one-rule / mystery / soulmate. Our lane, fresh, cheapest.
