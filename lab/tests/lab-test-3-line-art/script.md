@@ -1,6 +1,6 @@
 # LAB-TEST 3: Line Art + One Accent, "212 Days of Rain" (DRAFT, NOT APPROVED)
 Style: **Line Art + One Accent** (`lab/styles/line.js`, concept still `lab/styles/stills/line.jpg`): hand-inked lines on cream paper; the only colour is one red thing (here: Eli's umbrella). Niche: heartbreak / poetic / relationship.
-**Status (9 Dec 2026): script draft for the owner. Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
+**Status (9 Dec 2026): built from June's voice, render gate GREEN, waiting for the owner's PC render (`.\render.cmd lab\tests\lab-test-3-line-art`). Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
 LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I process everything and give the PC render command. No stills to the owner. One test at a time.
 
 **Title:** 212 Days of Rain
@@ -77,7 +77,19 @@ Wednesday, Eli said, [softly] "Someone you'd never suspect." He looked away.
 ## Music
 `school_rooftop` (B major, sparse ambient pad: calm, airy, nostalgic, a bit lonely; never used on the channel yet). It plays low under the hook, proofs and clues, a little higher under the countdown,
 cuts to silence on "Thursday" (only the rain is left), and comes back on "Friday, I asked him to the lake". The rain is its own sound bed for the whole video and stops dead on "The rain stopped." (the biggest sound beat).
-SFX: thunder crack at frame 0, rain + drips, a phone buzz, towel flap, oars, lake water, footsteps, hail on the umbrella, a sneeze, birds when the sun comes out.
+SFX: thunder crack at frame 0, rain + drips, a phone buzz, towel flap, lake water, footsteps, hail on the umbrella, a sneeze, birds when the sun comes out.
+Built (`audio_v001.py`): the song from its 6.8 s swell (lands with the thunder), cut on "Thursday." (frame 1171), back from 57.3 s on "Friday," (frame 1530) so its next swell lands right after "The rain stopped."
+The rain is a constant bed, so it rides in the MUSIC stem 21 dB under the song (`RAIN_DB`; +3.5 dB while the song is silent): in the sparse SFX stem mix.py would push it up to -6 dB under the voice and cover the words
+(measured: speech-band voice over everything 9.0 dB, posted v1.01 9.9 dB; with the rain in the SFX stem it was -1 dB). It stops dead at frame 1610. Birds at the lake on day 1 vanish with the rain and come back at the end.
+
+## Build (9 Dec 2026, from June's voice)
+- **Voice:** June's take 67.8 s -> 57.5 s by voicefit (pauses tightened + x1.04; no whole-take stretch, max x1.08), audiocheck GREEN. 1734 frames = 57.8 s.
+- **Hook measured on the real timings: 77** (gate floor 65): June reads the first line slower than planned, so "Why?" lands at 5.6 s, outside the 5 s window (the 95 above is the script's score).
+  To reach 95 again: re-record only the first line faster ("You break a heart, it rains on you. Day 212. But I never broke 1 before. Why?" inside 5 s).
+- **Staging:** crane shots for the groups (9 friends, the sorry line of 31 boys, Thursday's list-back) so every face and every pair of feet shows; medium close-ups for the emotional lines;
+  the tally board "DAY 212" reads whole in the hook and on "for 212 days". The FLIP has no puddle (her hand on her chest carries "It was mine"); the closed umbrella lies on the blanket after the rain.
+- **Hail:** physics (`S.physics` "lab3-hail") on the umbrella + sidewalk, 4 dents shown from above.
+- **No intended contacts or poses** (nobody sits or lies; the umbrella is held by its grip), so no `allow.txt`.
 
 ## Scores (PROCESS.md rubric, honest)
 - **Hook 95**: hookscore on the first 17 words (specificity 96, address 96, stakes 100, curiosity 93, brevity 100). If "before. Why?" slips past 5 s it scores about 85, so the whole first line has to be quick.
