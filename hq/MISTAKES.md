@@ -18,7 +18,7 @@ The gate runs, in order:
    feet out of frame in wide shots, faces/text under the Shorts/Reels UI (top bar, title area, Like/Share buttons), **faces under the
    captions** (real caption boxes, same font metrics as the burn-in), panels in the caption band, void outside the set, mirrored labels,
    hook text 3-6 words at frame 0, motion in the first 0.4 s, captions too wide / 3+ lines, end card longer than 1 s.
-   NOTES the owner's notes as rules in the episode's `checks.txt` (`absent|present|face <who> <frames>`, `notext "<regex>"`, `nosay "<regex>"`).
+   NOTES the owner's notes as rules in the episode's `checks.txt` (`absent|present|face|star <who> <frames>`, `noexpr`, `notext "<regex>"`, `nosay "<regex>"`; `star` = the 2-second test, F3).
 3. **allow.txt**: only intended contacts/poses pass (one regex per line, also written in `script.md`).
 4. **Changes since the owner's OK**: after the owner OKs stills run `bash ../../../engine/approve.sh` (saves `approved/`, commit it).
    From then on the gate re-renders those frames and lists every changed one + `work/changes.jpg` (before | after).
@@ -127,6 +127,13 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 - The hook's question was never answered (cliffhanger), the ending switched to a second story (clock + monster), and the premise line played over an empty clock tower.
 - Fix: hookcheck "hook first sentence is a question / condition" (planted in the selftest; it flags exactly v1.02 + v1.04). CLAUDE.md GO VIRAL point 7.
 - Rule: **open with the strange thing as a plain fact; frame 0 = ONE idea, big; the picture shows what the voice says; every video pays off its own question; a risk I can name before posting gets fixed, never noted.**
+**🔴 F3. TOWN Ep05 (Mom's Battery) got 65.6% stayed-to-watch, our best, but 34.4% still swiped (owner wants 90%, 10 Dec 2026).**
+- Why: frame 0 = Mom asleep at the table (eyes shut, still). Her 1% battery, the whole premise, was not on screen (its overlay projected off the top
+  of the frame); the script said "1% blinking" and nothing checked it. The voice spent 2 s on the world rule; "Mom's almost dead" came at 5 s. One shot for 3+ s.
+- Fix: the 2-SECOND TEST (`hq/script-school/PROCESS.md`, CLAUDE.md GO VIRAL 13) + clipcheck's `star` rule (frame 0's strange thing + reacting face: in frame,
+  big, not under the hook text or the app UI, eyes open; required from TOWN ep06; planted in the selftest; on Ep05 it flags both problems).
+  Also fixed: clipcheck never saw the expressions of a cast the episode builds itself (TOWN), so `noexpr` was blind to them.
+- Rule: **every script carries its 2-second package; frame 0 shows the strange thing itself + a face reacting with open eyes; the gate proves it.**
 
 ## 🔴 H. FOUND BY THE NEW CHECKS (4 Dec 2026, in the already-rendered v1.03)
 **🔴 H1. Captions over faces.** Stills never showed the captions, so nobody saw "THE ONE THAT BROKE" across the Boss's face, "HE WAS HOLDING

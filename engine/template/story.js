@@ -28,7 +28,8 @@ export function shot(f, A) {
   const { CH, POSES, addPose, placeChar } = A;
   const H = begin(f, A), S = H.S, X = H.X, RX = H.RX;
 
-  if (f < 60) { // 1: FRAME 0 = the strange thing already happening + hook text (+ a sound hit in the audio script)
+  if (f < 60) { // 1: FRAME 0 = the strange thing already happening + hook text (+ a sound hit in the audio script). 2-SECOND TEST (10 Dec 2026): the strange thing big + a face
+                //    reacting (eyes open), named in checks.txt:  star prop:<name> 0  +  star <who> 0  (hq/script-school/PROCESS.md)
     H.night([X - 20.6, 0, -111.2]); H.frozen();
     H.windows((w) => (H.houseIs(w, X - 30, -109) ? 4 : 0));   // only Patch's house lit
     placeChar(CH.shadow, [X - 20.6, 0, -111.2], -Math.PI / 2 + 0.22, addPose(POSES.idle(f), { neckX: -0.38 }), "smile");

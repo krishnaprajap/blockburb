@@ -18,7 +18,7 @@ Everything free and local (ElevenLabs is the one approved exception). Nothing fr
 Detailed locked facts + all older rules: `hq/RULES.md` (binding; grep the section you need). Past mistakes: `hq/LESSONS.md` (read it once per chat).
 
 ## GO VIRAL (owner, 2 Dec 2026): ALWAYS, ABOVE EVERYTHING
-Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the first 1-2 s, so every episode has:
+Target "Stayed to watch" **90%** (owner, 10 Dec 2026; best so far TOWN Ep05 65.6%, v1.01 60.7%). Decided in the first 1-2 s, so every episode has:
 1. Frame 0 = the most intriguing image (the strange thing already happening / a strong face). No establishing shots, fades, logos, slow pans.
 2. Voice from frame 0; first 3-5 words carry the hook; first sentence done by ~2 s.
 3. Big hook text at frame 0 (3-6 words) + motion + a sound hit in the first 0.5 s.
@@ -49,7 +49,11 @@ Target "Stayed to watch" 75-80%+ (v1.01 got 60.7% = too low). Decided in the fir
 12. (owner, 10 Dec 2026) **TOWN = the anchor rule** (`town/README.md`, Format): the voice opens with exactly **"In this town,"** (the gate checks it from ep06)
    + the strange thing as a plain fact, then ONE anchor (a question, threat or promise) by ~4 s that only the end answers, a new beat every 5-8 s, and the end lands on the payoff.
    Any idea, story, genre, structure or twist is fine: rule 8's formula is a toolbox in TOWN, not the template. Rules 1-3 + 6-7, the length, the scores and the cast split still hold.
-**Scores (owner, 8 Dec 2026, replaces 65+ / 80-90+): every new script = hook 95+, script quality 95+, uniqueness 95+.** Hook = `.claude/skills/yt-script/hookscore.py --hook "<everything said in the first 5 s>"`; quality + uniqueness = the rubric in `hq/script-school/PROCESS.md` ("Scores"), scored honestly, never rounded up. Under 95 on any of the three = rewrite before the owner sees it; all three go in the hand-over line. The cold-viewer test still comes first: a plain-fact first sentence (14 words or fewer), never a riddle (v1.04's riddle scored 96 and flopped); say honestly where it is weak. The render gate's hard floor stays 65 (`hookcheck.py`, never lowered; LAB-TEST 1 was voiced at 71 before this rule).
+13. (owner, 10 Dec 2026, the 90% target) **The 2-SECOND TEST** (`hq/script-school/PROCESS.md`, 8 boxes): a script = its first 2 s as ONE package. Frame 0 shows the strange thing itself, big,
+   + a face reacting to it (eyes open, strong expression); an on-topic sound at 0.0 s; 3-6 words of hook text = the danger; the rule + its danger in the first sentence (by 2 s),
+   personal by ~3.5 s; with the sound off a stranger still gets it. `checks.txt` names frame 0's stars (`star <who> 0`): the gate checks they are in frame, big, uncovered,
+   eyes open (required from TOWN ep06; other series set `"star0": true` in episode.json). Ep05 lost 34%: Mom asleep at frame 0, her battery off screen (`hq/MISTAKES.md` F3).
+**Scores (owner, 8 Dec 2026, replaces 65+ / 80-90+): every new script = hook 95+, script quality 95+, uniqueness 95+.** Hook = `.claude/skills/yt-script/hookscore.py --hook "<everything said in the first 5 s>"`; quality + uniqueness = the rubric in `hq/script-school/PROCESS.md` ("Scores"), scored honestly, never rounded up. Under 95 on any of the three = rewrite before the owner sees it; all three + "2-sec 8/8" (rule 13) go in the hand-over line. The cold-viewer test still comes first: a plain-fact first sentence (14 words or fewer), never a riddle (v1.04's riddle scored 96 and flopped); say honestly where it is weak. The render gate's hard floor stays 65 (`hookcheck.py`, never lowered; LAB-TEST 1 was voiced at 71 before this rule).
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 
 ## Episode workflow (owner, 3 Dec 2026): ALWAYS, in this order

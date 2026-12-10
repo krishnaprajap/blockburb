@@ -1,5 +1,5 @@
 # Analytics log
-Target: "Stayed to watch" 75-80%+ (see GO VIRAL in CLAUDE.md).
+Target: "Stayed to watch" **90%** (owner, 10 Dec 2026; was 75-80%+): GO VIRAL in CLAUDE.md + the 2-SECOND TEST in `hq/script-school/PROCESS.md`.
 TOWN rows: start Notes with the group [anime] / [movie-tv] / [original] (owner's 15-video test, `town/README.md`).
 
 | Episode | Posted | Stayed to watch | Swiped away | Notes |

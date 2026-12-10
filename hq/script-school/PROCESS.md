@@ -33,9 +33,31 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
    - Fix, then run the pass again until nothing is left.
 7. **Pre-flight** (below), every box ticked, then **hand over** the final script only, with the three scores (hook · quality · uniqueness, each 95+) and the angle in one line. Say honestly where it's still weak.
 
+## 🔴 The 2-SECOND TEST (owner, 10 Dec 2026: target 90% "stayed to watch"; Ep05, our best, got 65.6%)
+The swipe happens in about 1 s, before a viewer hears 4 words. So a script is more than words: it carries its first 2 s as ONE package
+(picture + sound + hook text + voice, all saying the same strange thing and its danger), written in script.md under **2-SECOND PACKAGE**
+and checked like the words. Ep05 lost 34.4% because frame 0 was Mom asleep (eyes shut, still) with her battery OFF screen, the voice spent
+2 s on the world rule, and "Mom's almost dead" came at 5 s (`hq/MISTAKES.md` F3). All 8 boxes, or it isn't handed over:
+1. [ ] **Frame 0 = the strange thing itself, big:** the impossible object, number or event the title is about (not the setup, not the place),
+       readable on a phone in half a second.
+2. [ ] **A face reacting to it at frame 0:** eyes open, a strong expression (shock, horror, cry, teary, angry, worried, laugh), medium close-up
+       or closer. Never asleep, never from behind, never neutral.
+3. [ ] **Already moving at frame 0** (falling, flashing, glowing, fading, a push-in), and **something visibly changes by ~1.5 s**
+       (a cut, a punch-in, the thing reacting).
+4. [ ] **An on-topic sound at 0.0 s** that tells the story by itself (a flatline, a low-battery chirp, a school bell, sleigh bells), not a generic whoosh.
+5. [ ] **Hook text, 3-6 words = the danger or the impossible fact**, one idea, never covering the strange thing or the face.
+6. [ ] **Voice: "In this town," + the rule + its danger in ONE sentence, done by ~2 s** (no pause after "town"); **personal by ~3.5 s**
+       (my mom, me); **the anchor by ~4 s**.
+7. [ ] **Sound-off test:** write what a stranger knows from frame 0 + the hook text alone. If it isn't the premise and the danger, redo frame 0.
+8. [ ] **The gate proves it:** `checks.txt` names frame 0's stars, `star prop:<thing> 0` + `star <who> 0` (in frame, big, not under the hook
+       text or the app UI, eyes open; a UI panel's name = its `W.ov` key). Required from TOWN ep06; other series set `"star0": true` in episode.json.
+Hand-over line: `hook NN · quality NN · uniqueness NN · 2-sec 8/8`. After posting, the stayed-to-watch % goes next to the package in `hq/ANALYTICS.md`,
+so we learn which box moved it.
+
 ## Pre-flight (owner's playbook, 7 Dec 2026): every box, before the owner sees a script
 - [ ] The first sentence is a plain fact (no `?`, no "If..."), done by ~2 s, and it passes the cold-viewer test.
-- [ ] Frame 0 = ONE big visual idea + a strong face + 3-6 words of hook text (`H.hook`, complementing the spoken line, not repeating it) + an SFX hit in the first 0.5 s.
+- [ ] The 2-SECOND TEST passes 8/8 (above): frame 0 = the strange thing big + a face reacting (eyes open) + 3-6 words of hook text (`H.hook`, complementing
+      the spoken line, not repeating it) + an on-topic sound at 0.0 s; the package is written in script.md and its stars in checks.txt.
 - [ ] 150-168 words (55-59 s, strictly under 59.5 s at Hex's 2.88 words/s).
 - [ ] EU + LAB: exact numbers, 3+ proofs, a countdown or escalation, and 3 planted clues, all paid off (listed back) at the end. The last line echoes the first.
 - [ ] TOWN (anchor rule): the voice opens with exactly "In this town,"; the anchor is set by ~4 s and only the end answers it; a new beat every 5-8 s;
@@ -49,6 +71,11 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
       It scores 95+ whether the 5 s window ends on its "?" or runs into the next line (start that line with a curiosity word, e.g. "Nobody").
 - [ ] Logic + refine pass: the numbers add up, the flip uses only what the viewer has already seen (no new rule at the twist),
       every clue gets its own "why" line, every proof lands in one listen. Read the whole thing aloud twice before hand-over.
+- [ ] No setup stretch (retention data, 10 Dec 2026, hq/ANALYTICS.md): the story's first event starts by ~5 s, and every line after the hook
+      moves the story toward the anchor. Proofs and world facts ride inside events, never as a list that pauses the story
+      (Ep03 lost a third of its viewers in its 4 proof lines at 7-19 s; v1.04 lost a third in 5 s of setup; both held once the story moved).
+- [ ] Real scripts first (owner, 10 Dec 2026): before outlining, read the closest hits in `hq/script-school/viral/` (transcripts + contact sheets)
+      and say which one the structure learns from and what ours does better. Write 3 different drafts; only the best reaches the owner.
 
 ## Scores (owner, 8 Dec 2026): hook 95+, script quality 95+, uniqueness 95+, or rewrite
 Score every part honestly; a part that breaks its rule scores 0; never round up. A script under 95 on any score is rewritten before the
@@ -71,12 +98,6 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 - 20 Details: specific images and numbers nobody has used (not "a girl with a secret").
 - 10 Ours: not a repeat of our own posted episodes or the series slate.
 
-- [ ] No setup stretch (retention data, 10 Dec 2026, hq/ANALYTICS.md): the story's first event starts by ~5 s, and every line after the hook
-      moves the story toward the anchor. Proofs and world facts ride inside events, never as a list that pauses the story
-      (Ep03 lost a third of its viewers in its 4 proof lines at 7-19 s; v1.04 lost a third in 5 s of setup; both held once the story moved).
-- [ ] Real scripts first (owner, 10 Dec 2026): before outlining, read the closest hits in `hq/script-school/viral/` (transcripts + contact sheets)
-      and say which one the structure learns from and what ours does better. Write 3 different drafts; only the best reaches the owner.
-
 ## After the owner's notes
 8. Every change the owner makes or asks for = one line in the log below. If it's an AI-sounding phrase, add it to
    `BANNED` in `slopcheck.py` too. The next script starts from the log, so the first draft keeps getting closer.
@@ -87,6 +108,8 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
   from titles + view counts (never the hits' real scripts) and from my own scores. Now: `.\research.cmd` (owner's PC) downloads the captions +
   contact sheets of 42 viral story Shorts into `hq/script-school/viral/`; vidIQ is linked to the channel, so I read our own retention curves;
   pre-flight boxes "No setup stretch" + "Real scripts first" (3 drafts, the best one only).
+- 10 Dec 2026 | TOWN Ep05 stats (65.6% stayed) | "Make scripts that hook and engage so hard that I see 90 here." -> the 2-SECOND TEST (above) +
+  the gate's `star` rule. Ep05's frame 0 had the face asleep and the strange thing off screen; the stake came at 5 s.
 - 10 Dec 2026 | TOWN | "Not limited to In this town with a twist and an ending: any idea in the niche that works and is unique, any story, any twist. It just has to start with In this town and hook people like an anchor." -> the anchor rule (town/README.md Format), CLAUDE.md rule 12, hookcheck's opener check, the TOWN lines in step 4, Pre-flight and Scores.
 - 9 Dec 2026 | LAB-TEST 5 Iso | "Refine the script more" (2nd time running): my first hand-over had a 20-word hook that can't fit 5 s (LAB 3/4 were written at 95 and measured 77/74), an unclear "90 lost", a proof that needed a second listen and a rule ("dirt floats") invented at the twist. Now the "Timed hook" + "Logic + refine pass" pre-flight boxes.
 - 9 Dec 2026 | LAB-TEST 3 Line Art | "Refine the script more": the first draft was handed over too early. Run a second full review pass before hand-over: every hook word earns its 5 s, every proof clear in one listen, the flip explains WHY each clue happened (not just lists it).

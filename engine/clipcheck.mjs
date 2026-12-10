@@ -10,6 +10,9 @@
 //          <who> = a character key or prop:<userData.name>; <frames> = a-b, a, or all;
 //          notext "<regex>" <frames> = a text/joke the owner removed must never be drawn again; nosay "<regex>" is checked on the voice by hookcheck.py;
 //          noexpr <who> <regex> <frames> = that character never shows a matching expression while in frame, e.g.  noexpr ava laugh|grin all  # owner: Ava never laughs)
+//          star <who> <frames> [min height] = 🔴 the 2-SECOND TEST (owner, 10 Dec 2026: 90% stayed to watch; Ep05's battery never showed at frame 0): the frame's star
+//          (the strange thing / the reacting face) is in frame, big (default 10% of the frame height for a face, 8% for a prop or UI panel), not under the hook text
+//          or the app UI, eyes open; <who> = a character key or prop:<name> (a scene prop's userData.name, or a UI panel's W.ov key / userData.name). From TOWN ep06 (or episode.json "star0": true) frame 0 must name one.
 // LOOK=0 = clips only. DETAIL=1 = which part.
 import { createRequire } from "module"; import { execSync } from "child_process"; import http from "http"; import fs from "fs"; import path from "path";
 let require = createRequire(import.meta.url); try { require.resolve("playwright"); } catch { require = createRequire(execSync("npm root -g").toString().trim() + "/"); }
@@ -25,8 +28,10 @@ let STYLE = 1; try { STYLE = JSON.parse(rd("episode.json")).style || 1; } catch 
 const frames = []; for (const part of (process.env.FRAMES || `0-${(NF || 840) - 1}:2`).split(",")) { const [rng, st] = part.split(":"); if (rng.includes("-")) { const [a, b] = rng.split("-").map(Number); for (let f = a; f <= b; f += Number(st || 1)) frames.push(f); } else frames.push(Number(rng)); }
 const RULES = (rd("checks.txt") || "").split("\n").map((l) => { const i = l.indexOf("#"), body = (i < 0 ? l : l.slice(0, i)).trim(), note = i < 0 ? "" : l.slice(i + 1).trim();
   const q = body.match(/^(\w+)\s+"([^"]+)"\s*(.*)$/), t = q ? [q[1], q[2], ...q[3].split(/\s+/).filter(Boolean)] : body.split(/\s+/);
-  if (t.length < 2 || !["absent", "present", "face", "notext", "noexpr"].includes(t[0])) return null; const ex = t[0] === "noexpr" ? t.splice(2, 1)[0] : null; if (t[0] === "noexpr" && !ex) return null; const fr = t[2] || "all";
-  const [a, b] = fr === "all" ? [0, 1e9] : fr.includes("-") ? fr.split("-").map(Number) : [Number(fr), Number(fr)]; return { kind: t[0], who: t[1], a, b, note, ex }; }).filter(Boolean);
+  if (t.length < 2 || !["absent", "present", "face", "notext", "noexpr", "star"].includes(t[0])) return null; const ex = t[0] === "noexpr" ? t.splice(2, 1)[0] : null; if (t[0] === "noexpr" && !ex) return null; const fr = t[2] || "all";
+  const [a, b] = fr === "all" ? [0, 1e9] : fr.includes("-") ? fr.split("-").map(Number) : [Number(fr), Number(fr)]; return { kind: t[0], who: t[1], a, b, note, ex, min: t[0] === "star" ? Number(t[3]) || 0 : 0 }; }).filter(Boolean);
+// 🔴 2-second test (owner, 10 Dec 2026): from TOWN ep06 (Ep01-05 came before it) or with episode.json "star0": true, frame 0 must name its star in checks.txt
+const tmS = ep.match(/[/\\]town[/\\]episodes[/\\]ep(\d+)/); let STAR0 = !!(tmS && +tmS[1] >= 6); try { if (JSON.parse(rd("episode.json")).star0 === true) STAR0 = true; } catch { /* no episode.json */ }
 const ts = (s) => { const [h, m, x] = s.trim().split(":"); return +h * 3600 + +m * 60 + +x; };
 const ass = rd("work/captions.ass") || "", sty = (ass.split("\n").find((l) => l.startsWith("Style:")) || "").split(",");
 const CAPS = { PRX: +(ass.match(/PlayResX:\s*(\d+)/) || [0, 1080])[1], PRY: +(ass.match(/PlayResY:\s*(\d+)/) || [0, 1920])[1], font: sty[1] || "Anton", size: +sty[2] || 0, ML: +sty[19] || 0, MR: +sty[20] || 0, MV: +sty[21] || 0,
@@ -52,10 +57,11 @@ await pg.addInitScript(TEXT_SPY);
 pg.on("pageerror", (e) => console.log("PAGEERROR", e.message));
 await pg.goto(`http://127.0.0.1:${server.address().port}/index.html`); await pg.waitForFunction("window.ready === true", null, { timeout: 180000 });
 
-const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE]) => {
+const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE, STAR0]) => {
   const { THREE, camera: cam, uiScene, W } = window.CHK, CH = window.CH, sc = window.CHK.scene, V = THREE.Vector3, B3 = THREE.Box3, out = [];
   // remember each character's expression (for the noexpr owner notes): wrap setFace once
-  for (const c of Object.values(CH)) if (c && c.setFace && !c.__exprWrap) { const sf = c.setFace; c.setFace = (e, ...r) => { c.__expr = e; return sf.call(c, e, ...r); }; c.__exprWrap = true; }
+  const wrapFaces = () => { let n = 0; for (const c of Object.values(CH)) if (c && c.setFace && !c.__exprWrap) { const sf = c.setFace; c.setFace = (e, ...r) => { c.__expr = e; return sf.call(c, e, ...r); }; c.__exprWrap = true; n++; } return n > 0; };
+  wrapFaces();   // an episode's own cast (TOWN) is built on its first frame: the frame loop wraps it then and stages that frame again (10 Dec 2026: noexpr/star missed it)
   const vis = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
   const mat0 = (o) => (Array.isArray(o.material) ? o.material[0] : o.material) || {};
   const seeThru = (o) => { const m = mat0(o); return !!m.transparent && (m.opacity ?? 1) < 0.6; };
@@ -111,7 +117,7 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE]) => {
   window.CLIPDETAIL = DETAIL; window.CLIPFACES = FACES;   // FACES=1: debug, print every face rect (placing cameras by numbers)
   const camLog = [];
   for (const f of fs) {
-    const S = window.stageFrame(f); camLog.push([f, cam.position.clone(), cam.quaternion.clone(), cam.fov]); sc.updateMatrixWorld(true); uiScene.updateMatrixWorld(true); const ovName = new Map(Object.entries(W.ov || {}).map(([n, m]) => [m, n]));
+    let S = window.stageFrame(f); if (wrapFaces()) S = window.stageFrame(f); camLog.push([f, cam.position.clone(), cam.quaternion.clone(), cam.fov]); sc.updateMatrixWorld(true); uiScene.updateMatrixWorld(true); const ovName = new Map(Object.entries(W.ov || {}).map(([n, m]) => [m, n]));
     const own = new Set(), ownerOf = new Map(); for (const [k, c] of Object.entries(CH)) c.root.traverse((o) => { own.add(o); ownerOf.set(o, k); });
     const acts = (window.EPACTORS || []).filter(vis), actSet = new Set(); acts.forEach((a) => a.traverse((o) => actSet.add(o)));
     const nm = (o) => o.userData.name || "prop";
@@ -215,11 +221,13 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE]) => {
       // blob in front of the lens: something small within 3 units of the camera covering >6% of the frame
       // UI panels + text: not under the app's UI, not over faces, panels out of the caption band
       const faces = Object.entries(info).filter(([k, I]) => I.facing > 0.3 && I.rF && I.rF.n === 8 && inFr(I.rF) > 0.5 && (I.rF.y1 - I.rF.y0 > 0.03 || k === "patch") && (gapOf[k] ?? 0) <= 1.0);
+      const uiR = new Map(); let hookR = null;   // this frame's UI panels by name + the hook text (for the star rule)
       uiScene.traverse((m) => { if (!m.isMesh || !vis(m) || !m.geometry?.parameters?.width) return; const n = ovName.get(m) || m.userData.name || "panel", nice = n === "ephook" ? "hook text" : n.startsWith("eptag") ? "tag" : n;
         const { width: gw, height: gh } = m.geometry.parameters, cs = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => scr(new V(sx * gw / 2, sy * gh / 2, 0).applyMatrix4(m.matrixWorld)));
         if (cs.some((s) => !s)) return; const R = { x0: Math.min(...cs.map((s) => s[0])), x1: Math.max(...cs.map((s) => s[0])), y0: Math.min(...cs.map((s) => s[1])), y1: Math.max(...cs.map((s) => s[1])) };
         if (area(R) < 1e-5) return; const cv = mat0(m).map?.image, tb = cv?.__tb;
         const T = tb && tb[2] > tb[0] ? { x0: R.x0 + (R.x1 - R.x0) * tb[0] / cv.width, x1: R.x0 + (R.x1 - R.x0) * tb[2] / cv.width, y0: R.y0 + (R.y1 - R.y0) * tb[1] / cv.height, y1: R.y0 + (R.y1 - R.y0) * tb[3] / cv.height } : null;
+        uiR.set(n, T && area(T) > 0 ? T : R); if (n === "ephook") hookR = T && area(T) > 0 ? T : R;
         if (T && area(T) > 0) for (const [zn, z] of ZONES) if (persist("tz" + n + zn, area(clip(T, z)) / area(T) > 0.1, f, 2)) out.push(`f${f} ${nice}${n === "ephook" ? "" : " text"} under the ${zn}`);
         if (n !== "card") for (const [k, I] of faces) if (persist("pf" + n + k, area(clip(R, I.rF)) / Math.max(1e-6, area(I.rF)) > 0.25, f, 2)) out.push(`f${f} ${nice} covers ${k}'s face`);
         if (n !== "ephook" && persist("pb" + n, area(clip(R, { x0: 0, y0: 0.6, x1: 1, y1: 0.8 })) / area(R) > 0.15, f, 2)) out.push(`f${f} ${nice} in the caption band (keep panels out of 0.6-0.8)`);
@@ -248,6 +256,19 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE]) => {
         if (R.kind === "noexpr") { const c = CH[R.who]; if (!c) { out.push(`f${f} ${R.who} NOTE rule names nothing in the scene (fix checks.txt)`); continue; }
           const r = vis(c.root) ? rect(new B3().setFromObject(c.root)) : null;
           if (r && area(clip(r)) > 0 && c.__expr && new RegExp("^(" + R.ex + ")$", "i").test(c.__expr)) out.push(`f${f} ${R.who} NOTE expression "${c.__expr}" must never show (owner note: ${R.note || "checks.txt"})`); continue; }
+        if (R.kind === "star") {   // 🔴 2-second test (owner, 10 Dec 2026): the strange thing / the reacting face is big, open-eyed and uncovered
+          const c = CH[R.who], nm = R.who.replace(/^prop:/, ""), mh = R.min || (c ? 0.1 : 0.08), why = ` (2-second test${R.note ? ": " + R.note : ""})`; let r = null, bad = null;
+          if (c) { const I = info[R.who]; r = I && I.rF;
+            if (!I || !vis(c.root) || !r || r.n !== 8 || inFr(r) < 0.97 || I.facing <= 0.3 || hidF[R.who]) bad = "face not clearly in frame"; else if (c.__expr === "sleep") bad = "eyes shut (sleep)"; }
+          else { let named = uiR.has(nm); const rs = named ? [uiR.get(nm)] : [];
+            sc.traverse((o) => { if (o.userData.name !== nm) return; named = true; if (!vis(o)) return; const q = rect(new B3().setFromObject(o)); if (q && area(clip(q)) > 0) rs.push(q); });
+            if (!named) uiScene.traverse((m) => { if ((ovName.get(m) || m.userData.name) === nm) named = true; });
+            if (!named) { out.push(`f${f} ${R.who} STAR names nothing in the scene (fix checks.txt)`); continue; }
+            r = rs.length ? rs.reduce((u, q) => ({ x0: Math.min(u.x0, q.x0), y0: Math.min(u.y0, q.y0), x1: Math.max(u.x1, q.x1), y1: Math.max(u.y1, q.y1) })) : null;
+            bad = !r ? "not in frame" : inFr(r) < 0.8 ? "cut by the frame edge" : null; }
+          if (!bad) { const h = Math.min(r.y1, 1) - Math.max(r.y0, 0), z = ZONES.find(([, q]) => area(clip(r, q)) / area(r) > 0.25);
+            bad = h < mh ? `too small (${Math.round(h * 100)}% of the frame height, needs ${Math.round(mh * 100)}%)` : hookR && area(clip(r, hookR)) / area(r) > 0.1 ? "under the hook text" : z ? `under the ${z[0]}` : null; }
+          if (bad) out.push(`f${f} ${R.who} STAR ${bad}${why}`); continue; }
         const objs = R.who.startsWith("prop:") ? (() => { const r = []; sc.traverse((o) => { if (o.userData.name === R.who.slice(5)) r.push(o); }); return r; })() : CH[R.who] ? [CH[R.who].root] : null;
         if (!objs || !objs.length) { out.push(`f${f} ${R.who} NOTE rule names nothing in the scene (fix checks.txt)`); continue; }
         const seen = objs.some((o) => { if (!vis(o)) return false; const r = rect(new B3().setFromObject(o)); return !!r && area(clip(r)) > 0; }), I = info[R.who];
@@ -259,6 +280,7 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE]) => {
   // 🔴 frame 0 hook text (3-6 words) + end card 1 s max
   if (LOOK && fs.includes(0)) { const wds = (hookSeen || "").split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
     if (!hookSeen) out.push("f0 hook text missing at frame 0"); else if (wds < 3 || wds > 6) out.push(`f0 hook text has ${wds} words (3-6: "${hookSeen}")`); }
+  if (LOOK && fs.includes(0) && STAR0 && !RULES.some((R) => R.kind === "star" && R.a === 0)) out.push("f0 no star at frame 0: checks.txt needs  star <who> 0  for the strange thing + the reacting face (2-second test, owner 10 Dec 2026)");
   // 🔴 motion in the first 0.4 s (camera, characters, H.actor props) + captions clear of the Like/Share buttons, max 2 lines
   if (LOOK && fs.includes(0)) { const sig = (f) => { window.stageFrame(f); sc.updateMatrixWorld(true); const v = new THREE.Vector3(), m = new Map([["cam", cam.position.clone()], ["camq", cam.quaternion.clone()]]);
       for (const [k, c] of Object.entries(CH)) if (vis(c.root)) for (const [j, o] of Object.entries({ r: c.root, h: c.headG, l: c.L?.wr, rr: c.R?.wr, ll: c.LL?.an, rl: c.RL?.an })) if (o) m.set(k + j, o.getWorldPosition(v).clone());
@@ -278,7 +300,7 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE]) => {
       if (still) { if (s0 === null) s0 = camLog[i - 1][0]; } else { flush(camLog[i - 1][0]); s0 = null; } }
     flush(camLog.length ? camLog[camLog.length - 1][0] : 0); }
   return out.length + " problems\n" + out.join("\n"); };
-const args = [frames, Number(process.env.MIN || 0.25), process.env.DETAIL === "1", process.env.LOOK !== "0", NF, RULES, CAPS, process.env.FACES === "1", STYLE];
+const args = [frames, Number(process.env.MIN || 0.25), process.env.DETAIL === "1", process.env.LOOK !== "0", NF, RULES, CAPS, process.env.FACES === "1", STYLE, STAR0];
 await pg.evaluate(async (font) => { if (!document.fonts.check(`20px ${font}`)) { try { const ff = new FontFace(font, `url(/${font}.ttf)`); await ff.load(); document.fonts.add(ff); } catch (e) { console.log(e); } } }, CAPS.font);
 console.log(await pg.evaluate(check, args));
 await b.close(); server.close();
