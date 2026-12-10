@@ -87,9 +87,8 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   music comfort_chain + SFX (`audio_ep05.py`), post pack ready (`post.md`). Render gate GREEN on every frame. Hook passes at exactly 65.
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
   POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
-- **Next step:** Ep06 Dad's Snore: voice done (56.99 s), story.js + `audio_ep06.py` (7_weeks_3_days; the song stops for 3:15, returns on "Dad doesn't snore") written, stills GREEN (11 Dec).
-  The owner looks at the stills sheet (`episodes/ep06-dads-snore/work/sheet.jpg`); on "go on": `bash ../../../engine/approve.sh`, `gate.sh render` GREEN, then the owner's render command
-  `.\render.cmd town\episodes\ep06-dads-snore`. After the render: log "stayed to watch" in `hq/ANALYTICS.md`.
+- Ep06 Dad's Snore: RENDERED (VIDEO CHECK GREEN, 57.40 s, -14.2 LUFS) and POSTED 10 Dec 2026 ("In This Town, Silence Kills You at 2:14 AM").
+- **Next step:** the owner sends Ep06's "stayed to watch" % after ~24 h -> `hq/ANALYTICS.md`. Next script (Opus chat): Mom's One No or Last Pickup (`research-2026-12-10.md`).
   "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story Shorts -> `hq/script-school/viral/`),
   then Claude reads them, builds the script bank, checks Ep06 against the closest hits and re-scores the 10 Dec slate
   (next after Ep06: Mom's One No or Last Pickup, packages in `research-2026-12-10.md`).
