@@ -20,7 +20,7 @@ and index.tsv (one line per video). Done videos are skipped, so running it again
   python engine/research/grab.py --study a.mp4 ... [--out DIR] [--no-transcript]   # any files, e.g. our own renders
   python engine/research/grab.py --selftest [audio] # offline check (no YouTube): targets, sheets, cut + camera finder
 """
-import argparse, hashlib, json, os, random, re, statistics, subprocess, sys, tempfile, time, unicodedata
+import argparse, hashlib, json, os, random, re, shutil, statistics, subprocess, sys, tempfile, time, unicodedata, zipfile
 from pathlib import Path
 
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
@@ -30,7 +30,7 @@ TARGETS = Path(__file__).with_name("targets.txt")
 OUT = ROOT / "hq" / "script-school" / "viral" / "raw"
 VIDEOS = ROOT / "research-videos"                     # the owner's own video files (gitignored: never pushed)
 LOCAL = ROOT / "hq" / "script-school" / "viral" / "local"
-VIDEO_EXT = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi", ".3gp")
+VIDEO_EXT = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi", ".3gp", ".ts", ".flv", ".wmv", ".mpg", ".mpeg", ".m2ts", ".mts", ".ogv")
 MODEL = "small.en"                                    # ~500 MB, downloaded once; runs on the CPU
 HOOK_TIMES = [0, 0.5, 1, 1.5, 2, 3, 4, 5]             # the first 5 s, big thumbs
 STORY_STEP = 5                                        # then one small thumb every 5 s
@@ -407,10 +407,53 @@ def videos_folder():
     return VIDEOS
 
 
-def local_videos(folder=VIDEOS):
+def local_videos(folder=VIDEOS, deep=True):
     if not folder.is_dir(): return []
-    return sorted((p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in VIDEO_EXT and not p.name.startswith(".")),
-                  key=lambda p: str(p).lower())
+    return sorted((p for p in (folder.rglob("*") if deep else folder.iterdir())
+                   if p.is_file() and p.suffix.lower() in VIDEO_EXT and not p.name.startswith(".")), key=lambda p: str(p).lower())
+
+
+def unzip_videos(folder, deep=True):
+    """Videos inside .zip files (e.g. a Google Drive download) are unpacked once, into a folder named like the zip.
+    Returns those folders."""
+    dests, n = [], 0
+    for z in (folder.rglob("*.zip") if deep else folder.glob("*.zip")):
+        dest = z.with_suffix("")
+        if dest.is_dir(): dests.append(dest); continue
+        try:
+            with zipfile.ZipFile(z) as zf:
+                items = [i for i in zf.infolist() if not i.is_dir() and Path(i.filename).suffix.lower() in VIDEO_EXT]
+                if not items: continue
+                dest.mkdir()
+                for i in items:                                   # flat: no paths from inside the zip
+                    with zf.open(i) as src, open(dest / Path(i.filename).name, "wb") as out: shutil.copyfileobj(src, out)
+                    n += 1
+                dests.append(dest)
+        except (zipfile.BadZipFile, OSError) as e: say(f"  could not open {z.name}: {first_line(e)}")
+    if n: say(f"  unpacked {n} videos from zip files in {folder}")
+    return dests
+
+
+def folder_report(folder, deep=True):
+    files = [p for p in (folder.rglob("*") if deep else folder.iterdir()) if p.is_file()] if folder.is_dir() else []
+    if not files: return "it is empty"
+    kinds = {}
+    for p in files: kinds[p.suffix.lower() or "(no extension)"] = kinds.get(p.suffix.lower() or "(no extension)", 0) + 1
+    return f"{len(files)} files, none of them a video: " + ", ".join(f"{k} x{v}" for k, v in sorted(kinds.items(), key=lambda kv: -kv[1])[:6])
+
+
+def pick_folder():
+    """A normal Windows folder window: the owner picks the folder that holds the videos. None if cancelled / no window."""
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+        root = tk.Tk(); root.withdraw(); root.attributes("-topmost", True); root.update()
+        p = filedialog.askdirectory(parent=root, mustexist=True, title="Pick the folder with your videos (Cancel = none)")
+        root.destroy()
+        return Path(p) if p else None
+    except Exception as e:
+        say(f"  (no folder window on this PC: {first_line(e)[:80]})")
+        return None
 
 
 def local_id(p):
@@ -431,7 +474,7 @@ def grab_local(path, out=LOCAL, transcript=True, root=VIDEOS):
     try: rel = Path(path).resolve().relative_to(Path(root).resolve()).parts
     except ValueError: rel = (path.name,)
     title = pr["title"] or path.stem
-    info = {"id": vid, "title": title, "file": path.name, "channel": rel[0] if len(rel) > 1 else None,
+    info = {"id": vid, "title": title, "file": path.name, "folder": Path(root).name, "channel": rel[0] if len(rel) > 1 else None,
             "duration": pr["duration"], "width": pr["width"], "height": pr["height"], "fps": pr["fps"],
             "comment": pr["comment"], "source": "local file", "view_count": None}
     got, audio = [], None
@@ -557,6 +600,10 @@ def selftest(audio=None):
         assert ah["first_sound"] == 0.3 and len(ah["rms50"]) == 26, ah
         # a local file end to end (no Whisper): ids, channel, files, skip on the second run
         assert local_videos(folder) == [cv] and local_videos(tmp / "nothing") == []
+        zf = tmp / "zipped"; zf.mkdir()                          # a Google Drive style zip is unpacked once
+        with zipfile.ZipFile(zf / "reels.zip", "w") as z: z.write(cv, "inner/clip.MP4"); z.writestr("notes.txt", "x")
+        assert "none of them a video: .zip x1" in folder_report(zf) and unzip_videos(zf) == unzip_videos(zf) == [zf / "reels"]
+        assert [x.relative_to(zf).as_posix() for x in local_videos(zf)] == ["reels/clip.MP4"], local_videos(zf)
         out = tmp / "out"; out.mkdir()
         vid, r = grab_local(cv, out, transcript=False, root=folder)
         assert vid.startswith("in-this-town-a-test-1-") and r.startswith("ok") and "FAILED" not in r, (vid, r)
@@ -588,6 +635,7 @@ def main():
     ap.add_argument("--study", nargs="+", metavar="VIDEO", help="study these video files (e.g. our own renders)")
     ap.add_argument("--out", default=None, help="with --study: the results folder (default hq/script-school/viral/local)")
     ap.add_argument("--no-transcript", action="store_true", help="with --study: the picture only, no Whisper")
+    ap.add_argument("--no-pick", action="store_true", help="never open the folder window")
     a = ap.parse_args()
     if a.selftest is not None: return selftest(a.selftest or None)
     if a.study:
@@ -599,9 +647,23 @@ def main():
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
     folder = videos_folder(); folder.mkdir(exist_ok=True)
-    vids, t = local_videos(folder), read_targets()
-    if vids: say(f"{len(vids)} videos in {folder.name} -> {LOCAL.relative_to(ROOT)}  (each: frames, shots, transcript; the videos stay on this PC)")
-    else: say(f"{folder.name}: no videos (to study videos you have, put them in {folder})")
+    unzip_videos(folder)
+    vids, t, deep = local_videos(folder), read_targets(TARGETS), True
+    youtube_done = all((OUT / f"{v}.{k}").exists() for v, _ in t for k in ("info.json", "txt", "jpg"))
+    if not vids:
+        say(f"{folder} : no videos ({folder_report(folder)})")
+        if youtube_done and not a.no_pick and sys.platform.startswith("win"):
+            say("Nothing else to do, so: PICK THE FOLDER WITH YOUR VIDEOS in the window that opens now"
+                " (it may be behind this window; Cancel = none)...")
+            chosen = pick_folder()
+            if chosen:
+                dests = unzip_videos(chosen, deep=False)
+                vids, folder, deep = local_videos(chosen, deep=False) + [v for d in dests for v in local_videos(d)], chosen, False
+                if not vids: say(f"{chosen} : no videos ({folder_report(chosen, deep=False)})")
+                elif len(vids) > 60:
+                    ok = input(f"{len(vids)} videos in {chosen}. Study ALL of them? Their transcripts + frames go to GitHub. (y/n) ")
+                    if not ok.strip().lower().startswith("y"): vids = []
+    if vids: say(f"{len(vids)} videos in {folder} -> {LOCAL.relative_to(ROOT)}  (each: frames, shots, transcript; the videos stay on this PC)")
     say(f"{len(t)} YouTube videos in targets.txt -> {OUT.relative_to(ROOT)}  (each: download small, frames, transcript, delete the video)")
     try: whisper()                         # load (and the first time download) the model before any video
     except Exception as e:
