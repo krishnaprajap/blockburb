@@ -38,8 +38,8 @@ It just has to start with In this town and be viral: it has to hook people like 
 - **Target: 90% stayed to watch (owner, 10 Dec 2026).** Ep05 lost 34.4% in the first second: Mom asleep at frame 0, her battery off screen,
   "Mom's almost dead" spoken only at 5 s. Every TOWN script passes the **2-SECOND TEST** (`hq/script-school/PROCESS.md`) and names
   frame 0's stars in checks.txt (`star <who> 0`; the gate demands it from ep06).
-- **Parents win views (owner, 10 Dec 2026):** our two most-viewed videos put a parent at the heart (EU v1.03 Rained Dads 6.5K in 24 h,
-  Ep05 Mom's Battery 3.6K). Every TOWN script puts a mom or dad at the heart of the premise or the payoff.
+- **Parents win views (owner, 10 Dec 2026):** our two most-viewed videos put a parent at the heart (EU v1.03 Rained Dads 8.3K, 6.5K of it
+  in 24 h; Ep05 Mom's Battery 3.6K; the rest 1.4K-2.4K). Every TOWN script puts a mom or dad at the heart of the premise or the payoff.
 - Voice: ElevenLabs Adam, made young + fast by `engine/voice.py` (TOWN + new EU episodes) or by the owner in the Voice FX tab of `Kokoro_Voice_Studio.html`.
 - Same quality bar as EU (`eu/README.md` -> Quality checklist).
 - Warning: the format is crowded (many tutorials teach people to make it), so every rule must be fresh. Avoid ideas a big channel already did (e.g. VoidCast's "worry turns Mom's hair grey", so drop "Grey Hair").
@@ -87,9 +87,13 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   music comfort_chain + SFX (`audio_ep05.py`), post pack ready (`post.md`). Render gate GREEN on every frame. Hook passes at exactly 65.
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
   POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
-- **Next step:** the owner reads the Ep06 Quit Santa script (`episodes/ep06-quit-santa/script.md`; picked by the data: parents win views)
-  and OKs it or sends notes. Then the voice (ElevenLabs Adam, no pause after "town,") -> `python3 ../../../engine/voice.py` -> stills
-  (the 2-SECOND TEST + `star doyle 0`). Post by ~23 Dec. After it: Mom's One No or Last Pickup (packages in `research-2026-12-10.md`).
+- **Next step:** the owner reads the Ep06 Quit Santa script (`episodes/ep06-quit-santa/script.md`: Mom quit Santa at 8 but she's still 32;
+  picked by the data, parents win views) and OKs it or sends notes. Then the voice (ElevenLabs Adam, no pause after "town,") ->
+  `python3 ../../../engine/voice.py` -> stills (the 2-SECOND TEST + `star milo 0`). Post by ~23 Dec. Written to the new boxes
+  "No setup stretch" + 3 drafts; "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story
+  Shorts -> `hq/script-school/viral/`), then Claude reads them, builds the script bank, checks Ep06 against the closest hits and
+  re-scores the 10 Dec slate (next after Ep06: Mom's One No or Last Pickup, packages in `research-2026-12-10.md`).
+  vidIQ is linked to the channel: Claude reads retention curves itself (hq/ANALYTICS.md); pull Ep04 + Ep05 ~12 Dec (15 credits left until 7 Jan).
 - Also: log Ep03 + Ep04 "stayed to watch" in hq/ANALYTICS.md when the owner sends them. Earlier notes: the owner posts Ep04 (YouTube + Instagram, post pack: `episodes/ep04-room-404/post.md`; first check the fish.audio plan allows
   commercial use of the voice), then logs "stayed to watch" after 48 h in hq/ANALYTICS.md (horror experiment 1 of 5).
   Also: the owner posts Ep03 (post pack: `episodes/ep03-my-twin-stopped/post.md`), then logs "stayed to watch" in hq/ANALYTICS.md.

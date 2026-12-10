@@ -71,6 +71,11 @@ so we learn which box moved it.
       It scores 95+ whether the 5 s window ends on its "?" or runs into the next line (start that line with a curiosity word, e.g. "Nobody").
 - [ ] Logic + refine pass: the numbers add up, the flip uses only what the viewer has already seen (no new rule at the twist),
       every clue gets its own "why" line, every proof lands in one listen. Read the whole thing aloud twice before hand-over.
+- [ ] No setup stretch (retention data, 10 Dec 2026, hq/ANALYTICS.md): the story's first event starts by ~5 s, and every line after the hook
+      moves the story toward the anchor. Proofs and world facts ride inside events, never as a list that pauses the story
+      (Ep03 lost a third of its viewers in its 4 proof lines at 7-19 s; v1.04 lost a third in 5 s of setup; both held once the story moved).
+- [ ] Real scripts first (owner, 10 Dec 2026): before outlining, read the closest hits in `hq/script-school/viral/` (transcripts + contact sheets)
+      and say which one the structure learns from and what ours does better. Write 3 different drafts; only the best reaches the owner.
 
 ## Scores (owner, 8 Dec 2026): hook 95+, script quality 95+, uniqueness 95+, or rewrite
 Score every part honestly; a part that breaks its rule scores 0; never round up. A script under 95 on any score is rewritten before the
@@ -100,7 +105,13 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 
 ## Owner script notes log (newest first: date | episode | note)
 - 10 Dec 2026 | TOWN Ep06 | "Give me the next script according to the analytics: the mom and the dad rained video got more views."
-  -> a parent at the heart (CLAUDE.md GO VIRAL 14): Quit Santa, Mom is the answer. First script written to the 2-SECOND TEST.
+  -> a parent at the heart (CLAUDE.md GO VIRAL 14): Quit Santa, "Mom quit before 9, why is she still 32?" (Mom = premise + answer).
+  Written to the 2-SECOND TEST + the other chat's new boxes the same day: no setup stretch (the first event at ~5 s, no proof list),
+  3 drafts (A: "why am I still 13?" soft loophole; B: tonight's countdown, hook 64; C handed over). Real scripts first waits for research.cmd.
+- 10 Dec 2026 | ALL | "You can give way better scripts than what you're giving. Why so weak? Tell me any tool you need." -> my scripts came
+  from titles + view counts (never the hits' real scripts) and from my own scores. Now: `.\research.cmd` (owner's PC) downloads the captions +
+  contact sheets of 42 viral story Shorts into `hq/script-school/viral/`; vidIQ is linked to the channel, so I read our own retention curves;
+  pre-flight boxes "No setup stretch" + "Real scripts first" (3 drafts, the best one only).
 - 10 Dec 2026 | TOWN Ep05 stats (65.6% stayed) | "Make scripts that hook and engage so hard that I see 90 here." -> the 2-SECOND TEST (above) +
   the gate's `star` rule. Ep05's frame 0 had the face asleep and the strange thing off screen; the stake came at 5 s.
 - 10 Dec 2026 | TOWN | "Not limited to In this town with a twist and an ending: any idea in the niche that works and is unique, any story, any twist. It just has to start with In this town and hook people like an anchor." -> the anchor rule (town/README.md Format), CLAUDE.md rule 12, hookcheck's opener check, the TOWN lines in step 4, Pre-flight and Scores.

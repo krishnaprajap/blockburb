@@ -10,10 +10,32 @@ TOWN rows: start Notes with the group [anime] / [movie-tv] / [original] (owner's
 | v1.04 You Laughed? You Lost. (You Laugh, You Lose, Part 1) | 5 Dec 2026 | ? | ? | **1.4K views** (owner, 6 Dec; stayed % not sent yet). Flop: see "v1.04 flop" below + hq/MISTAKES.md F2. |
 | TOWN ep05 Mom's Battery | Dec 2026 (date not sent) | **65.6%** | 34.4% | [original] YouTube, since published (owner, 10 Dec 2026): **3.6K views**. Our best stayed-to-watch so far (v1.01: 60.7%). The owner: "this type is working, let's make more" -> the TOWN anchor rule (town/README.md). Frame 0 = ONE idea with a family stake: Mom asleep at the table, a big "1%" over her head, hook text "MY MOM IS ALMOST DEAD". Its first 5 s scored only 65 at the gate (the floor): hookscore again didn't predict the result. |
 
+## Retention curves (vidIQ -> YouTube Analytics, 10 Dec 2026; the channel is linked, Claude pulls these itself now)
+API numbers, 1-10 Dec 2026 ("views" count from the first frame since Aug 2026; "engaged" = views past the first seconds):
+| Video | Length | Views | Engaged | Avg view | Avg % viewed | Likes | Subs |
+|---|---|---|---|---|---|---|---|
+| v1.03 300 Dads (`o9e2DmfnmDg`) | 0:26 | 8,330 | 4,281 | 24 s | 92.9% | 31 | +4 |
+| v1.02 Grandpa / 10,000 Words (`eMmn2b0IzO0`) | 0:29 | 2,369 | 1,363 | 17 s | 61.3% | 18 | +6 |
+| TOWN ep03 My Twin Stopped (`OcRQJv6PxEw`) | 0:59 | 1,678 | 893 | 43 s | 72.0% | 27 | +1 |
+| v1.04 Superpowers at 13 (`w-Y_5ljcpyQ`) | 0:50 | 1,561 | 725 | 42 s | 84.3% | 19 | +2 |
+| v1.01 Shadow (`U5wfPCr0x3A`) | 0:29 | 1,393 | 763 | 19 s | 66.2% | 19 | +3 |
+Ep04 (`60wUB5bMXVA`) + Ep05 (`ik4YFnzdt1c`): not in the API yet (about 2 days behind). Pull their curves ~12 Dec (5 vidIQ credits each).
+Share of viewers still watching (over 100% = replays):
+- **Ep03 (59 s):** 146% at 0.6 s -> 108% at 7 s -> **76% at 19.5 s** -> 60% at 36 s -> 51% at 58 s. The biggest loss is 7-19.5 s = the four
+  "proof" lines (they live under the street / Mr. Doyle's lawn / the mayor / the dogs): a third of the audience left while the story stood still.
+  The countdown (19.5-36 s) lost less; the payoff (36-58 s) held, better than ~86% of Shorts this long (relative retention 0.86).
+- **v1.04 (50 s):** 177% -> 147% at 4.5 s -> **100% at 10 s** (the setup: "everyone gets a superpower at thirteen... I blew out the candles...
+  nothing. No fire. No flying. Nothing.") -> then nearly flat: 85% at 25 s, **78% at the end**, better than ~95% of Shorts this long.
+  So the "flop" kept its viewers; it lost the feed at frame 0 (the riddle hook) and in its first 10 s, not in the story.
+- **Lesson:** once our stories move, they hold (end-of-video retention is our strength). We lose people in the stretch right after the hook,
+  where the script explains the world (proofs, setup) instead of moving the story. The first story event starts by ~5 s; world facts ride
+  inside events, never as a list (PROCESS.md pre-flight, "No setup stretch").
+
 ## What wins views (owner, 10 Dec 2026): a parent at the heart
 "The mom and the dad rained video got more views than the usual other ones." Our two most-viewed videos put a parent at the heart:
-EU v1.03 It Rained 300 Dads Today (**6,548 views in 24 h**) and TOWN Ep05 Mom's Battery (**3.6K**, and our best stayed-to-watch, 65.6%).
-Every other video we have numbers for got 1.4K or less (v1.04 1.4K, v1.02 41 in its first hour). Do next: a mom or dad at the heart of
+EU v1.03 It Rained 300 Dads Today (**8,330 views**, 92.9% average viewed; 6,548 in its first 24 h) and TOWN Ep05 Mom's Battery
+(**3.6K**, our best stayed-to-watch, 65.6%). Every other video: 1.4K-2.4K (v1.02 2,369 · Ep03 1,678 · v1.04 1,561 · v1.01 1,393; the
+retention table above; Ep04 not in yet). Do next: a mom or dad at the heart of
 the premise or the payoff (the audience is moms 35-45 first, Ep05 `script.md`), every opening built by the 2-SECOND TEST (90% target).
 First script on it: TOWN Ep06 Quit Santa (`town/episodes/ep06-quit-santa/script.md`).
 

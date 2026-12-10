@@ -53,8 +53,8 @@ Target "Stayed to watch" **90%** (owner, 10 Dec 2026; best so far TOWN Ep05 65.6
    + a face reacting to it (eyes open, strong expression); an on-topic sound at 0.0 s; 3-6 words of hook text = the danger; the rule + its danger in the first sentence (by 2 s),
    personal by ~3.5 s; with the sound off a stranger still gets it. `checks.txt` names frame 0's stars (`star <who> 0`): the gate checks they are in frame, big, uncovered,
    eyes open (required from TOWN ep06; other series set `"star0": true` in episode.json). Ep05 lost 34%: Mom asleep at frame 0, her battery off screen (`hq/MISTAKES.md` F3).
-14. (owner, 10 Dec 2026) **Parents win views:** our two most-viewed videos put a parent at the heart (EU v1.03 It Rained 300 Dads Today 6.5K in 24 h,
-   TOWN Ep05 Mom's Battery 3.6K; the rest 1.4K or less). Put a mom or dad at the heart of the premise or the payoff (`hq/ANALYTICS.md`).
+14. (owner, 10 Dec 2026) **Parents win views:** our two most-viewed videos put a parent at the heart (EU v1.03 It Rained 300 Dads Today 8.3K, 6.5K in 24 h;
+   TOWN Ep05 Mom's Battery 3.6K; the rest 1.4K-2.4K). Put a mom or dad at the heart of the premise or the payoff (`hq/ANALYTICS.md`).
 **Scores (owner, 8 Dec 2026, replaces 65+ / 80-90+): every new script = hook 95+, script quality 95+, uniqueness 95+.** Hook = `.claude/skills/yt-script/hookscore.py --hook "<everything said in the first 5 s>"`; quality + uniqueness = the rubric in `hq/script-school/PROCESS.md` ("Scores"), scored honestly, never rounded up. Under 95 on any of the three = rewrite before the owner sees it; all three + "2-sec 8/8" (rule 13) go in the hand-over line. The cold-viewer test still comes first: a plain-fact first sentence (14 words or fewer), never a riddle (v1.04's riddle scored 96 and flopped); say honestly where it is weak. The render gate's hard floor stays 65 (`hookcheck.py`, never lowered; LAB-TEST 1 was voiced at 71 before this rule).
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 
