@@ -71,6 +71,9 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 - Short casual replies; finished files. The owner approves every script, look and render before the next step.
 - "Don't make/create anything" = talk only. Photos (stills) only for reviews; no videos unless asked.
 - Keep tokens low: don't reread files, don't explore, grep for lookups. One codeword (series) per message; never mix ideas.
+- **Sonnet builds, Opus advises** (owner, 10 Dec 2026, fewer tokens per video): `.claude/settings.json` = `model: sonnet` + `advisorModel: opus` (Claude Code's `/advisor`).
+  Each advisor call re-reads the WHOLE chat at Opus price, no cache (measured: 27k tokens on an empty chat), so consult it ONLY: (1) the outline, (2) the finished script + its scores before the owner sees it,
+  (3) the GREEN stills sheet before the owner sees it, (4) a gate check still RED after 2 fixes. Never for lookups, edits or routine steps. One phase per chat (script / stills / render) keeps every call small.
 - "Lock" = approved + frozen; never change locked work without the owner's OK. Ask before anything destructive. Don't re-shoot posted videos.
 - Commit + push important work to `main` (not re-rendered frames or temp files).
 
