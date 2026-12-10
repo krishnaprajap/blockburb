@@ -18,20 +18,22 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
    **TOWN (anchor rule, owner 10 Dec 2026, `town/README.md`):** outline in 4 beats instead: [HOOK] "In this town," + the plain fact + the anchor by ~4 s /
    [BUILD] a new beat every 5-8 s, any engine (proofs, a countdown, a search, suspects, a real-time clock) / [PAYOFF] answers the anchor and every plant /
    [CUT] hard cut on the payoff. The 6 slots above are one option there, not the template.
-5. **Draft from the outline.** 150-168 words (Hex speaks 2.88 words/s; the max is 59.5 s), first person, every line in `voices.md`'s voice.
+5. **Draft from the outline.** 200-220 words (owner, 10 Dec 2026: the short hits speak 3.8 words/s, ours were 2.9; the max is 59.5 s), first person,
+   every line in `voices.md`'s voice. Told like a story to a friend: ~9 words a sentence on average (the hits 8.9, ours were 4.5), clauses
+   chained with and / so / but / until, a full stop only where a beat lands. Choppy 3-5-word fragments read as AI and cost a pause each.
 6. **Review pass, every draft** (the "meta prompt", run on my own draft):
    - Read it aloud line by line: flow, transitions, any line that's awkward to say.
    - Weak sections, confusing parts, missing elements: what doesn't a stranger get?
-   - **The cold-viewer test comes first and decides** (rule 7): write what a stranger knows after 2 s. Not the exact rule = rewrite, whatever hookscore says (v1.04's riddle scored 96).
-   - Scores (owner, 8 Dec 2026): hook 95+ = `python3 .claude/skills/yt-script/hookscore.py --hook "<everything said in the first 5 s, ~15 words>"`
-     (the render gate's hard floor is 65), quality 95+ and uniqueness 95+ (rubric: "Scores" below). hookscore counts words: 95+ needs 2+ "you"
-     (one in the first 6 words), 3 stake words (never, lose, stop, before, die...), 4 curiosity words (except, until, but, before, nobody, why...),
-     2+ numbers or names and 9-24 words, still as a plain fact. Tested: "You never see color, except your soulmate. Until you lose them.
-     But mine stopped before 7:40 Monday." = 95 (ep03's opener = 72, White World's = 71: both under the new bar). And
-     `python3 .claude/skills/yt-script/slopcheck.py script.md` = clean.
+   - **The cold-viewer test comes first and decides** (rule 7): write what a stranger knows after 2 s. Not the exact rule = rewrite (v1.04's riddle scored 96 on hookscore and flopped).
+   - **HOOK TEST** (owner, 10 Dec 2026, replaces hookscore 95+; from the 42 transcribed hits, `outliers.md` "WHAT THE 42 HITS SAY"), 3 boxes:
+     (1) the first sentence = the rule + its consequence, both plain facts, done by ~2 s (the gate allows 2.2 s);
+     (2) a stake that makes it personal by ~5 s ("mine", a mom or dad, an exact deadline);
+     (3) no "?" in the first 5 s (41 of the 42 hits ask none; the render gate checks it from TOWN ep07 / EU v1.05).
+     hookscore.py is retired for scripts: it counts "you", curiosity words and riddles, and gave the hits a median 39 (max 61).
+     Then quality 95+ and uniqueness 95+ (rubric: "Scores" below), and `python3 .claude/skills/yt-script/slopcheck.py script.md` = clean.
    - Every line and action matches `voices.md`.
    - Fix, then run the pass again until nothing is left.
-7. **Pre-flight** (below), every box ticked, then **hand over** the final script only, with the three scores (hook · quality · uniqueness, each 95+) and the angle in one line. Say honestly where it's still weak.
+7. **Pre-flight** (below), every box ticked, then **hand over** the final script only, with hook test 3/3 · quality · uniqueness (each 95+) · 2-sec 8/8 and the angle in one line. Say honestly where it's still weak.
 
 ## 🔴 The 2-SECOND TEST (owner, 10 Dec 2026: target 90% "stayed to watch"; Ep05, our best, got 65.6%)
 The swipe happens in about 1 s, before a viewer hears 4 words. So a script is more than words: it carries its first 2 s as ONE package
@@ -58,27 +60,31 @@ so we learn which box moved it.
 - [ ] The first sentence is a plain fact (no `?`, no "If..."), done by ~2 s, and it passes the cold-viewer test.
 - [ ] The 2-SECOND TEST passes 8/8 (above): frame 0 = the strange thing big + a face reacting (eyes open) + 3-6 words of hook text (`H.hook`, complementing
       the spoken line, not repeating it) + an on-topic sound at 0.0 s; the package is written in script.md and its stars in checks.txt.
-- [ ] 150-168 words (55-59 s, strictly under 59.5 s at Hex's 2.88 words/s).
+- [ ] 200-220 words in flowing ~9-word sentences (55-59 s, strictly under 59.5 s; the gate needs 3.4+ words/s from TOWN ep07 / EU v1.05).
 - [ ] EU + LAB: exact numbers, 3+ proofs, a countdown or escalation, and 3 planted clues, all paid off (listed back) at the end. The last line echoes the first.
 - [ ] TOWN (anchor rule): the voice opens with exactly "In this town,"; the anchor is set by ~4 s and only the end answers it; a new beat every 5-8 s;
       every plant is paid off; the end lands on the payoff (an echo of the first line is a bonus, not a must).
 - [ ] The EU/TOWN cast split holds 100% (TOWN = Hex + new characters only, never EU's cast or rooms).
-- [ ] `slopcheck.py` is clean, there are zero CTAs in the voice or on screen, and the first 5 s score 95+ on hookscore.
+- [ ] `slopcheck.py` is clean, there are zero CTAs in the voice or on screen, and the HOOK TEST passes 3/3 (step 6).
 - [ ] Script quality 95+ and uniqueness 95+ on the rubric (Scores), scored honestly, with the 3 closest existing videos named.
 - [ ] Sends: who forwards this to whom, and why (a friendship, a family sacrifice, a sharp dilemma)?
-- [ ] Timed hook (owner, 9 Dec 2026): the first sentence is 10 syllables or fewer (the gate wants it done by 2.2 s), and the hook fits 5 s at the
-      measured pace of our takes (~5.3 syllables/s inside a sentence, ~0.4 s per sentence break: about 18 syllables in 3 sentences).
-      It scores 95+ whether the 5 s window ends on its "?" or runs into the next line (start that line with a curiosity word, e.g. "Nobody").
+- [ ] Timed hook (owner, 9 Dec 2026): the first sentence is 10-12 syllables (the gate wants it done by 2.2 s), and the hook fits 5 s at the
+      pace of our takes (~5.3 syllables/s inside a sentence at ElevenLabs speed 1.0, ~6 at 1.15; ~0.4 s per sentence break).
+      No "?" in the 5 s window: the line that runs past 5 s carries the story on, it doesn't tease.
 - [ ] Logic + refine pass: the numbers add up, the flip uses only what the viewer has already seen (no new rule at the twist),
       every clue gets its own "why" line, every proof lands in one listen. Read the whole thing aloud twice before hand-over.
 - [ ] Proofs that earn their place (retention + the viral bank, 10 Dec 2026, `outliers.md` VIRAL BANK): after the hook, 3-5 two-beat gags
       (a named townsperson + an exact number, then a deadpan consequence line), ~10-15 s in all, at least one planted for the end (a callback
       or the twist's clue), and the turn by ~18-25 s. Never a list of world facts at a slow pace: Ep03 lost a third of its viewers there
       (4 proofs, 12.5 s, 2.9 words/s, none paid off); v1.04 lost a third in 5 s of setup.
+- [ ] Entertainment pass (owner, 10 Dec 2026: "yours feel boring, AI-ish, not entertaining"): every beat is a laugh, a gasp or an ache, never
+      information alone; 3+ laugh lines (a specific, weird detail + a deadpan consequence); one character with an attitude of their own
+      (a mom, a dad, a grandma, a rival) and one line in their own words; zero lines that would fit any video ("Nobody knew why",
+      "Everything changed", "And that's when"). Read it as a stranger: who would you send it to? A line that only explains = cut it or make it funny.
 - [ ] Real scripts first (owner, 10 Dec 2026): before outlining, read the closest hits in `outliers.md` (VIRAL BANK) + their transcripts/sheets in `hq/script-school/viral/raw/`
       and say which one the structure learns from and what ours does better. Write 3 different drafts; only the best reaches the owner.
 
-## Scores (owner, 8 Dec 2026): hook 95+, script quality 95+, uniqueness 95+, or rewrite
+## Scores (owner, 8 Dec 2026; the hook = the HOOK TEST from 10 Dec): hook test 3/3, script quality 95+, uniqueness 95+, or rewrite
 Score every part honestly; a part that breaks its rule scores 0; never round up. A script under 95 on any score is rewritten before the
 owner sees it. If it still can't reach 95, say which part is stuck and pitch a stronger angle instead of handing it over.
 **Script quality /100**
@@ -87,7 +93,7 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 - 15 Clues: 3 plants disguised as details, all listed back and flipped at the end.
 - 20 Twist: reframes the whole story in one line; a surprise that is fair on a rewatch.
 - 10 Ending: the last line echoes the first; a hard cut that loops; no CTA.
-- 10 Tight: 150-168 words, every line moves the story, `slopcheck.py` clean, every line in `voices.md`'s voice.
+- 10 Tight: 200-220 words in flowing ~9-word sentences, every line moves the story, `slopcheck.py` clean, every line in `voices.md`'s voice.
 - 10 Feeling + sends: one real beat (a laugh, an ache or an "aww") and a clear reason to forward it to someone.
 **TOWN (anchor rule, owner 10 Dec 2026): same 100, three lines read differently** (any structure can score full marks):
 - 15 Proofs -> **Build:** a new beat every 5-8 s that pulls the anchor tighter (proofs, steps, suspects, scares), exact numbers, each bigger than the last.
@@ -115,6 +121,10 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
   -> a parent at the heart (CLAUDE.md GO VIRAL 14): Quit Santa, "Mom quit before 9, why is she still 32?" (Mom = premise + answer).
   Written to the 2-SECOND TEST + the other chat's new boxes the same day: no setup stretch (the first event at ~5 s, no proof list),
   3 drafts (A: "why am I still 13?" soft loophole; B: tonight's countdown, hook 64; C handed over). Real scripts first waits for research.cmd.
+- 10 Dec 2026 | ALL | "Yes, make both changes. After all this, if you still won't give viral scripts I'm going to cancel. Look at other people's
+  videos and scripts, they're on another level: it hooks, their story is very good; yours feels very boring, AI-ish, not entertaining." -> the
+  HOOK TEST replaces hookscore 95+ (CLAUDE.md Scores; hookcheck from TOWN ep07 / EU v1.05), 200-220 words (ElevenLabs speed 1.15, ~9-word
+  flowing sentences; the gate needs 3.4+ words/s), the "Entertainment pass" box (Pre-flight). `hq/MISTAKES.md` F4.
 - 10 Dec 2026 | ALL | "You can give way better scripts than what you're giving. Why so weak? Tell me any tool you need." -> my scripts came
   from titles + view counts (never the hits' real scripts) and from my own scores. Now: `.\research.cmd` (owner's PC) downloads the captions +
   contact sheets of 42 viral story Shorts into `hq/script-school/viral/`; vidIQ is linked to the channel, so I read our own retention curves;

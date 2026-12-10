@@ -11,7 +11,9 @@ update this sheet and log the note in PROCESS.md.
 - He gives facts with exact numbers. His feeling comes in a short line after the fact, not in adjectives: "Five days. Alone."
 - Other characters' lines come out in Hex's own voice ("Patch said, '...'"). We only ever hear Hex.
 - Never: "Earth update one point zero X" out loud (EU), slop words (`slopcheck.py`), a CTA.
-- Sound: ElevenLabs Adam through `engine/voice.py` (about 165 Hz, x1.15). That gives 2.88 words/s (ep03), so 150-168 words fill 55-59 s.
+- Sound: ElevenLabs Adam (speed slider 1.15 from TOWN ep07 / EU v1.05) through `engine/voice.py` (about 165 Hz, x1.15). At slider 1.0 he spoke
+  2.88 words/s (ep03); at 1.15 with ~9-word sentences he runs ~3.7, so 200-220 words fill 55-59 s (the short viral hits: 3.8).
+- He tells it like a story to a friend: flowing sentences chained with and / so / but, contractions, a full stop only where a beat lands.
 - Faces (14): smile, grin, laugh, shock, horror, sad, cry, teary, angry, smug, suspicious, wink, worried, sleep. He acts on every emotional line.
 
 ## Patch: Hex's goofy best friend (EU only, never TOWN)

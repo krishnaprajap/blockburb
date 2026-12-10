@@ -1,1 +1,1 @@
-{ "title": "SELFTEST", "frames": 300, "seconds": 10.0, "audio": "none", "style": 2, "opener": "In this town", "star0": true }
+{ "title": "SELFTEST", "frames": 300, "seconds": 10.0, "audio": "none", "style": 2, "opener": "In this town", "star0": true, "hooktest": true }

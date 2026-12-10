@@ -21,8 +21,10 @@ Below the line is the owner's playbook, word for word. The source is `blockburb_
 ## Hooks: the cold-viewer test comes first, then 95+ (the gate's 65 floor stays)
 - The cold-viewer test decides: a stranger with zero context pauses at 2 s. Do they know the exact rule? A riddle fails this test whatever
   hookscore says (the v1.04 riddle scored 96 and got 1.4K views).
-- (owner, 8 Dec 2026) Every new script's first 5 s score **95+** on hookscore, plus script quality 95+ and uniqueness 95+ (rubric: `hq/script-school/PROCESS.md`, Scores).
-  `engine/hookcheck.py` still fails a video under **65** (the hard floor, never weakened). So a script needs both: a plain-fact first sentence, and 95+ for its first 5 s.
+- (owner, 10 Dec 2026; replaces hookscore 95+ of 8 Dec) Every new script passes the **HOOK TEST 3/3** (CLAUDE.md Scores: the rule + its consequence by ~2 s,
+  a personal stake by ~5 s, no "?" in the first 5 s), plus script quality 95+ and uniqueness 95+ (rubric: `hq/script-school/PROCESS.md`, Scores).
+  hookscore gave the 42 transcribed viral hits a median 39 (`hq/script-school/outliers.md`). `engine/hookcheck.py` checks the "?" and the pace
+  from TOWN ep07 / EU v1.05; episodes already in production keep the hookscore 65 floor they were written to.
 - One opener has passed both. In ep03 "My Twin Stopped" the first 5 s say: "In my town, your twin copies you. Until you die. But mine stopped at 3:12."
   The gate scored it **72 STRONG**. It works because, inside 5 s, it gives the rule as a plain fact, the stake ("until you die"), "but mine" and an exact number.
 - The old "hooks 90+" target (5 Dec 2026) is retired by Part 7: aim high, but never buy points with a riddle.
@@ -43,6 +45,8 @@ Below the line is the owner's playbook, word for word. The source is `blockburb_
 ## Length at Hex's real pace
 In ep03, 167 words ended at 58.0 s: **2.88 words/s** (Adam, run through `engine/voice.py`). The gate's maximum is 59.5 s,
 so aim for **about 150-168 words**, not 170. Price Tag (173 words) would run about 60 s, which is over.
+**From TOWN ep07 / EU v1.05 (owner, 10 Dec 2026): 200-220 words** (ElevenLabs speed slider 1.15 + ~9-word flowing sentences; the short viral hits
+speak 3.8 words/s with 14% of the time silent, ours 2.9 with ~25%). The gate needs 3.4+ words/s.
 
 ## Facts corrected (Part 2 checked against the code)
 - Hex has **14** faces. Part 2's list of faces is right; its count of "12" is not.

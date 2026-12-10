@@ -38,7 +38,8 @@ captions "ONE TWO .*" wrap to [3-9] lines
 ^hook first sentence is a question
 ^hook opener: the voice must open with "In this town,"
 ^hook dead air
-^hook scores \d+ \w+ on hookscore\.py
+^hook question in the first 5 s
+^pace 1\.2 words/s
 ^end 4\.00 s after the last word
 ^NOTE the voice says "banana"
 ^cta the voice says "Subscribe"

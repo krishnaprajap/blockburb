@@ -5,7 +5,10 @@ Prints one line per problem ("hook ...", "end ...", "captions ...") and a last l
   - the first sentence states the strange thing as a plain fact: not a question, not "If ..." (v1.04 / v1.02 flopped)
   - TOWN anchor rule (owner, 10 Dec 2026): TOWN episodes from ep06 open with "In this town," (episode.json "opener" sets one for any episode)
   - first sentence done by ~2 s (<= 2.2 s), no dead air (> 0.8 s silence in the first 3 s, > 1.5 s anywhere)
-  - the hook (everything spoken in the first 5 s) scores 65+ on hookscore.py
+  - the HOOK TEST (owner, 10 Dec 2026; replaces the hookscore 65 floor: hookscore gave the 42 viral hits a median 39, none reached 65):
+    from TOWN ep07 / EU v1.05 (episode.json "hooktest" overrides): no question in the first 5 s (41 of the 42 hits ask none)
+    and the voice runs 3.4+ words/s = 200-220 words in 55-59 s (the short viral hits speak 3.8; ours were 2.9).
+    Older episodes (already in production) keep the hookscore 65 floor they were written to.
   - a sound hit in the first 0.5 s (work/sfx.wav; before the stems exist: the S(..., frame) calls in audio_vXXX.py)
   - ends on the last line: the voice is not cut off and the tail after it (end card) is <= 1.3 s
   - captions: work/captions.ass exists, starts at frame 0 and covers every spoken word
@@ -65,13 +68,26 @@ else:
     for a, b in zip(W, W[1:]):
         g = b["s"] - a["e"]
         if (a["e"] < 3 and g > 0.8) or g > 1.5: P.append(f"hook dead air {g:.2f} s after '{a['w']}' at {a['e']:.2f} s")
+    # 🔴 HOOK TEST (owner, 10 Dec 2026, hq/script-school/outliers.md "WHAT THE 42 HITS SAY"): the hits open with the rule + its consequence
+    # as plain facts and ask no question in the first 5 s; they speak 3.8 words/s. hookscore rewarded "?" and riddles (median 39 for the hits).
+    # From TOWN ep07 / EU v1.05 (episode.json "hooktest" overrides); episodes already in production keep the hookscore floor they were written to.
+    em = re.search(r"[/\\]eu[/\\]episodes[/\\]v1\.(\d+)", ep)
+    new = epj["hooktest"] if "hooktest" in epj else bool((tm and int(tm.group(1)) >= 7) or (em and int(em.group(1)) >= 5))
     hook = " ".join(w["w"] for w in W if w["s"] < 5.0)
-    hs = os.path.join(root, ".claude/skills/yt-script/hookscore.py")
-    if os.path.exists(hs):
-        out = subprocess.run([sys.executable, hs, "--hook", hook], capture_output=True, text=True).stdout
-        m = re.search(r"VERDICT\s+(\d+)\s+(\w+)", out)
-        if m and int(m.group(1)) < 65: P.append(f"hook scores {m.group(1)} {m.group(2)} on hookscore.py (needs 65+): \"{hook}\"")
-        elif m: N.append(f"note: hook {m.group(1)} {m.group(2)}: \"{hook}\"")
+    if new:
+        q = next((w for w in W if w["s"] < 5.0 and "?" in w["w"]), None)
+        if q: P.append(f'hook question in the first 5 s ("{q["w"]}" at {q["s"]:.1f} s): 41 of the 42 viral hits ask none. State the rule + its consequence as plain facts')
+        if secs:
+            wps = len(W) / secs
+            if wps < 3.4: P.append(f"pace {wps:.1f} words/s ({len(W)} words in {secs:.1f} s): write 200-220 words for 55-59 s (the short viral hits speak 3.8 words/s)")
+            else: N.append(f"note: pace {wps:.1f} words/s ({len(W)} words)")
+    else:
+        hs = os.path.join(root, ".claude/skills/yt-script/hookscore.py")
+        if os.path.exists(hs):
+            out = subprocess.run([sys.executable, hs, "--hook", hook], capture_output=True, text=True).stdout
+            m = re.search(r"VERDICT\s+(\d+)\s+(\w+)", out)
+            if m and int(m.group(1)) < 65: P.append(f"hook scores {m.group(1)} {m.group(2)} on hookscore.py (needs 65+): \"{hook}\"")
+            elif m: N.append(f"note: hook {m.group(1)} {m.group(2)}: \"{hook}\"")
     if secs:
         if W[-1]["e"] > secs - 0.1: P.append(f"end voice cut off: last word ends at {W[-1]['e']:.2f} s, video is {secs:.2f} s")
         elif secs - W[-1]["e"] > 1.3: P.append(f"end {secs - W[-1]['e']:.2f} s after the last word (end card 1 s max: end on the twist)")
