@@ -27,9 +27,9 @@ here all along, without wasting time or tokens.
    | HQ | `hq/CHANNEL.md`, `hq/ROADMAP.md` | series folders |
    No codeword: ask which one, and read nothing else until answered. Never mix ideas.
 4. **Model check** (CLAUDE.md "Models per phase"), one line right after the red-list line: Next step = research, ideas, script or post pack and this chat
-   isn't Opus -> "Type `/model opus` then `/effort max` before we start." On Opus -> "Type `/effort max` if you haven't (once per chat)."
-   Next step = voice, stills, audio or render and this chat is Opus -> "Type `/model sonnet` first (fewer tokens; Opus still checks the stills)."
-   Switch before reading anything else: a later switch re-reads the whole chat.
+   isn't Opus -> "Pick **Opus 5.5** in the model menu, then type `/effort max` before we start." On Opus -> "Type `/effort max` if you haven't (once per chat)."
+   Next step = voice, stills, audio or render and this chat is Opus -> "Pick **Sonnet 5.5** in the model menu first (fewer tokens; Opus still checks the stills)."
+   Never tell the owner to type `/model`: the app shows a short name like "sonnet" as "Unsupported model". Switch before reading anything else: a later switch re-reads the whole chat.
    **Report** in 3-4 short lines: the series' status, its **Next step** (from its README), the current phase
    (from `CLAUDE.md`). Then wait for the owner.
 5. **No setup yet.** Run `bash setup.sh` (quick tool check) only when the task actually needs to render or make

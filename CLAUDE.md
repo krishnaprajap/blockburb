@@ -72,9 +72,9 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 - "Don't make/create anything" = talk only. Photos (stills) only for reviews; no videos unless asked.
 - Keep tokens low: don't reread files, don't explore, grep for lookups. One codeword (series) per message; never mix ideas.
 - **Models per phase** (owner, 10 Dec 2026: the strongest model for the words, fewer tokens for the rest):
-  **Research, ideas, script, post pack = Opus 5.5 at max effort**, one chat (`/model opus` + `/effort max`; max can't be saved in settings). No advisor calls there (same model = double cost).
+  **Research, ideas, script, post pack = Opus 5.5 at max effort**, one chat (model menu: Opus 5.5, then type `/effort max`; max can't be saved in settings; never `/model <short name>`: the app shows it as "Unsupported model"). No advisor calls there (same model = double cost).
   Script approved -> tell the owner: new chat on Sonnet for the voice.
-  **Voice, staging, stills, audio, render gate = a NEW chat on Sonnet** (repo default in `.claude/settings.json`, effort high) + the Opus advisor (`advisorModel: opus`).
+  **Voice, staging, stills, audio, render gate = a NEW chat on Sonnet** (repo default `claude-sonnet-5-5` in `.claude/settings.json`, effort high) + the Opus advisor (`advisorModel: claude-opus-5-5`).
   Each advisor call re-reads the WHOLE chat at Opus price, no cache (measured 36.5k tokens with the rules loaded), so consult it ONLY: (1) the shot plan before writing story.js (frame 0 above all),
   (2) the GREEN stills sheet before the owner sees it, (3) a gate check still RED after 2 fixes. Never for lookups, edits or routine steps.
 - "Lock" = approved + frozen; never change locked work without the owner's OK. Ask before anything destructive. Don't re-shoot posted videos.
