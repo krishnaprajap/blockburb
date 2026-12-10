@@ -53,10 +53,10 @@ EVERY EPISODE
      (Claude also reads each Short's full retention curve from YouTube itself: vidIQ is linked to the channel.)
   9. Aim for one Short EVERY day: while one is posted, ask Claude for the next.
 
-RESEARCH (when Claude asks, about 10 minutes; first time: 10 Dec 2026)
+RESEARCH (when Claude asks, about 30 minutes; first time: 10 Dec 2026)
   Go to the project, then:
     .\research.cmd
-  It downloads the captions + a frame sheet of the viral Shorts Claude picked and pushes them to GitHub
+  It makes a transcript + a frame sheet of each viral Short Claude picked and pushes them to GitHub
   (YouTube blocks Claude's cloud computer, not yours). Then tell Claude: research pushed.
   Safe to run again: it skips what it already has.
   If it says YouTube wants a sign-in: close Firefox (signed in to YouTube), then  .\research.cmd -Browser firefox

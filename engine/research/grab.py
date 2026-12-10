@@ -1,35 +1,42 @@
 """grab.py - runs on the owner's PC through research.cmd (YouTube blocks Claude's cloud machine, not a home PC).
 
 For every video in engine/research/targets.txt it saves, in hq/script-school/viral/raw/:
-  <id>.info.json      title, channel, views, likes, comments, length, upload date, description, tags
-  <id>.<lang>.json3   the captions with word timings (YouTube's own speech recognition, or the creator's subtitles)
-  <id>.jpg            one contact sheet: the first 5 s frame by frame (the hook) + one frame every 5 s (the story)
-and index.tsv (one line per video). Videos already done are skipped, so running it again only fetches what is missing.
-Claude turns raw/ into readable transcripts and the script bank.
+  <id>.info.json   title, channel, views, likes, comments, length, upload date, description, tags
+  <id>.txt         the transcript, one line per sentence with its time   (Whisper on this PC: YouTube's own
+  <id>.words.json  every word with its start/end time                      caption server answers 429 to downloaders)
+  <id>.jpg         one contact sheet: the first 5 s frame by frame (the hook) + one frame every 5 s (the story)
+and index.tsv (one line per video). The video itself is downloaded small and deleted right after.
+Videos already done are skipped, so running it again only fetches what is missing.
 
   python engine/research/grab.py                    # everything in targets.txt
   python engine/research/grab.py --browser firefox  # only if YouTube asks to sign in (uses that browser's login)
-  python engine/research/grab.py --selftest         # offline check (no YouTube): targets, options, captions, sheet
+  python engine/research/grab.py --selftest [audio] # offline check (no YouTube): targets, options, sheet (+ transcribe audio)
 """
-import argparse, json, random, shutil, subprocess, sys, tempfile, time
+import argparse, json, os, random, subprocess, sys, tempfile, time
 from pathlib import Path
 
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")      # the repo's Whisper note (setup.sh)
 ROOT = Path(__file__).resolve().parents[2]
 TARGETS = Path(__file__).with_name("targets.txt")
 OUT = ROOT / "hq" / "script-school" / "viral" / "raw"
-HOOK_TIMES = [0, 0.5, 1, 1.5, 2, 3, 4, 5]          # the first 5 s, big thumbs
-STORY_STEP = 5                                      # then one small thumb every 5 s
-BIG, SMALL, PER_ROW = (180, 320), (120, 213), 12    # sheet = 1440 px wide
-LANGS = ["en-orig", "en", "en-US", "en-GB"]         # preference order
+MODEL = "small.en"                                    # ~500 MB, downloaded once; runs on the CPU
+HOOK_TIMES = [0, 0.5, 1, 1.5, 2, 3, 4, 5]             # the first 5 s, big thumbs
+STORY_STEP = 5                                        # then one small thumb every 5 s
+BIG, SMALL, PER_ROW = (180, 320), (120, 213), 12      # sheet = 1440 px wide
 KEEP = ("id", "title", "channel", "channel_id", "channel_follower_count", "view_count", "like_count",
         "comment_count", "duration", "upload_date", "description", "tags", "webpage_url")
-BOT_WORDS = ("not a bot", "sign in to confirm", "confirm you", "429", "too many requests")
 
 try: sys.stdout.reconfigure(errors="replace")
 except Exception: pass
 
 
 def say(*a): print(*a, flush=True)
+
+
+def first_line(e): return (str(e).strip().splitlines() or ["?"])[0][:180]
+def is_429(msg): m = msg.lower(); return "429" in m or "too many requests" in m
+def is_bot(msg): m = msg.lower(); return "not a bot" in m or "sign in to confirm" in m
 
 
 def tempdir():
@@ -47,26 +54,22 @@ def read_targets(path=TARGETS):
     return out
 
 
+class Quiet:   # yt-dlp's own messages off: one clear line per video instead
+    def debug(self, m): pass
+    def info(self, m): pass
+    def warning(self, m): pass
+    def error(self, m): pass
+
+
 def ydl_opts(tmp, browser=None):
-    o = {"quiet": True, "no_warnings": True, "noprogress": True, "noplaylist": True,
+    o = {"quiet": True, "no_warnings": True, "noprogress": True, "noplaylist": True, "logger": Quiet(),
+         "color": {"stdout": "no_color", "stderr": "no_color"},
          "retries": 3, "extractor_retries": 2, "sleep_interval_requests": 0.75, "socket_timeout": 30,
          "js_runtimes": {"node": {}, "deno": {}}, "remote_components": ["ejs:github"],
-         "outtmpl": {"default": str(Path(tmp) / "%(id)s.%(ext)s")}}
+         "format": "bv*[height<=640]+ba/b[height<=640]/bv*+ba/b",
+         "outtmpl": {"default": str(Path(tmp) / "video.%(ext)s")}}
     if browser: o["cookiesfrombrowser"] = (browser,)
     return o
-
-
-def pick_caption(files, info):
-    """Best English caption file: the creator's own subtitles first, then YouTube's speech recognition."""
-    manual = set((info.get("subtitles") or {}).keys())
-    def rank(p):
-        lang = p.name.split(".")[-2]
-        pref = LANGS.index(lang) if lang in LANGS else len(LANGS)
-        return (0 if lang in manual else 1, pref, 0 if p.suffix == ".json3" else 1)
-    files = sorted(files, key=rank)
-    if not files: return None, None
-    lang = files[0].name.split(".")[-2]
-    return files[0], ("subtitles" if lang in manual else "auto")
 
 
 def frame(video, t, dest):
@@ -109,113 +112,152 @@ def make_sheet(video, duration, header, dest, tmp):
     return True
 
 
+_model = None
+def whisper():
+    global _model
+    if _model is None:
+        from faster_whisper import WhisperModel
+        say(f"  loading the speech-to-text model ({MODEL}; the first time it downloads ~500 MB)...")
+        _model = WhisperModel(MODEL, device="cpu", compute_type="int8")
+    return _model
+
+
+def stamp(t): return f"{int(t // 60)}:{t % 60:04.1f}"
+
+
+def audio16k(media):
+    """The sound as 16 kHz mono floats, decoded by ffmpeg (faster-whisper's own decoder breaks on new PyAV versions)."""
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(media), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                       capture_output=True)
+    if r.returncode != 0: raise RuntimeError("ffmpeg could not read the sound: " + r.stderr.decode(errors="replace")[:200])
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
+def transcribe(media, base):
+    """<base>.words.json (every word with its time) + <base>.txt (one line per sentence). Returns the word count."""
+    segs, _ = whisper().transcribe(audio16k(media), language="en", word_timestamps=True, condition_on_previous_text=False)
+    out, lines, n = [], [], 0
+    for s in segs:
+        words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2), "p": round(w.probability, 2)}
+                 for w in (s.words or [])]
+        n += len(words)
+        out.append({"s": round(s.start, 2), "e": round(s.end, 2), "text": s.text.strip(), "words": words})
+        lines.append(f"[{stamp(s.start)}] {s.text.strip()}")
+    Path(f"{base}.words.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    Path(f"{base}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return n
+
+
 def grab(vid, note, browser=None):
-    """Returns 'ok' / 'skip' / an error text."""
+    """Returns 'skip' / 'ok ...' / 'FAILED: ...'. Raises on a YouTube error (the caller retries a 429)."""
     import yt_dlp
-    info_path = OUT / f"{vid}.info.json"
-    done_caps = list(OUT.glob(f"{vid}.*.json3")) + list(OUT.glob(f"{vid}.*.vtt"))
-    if info_path.exists() and done_caps and (OUT / f"{vid}.jpg").exists(): return "skip"
+    base = OUT / vid
+    have = {k: Path(f"{base}.{k}").exists() for k in ("info.json", "txt", "jpg")}
+    if all(have.values()): return "skip"
     url = f"https://www.youtube.com/shorts/{vid}"
     with tempdir() as tmp:
         tmp = Path(tmp)
-        # 1) info + captions (no video)
-        o = dict(ydl_opts(tmp, browser), skip_download=True, writesubtitles=True, writeautomaticsub=True,
-                 subtitleslangs=LANGS, subtitlesformat="json3/vtt/best", ignore_no_formats_error=True)
-        with yt_dlp.YoutubeDL(o) as ydl:
+        with yt_dlp.YoutubeDL(ydl_opts(tmp, browser)) as ydl:
             info = ydl.extract_info(url, download=True)
         keep = {k: info.get(k) for k in KEEP}
         keep["description"] = (keep.get("description") or "")[:800]
         keep["picked_from"] = note
-        cap, kind = pick_caption([p for p in tmp.iterdir() if p.suffix in (".json3", ".vtt")], info)
-        keep["captions"] = kind or "none"
-        if cap:
-            for old in done_caps: old.unlink()
-            shutil.copy(cap, OUT / cap.name)
-            keep["caption_file"] = cap.name
-        info_path.write_text(json.dumps(keep, indent=1, ensure_ascii=False), encoding="utf-8")
-        # 2) a small copy of the video, only to cut the frames for the sheet (deleted after)
-        sheet_ok = (OUT / f"{vid}.jpg").exists()
-        if not sheet_ok:
-            o = dict(ydl_opts(tmp, browser),
-                     format="bv*[height<=640][ext=mp4]/bv*[height<=640]/bv*[height<=900]/wv*/w",
-                     outtmpl={"default": str(tmp / "video.%(ext)s")})
-            try:
-                with yt_dlp.YoutubeDL(o) as ydl: ydl.download([url])
-                vids = [p for p in tmp.iterdir() if p.name.startswith("video.") and not p.name.endswith(".part")]
-                if vids:
-                    head = f"{info.get('view_count') or 0:,} views | {info.get('duration') or 0}s | {info.get('channel')} | {info.get('title')}"
-                    sheet_ok = make_sheet(vids[0], info.get("duration"), head, OUT / f"{vid}.jpg", tmp)
-            except Exception as e:
-                say(f"      (no frames: {(str(e).splitlines() or ['?'])[0][:120]})")
-        if cap and sheet_ok: return "ok"
-        if cap: return "ok, no frames"
-        if sheet_ok: return "ok, no captions"
-        return "FAILED: no captions and no frames"
+        Path(f"{base}.info.json").write_text(json.dumps(keep, indent=1, ensure_ascii=False), encoding="utf-8")
+        media = [p for p in tmp.iterdir() if p.name.startswith("video.") and p.suffix not in (".part", ".ytdl")]
+        if not media: return "FAILED: downloaded nothing"
+        media = max(media, key=lambda p: p.stat().st_size)
+        got = []
+        if not have["jpg"]:
+            head = f"{info.get('view_count') or 0:,} views | {info.get('duration') or 0}s | {info.get('channel')} | {info.get('title')}"
+            if make_sheet(media, info.get("duration"), head, Path(f"{base}.jpg"), tmp): got.append("frames")
+        if not have["txt"]:
+            got.append(f"{transcribe(media, base)} words")
+        return "ok: " + (", ".join(got) or "info")
 
 
 def write_index():
-    rows = ["id\tviews\tseconds\tcaptions\tframes\tchannel\ttitle"]
+    rows = ["id\tviews\tseconds\twords\tframes\tchannel\ttitle"]
     infos = []
     for p in OUT.glob("*.info.json"):
         try: infos.append(json.loads(p.read_text(encoding="utf-8")))
         except Exception: pass
     for i in sorted(infos, key=lambda i: -(i.get("view_count") or 0)):
-        rows.append("\t".join(str(x) for x in (i.get("id"), i.get("view_count"), i.get("duration"), i.get("captions"),
+        w = OUT / f"{i.get('id')}.words.json"
+        try: words = sum(len(s["words"]) for s in json.loads(w.read_text(encoding="utf-8"))) if w.exists() else 0
+        except Exception: words = 0
+        rows.append("\t".join(str(x) for x in (i.get("id"), i.get("view_count"), i.get("duration"), words,
                     "yes" if (OUT / f"{i.get('id')}.jpg").exists() else "no", i.get("channel"), i.get("title"))))
     (OUT / "index.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     return len(infos)
 
 
-def selftest():
+def selftest(audio=None):
     import yt_dlp
     t = read_targets()
     bad = [v for v, _ in t if len(v) != 11]
     assert t and not bad, f"targets.txt: bad ids {bad}"
     assert len({v for v, _ in t}) == len(t), "targets.txt: duplicate ids"
-    with tempfile.TemporaryDirectory() as tmp:
+    assert is_429("ERROR: HTTP Error 429: Too Many Requests") and not is_bot("HTTP Error 429")
+    assert is_bot("Sign in to confirm you’re not a bot")
+    with tempdir() as tmp:
         tmp = Path(tmp)
-        with yt_dlp.YoutubeDL(dict(ydl_opts(tmp), skip_download=True, writeautomaticsub=True, subtitleslangs=LANGS)): pass
-        for n in ("abc.en.json3", "abc.en-orig.json3", "abc.en.vtt", "abc.fr.json3"): (tmp / n).write_text("{}")
-        c, k = pick_caption(list(tmp.glob("abc.*")), {"subtitles": {}})
-        assert c.name == "abc.en-orig.json3" and k == "auto", c
-        c, k = pick_caption(list(tmp.glob("abc.*")), {"subtitles": {"en": []}})
-        assert c.name == "abc.en.json3" and k == "subtitles", c
+        with yt_dlp.YoutubeDL(ydl_opts(tmp)): pass
         v = tmp / "v.mp4"
         r = subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=360x640:rate=30:duration=37",
                             "-pix_fmt", "yuv420p", str(v)], capture_output=True)
         assert r.returncode == 0, r.stderr.decode()[:300]
         ok = make_sheet(v, 37, "selftest | 37s | emoji dropped \U0001F600", tmp / "sheet.jpg", tmp)
         from PIL import Image
-        im = Image.open(tmp / "sheet.jpg")
-        assert ok and im.size == (1440, 34 + 320 + 213), im.size
-    say(f"selftest OK: {len(t)} targets, yt-dlp {yt_dlp.version.__version__}, captions picker, sheet {im.size}")
+        with Image.open(tmp / "sheet.jpg") as im: size = im.size
+        assert ok and size == (1440, 34 + 320 + 213), size
+        msg = f"selftest OK: {len(t)} targets, yt-dlp {yt_dlp.version.__version__}, sheet {size}"
+        if audio:
+            t0 = time.time(); n = transcribe(Path(audio), tmp / "a")
+            first = (tmp / "a.txt").read_text(encoding="utf-8").splitlines()[:2]
+            assert n > 20, n
+            msg += f", transcribe {n} words in {time.time() - t0:.0f} s: {first}"
+    say(msg)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--browser", default=None, help="firefox / chrome / edge: use that browser's YouTube login")
-    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--selftest", nargs="?", const="", default=None, metavar="AUDIO")
     a = ap.parse_args()
-    if a.selftest: return selftest()
+    if a.selftest is not None: return selftest(a.selftest or None)
     OUT.mkdir(parents=True, exist_ok=True)
     t = read_targets()
-    say(f"{len(t)} videos -> {OUT.relative_to(ROOT)}")
+    say(f"{len(t)} videos -> {OUT.relative_to(ROOT)}  (each: download small, frames, transcript, delete the video)")
+    try: whisper()                         # load (and the first time download) the model before any video
+    except Exception as e:
+        say(f"\nThe speech-to-text model did not start: {first_line(e)}\nSend Claude a screenshot of this.")
+        return 1
     good = fails = 0
     for n, (vid, note) in enumerate(t, 1):
-        try:
-            r = grab(vid, note, a.browser)
-        except Exception as e:
-            r = "FAILED: " + (str(e).splitlines() or ["?"])[0][:160]
+        for attempt in range(3):
+            try:
+                r = grab(vid, note, a.browser); break
+            except Exception as e:
+                r = "FAILED: " + first_line(e)
+                if is_429(r) and attempt < 2:
+                    wait = 120 * (attempt + 1)
+                    say(f"  {n:2d}/{len(t)} {vid}  YouTube says slow down: waiting {wait} s, then trying again...")
+                    time.sleep(wait); continue
+                break
         say(f"  {n:2d}/{len(t)} {vid}  {r}   ({note[:50]})")
         if r.startswith("FAILED"):
             fails += 1
-            if any(w in r.lower() for w in BOT_WORDS):
+            if is_bot(r):
                 say("\nYouTube wants a sign-in. If Firefox is signed in to YouTube on this PC: close Firefox, then run"
                     "  .\\research.cmd -Browser firefox   (no Firefox? send Claude a screenshot)")
                 break
+            if is_429(r):
+                say("\nYouTube is slowing this PC down. Run  .\\research.cmd  again in about an hour: it continues where it stopped.")
+                break
         else:
             good += 1
-            if r != "skip": time.sleep(random.uniform(2, 4))
+            if r != "skip": time.sleep(random.uniform(3, 6))
     total = write_index()
     say(f"\n{good} of {len(t)} done ({fails} failed). index.tsv lists {total} videos.")
     return 0 if good else 1
