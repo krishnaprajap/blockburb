@@ -13,7 +13,9 @@ the real scripts of the niche's current hits, and YouTube blocks Claude's cloud 
 - Re-run with a new list: edit `engine/research/targets.txt` (ids from vidIQ outliers or a channel's Shorts tab), the owner runs `.\research.cmd`.
 - **`local/` (10 Dec 2026): video files the owner already has.** On the PC they go in `research-videos\` in the repo folder (gitignored: the
   videos never leave the PC; any names; a subfolder's name = the channel; zips are unpacked), then `.\research.cmd`. If that folder is empty
-  and the YouTube list is done, a folder window opens and the owner picks where the videos are (first run 10 Dec found the folder empty). Same files per video as raw/, plus
+  and the YouTube list is done, a folder window opens and the owner picks where the videos are (first run 10 Dec found the folder empty).
+  More folders: `engine/research/videos.txt` (one per line, `~` = the user folder, `| N` = expected count: far more lists them by
+  subfolder and asks first, so the owner's own phone videos never go to GitHub by accident). 10 Dec: `~/Downloads/Mobile Devices | 37`. Same files per video as raw/, plus
   `<id>.f0.jpg` (frame 0, 540x960), `<id>.shots.jpg` (the first 2 s at 10 points, then every shot as its first | last frame + camera move)
   and `<id>.shots.json` (every cut, shot lengths, camera zoom/pan per shot, light + colour, the sound in 0-3 s). Id = file name slug + 6 characters.
   Numbers: `python3 engine/research/analyze.py --dir local`. Our own renders the same way, to compare:

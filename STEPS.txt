@@ -60,6 +60,7 @@ EVERY EPISODE
 
 RESEARCH (when Claude asks, about 1 minute a video; first time: 10 Dec 2026)
   Videos you already have (e.g. a channel to study): put them in the folder research-videos inside the project folder,
+  OR tell Claude the folder they are in (Claude adds it to engine/research/videos.txt),
   OR just run the command below: if research-videos is empty, a window opens and you pick the folder where your videos are
   (zip files are fine; any file names; the videos stay on your PC, never on GitHub).
   Go to the project, then:

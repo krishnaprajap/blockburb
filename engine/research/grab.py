@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TARGETS = Path(__file__).with_name("targets.txt")
 OUT = ROOT / "hq" / "script-school" / "viral" / "raw"
 VIDEOS = ROOT / "research-videos"                     # the owner's own video files (gitignored: never pushed)
+FOLDERS = Path(__file__).with_name("videos.txt")      # more folders of the owner's videos (e.g. ~/Downloads/...)
 LOCAL = ROOT / "hq" / "script-school" / "viral" / "local"
 VIDEO_EXT = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi", ".3gp", ".ts", ".flv", ".wmv", ".mpg", ".mpeg", ".m2ts", ".mts", ".ogv")
 MODEL = "small.en"                                    # ~500 MB, downloaded once; runs on the CPU
@@ -442,6 +443,38 @@ def folder_report(folder, deep=True):
     return f"{len(files)} files, none of them a video: " + ", ".join(f"{k} x{v}" for k, v in sorted(kinds.items(), key=lambda kv: -kv[1])[:6])
 
 
+def read_video_folders(path=FOLDERS):
+    """videos.txt: [(folder, expected count or None)]; '~' = the user folder."""
+    out = []
+    if not path.exists(): return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"): continue
+        f, _, n = s.partition("|")
+        out.append((Path(os.path.expanduser(f.strip().strip('"'))), int(n) if n.strip().isdigit() else None))
+    return out
+
+
+def gather(folder, expect=None, deep=True):
+    """[(video, folder)] for one folder of the owner's videos (zips unpacked). Far more than expected = list + ask first."""
+    if not folder.is_dir(): say(f"{folder} : not found"); return []
+    dests = unzip_videos(folder, deep)
+    vids = local_videos(folder, deep) + ([] if deep else [v for d in dests for v in local_videos(d)])
+    if not vids: say(f"{folder} : no videos ({folder_report(folder, deep)})"); return []
+    if expect and len(vids) > expect + 5:
+        by = {}
+        for v in vids: k = v.parent.relative_to(folder).as_posix(); k = "(the folder itself)" if k == "." else k; by[k] = by.get(k, 0) + 1
+        say(f"{folder} : {len(vids)} videos, far more than the {expect} expected:")
+        for k, n in sorted(by.items(), key=lambda kv: -kv[1])[:12]: say(f"   {n:4d}  {k}")
+        try: ok = input(f"Study ALL {len(vids)} of them? Their transcripts + frames go to GitHub. (y/n) ")
+        except EOFError: ok = "n"
+        if not ok.strip().lower().startswith("y"):
+            say("  skipped them. Next, pick the folder that holds ONLY the videos to study (only that folder is read, not its"
+                " subfolders), or send Claude a screenshot of this list."); return []
+    say(f"{len(vids)} videos in {folder} -> {LOCAL.relative_to(ROOT)}  (frames, shots, transcript; the videos stay on this PC)")
+    return [(v, folder) for v in vids]
+
+
 def pick_folder():
     """A normal Windows folder window: the owner picks the folder that holds the videos. None if cancelled / no window."""
     try:
@@ -646,37 +679,30 @@ def main():
         write_index(out)
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
-    folder = videos_folder(); folder.mkdir(exist_ok=True)
-    unzip_videos(folder)
-    vids, t, deep = local_videos(folder), read_targets(TARGETS), True
+    t = read_targets(TARGETS)
     youtube_done = all((OUT / f"{v}.{k}").exists() for v, _ in t for k in ("info.json", "txt", "jpg"))
-    if not vids:
-        say(f"{folder} : no videos ({folder_report(folder)})")
-        if youtube_done and not a.no_pick and sys.platform.startswith("win"):
-            say("Nothing else to do, so: PICK THE FOLDER WITH YOUR VIDEOS in the window that opens now"
-                " (it may be behind this window; Cancel = none)...")
-            chosen = pick_folder()
-            if chosen:
-                dests = unzip_videos(chosen, deep=False)
-                vids, folder, deep = local_videos(chosen, deep=False) + [v for d in dests for v in local_videos(d)], chosen, False
-                if not vids: say(f"{chosen} : no videos ({folder_report(chosen, deep=False)})")
-                elif len(vids) > 60:
-                    ok = input(f"{len(vids)} videos in {chosen}. Study ALL of them? Their transcripts + frames go to GitHub. (y/n) ")
-                    if not ok.strip().lower().startswith("y"): vids = []
-    if vids: say(f"{len(vids)} videos in {folder} -> {LOCAL.relative_to(ROOT)}  (each: frames, shots, transcript; the videos stay on this PC)")
+    rv = videos_folder(); rv.mkdir(exist_ok=True)
+    jobs = gather(rv)
+    for folder, expect in read_video_folders(FOLDERS): jobs += gather(folder, expect)
+    if not jobs and youtube_done and not a.no_pick and sys.platform.startswith("win"):
+        say("Nothing else to do, so: PICK THE FOLDER WITH YOUR VIDEOS in the window that opens now"
+            " (it may be behind this window; Cancel = none)...")
+        chosen = pick_folder()
+        if chosen: jobs = gather(chosen, 60, deep=False)
+    jobs = list(dict.fromkeys(jobs))
     say(f"{len(t)} YouTube videos in targets.txt -> {OUT.relative_to(ROOT)}  (each: download small, frames, transcript, delete the video)")
     try: whisper()                         # load (and the first time download) the model before any video
     except Exception as e:
         say(f"\nThe speech-to-text model did not start: {first_line(e)}\nSend Claude a screenshot of this.")
         return 1
     lg = lf = ls = 0
-    if vids:
+    if jobs:
         LOCAL.mkdir(parents=True, exist_ok=True)
-        for n, p in enumerate(vids, 1):
-            try: vid, r = grab_local(p, LOCAL, root=folder)
+        for n, (p, root) in enumerate(jobs, 1):
+            try: vid, r = grab_local(p, LOCAL, root=root)
             except Exception as e: vid, r = p.name, "FAILED: " + first_line(e)
             if r == "skip": ls += 1; continue
-            say(f"  {n:2d}/{len(vids)} {vid}  {r}")
+            say(f"  {n:2d}/{len(jobs)} {vid}  {r}")
             if r.startswith("FAILED"): lf += 1
             else: lg += 1
         write_index(LOCAL)
@@ -707,9 +733,9 @@ def main():
             good += 1
             time.sleep(random.uniform(3, 6))
     total = write_index(OUT)
-    if vids: say(f"\n{folder.name}: {lg} done, {lf} failed, {ls} already done.")
+    if jobs: say(f"\nyour videos: {lg} done, {lf} failed, {ls} already done.")
     say(f"YouTube list: {good} done, {fails} failed, {skips} already done. raw/index.tsv lists {total} videos.")
-    if vids and lf and not lg and not ls: return 1
+    if jobs and lf and not lg and not ls: return 1
     return 0 if (good or skips or lg or ls) else 1
 
 

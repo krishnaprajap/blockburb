@@ -1,0 +1,5 @@
+# More folders of the owner's own video files for research.cmd (grab.py also always reads research-videos/ in the repo).
+# One folder per line. ~ = the user folder (C:\Users\<you>), so no user names land on GitHub. Subfolders are read too.
+# Optional "| N" = how many videos are expected: far more than that (+5) lists them by subfolder and asks before studying.
+# 10 Dec 2026: the 37 reference reels of one viral "In this town" channel (owner: "the files are here").
+~/Downloads/Mobile Devices | 37
