@@ -188,3 +188,35 @@ Patterns and short quotes only: never reuse a story, a character or a line.
   hook text over the picture is rare (3 of 16, all in-world: a poster, a timer, name signs).
 - **Our Ep03 against them:** the same structure, but our 4 proofs were world facts at 2.9 words/s with nothing planted (7-19.5 s, where a third
   of viewers left). Theirs are faster, named, funny, and one pays off at the end.
+
+## GOOPIE.YT: THE HOUSE FORMULA (10 Dec 2026: the owner's 37 reels of one "In this town" channel, ~500K views each; `hq/script-school/viral/local/`)
+Numbers: `analyze.py --dir local`. 1:43-2:49 long (median 128 s, 414 words, 3.2 words/s, first sentence done at ~2.7 s), a cut every 1.6 s
+(median 81 shots), the camera moving in 70% of shots, bright daylight (luma ~136, saturation ~126). Patterns and short quotes only: never their stories, characters or lines.
+1. **"In this town," + a concrete, visual absurdity** (36 of 37). Two engines: a giant treasure hunt ("a ball pit as deep as the ocean... one golden ball...
+   whoever finds it never has to work again"; a haystack + a golden needle; 10,000 mattresses + a pea) or a power everyone has (your search history above
+   your head, texts come true, your reflection is one hour ahead, you turn into an animal).
+2. **"See that guy?" + a two-beat gag with a time stamp** (28 of 37 by 15 s; 11 inside 5 s; median 5.8 s): "His mom said five more minutes. That was in 2009."
+   / "He's been digging since he was nine. He's 41." / "He's our doctor. He just googled 'where is the kidney'. Anyways, we're looking for a new doctor."
+3. **"My name is Eli, and in our town, [the rule again, with the mechanics]"** (28 of 37 by 15 s), often "Here's how it works." / "The rules are simple." (15).
+   Then 6-10 rapid gags, one line + a deadpan consequence each, mostly family and townsfolk: **Grandma in 27 of 37** (Mom 8, Dad 9), the mayor 21, a pet sidekick 14
+   ("I have a frog. His name is Kevin. On day one, Kevin jumped into the hay, so now I'm looking for a frog in a haystack. That's worse. The frog moves.").
+4. **The hero is the underdog of the rule** (one centimeter too short for the pit, a spoon instead of a leaf blower, a hamster in a town of lions), and his odd
+   little item is planted early as a joke ("So I stay outside with my ball. It's old. It's dirty. It doesn't even bounce.").
+5. **The turn: the whole town acts at once and fails, or the danger arrives** ("Last summer, the mayor had an idea: take every ball out." / "Last week,
+   the whole town said enough." / the mayor texts "town meteor at five").
+6. **The payoff: the underdog's planted item or trait wins**, fair on a rewatch: the dirty ball was the golden one (it broke the mayor's foot: "plastic
+   balls don't do that"); Grandma's hairpin was the needle ("I found it in the hay when I was six. It holds my bun."); he texts "The meteor is super tiny";
+   the quiet new kid with glasses is a T-Rex.
+7. **The ending: 2-3 callbacks** ("I made the sign one centimeter shorter." "Grandma got her glasses back." "And that kid? He's still in there. Five more
+   minutes.") or the rule turned on the hero as a last joke ("Eli, you're the goat!" "Oh, no."). 3 end with a creepy "Just one question... Because maybe...".
+   7 end on a comment request: we never do (CLAUDE.md rule 6).
+8. **The voice = a kid telling a friend:** "See that guy?", "Here's how it works.", "Best day of my life.", "That was worse!", "Nobody checks dogs.", "And me?"
+9. **The picture:** every line gets its own literal shot (1-2.5 s); signs that explain the gag with the sound off ("FIND THE GOLDEN BALL", "SHALLOW END",
+   "YOU MUST BE THIS TALL"); one-word captions mid-screen; frame 0 = the rule's object huge and already moving (a kid jumping in, a fast pull-back to an
+   ocean of balls by 2 s) or a wide shot of the town; **no hook text over the picture** (only in-world UI: search bubbles, a comment panel); faces mostly medium shots.
+10. **Re-runs:** a winning rule comes back with a new mechanic ("you don't buy animals: you plant them / fish for them / steal eggs / throw food") and the same
+   cast (Eli, Grandma, Kevin, the mayor).
+**Our Ep06, measured the same way:** cuts every ~1.9 s (close), 2.9 words/s (theirs 3.2; ours 3.4+ from Ep07), ~3 gags before the turn (theirs 6-10), a dark
+night mystery (theirs: bright comedy), Hex watches the story happen (theirs: the underdog makes it happen), it ends on an ache (theirs: on a joke callback).
+**What fits our 58 s:** rule + "See that ___?" gag by ~5 s, name + mechanics by ~8 s, 5-6 gags (Grandma + one parent) to ~25 s with the underdog's item planted,
+the town-wide turn at ~25-30 s, the item wins at ~45 s, 2 callbacks to the end.

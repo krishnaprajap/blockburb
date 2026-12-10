@@ -92,7 +92,9 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   `~\Downloads\Mobile Devices` (`engine/research/videos.txt`; the first run found research-videos empty). The owner runs `.\research.cmd` (videos stay on the PC) -> `hq/script-school/viral/local/` (transcripts, frame 0,
   shot sheets: cuts, camera, light). Then Claude breaks down their hook, script and animation style (`analyze.py --dir local` + the sheets,
   compared with our ep06 the same way) into our recipe: their formula, our own stories and lines (never their scripts). Feeds Ep07's script.
-- **Next step:** the owner runs the reference study above, says "research pushed" (+ the channel's name). **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
+- **Reference study DONE (10 Dec):** the channel is goopie.yt (37 reels); its house formula + how our Ep06 compares = `hq/script-school/outliers.md`
+  ("GOOPIE.YT: THE HOUSE FORMULA"). Three questions wait for the owner: allow a "See that ___?" pointer in the first 5 s, frame-0 hook text vs their in-world signs, bright comedy light.
+- **Next step:** **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
   then `.\research.cmd`). Then the script (Opus chat): Mom's One No (draft 1 under its pitch in `research-2026-12-10.md`, not approved) or Last Pickup.
   The owner sends Ep06's "stayed to watch" % after ~24 h -> `hq/ANALYTICS.md`.
