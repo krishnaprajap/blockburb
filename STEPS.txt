@@ -23,7 +23,9 @@ ONE TIME ONLY (YouTube account, 2 minutes)
 
 EVERY EPISODE
   1. New chat in Claude: type  /blockburb EU   (or TOWN, LAB, GAME, HQ)
-     Model menu: pick Sonnet (Opus checks the script and stills by itself = fewer tokens).
+     Claude's first message says if the model fits the next step:
+       Research, ideas, script:  type  /model opus  then  /effort max  (strongest; type max in EVERY script chat).
+       Voice, stills, render:    a NEW chat on Sonnet (fewer tokens; Opus still checks the shots and stills).
   2. Say "give me ideas"      -> Claude sends a scored list. Pick one.
   3. Say "write the script"   -> script comes in chat. Approve or ask for changes.
   4. Make the voice in ElevenLabs and send the file to Claude:

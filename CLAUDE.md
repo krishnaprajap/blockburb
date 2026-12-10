@@ -71,9 +71,12 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 - Short casual replies; finished files. The owner approves every script, look and render before the next step.
 - "Don't make/create anything" = talk only. Photos (stills) only for reviews; no videos unless asked.
 - Keep tokens low: don't reread files, don't explore, grep for lookups. One codeword (series) per message; never mix ideas.
-- **Sonnet builds, Opus advises** (owner, 10 Dec 2026, fewer tokens per video): `.claude/settings.json` = `model: sonnet` + `advisorModel: opus` (Claude Code's `/advisor`).
-  Each advisor call re-reads the WHOLE chat at Opus price, no cache (measured: 27k tokens on an empty chat), so consult it ONLY: (1) the outline, (2) the finished script + its scores before the owner sees it,
-  (3) the GREEN stills sheet before the owner sees it, (4) a gate check still RED after 2 fixes. Never for lookups, edits or routine steps. One phase per chat (script / stills / render) keeps every call small.
+- **Models per phase** (owner, 10 Dec 2026: the strongest model for the words, fewer tokens for the rest):
+  **Research, ideas, script, post pack = Opus 5.5 at max effort**, one chat (`/model opus` + `/effort max`; max can't be saved in settings). No advisor calls there (same model = double cost).
+  Script approved -> tell the owner: new chat on Sonnet for the voice.
+  **Voice, staging, stills, audio, render gate = a NEW chat on Sonnet** (repo default in `.claude/settings.json`, effort high) + the Opus advisor (`advisorModel: opus`).
+  Each advisor call re-reads the WHOLE chat at Opus price, no cache (measured 36.5k tokens with the rules loaded), so consult it ONLY: (1) the shot plan before writing story.js (frame 0 above all),
+  (2) the GREEN stills sheet before the owner sees it, (3) a gate check still RED after 2 fixes. Never for lookups, edits or routine steps.
 - "Lock" = approved + frozen; never change locked work without the owner's OK. Ask before anything destructive. Don't re-shoot posted videos.
 - Commit + push important work to `main` (not re-rendered frames or temp files).
 
