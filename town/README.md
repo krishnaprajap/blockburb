@@ -29,7 +29,7 @@ It just has to start with In this town and be viral: it has to hook people like 
   back, echo) is now ONE toolbox, not the template: a one-night race, a search, a real-time countdown, a whodunit or an escalation all work.
 - **Still law (our numbers proved it):** GO VIRAL 1-3 (frame 0 = the strange thing + a strong face + 3-6 words of hook text + an SFX hit;
   voice from frame 0), the picture shows what the voice says, 55-59 s, ONE complete story, no CTA (the question goes in the pinned comment),
-  Hex narrates in first person and stars, TOWN cast only, hook / quality / uniqueness 95+ (`hq/script-school/PROCESS.md`, TOWN rubric),
+  Hex narrates in first person and stars, TOWN cast only, hook test 3/3 + quality / uniqueness 95+ (`hq/script-school/PROCESS.md`, TOWN rubric), 200-220 words from Ep07,
   uniqueness checked by a fresh search of the niche, style 2 visuals (`hq/STYLE-GUIDE.md`).
 - **Aim (data, 10 Dec 2026, `research-2026-12-10.md`):** our best result (Ep05, 65.6% stayed) = a family stake a stranger feels at once +
   a visible number + everyday comedy + a heart payoff. The niche's biggest outliers right now (0.8-5.5M) = ONE absurd everyday law a kid's
@@ -101,8 +101,8 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   engine/web/blocky.js + a sheet).
 
 - **Viral bank (10 Dec 2026):** 42 hits' transcripts + contact sheets (`.\research.cmd` on the PC) -> `hq/script-school/outliers.md`
-  (VIRAL BANK + WHAT THE 42 HITS SAY). For Ep07 on; Ep06 stays as approved. Two proposals wait for the owner's OK: judge hooks by the bank
-  (hookscore gives the hits a median 39, none reaches the gate's 65) and write faster (the short hits speak 3.8 words/s, ours 2.9).
+  (VIRAL BANK + WHAT THE 42 HITS SAY). For Ep07 on; Ep06 stays as approved. Owner OK'd both proposals (10 Dec): the HOOK TEST replaces hookscore
+  (it gives the hits a median 39, none reaches 65) and 200-220 words at ElevenLabs speed 1.15 (the short hits speak 3.8 words/s, ours 2.9).
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).
 `town/characters/<name>/`: a character sheet: `story.js` (the looks + sheet frames; render command in its header), `compose.py` (review sheets).

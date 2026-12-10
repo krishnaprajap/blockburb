@@ -10,7 +10,7 @@ for the current version, and block a reply with the render command unless `gate.
 The gate runs, in order:
 0. **Selftest** (`engine/selftest/`): a scene full of planted mistakes; every one must be caught and the clean shot must stay silent.
    Re-runs by itself whenever the engine changes. If a check ever goes blind, every gate is red. New kind of mistake = add a shot there.
-1. **Hook** (`hookcheck.py`): voice from frame 0, first sentence done by ~2 s, no dead air, hook 65+ (hookscore on the first 5 s),
+1. **Hook** (`hookcheck.py`): voice from frame 0, first sentence done by ~2 s, no dead air, the HOOK TEST from TOWN ep07 / EU v1.05 (no "?" in the first 5 s, 3.4+ words/s; older episodes: hookscore 65+),
    a sound hit in the first 0.5 s, ends on the last line (end card 1 s max), every spoken word captioned, the owner's voice notes.
 2. **Frames** (`clipcheck.mjs`, stills = every 2nd frame, render = EVERY frame, staged exactly like the render incl. physics):
    CLIPS characters/props/walls/big pieces (stricter in close-ups), feet in the ground, floating, props in the ground.
@@ -120,7 +120,7 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 **🔴 F1. v1.02 got 21.7% stayed-to-watch (v1.01: 60.7%).**
 - Why: frame 0 was a calm two-shot with number tags, and the voice opened with "If your...".
 - Fix: niche research (`eu/research-2026-12-03.md`) and the GO VIRAL rules in CLAUDE.md.
-- Rule: **frame 0 = the strange thing already happening. Hook 95+ on hookscore for every new script (owner, 8 Dec 2026; the gate's hard floor is 65). Never hand over a weak hook; say where it is weak.**
+- Rule: **frame 0 = the strange thing already happening. Every new script passes the HOOK TEST 3/3 (owner, 10 Dec 2026, CLAUDE.md Scores; it replaced hookscore 95+, see F4). Never hand over a weak hook; say where it is weak.**
 **🔴 F2. v1.04 (You Laugh, You Lose, Part 1) got 1.4K views (v1.03: 6.5K in 24 h). My mistakes:**
 - I trusted hookscore's 96 for a riddle ("You laughed? You lost your powers. All 300."): a stranger can't tell who, what or why. hookscore doesn't predict our results (`hq/ANALYTICS.md`, "v1.04 flop").
 - I knew frame 0 broke the v1.03 lesson (five small things, no big face) and wrote it in post.md as a risk instead of fixing it.
@@ -134,6 +134,15 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
   big, not under the hook text or the app UI, eyes open; required from TOWN ep06; planted in the selftest; on Ep05 it flags both problems).
   Also fixed: clipcheck never saw the expressions of a cast the episode builds itself (TOWN), so `noexpr` was blind to them.
 - Rule: **every script carries its 2-second package; frame 0 shows the strange thing itself + a face reacting with open eyes; the gate proves it.**
+**🔴 F4. The owner, 10 Dec 2026: "yours feels very boring, AI-ish, not entertaining; other people's scripts are on another level."**
+- Why: I wrote from titles + view counts and graded myself with hookscore, which rewards "you", curiosity words and riddles. Transcribed, the
+  42 viral hits score a median 39 on it (none reaches 65), while our flop v1.04 scored 96. Our takes ran 2.9 words/s in choppy 4-5-word
+  sentences with a pause every ~1.7 s (the hits: 3.8 words/s, ~9-word sentences, a third fewer pauses). Proofs were world facts, not jokes.
+- Fix: the viral bank (`.\research.cmd`, `hq/script-school/outliers.md` VIRAL BANK + WHAT THE 42 HITS SAY), the HOOK TEST in place of hookscore
+  (CLAUDE.md Scores; hookcheck: no "?" in the first 5 s + 3.4+ words/s from TOWN ep07 / EU v1.05, both planted in the selftest),
+  200-220 words at ElevenLabs speed 1.15, and the PROCESS pre-flight boxes "Real scripts first", "Proofs that earn their place", "Entertainment pass".
+- Rule: **read the closest real hits before outlining; judge a script by what the hits do, never by a score I can game; every beat is a laugh,
+  a gasp or an ache.**
 
 ## 🔴 H. FOUND BY THE NEW CHECKS (4 Dec 2026, in the already-rendered v1.03)
 **🔴 H1. Captions over faces.** Stills never showed the captions, so nobody saw "THE ONE THAT BROKE" across the Boss's face, "HE WAS HOLDING
