@@ -1,6 +1,6 @@
 # TOWN-TEST 1: Jingle Bell Phonk (the owner's idea, 10 Dec 2026, before Ep07)
-**Status:** script sent to the owner 10 Dec 2026. The owner sends Hex's voice + the jingle bell phonk track = the OK to build.
-Build in a NEW chat on Sonnet (CLAUDE.md "Models per phase"): voice, the monster's look sheet, Santa hats, emotes, stills, audio, gate.
+**Status:** script OK'd by the owner (11 Dec 2026: sent the voice + the track). NEXT: build in a NEW chat on Sonnet (CLAUDE.md
+"Models per phase"): voice.py, the monster's look sheet (owner's OK), Santa hats, emotes, stills, audio, gate. Files + measurements below.
 **What it tests:** a short dance/vibe loop (one line + music) against our 55-59 s narrated stories. Log "stayed to watch" in
 `hq/ANALYTICS.md` with the tag [test-dance].
 
@@ -12,7 +12,24 @@ Build in a NEW chat on Sonnet (CLAUDE.md "Models per phase"): voice, the monster
 - Voice: his line + "Even him." (the camera pushes in on the monster on it), "but don't stop the dancing or the music".
 - Music: **the owner sends the track** (not one of the 6 songs, not ours). Ending: **"He keeps going"** (below).
 - Length: the track decides. We start it on its drop, end on a big hit, total **under 60 s** (a claimed Short over 1 min is blocked).
-  Aim ~20-30 s (a dance loop); never pad it.
+  Decided from the track (11 Dec): **the line + 8 bars = one full loop of its riff, ~17.5 s** (if the owner wants longer: 16 bars, ~32 s).
+
+## Files + measurements (11 Dec 2026, measured, not guessed)
+- `work/voice_owner_original.mp3` = the owner's take, untouched (3.63 s, mono 44.1 kHz). Median pitch **190 Hz** (already young: voice.py
+  won't shift it). Sound: "In this town," 0.06-0.71 s · pause 0.22 · "everyone dances to jingle bell phonk." 0.93-2.54 s · pause 0.37 ·
+  "Even him." 2.91-3.46 s. **"phonk." ends at 2.54 s, the gate wants 2.2 s:** run voice.py in `--fit` mode (trim the lead + the comma
+  pause after "town", at most x1.08; never the default x1.15 stretch of the whole take, `hq/MISTAKES.md` I1) -> ~2.15 s. Then place
+  "Even him." ~0.6 s after "phonk." (the gate allows 0.8 s of gap in the first 3 s; the drop fills it).
+- `jingle_bells_funk.mp3` = the owner's track (104.28 s, 48 kHz stereo). **129.0 BPM** (beat 0.4651 s, bar 1.860 s), G minor.
+  0-6.04 s intro (the Jingle Bells tune alone, no bass) · **the DROP = first kick + 808 at 6.044 s** (a downbeat) · 6.04-50.70 s the main
+  section = the same 8-bar riff 3 times (bars 9-16 and 17-24 add a layer) · 50.70-58.14 s breakdown · drop 2 at 58.14 s · fades out ~96-104 s.
+  No natural stops at the phrase ends (the beat runs on), so we make the stop ourselves.
+- **The cut:** track 6.044 -> 20.925 s (bars 1-8) + the bar-9 downbeat hit at 20.925 s, which rings out into silence (short fade, no click).
+  In the video the drop lands exactly where "phonk." ends (~2.15 s); downbeats every 1.860 s after it; the bar-9 hit ~17.0 s; the
+  monster's extra beat to ~17.5 s; hard cut.
+- **Moves (8 bars, 2 bars each, all switch on the downbeat):** bars 1-2 bounce + double arm pump ("Even him." lands here) · bars 3-4 side
+  step + overhead clap · bars 5-6 the arm wave (the monster's moment: his wave goes way out past the crowd, arms bending wrong) ·
+  bars 7-8 robot arms · bar-9 hit: everyone snaps into the frame-0 freeze pose, the monster does one more robot beat, cut.
 
 ## Voice (Hex, ElevenLabs Adam, speed 1.15; voice.py as usual)
 > In this town, everyone dances to jingle bell phonk. Even him.
@@ -49,17 +66,16 @@ Build in a NEW chat on Sonnet (CLAUDE.md "Models per phase"): voice, the monster
   ~3x Hex's height, stick-thin blocky limbs, arms hanging to his knees, long thin fingers, slightly hunched; ash-grey skin; big pale eyes
   with pinprick pupils; a wide grin of small square teeth; an ugly Christmas sweater stretched over his ribs, sleeves far too short;
   a Santa hat way too small for his head. Never black (never mistaken for Max or the shadow), no suit, no skull face, no known character.
-- **Emotes (our own moves, never a game's named emote):** all switch together on a downbeat, one move per 2 bars, every hit on the beat
-  (measure the track's beat grid first): bounce + double arm pump, side step + overhead clap, the arm wave (ripples left to right), robot
-  arms, disco point (up-right, down-left), heel-toe shuffle, a spin. The monster does every move perfectly in sync; his long limbs make it
-  huge and wrong (the joke). Last move = back into the frame-0 freeze pose.
+- **Emotes (our own moves, never a game's named emote):** the 4 moves under "Files + measurements", every hit on the beat grid measured
+  there. The monster does every move perfectly in sync; his long limbs make it huge and wrong (the joke). Spare moves if it grows to
+  16 bars: disco point (up-right, down-left), heel-toe shuffle, a spin.
 - **Camera (style 2, always moving, cut on downbeats, a punch-in on the big hits):** frame 0 low MCU Hex + the monster above him ->
   the drop: the wide (all feet visible) -> "Even him.": crane up to the monster from low -> Mom + Dad two-shot -> overhead crane, snow
   falling toward the lens -> low from behind the monster, his legs framing the crowd -> orbit around Hex -> the last hit: the wide.
   Faces out of the caption band (0.6-0.72) and the app UI on every frame.
 
 ## Ending: "He keeps going" (the owner's pick)
-On the track's last big hit everyone freezes in the frame-0 pose. The monster keeps dancing alone for one more beat in the hit's tail.
+On the bar-9 downbeat hit (the music stops there) everyone freezes in the frame-0 pose. The monster keeps dancing alone for one more beat in the hit's tail.
 Hard cut. It loops: frame 0 has everyone frozen in that same pose, the monster too. No end card, no CTA.
 
 ## Gate (build chat)
