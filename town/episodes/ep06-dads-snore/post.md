@@ -5,7 +5,9 @@ Post only after the PC says **VIDEO CHECK GREEN**. Cover: the frame at 0 s (Hex 
 The twist (he was finally sleeping) stays in the video: never in the title, description or tags.
 
 ## YouTube Shorts
-**Title:** In This Town, Stop Snoring And You Die. Dad Stopped At 2:14.
+**Title:** In This Town, Silence Kills You at 2:14 AM
+(title.py with the cover text "DAD STOPPED SNORING": 98/100, 42 characters; the title gives the rule, the cover gives Dad, no repeated words.
+The script's old title scored 80: too long for mobile and it repeated the cover.)
 
 **Description:**
 ```
