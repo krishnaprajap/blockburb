@@ -288,8 +288,8 @@ export function shot(f, A) {
   if (f < 247) {
     ROOM(1); monster(160, { base: 2 });
     const u = ss(ramp(f, 212, 232)), up = f >= 212;
-    if (!up) hexBed("horror", { neckY: -0.35, neckX: 0.02, shLX: -0.9, shRX: -0.9, elL: -1.2, elR: -1.2, shLZ: 0.12, shRZ: -0.12 });
-    else { hexStand(hb(lerp(4.2, 0.6, u), 0, lerp(-9.6, -3.6, u)), lerp(0, -0.5, u), "shock", { neckY: -0.3 }, 0); CH.hex.root.position.y += 3.0 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0); }
+    hexBed(up ? "shock" : "horror", { neckY: up ? -0.2 : -0.35, neckX: 0.02, shLX: -0.9, shRX: -0.9, elL: -1.2, elR: -1.2, shLZ: 0.12 + 0.5 * u, shRZ: -0.12 - 0.5 * u });
+    if (up && u < 1) CH.hex.root.position.y += 0.9 * Math.sin(Math.PI * u);
     H.move(175, 246, hb(7.6, 6.4, 8.0), hb(6.0, 4.6, -9.6), 50, { push: 0.1, drift: 0.5 }); faceKey(CH.hex, 4, 1);
     H.mood("fear"); return S;
   }
@@ -389,7 +389,7 @@ export function shot(f, A) {
   // ---------------- 21: He sat by that door, awake, snoring on purpose. (other nights through the window: summer, rain, snow; Dad's eyes OPEN) ----------------
   if (f < 1080) {
     const w = f < 1008 ? "summer" : f < 1042 ? "rain" : "snow"; HALL(1, { lamp: 0.9 }); B.wx[w].visible = true;
-    dadSit("smug", { neckX: 0.05, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45, waistX: 0 }); const cam = [HL + 27, 5.4, 15.5];
+    dadSit("smug", { neckX: 0.05, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45, waistX: 0 }); const cam = [HL + 27, 5.4, 15.0];
     H.move(975, 1079, cam, hl(13.5, 4.4, -1), 38, { push: 0.1, drift: 0.5 }); if (f >= 1042) snoreZs(hl(13.1, 6.8, -0.8), 1042, cam, 6);
     S.grade = {}; H.mood("fear"); grade(w === "summer" ? { tint: [1.0, 1.02, 0.86] } : w === "rain" ? { tint: [0.9, 0.98, 1.12] } : { tint: [0.95, 1.0, 1.12], expo: 0.9 }); return S;
   }
