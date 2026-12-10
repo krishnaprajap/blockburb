@@ -3,14 +3,22 @@
 Per video: words per second overall and in 0-5 s / 5-20 s / the middle / the last 10 s, when the first sentence ends,
 the opener, questions in the first 5 s, sentence length, the longest silence in the first 20 s. Words Whisper is unsure
 of (p < 0.3: often sung lyrics or noise) are left out. Our own voices can be measured the same way for comparison.
+Then the picture, where grab.py wrote <id>.shots.json: shots, average/median shot, first cut, cuts in 0-3 s, how many
+shots have a clear camera move, flashes, light (brightness, contrast, saturation, warm), first sound, first word.
 
   python3 engine/research/analyze.py                       # the table, short videos (<= 80 s) first
+  python3 engine/research/analyze.py --dir local           # the owner's own video files (hq/script-school/viral/local)
   python3 engine/research/analyze.py --ours a.words.json:57.4 ...   # add our own (words.json from grab.transcribe : seconds)
+  (our own renders' picture: python3 engine/research/grab.py --study <mp4> --out <dir> --no-transcript, then --dir <dir>)
 """
 import json, statistics, sys
 from pathlib import Path
 
-RAW = Path(__file__).resolve().parents[2] / "hq" / "script-school" / "viral" / "raw"
+VIRAL = Path(__file__).resolve().parents[2] / "hq" / "script-school" / "viral"
+RAW = VIRAL / "raw"
+if "--dir" in sys.argv:
+    d = Path(sys.argv[sys.argv.index("--dir") + 1])
+    RAW = d if d.is_absolute() or d.exists() else VIRAL / d
 SHORT = 80
 
 
@@ -51,7 +59,7 @@ def show(label, rs):
     print(f"{'views':>7} {'sec':>4} {'words':>5} {'w/s':>4} {'0-5':>4} {'5-20':>4} {'mid':>4} {'last':>4} {'1st.end':>7} {'?5':>2} {'sent':>4} {'gap20':>5}  first sentence")
     for info, m in rs:
         v = info.get("view_count") or 0
-        vs = f"{v/1e6:.1f}M" if v >= 1e6 else f"{v/1e3:.0f}K"
+        vs = "-" if not v else f"{v/1e6:.1f}M" if v >= 1e6 else f"{v/1e3:.0f}K"
         f = lambda x: "  - " if x != x else f"{x:4.1f}"
         print(f"{vs:>7} {info['duration']:>4.0f} {m['words']:>5} {f(m['wps'])} {f(m['r0_5'])} {f(m['r5_20'])} {f(m['rmid'])} {f(m['rlast'])}"
               f" {m['first_end']:>7.1f} {m['q5']:>2} {m['sent_med']:>4.0f} {m['gap20']:>5.1f}  {m['first'][:95]}")
@@ -60,10 +68,46 @@ def show(label, rs):
           f" {med('r5_20'):4.1f} {med('rmid'):4.1f} {med('rlast'):4.1f} {med('first_end'):>7.1f} {'':>2} {med('sent_med'):>4.0f} {med('gap20'):>5.1f}")
 
 
+def picture():
+    out = []
+    for p in sorted(RAW.glob("*.shots.json")):
+        sj = json.loads(p.read_text(encoding="utf-8"))
+        vid = p.name[: -len(".shots.json")]
+        info = json.loads((RAW / f"{vid}.info.json").read_text(encoding="utf-8")) if (RAW / f"{vid}.info.json").exists() else {}
+        w = RAW / f"{vid}.words.json"
+        words = [x for s in json.loads(w.read_text(encoding="utf-8")) for x in s["words"] if x["p"] >= 0.3 and x["w"]] if w.exists() else []
+        out.append((info.get("view_count") or 0, sj, words[0]["s"] if words else None, info.get("title") or sj.get("title") or vid))
+    if not out: return
+    out.sort(key=lambda r: -r[0])
+    print(f"\n== the picture ({len(out)}): cam% = shots with a clear zoom/pan; light 0-255; snd0/word0 = first sound/word (s)")
+    print(f"{'views':>7} {'sec':>4} {'shots':>5} {'avg':>4} {'med':>4} {'cut1':>5} {'c0-3':>4} {'cam%':>4} {'flash':>5}"
+          f" {'luma':>4} {'contr':>5} {'sat':>4} {'warm':>4} {'snd0':>4} {'word0':>5}  title")
+    g = lambda x, w=4, f="{:.1f}": " " * (w - 1) + "-" if x is None else f.format(x).rjust(w)
+    for v, sj, w0, title in out:
+        st, au = sj["stats"], sj.get("audio") or {}
+        vs = "-" if not v else f"{v/1e6:.1f}M" if v >= 1e6 else f"{v/1e3:.0f}K"
+        cam = None if st["cam_moves"] is None else 100 * st["cam_moves"]
+        print(f"{vs:>7} {sj['seconds']:>4.0f} {st['shots']:>5} {g(st['avg_len'])} {g(st['median_len'])} {g(st['first_cut'], 5)}"
+              f" {st['cuts_0_3']:>4} {g(cam, 4, '{:.0f}')} {st['flashes']:>5} {g(st['luma'], 4, '{:.0f}')} {g(st['contrast'], 5, '{:.0f}')}"
+              f" {g(st['sat'], 4, '{:.0f}')} {g(st['warm'], 4, '{:.0f}')} {g(au.get('first_sound'))} {g(w0, 5)}  {str(title)[:60]}")
+    med = lambda f: statistics.median(x for x in map(f, out) if x is not None) if any(f(r) is not None for r in out) else None
+    print(f"{'median':>7} {med(lambda r: r[1]['seconds']):>4.0f} {med(lambda r: r[1]['stats']['shots']):>5.0f}"
+          f" {g(med(lambda r: r[1]['stats']['avg_len']))} {g(med(lambda r: r[1]['stats']['median_len']))}"
+          f" {g(med(lambda r: r[1]['stats']['first_cut']), 5)} {med(lambda r: r[1]['stats']['cuts_0_3']):>4.0f}"
+          f" {g(med(lambda r: None if r[1]['stats']['cam_moves'] is None else 100 * r[1]['stats']['cam_moves']), 4, '{:.0f}')}"
+          f" {med(lambda r: r[1]['stats']['flashes']):>5.0f} {g(med(lambda r: r[1]['stats']['luma']), 4, '{:.0f}')}"
+          f" {g(med(lambda r: r[1]['stats']['contrast']), 5, '{:.0f}')} {g(med(lambda r: r[1]['stats']['sat']), 4, '{:.0f}')}"
+          f" {g(med(lambda r: r[1]['stats']['warm']), 4, '{:.0f}')} {g(med(lambda r: (r[1].get('audio') or {}).get('first_sound')))}"
+          f" {g(med(lambda r: r[2]), 5)}")
+
+
 def main():
     rs = sorted(rows(), key=lambda r: -(r[0].get("view_count") or 0))
-    show(f"short (<= {SHORT} s): our real comparables", [r for r in rs if r[0]["duration"] <= SHORT])
-    show("long (2-3 min): study hooks + payoffs, not pacing", [r for r in rs if r[0]["duration"] > SHORT])
+    print(f"[{RAW}]")
+    if rs:
+        show(f"short (<= {SHORT} s): our real comparables", [r for r in rs if r[0]["duration"] <= SHORT])
+        show("long (2-3 min): study hooks + payoffs, not pacing", [r for r in rs if r[0]["duration"] > SHORT])
+    picture()
     if "--ours" in sys.argv:
         ours = []
         for arg in sys.argv[sys.argv.index("--ours") + 1:]:

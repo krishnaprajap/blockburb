@@ -33,3 +33,5 @@ engine/selftest/out/
 town/characters/*/work/
 hq/cast/work/
 hq/town/work/
+# the owner's own video files for research.cmd (engine/research/grab.py): they stay on the PC, never on GitHub
+/[Rr]esearch*[Vv]ideos/

@@ -1,6 +1,8 @@
-# research.ps1 : ONE command on the owner's PC: makes the transcript (Whisper, on this PC) + a contact sheet of every viral Short in
-# engine/research/targets.txt (Claude picks them) and pushes them to GitHub. YouTube blocks Claude's cloud machine, not a home PC.
-# Easiest:  .\research.cmd        (from the repo folder, in PowerShell). About 30 minutes. Safe to run again: it skips what it has.
+# research.ps1 : ONE command on the owner's PC: studies (1) the video files in research-videos\ (the owner's own: they stay on
+# this PC, gitignored) and (2) the viral Shorts in engine/research/targets.txt (Claude picks them): per video the transcript
+# (Whisper, on this PC) + a contact sheet + frame 0 + a shot sheet (cuts, camera, light), pushed to GitHub.
+# YouTube blocks Claude's cloud machine, not a home PC.
+# Easiest:  .\research.cmd        (from the repo folder, in PowerShell). About 1 minute a video. Safe to run again: it skips what it has.
 # Options:  -Browser firefox  (only if it says a site wants a sign-in)   -NoPush  (don't commit/push)
 param([string]$Browser = "", [switch]$NoPush)
 $ErrorActionPreference = "Stop"
@@ -34,7 +36,7 @@ Write-Host "all good" -ForegroundColor Green
 Step "1/3 get the latest from GitHub (Claude's video list)" { git pull --no-edit }
 $GrabArgs = @("engine/research/grab.py")
 if ($Browser) { $GrabArgs += @("--browser", $Browser) }
-Step "2/3 per video: download small, frames, transcript (about 30 minutes, one line per video)" { & $Py @GrabArgs }
+Step "2/3 per video: frames, shots, transcript (about 1 minute a video, one line per video)" { & $Py @GrabArgs }
 if (-not $NoPush) {
   Step "3/3 save to GitHub" {
     git add hq/script-school/viral; git commit -q -m "research: viral Shorts transcripts + contact sheets"; $global:LASTEXITCODE = 0
