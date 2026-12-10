@@ -1,0 +1,12 @@
+{
+ "source_s": 65.33,
+ "trimmed_s": 65.33,
+ "after_pauses_s": 59.8,
+ "final_s": 57.5,
+ "pauses": 49,
+ "pause_alpha": 0.199,
+ "pause_floor_s": 0.14,
+ "tempo": 1.04,
+ "method": "pause-tighten + atempo",
+ "warn": null
+}
