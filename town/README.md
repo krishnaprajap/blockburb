@@ -12,11 +12,29 @@ Job: take a share of the views from a proven viral format.
   or EU's rooms (Patch's room, the dev office). Shared and fine: Hex, the engine, the locked town, props, the hallway set, the motion pack.
   EU ideas stay in EU, TOWN ideas stay in TOWN.
 
-## Format
-- Hook (owner, 6 Dec 2026): EVERY video opens with "In this world," / "In this town," / "In my town," + the strange rule as a plain fact
-  (no question, no "If"), then "...but mine..." by ~4 s. E.g. "In my town, everyone gets a letter from the future at 13. Mine came 30 years late."
-- 55-59 s, ONE complete story with a twist, no series/parts; the question goes in the pinned comment, not the video.
-  Style 2 visuals + the reel formula (`hq/STYLE-GUIDE.md`, `hq/research-2026-12-06-viral-reels.md`).
+## Format: the ANCHOR RULE (owner, 10 Dec 2026; replaces the 6 Dec "rule + but mine + twist" template)
+Owner: "Not limited to In this town with a twist and an ending. Any idea in the niche that works and is unique: any story, any twist.
+It just has to start with In this town and be viral: it has to hook people like an anchor to the video."
+- **Fixed, every TOWN video:**
+  1. The voice opens with **"In this town,"**: exactly these words (the series name = the brand; not "In my town" / "In this world").
+     The gate checks it from ep06 on (`hookcheck.py`). Then the strange thing as a plain fact a stranger gets at 2 s
+     (no question, no "If", no riddle; the first sentence done by ~2 s).
+  2. **The anchor**, dropped by ~4 s: ONE question, threat or promise the viewer needs answered (why is Mom on 1%? what did she spend her
+     no on? why didn't I wake up 40?). Nothing before the last beat answers it, and it is always answered (no cliffhanger, no Part 2).
+  3. Every 5-8 s a new beat pulls the anchor tighter (a bigger proof, a step closer, a clue, a turn, a scare). No flat stretch.
+  4. The end lands ON the payoff and hard-cuts (it loops). The payoff can be anything: a twist, a punchline, a reveal, a gut-punch,
+     a reunion, as long as it answers the anchor and is fair on a rewatch.
+- **Free:** the premise (a rule, an object, a person, a place, a job, an event), the genre and tone (absurd comedy, family heart, horror,
+  anime / movie / TV tropes), the structure, the twist or no twist. The reel formula (rule + "mine", 3-4 proofs, countdown, clues listed
+  back, echo) is now ONE toolbox, not the template: a one-night race, a search, a real-time countdown, a whodunit or an escalation all work.
+- **Still law (our numbers proved it):** GO VIRAL 1-3 (frame 0 = the strange thing + a strong face + 3-6 words of hook text + an SFX hit;
+  voice from frame 0), the picture shows what the voice says, 55-59 s, ONE complete story, no CTA (the question goes in the pinned comment),
+  Hex narrates in first person and stars, TOWN cast only, hook / quality / uniqueness 95+ (`hq/script-school/PROCESS.md`, TOWN rubric),
+  uniqueness checked by a fresh search of the niche, style 2 visuals (`hq/STYLE-GUIDE.md`).
+- **Aim (data, 10 Dec 2026, `research-2026-12-10.md`):** our best result (Ep05, 65.6% stayed) = a family stake a stranger feels at once +
+  a visible number + everyday comedy + a heart payoff. The niche's biggest outliers right now (0.8-5.5M) = ONE absurd everyday law a kid's
+  life already has, said in 3-6 words. Best bet: both at once. Saturated (skip unless the angle is new): crush rules, powers at 13,
+  body changes at 10, "everyone has X except me", float rules, lies come true, paying with years, faces at 13.
 - Voice: ElevenLabs Adam, made young + fast by `engine/voice.py` (TOWN + new EU episodes) or by the owner in the Voice FX tab of `Kokoro_Voice_Studio.html`.
 - Same quality bar as EU (`eu/README.md` -> Quality checklist).
 - Warning: the format is crowded (many tutorials teach people to make it), so every rule must be fresh. Avoid ideas a big channel already did (e.g. VoidCast's "worry turns Mom's hair grey", so drop "Grey Hair").
@@ -34,10 +52,13 @@ average % viewed, subscribers, shares + comments, returning viewers (start each 
 Starting premises (tropes, not the shows): letters from the future arrive 30 years late (Dad's came today); a notebook that predicts deaths
 writes my name in my handwriting; something under the town says every kid's name at night and skipped mine; the wall nobody touches is warm
 and breathes; the school game's one rule; I woke up and everyone remembered a different, nicer me.
+**Slate 10 Dec 2026** (none picked; full pitches + the research: `research-2026-12-10.md`; hook · uniqueness · idea score):
+Mom's One No 95 · 89 · 9.6 | Quit Santa 96 · 90 · 9.5 (Christmas: post by ~23 Dec) | Last Pickup 76 · 92 · 9.2 | Rent-a-Grandma 83 · 93 · 9.1 |
+Hiccups 84 · 91 · 9.0 | Hide-and-Seek Mayor 81 · 94 · 8.8. Hooks under 95 get pushed to 95+ in the script, or the idea is dropped.
 Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` Part 6, which fail the gate's 65 hook floor until reworked through PROCESS.md):
 - (owner, 7 Dec 2026: build new sets when the picked script needs them; the rest stays unchanged.)
 - **The 10-Second Borrow** (9.4): snap to borrow 10 s from tomorrow; Hex owes 400 hours -> he gave them to Mom. Needs a hospital room interior + Mom (a new TOWN character).
-- **Room 404 Doesn't Exist** (9.1): the hallway ends at 403; 3 rules for door 404 -> a future, missing Hex warns him. Needs a school corridor (new set on empty land).
+- **Room 404 Doesn't Exist** (9.1, MADE as Ep04 in our own version): the hallway ends at 403; 3 rules for door 404 -> a future, missing Hex warns him. Needs a school corridor (new set on empty land).
 - Proposed reusable TOWN extras: a grumpy `clerk` and a chaotic `rival` (new characters: owner's OK first).
 
 ## Status
@@ -60,12 +81,13 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   fitted 61.7 -> 57.4 s, silences only), new characters Mom + Mr. Ruiz, new sets on empty land (the house x=-17000, Mom's bedroom x=-19000),
   music comfort_chain + SFX (`audio_ep05.py`), post pack ready (`post.md`). Render gate GREEN on every frame. Hook passes at exactly 65.
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
-- **Next step:** all TOWN videos are rendered + VIDEO CHECK GREEN, none logged as posted yet. The owner posts them (one Short a day; post packs in each `post.md`)
-  and logs "stayed to watch" after 48 h in hq/ANALYTICS.md ([original] / [movie-tv] / [anime] tag first). Ep05: post it (`episodes/ep05-moms-battery/post.md`).
-- Also: the owner posts Ep04 (YouTube + Instagram, post pack: `episodes/ep04-room-404/post.md`; first check the fish.audio plan allows
+  POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
+- **Next step:** the owner picks one idea from the 10 Dec slate (Content plan; `research-2026-12-10.md`). The script follows the anchor rule
+  (Format) + `hq/script-school/PROCESS.md` (hook, quality, uniqueness 95+). Quit Santa only works if it's posted by ~23 Dec.
+- Also: log Ep03 + Ep04 "stayed to watch" in hq/ANALYTICS.md when the owner sends them. Earlier notes: the owner posts Ep04 (YouTube + Instagram, post pack: `episodes/ep04-room-404/post.md`; first check the fish.audio plan allows
   commercial use of the voice), then logs "stayed to watch" after 48 h in hq/ANALYTICS.md (horror experiment 1 of 5).
   Also: the owner posts Ep03 (post pack: `episodes/ep03-my-twin-stopped/post.md`), then logs "stayed to watch" in hq/ANALYTICS.md.
-  Next TOWN video: the owner picks an idea (the playbook slate under Content plan, or new ones); the script goes through `hq/script-school/PROCESS.md`. New characters per story are built the same way (an opt-in look in
+  Next TOWN video: see Next step above. New characters per story are built the same way (an opt-in look in
   engine/web/blocky.js + a sheet).
 
 ## Folder plan

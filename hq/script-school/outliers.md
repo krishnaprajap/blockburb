@@ -110,3 +110,4 @@ Ours carry their real results (`hq/ANALYTICS.md`). Sources for the reels: `hq/re
 - The countdown is days of the week (all 3 stickman reels, and our ep03).
 - 4 of the 8 reels end on someone dying for someone they love. The sacrifice is PG, quick and quiet.
 - Gaps to fill on the next rewatch or `/yt-viral` run: the dashes above. Write down only what was really seen or heard.
+- `/yt-viral` run 10 Dec 2026 (titles + views only, beats not watched yet, so not entries here): `town/research-2026-12-10.md`.

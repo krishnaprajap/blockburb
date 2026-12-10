@@ -16,6 +16,7 @@ Below the line is the owner's playbook, word for word. The source is `blockburb_
 | Part 7 upgrade 2: outlier bank | `hq/script-school/outliers.md` (seeded with the 8 reference reels + our 3 best) |
 | Part 7 upgrade 3: voice sheet | `hq/script-school/voices.md` |
 | Part 7 pre-flight checklist | PROCESS.md "Pre-flight", run before handing over any script |
+| TOWN (owner, 10 Dec 2026) | the **anchor rule** (`town/README.md`, Format) decides TOWN: Part 3's 55-second formula is one option there, not the template |
 
 ## Hooks: the cold-viewer test comes first, then 95+ (the gate's 65 floor stays)
 - The cold-viewer test decides: a stranger with zero context pauses at 2 s. Do they know the exact rule? A riddle fails this test whatever

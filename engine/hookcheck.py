@@ -3,6 +3,7 @@
 Prints one line per problem ("hook ...", "end ...", "captions ...") and a last line "N problems"; "note: ..." lines are info only.
   - voice from frame 0: first word starts < 0.15 s and work/voice48.wav is already loud in the first 0.2 s
   - the first sentence states the strange thing as a plain fact: not a question, not "If ..." (v1.04 / v1.02 flopped)
+  - TOWN anchor rule (owner, 10 Dec 2026): TOWN episodes from ep06 open with "In this town," (episode.json "opener" sets one for any episode)
   - first sentence done by ~2 s (<= 2.2 s), no dead air (> 0.8 s silence in the first 3 s, > 1.5 s anywhere)
   - the hook (everything spoken in the first 5 s) scores 65+ on hookscore.py
   - a sound hit in the first 0.5 s (work/sfx.wav; before the stems exist: the S(..., frame) calls in audio_vXXX.py)
@@ -52,6 +53,15 @@ else:
         if re.search(r"[.!?…]+[\"')]*$", w["w"]): break
     first = " ".join(first); kind = "question" if re.search(r"\?[\"')]*$", first) else "condition" if re.match(r"(?i)if\b", first) else None
     if kind: P.append(f'hook first sentence is a {kind}: "{first}": open with the strange thing as a plain fact a stranger gets with zero context')
+    # 🔴 TOWN anchor rule (owner, 10 Dec 2026): every TOWN video opens with "In this town," (the series name = the brand; town/README.md).
+    # Ep01-05 came before the rule. episode.json "opener" sets an opener for any episode (the selftest plants one).
+    tm = re.search(r"[/\\]town[/\\]episodes[/\\]ep(\d+)", ep)
+    opener = epj.get("opener") or ("In this town" if tm and int(tm.group(1)) >= 6 else None)
+    if opener:
+        norm = lambda t: re.findall(r"[a-z0-9']+", t.lower())
+        want, said = norm(opener), norm(" ".join(w["w"] for w in W[:12]))
+        if said[:len(want)] != want:
+            P.append(f'hook opener: the voice must open with "{opener}," (TOWN anchor rule, owner 10 Dec 2026), it opens with "{" ".join(said[:len(want) + 2])}"')
     for a, b in zip(W, W[1:]):
         g = b["s"] - a["e"]
         if (a["e"] < 3 and g > 0.8) or g > 1.5: P.append(f"hook dead air {g:.2f} s after '{a['w']}' at {a['e']:.2f} s")
