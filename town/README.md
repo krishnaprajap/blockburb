@@ -59,7 +59,9 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
 - Ep05 "Mom's Battery" (9 Dec 2026, aimed at moms 35-45 + everyone): script by PROCESS.md, voice = the owner's ElevenLabs Adam file (Voice FX'd,
   fitted 61.7 -> 57.4 s, silences only), new characters Mom + Mr. Ruiz, new sets on empty land (the house x=-17000, Mom's bedroom x=-19000),
   music comfort_chain + SFX (`audio_ep05.py`), post pack ready (`post.md`). Render gate GREEN on every frame. Hook passes at exactly 65.
-- **Next step:** the owner renders Ep05 (`.\render.cmd town\episodes\ep05-moms-battery`), checks VIDEO CHECK GREEN, posts it, logs "stayed to watch" after 48 h.
+  RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
+- **Next step:** all TOWN videos are rendered + VIDEO CHECK GREEN, none logged as posted yet. The owner posts them (one Short a day; post packs in each `post.md`)
+  and logs "stayed to watch" after 48 h in hq/ANALYTICS.md ([original] / [movie-tv] / [anime] tag first). Ep05: post it (`episodes/ep05-moms-battery/post.md`).
 - Also: the owner posts Ep04 (YouTube + Instagram, post pack: `episodes/ep04-room-404/post.md`; first check the fish.audio plan allows
   commercial use of the voice), then logs "stayed to watch" after 48 h in hq/ANALYTICS.md (horror experiment 1 of 5).
   Also: the owner posts Ep03 (post pack: `episodes/ep03-my-twin-stopped/post.md`), then logs "stayed to watch" in hq/ANALYTICS.md.
