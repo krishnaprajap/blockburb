@@ -123,7 +123,7 @@ function build(A) {
       if (kind === "rain") { g.strokeStyle = "rgba(190,210,255,0.55)"; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 10, y + 44); g.stroke(); }
       else if (kind === "snow") { g.fillStyle = "rgba(255,255,255,0.85)"; g.beginPath(); g.arc(x, y, 3 + (i % 3) * 1.5, 0, 7); g.fill(); }
       else { g.fillStyle = "rgba(255,240,140,0.95)"; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.fillStyle = "rgba(255,240,140,0.25)"; g.beginPath(); g.arc(x, y, 14, 0, 7); g.fill(); } } });
-    const p = plane(scene, 12, 12, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }), HL + 25.5, 7, 10, -Math.PI / 2); skip(p); p.visible = false; return p; };
+    const p = plane(scene, 12, 12, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }), HL + 23.2, 7, 10, -Math.PI / 2); skip(p); p.visible = false; return p; };
   R.wx = { summer: wxLayer("summer"), rain: wxLayer("rain"), snow: wxLayer("snow") };
 
   // ---------- HEX'S BEDROOM (HB): floor x -13..13, z -14..14; the window on the right of the back wall (x 3..12, y 3.5..12) ----------
@@ -153,12 +153,16 @@ function build(A) {
   R.roomLights = [light(0x7f9cff, 36, 44, HB + 3, 11, -9), light(0xffb86a, 5, 20, HB - 10, 5.2, -11), light(0x8fa8ff, 18, 50, HB - 4, 9, 6)];
   R.faceKey = light(0xdfe8ff, 5, 9, 0, 0, 0);
   // the monster's hand + eyes (group "monster"): outside the glass, claws touching it. Origin = (window centre x, 0, glass z - 1.4)
-  R.monster = new THREE.Group(); { const dk = std("#0e0b16", { roughness: 0.9 }), bone = std("#ece4cf", { roughness: 0.4, emissive: "#6a6450", emissiveIntensity: 0.35 });
-    box(R.monster, 3.0, 3.0, 2.2, dk, 0, 6.9, -0.6);
-    for (let i = 0; i < 4; i++) { const fg = new THREE.Group(); fg.position.set(-1.08 + i * 0.72, 5.6, 0.0); fg.rotation.x = -0.2; box(fg, 0.55, 1.8, 0.7, dk, 0, -0.9, 0); const c = new THREE.Mesh(new THREE.ConeGeometry(0.3, 2.1, 8), bone); c.position.set(0, -2.8, 0.05); c.rotation.x = Math.PI; fg.add(c); R.monster.add(fg); }
+  R.monster = new THREE.Group(); { const dk = std("#120a1c", { roughness: 0.8, emissive: "#24143a", emissiveIntensity: 0.7 }), bone = std("#fff6dc", { roughness: 0.3, emissive: "#d8cfa8", emissiveIntensity: 0.8 });
+    box(R.monster, 3.4, 1.8, 1.4, dk, 0, 5.4, -0.3);   // the palm, flat on the glass
+    for (let i = 0; i < 4; i++) { const fg = new THREE.Group(), a = (i - 1.5) * 0.3; fg.position.set((i - 1.5) * 0.95, 4.6, 0.0); fg.rotation.z = a; fg.rotation.x = -0.2; box(fg, 0.7, 1.5, 0.8, dk, 0, -0.75, 0);
+      const c = new THREE.Mesh(new THREE.ConeGeometry(0.36, 2.2, 8), bone); c.position.set(0, -2.45, 0.05); c.rotation.x = Math.PI; fg.add(c); R.monster.add(fg); }
     R.mclaws = R.monster.children.filter((o) => o.isGroup);
-    R.meyes = [sph(R.monster, 0.55, basic(0xff3b1c), -1.85, 8.2, -2.2), sph(R.monster, 0.55, basic(0xff3b1c), 1.85, 8.2, -2.2)]; }
-  { const dk = std("#0e0b16", { roughness: 0.9 }); R.mbody = new THREE.Group(); box(R.mbody, 2.6, 9.5, 3.0, dk, 0, 13.0, -3.2).rotation.x = 0.35; skip(R.mbody); R.mbody.position.set(HB + 8.2, 0, -15.5); scene.add(R.mbody); }
+    R.meyes = [sph(R.monster, 0.6, basic(0xff2a10), -1.15, 8.7, -1.6), sph(R.monster, 0.6, basic(0xff2a10), 1.15, 8.7, -1.6)];
+    for (const e of R.meyes) { const gl = sph(R.monster, 1.15, new THREE.MeshBasicMaterial({ color: 0xff3a1a, transparent: true, opacity: 0.28, depthWrite: false }), e.position.x, 8.7, -1.7); gl.userData.nd = "skip"; const pu = box(R.monster, 0.22, 0.9, 0.2, basic(0x120508), e.position.x, 8.7, -2.2); } }
+  { const dk = std("#120a1c", { roughness: 0.9, emissive: "#24143a", emissiveIntensity: 0.7 }), bone = std("#fff6dc", { roughness: 0.3, emissive: "#d8cfa8", emissiveIntensity: 0.8 }); R.mbody = new THREE.Group(); box(R.mbody, 4.4, 3.4, 1.2, dk, 0, 8.3, -2.4);
+    for (let i = 0; i < 5; i++) { const t = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.75, 6), bone); t.position.set(-1.6 + i * 0.8, 6.4, -1.7); t.rotation.x = Math.PI; R.mbody.add(t); }
+    box(R.mbody, 2.6, 9.5, 3.0, dk, 0, 16.5, -3.2); skip(R.mbody); R.mbody.position.set(HB + 8.2, 0, -15.5); scene.add(R.mbody); }
   R.monster.userData.name = "monster"; skip(R.monster); R.monster.visible = false; R.monster.position.set(HB + 8.2, 0, -15.5); scene.add(R.monster);
 
   // ---------- THE PARENTS' BEDROOM (PB): floor x -13..13, z -14..14 ----------
@@ -226,15 +230,15 @@ export function shot(f, A) {
   // ---- places ----
   const HALL = (k = 1, o = {}) => { B.hall.visible = true; for (const o2 of B.furn) o2.visible = true; B.hallGround.visible = true; B.hallSky.visible = true; S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [HL + 6, 0, -2]; S.shadowR = 24; H.frozen();
     B.hallLights.forEach((l, i) => { l.intensity = l.userData.on * k * (i === 0 ? (o.lamp ?? 1) : 1); });
-    const n = o.cups ?? 9; B.cups.forEach((c, i) => { c.visible = i < n; }); paintClock(B, o.clock || "2:14"); };
+    const n = o.cups ?? 9; B.cups.forEach((c, i) => { c.visible = i < n; }); paintClock(B, o.clock || "2:14"); B.clock.visible = !o.noclock; };
   const ROOM = (k = 1) => { B.room.visible = true; B.hbed.visible = true; B.monster.visible = true; S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [HB + 2, 0, -6]; S.shadowR = 22; H.frozen();
     B.roomLights[0].intensity = 36 * k; B.roomLights[1].intensity = 5; B.roomLights[2].intensity = 18 * k; };
   const PROOM = (k = 1, lamp = 1) => { B.proom.visible = true; B.pbed.visible = true; S.look = "room"; S.sunFrom = [-30, 30, -45]; S.center = [PB + 3, 0, -4]; S.shadowR = 22; H.frozen();
     B.pLights[0].intensity = 22 * lamp; B.pLights[1].intensity = 18 * k; B.pLights[2].intensity = 8 * k; };
   // monster hand: claws drag down the glass (cycle 26 frames); scratches grow with time
   const monster = (f0, o = {}) => { const t = Math.max(0, f - f0), drag = (t % 26) / 26; B.monster.visible = true;
-    B.mclaws.forEach((fg, i) => { fg.position.y = 5.6 - 0.7 * Math.sin(drag * Math.PI) - 0.1 * i * Math.sin(t * 0.3); });
-    B.monster.position.y = o.dy ?? 0; B.monster.position.x = HB + 8.2 + 0.1 * Math.sin(t * 0.9);
+    B.mclaws.forEach((fg, i) => { fg.position.y = 4.6 - 0.7 * Math.sin(drag * Math.PI) - 0.1 * i * Math.sin(t * 0.3); });
+    B.monster.position.y = o.dy ?? 0; B.mbody.position.y = o.dy ?? 0; B.monster.position.x = HB + 8.2 + 0.1 * Math.sin(t * 0.9);
     B.meyes.forEach((e) => { e.scale.set(1, 0.65 + 0.35 * Math.abs(Math.sin(t * 0.07)), 1); }); B.mbody.visible = true;
     paintGlass(B, Math.min(6, Math.floor(t / 10) + (o.base ?? 0)), !!o.crack); };
   const noMonster = () => { paintGlass(B, 0, false); };
@@ -246,7 +250,7 @@ export function shot(f, A) {
   const hexBed = (face, extra = {}) => placeChar(CH.hex, hb(4.2, 0.35, -9.6), 0, addPose(A.bedSit, extra), face, H.blink(3));
   const momBed = (face) => { placeChar(CH.mom, pb(6, 2.75, -5.9), 0, addPose(POSES.idle(0), { neckZ: 0.05 }), face, 0); CH.mom.root.rotation.x = -Math.PI / 2; H.duvet(pb(6, 3.25, -4.45)); };
   const dadBed = (face) => { placeChar(CH.dadpj, pb(6, 2.75, -5.9), 0, addPose(POSES.idle(0), { neckZ: 0.05 }), face, 0); CH.dadpj.root.rotation.x = -Math.PI / 2; H.duvet(pb(6, 3.25, -4.45)); };
-  const snoreZs = (src, f0, cam, n = 7, spd = 0.036) => { for (let k = 0; k < n; k++) { const t = (((f - f0) * spd + k / n) % 1 + 1) % 1, z = B.zs[k], p = [src[0] + 0.9 * Math.sin(t * 7 + k * 2), src[1] + t * 8.5, src[2] + t * 1.2 - 0.6 * Math.sin(k)];
+  const snoreZs = (src, f0, cam, n = 7, spd = 0.036) => { for (let k = 0; k < n; k++) { const t = (((f - f0) * spd + k / n) % 1 + 1) % 1, z = B.zs[k], p = [src[0] + 0.9 * Math.sin(t * 7 + k * 2), src[1] + t * 8.5, src[2] + 2.8 + t * 7.0 - 0.6 * Math.sin(k)];
       z.position.set(...p); z.rotation.y = Math.atan2(cam[0] - p[0], cam[2] - p[2]); z.scale.setScalar(0.3 + 0.5 * t); z.visible = f >= f0 && t < 0.97; } };
   const dome = (pop = null) => { B.dome.visible = true; B.domeZ.forEach((d, i) => { const z = B.zs[i], vis = pop === null || f < pop + i * 2.2; z.visible = vis; if (!vis) return; z.position.set(d[0], d[1], d[2]); z.rotation.y = Math.atan2(d[0] - B.DC[0], d[2] - B.DC[2]); z.scale.setScalar(1.3 + 0.15 * Math.sin(f * 0.2 + i)); }); };
   const OUTSIDE = (night = true) => { if (night) { H.night([X - 13.5, 0, -128]); H.windows((w) => (H.houseIs(w, X - 30, -133) ? 4 : 0)); } S.center = [X - 22, 0, -130]; S.shadowR = 40; };
@@ -254,13 +258,13 @@ export function shot(f, A) {
   // ---------------- 1: FRAME 0, 2:14 AM. Hex bolt upright, the monster's claws on the window, the glass scratching. ----------------
   if (f < 76) {
     ROOM(1); hexBed("horror", { neckY: -0.35, neckX: 0.02, shLX: -0.9, shRX: -0.9, elL: -1.2, elR: -1.2, shLZ: 0.12, shRZ: -0.12 });
-    monster(-14); H.move(0, 75, hb(5.6, 6.0, 4.4), hb(5.6, 4.3, -9.6), 50, { push: 0.1, drift: 0.9 }); faceKey(CH.hex, 5, 1);
+    monster(-14); H.move(0, 75, hb(5.6, 8.0, 4.4), hb(6.0, 5.6, -9.6), 50, { push: 0.06, drift: 0.5, blur: 1.2 }); faceKey(CH.hex, 5, 1);
     if (f < 60) H.hook([["DAD STOPPED", "#ffffff"], ["SNORING", "#ff3b30"]]);
     H.mood("fear"); return S;
   }
   // ---------------- 2: Dad's never stopped. (the hall, Dad asleep in his armchair, Zs rising) ----------------
   if (f < 102) {
-    HALL(1); dadSit("sleep", { neckX: 0.3, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    HALL(1); dadSit("sleep", { neckX: 0.3, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     const cam = hl(21.0, 5.6, 12.0); H.move(76, 101, cam, hl(13.5, 5.2, -1), 42, { push: 0.1, drift: 0.4 }); snoreZs(hl(13.1, 6.8, -0.8), 76, cam);
     H.mood("amber"); faceKey(CH.dad, 4, 1); return S;
   }
@@ -292,14 +296,14 @@ export function shot(f, A) {
   // ---------------- 7: I ran to Dad's chair by the front door. (Hex runs along the hall into the frame; the chair at the right) ----------------
   if (f < 301) {
     HALL(1); const u = ss(ramp(f, 247, 296)), x = lerp(1, 8.0, u), z = lerp(6.5, 3.2, u);
-    dadSit("sleep", { neckX: 0.3, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    dadSit("sleep", { neckX: 0.3, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     hexStand(hl(x, 0, z), faceTo(x, z, 13.5, 1.5), "worried", { neckX: 0.1 }, 0, POSES.walk(f * 0.45, 1.1));
     H.move(247, 300, hl(-8, 5.6, 15), hl(10.5, 4.4, 1), 60, { push: 0.04, drift: -0.5 });
     H.mood("amber"); return S;
   }
   // ---------------- 8: He snores there every night. ----------------
   if (f < 343) {
-    HALL(1); dadSit("sleep", { neckX: 0.3, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    HALL(1); dadSit("sleep", { neckX: 0.3, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     const cam = hl(21.0, 5.6, 12.0); H.move(301, 342, cam, hl(13.5, 5.2, -1), 42, { push: 0.1, drift: -0.5 }); snoreZs(hl(13.1, 6.8, -0.8), 301, cam, 7);
     H.mood("amber"); faceKey(CH.dad, 4, -1); return S;
   }
@@ -310,7 +314,7 @@ export function shot(f, A) {
   }
   // ---------------- 10: Eyes shut. ----------------
   if (f < 397) {
-    HALL(1); dadSit("sleep", { neckX: 0.34, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    HALL(1); dadSit("sleep", { neckX: 0.34, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     H.move(370, 396, hl(21.0, 5.6, 10.0), hl(13.5, 5.4, -1), 36, { push: 0.14, drift: 0.2 }); faceKey(CH.dad, 4, 1);
     H.mood("amber"); return S;
   }
@@ -329,13 +333,13 @@ export function shot(f, A) {
   }
   // ---------------- 13: ...and his snore stops. "Go to bed, bud." (Dad, eyes shut; the Zs stop) ----------------
   if (f < 574) {
-    HALL(1, { lamp: 0.8 }); dadSit("sleep", { neckX: 0.3, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 }, f >= 546 && f < 572 ? talk(f) : null);
+    HALL(1, { lamp: 0.8 }); dadSit("sleep", { neckX: 0.3, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 }, f >= 546 && f < 572 ? talk(f) : null);
     const cam = hl(21.0, 5.6, 12.0); H.move(483, 573, cam, hl(13.5, 5.2, -1), 42, { push: 0.1, drift: -0.5 }); if (f < 487) snoreZs(hl(13.1, 6.8, -0.8), 459, cam, 5);
     H.mood("amber"); flashback(); faceKey(CH.dad, 4, -1); return S;
   }
   // ---------------- 14: This time, nothing. (Hex beside Dad, hands up, horror) ----------------
   if (f < 612) {
-    HALL(0.8, { lamp: 0.7 }); dadSit("sleep", { neckX: 0.3, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    HALL(0.8, { lamp: 0.7 }); dadSit("sleep", { neckX: 0.3, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     const cam = hl(21.8, 5.0, 12.5); hexStand(hl(10.8, 0, 3.4), faceTo(10.8, 3.4, 21.8, 12.5) - 0.2, "horror", { shLZ: -0.75, shRZ: 0.75, shLX: -0.3, shRX: -0.3, elL: -0.7, elR: -0.7, neckX: -0.05 }, 0);
     H.move(574, 611, cam, hl(12.2, 3.6, 1.6), 54, { push: 0.1, drift: 0.4 });
     H.mood("fear"); faceKey(CH.hex, 4, 1); return S;
@@ -369,7 +373,7 @@ export function shot(f, A) {
   }
   // ---------------- 19: Dad's breathing. Not one snore. (Hex on the floor beside the chair, ear toward Dad; his chest rises) ----------------
   if (f < 915) {
-    HALL(0.7, { clock: "3:15", lamp: 0.6 }); const br = Math.sin(f * 0.1); dadSit("sleep", { neckX: 0.32, waistX: 0.02 * br, shLX: -0.5 + 0.04 * br, shRX: -0.5 + 0.04 * br, elL: -0.7, elR: -0.7 });
+    HALL(0.7, { clock: "3:15", lamp: 0.6 }); const br = Math.sin(f * 0.1); dadSit("sleep", { neckX: 0.32, waistX: 0.02 * br, shLX: 0.1 + 0.04 * br, shRX: 0.1 + 0.04 * br, elL: -0.45, elR: -0.45 });
     placeChar(CH.hex, hl(11.0, -1.65, 3.2), Math.PI / 2 + 0.7, addPose(A.bedSit, { neckX: 0.1, neckY: -0.45 }), "worried", H.blink(2)); CH.hex.root.updateMatrixWorld(true);
     { const bb = new THREE.Box3().setFromObject(CH.hex.root); CH.hex.root.position.y += 0.03 - bb.min.y; }
     H.move(852, 914, hl(21.8, 5.0, 13.0), hl(12.2, 2.6, 1.6), 54, { push: 0.1, drift: -0.4 });
@@ -377,7 +381,7 @@ export function shot(f, A) {
   }
   // ---------------- 20: Dad doesn't snore. He never did. (Hex realises: shock -> teary) ----------------
   if (f < 975) {
-    HALL(1, { lamp: 0.9 }); dadSit("sleep", { neckX: 0.32, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    HALL(1, { lamp: 0.9 }); dadSit("sleep", { neckX: 0.32, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     const cam = hl(21.8, 4.8, 6.2); hexStand(hl(11.6, 0, 3.8), faceTo(11.6, 3.8, 21.8, 6.2), f < 948 ? "shock" : "teary", { neckX: 0.05 }, 0);
     H.move(915, 974, cam, hl(11.8, 4.4, 3.8), 40, { push: 0.12, drift: 0.3 });
     H.mood("amber"); faceKey(CH.hex, 4.5, 1); return S;
@@ -385,33 +389,33 @@ export function shot(f, A) {
   // ---------------- 21: He sat by that door, awake, snoring on purpose. (other nights through the window: summer, rain, snow; Dad's eyes OPEN) ----------------
   if (f < 1080) {
     const w = f < 1008 ? "summer" : f < 1042 ? "rain" : "snow"; HALL(1, { lamp: 0.9 }); B.wx[w].visible = true;
-    dadSit("smug", { neckX: 0.05, shLX: -0.4, shRX: -0.4, elL: -0.9, elR: -0.9, waistX: 0 }); const cam = [HL + 30, 5.6, 14.5];
-    H.move(975, 1079, cam, hl(13.5, 4.6, -1), 44, { push: 0.1, drift: 0.5 }); if (f >= 1042) snoreZs(hl(13.1, 6.8, -0.8), 1042, cam, 6);
+    dadSit("smug", { neckX: 0.05, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45, waistX: 0 }); const cam = [HL + 27, 5.4, 15.5];
+    H.move(975, 1079, cam, hl(13.5, 4.4, -1), 38, { push: 0.1, drift: 0.5 }); if (f >= 1042) snoreZs(hl(13.1, 6.8, -0.8), 1042, cam, 6);
     S.grade = {}; H.mood("fear"); grade(w === "summer" ? { tint: [1.0, 1.02, 0.86] } : w === "rain" ? { tint: [0.9, 0.98, 1.12] } : { tint: [0.95, 1.0, 1.12], expo: 0.9 }); return S;
   }
   // ---------------- 22: 9 coffees a day. 13 years. (dawn; Dad awake in the chair; the cups on the table pile up) ----------------
   if (f < 1151) {
-    HALL(1, { cups: Math.min(9, 1 + Math.floor(ramp(f, 1080, 1120) * 8.99)) }); dadSit("smug", { neckX: 0.05, shLX: -0.4, shRX: -0.4, elL: -0.9, elR: -0.9 });
+    HALL(1, { noclock: f >= 1120, cups: Math.min(9, 1 + Math.floor(ramp(f, 1080, 1120) * 8.99)) }); dadSit("smug", { neckX: 0.05, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     H.move(1080, 1150, hl(21.0, 5.6, 12.0), hl(13.5, 4.6, 0.4), 42, { push: 0.1, drift: 0.4 });
     dayTag("13 YEARS", 1120, "#ffd84a"); H.mood("amber"); grade({ tint: [1.1, 0.98, 0.84], expo: 0.95 }); return S;
   }
   // ---------------- 23: So we could sleep. (Hex teary, medium close-up) ----------------
   if (f < 1187) {
-    HALL(1); dadSit("sleep", { neckX: 0.3, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    HALL(1); dadSit("sleep", { neckX: 0.3, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     const cam = hl(21.8, 4.8, 6.2); hexStand(hl(11.6, 0, 3.8), faceTo(11.6, 3.8, 21.8, 6.2), "teary", { neckX: 0.05 }, 0);
     H.move(1151, 1186, cam, hl(11.8, 4.4, 3.8), 38, { push: 0.12, drift: 0.2 });
     H.mood("amber"); faceKey(CH.hex, 4.5, 1); return S;
   }
   // ---------------- 24: At 2:14, he wasn't dying. He was finally sleeping. (Dad's head tips; a tiny smile) ----------------
   if (f < 1294) {
-    const u = ss(ramp(f, 1200, 1236)); HALL(1, { clock: "2:14", lamp: 0.9 });
-    dadSit(u > 0.5 ? "sleep" : "smug", { neckX: lerp(0.0, 0.34, u), neckZ: 0.12 * u, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    const u = ss(ramp(f, 1200, 1236)); HALL(1, { noclock: true, lamp: 0.9 });
+    dadSit(u > 0.5 ? "sleep" : "smug", { neckX: lerp(0.0, 0.34, u), neckZ: 0.12 * u, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     H.move(1187, 1293, hl(21.0, 5.6, 10.0), hl(13.5, 5.3, -1), 36, { push: 0.1, drift: 0.2 }); faceKey(CH.dad, 4, 1);
     dayTag("2:14 AM", 1187, "#ffffff"); H.mood("amber"); return S;
   }
   // ---------------- 25: I've heard that snore 4,748 nights. (Hex sits on the floor against the chair) ----------------
   if (f < 1396) {
-    HALL(1); dadSit("sleep", { neckX: 0.3, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    HALL(1, { noclock: f >= 1309 }); dadSit("sleep", { neckX: 0.3, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     placeChar(CH.hex, hl(11.0, -1.65, 3.2), Math.PI / 2 + 0.7, addPose(A.bedSit, { neckX: 0.15, neckY: -0.3 }), f < 1362 ? "teary" : "smile", H.blink(1)); CH.hex.root.updateMatrixWorld(true);
     { const bb = new THREE.Box3().setFromObject(CH.hex.root); CH.hex.root.position.y += 0.03 - bb.min.y; }
     H.move(1294, 1395, hl(21.8, 5.0, 13.0), hl(12.2, 2.6, 1.6), 54, { push: 0.1, drift: 0.4 }); faceKey(CH.hex, 3.5, 1);
@@ -419,7 +423,7 @@ export function shot(f, A) {
   }
   // ---------------- 26: I know it by heart. I snored it till sunrise. (Hex snores; the shield is rebuilt) ----------------
   if (f < 1472) {
-    if (f < 1427) { HALL(1); dadSit("sleep", { neckX: 0.3, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    if (f < 1427) { HALL(1); dadSit("sleep", { neckX: 0.3, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
       placeChar(CH.hex, hl(11.0, -1.65, 3.2), Math.PI / 2 + 0.7, addPose(A.bedSit, { neckX: 0.25, neckY: -0.3 }), "smile", H.blink(1)); CH.hex.root.updateMatrixWorld(true);
       { const bb = new THREE.Box3().setFromObject(CH.hex.root); CH.hex.root.position.y += 0.03 - bb.min.y; }
       H.move(1396, 1426, hl(21.8, 5.0, 13.0), hl(12.2, 2.6, 1.6), 54, { push: 0.1, drift: 0.3 }); H.mood("amber"); return S; }
@@ -439,20 +443,20 @@ export function shot(f, A) {
   }
   // ---------------- 29: I'm in the chair. (Hex on watch: one mug, eyes shut, snoring on purpose) ----------------
   if (f < 1572) {
-    HALL(1, { cups: 1 }); hexSitChair("sleep", { neckX: 0.25, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    HALL(1, { cups: 1 }); hexSitChair("sleep", { neckX: 0.25, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     const cam = hl(21.0, 5.6, 12.0); H.move(1545, 1571, cam, hl(13.5, 4.9, -1), 42, { push: 0.1, drift: -0.4 }); snoreZs(hl(13.1, 6.6, -0.8), 1545, cam, 5);
     H.mood("amber"); faceKey(CH.hex, 4, -1); return S;
   }
   // ---------------- 30: At 2:14, one creak on the stairs. (the clock flips; Dad in pyjamas on the stairs) ----------------
   if (f < 1647) {
-    HALL(0.8, { cups: 1, clock: f < 1580 ? "2:13" : "2:14", lamp: 0.8 }); hexSitChair("sleep", { neckX: 0.25, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+    HALL(0.8, { cups: 1, clock: f < 1580 ? "2:13" : "2:14", lamp: 0.8 }); hexSitChair("sleep", { neckX: 0.25, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
     const u = ss(ramp(f, 1600, 1640)), step = 7 - Math.round(u * 3), z0 = 12 - 2 * step - 1, top = 1.25 * (step + 1);
     placeChar(CH.dadpj, [HL - 19, top, z0], 0, addPose(POSES.walk(f * 0.12, 0.35), { neckX: 0.1 }), "worried", H.blink(3)); H.feet(CH.dadpj, top + 0.12);
     H.move(1572, 1646, hl(4.0, 10.0, 14.0), hl(-17, 7.0, 0), 56, { push: 0.1, drift: 0.8 });
     H.mood("fear"); grade({ expo: 0.9 }); return S;
   }
   // ---------------- 31: My snore stopped. "Go to bed, bud." (Dad beside the chair, Hex asleep in it) ----------------
-  HALL(1, { cups: 1, lamp: 1 }); hexSitChair("sleep", { neckX: 0.2, shLX: -0.5, shRX: -0.5, elL: -0.7, elR: -0.7 });
+  HALL(1, { cups: 1, lamp: 1 }); hexSitChair("sleep", { neckX: 0.2, shLX: 0.1, shRX: 0.1, elL: -0.45, elR: -0.45 });
   placeChar(CH.dadpj, hl(15.8, 0, -4.2), faceTo(15.8, -4.2, 13.5, -1), addPose(POSES.idle(f), { neckX: 0.12, shLX: 0.1, shRX: -0.35, elR: -0.4 }), f < 1681 ? "worried" : "teary", H.blink(5), f >= 1681 && f < 1703 ? talk(f) : null); H.feet(CH.dadpj, 0);
   { const cam = hl(21.8, 5.4, 13.0); H.move(1647, END, cam, hl(14.4, 3.6, -1.8), 54, { push: 0.1, drift: -0.4 }); faceKey(CH.hex, 4, -1); }
   H.mood("amber"); return S;

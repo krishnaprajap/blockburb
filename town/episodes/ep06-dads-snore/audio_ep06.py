@@ -95,6 +95,10 @@ def snore(dur=1.0, a=1.0, f0=58, rough=24):   # a human snore: rattling low saw 
     t = tt(dur); ph = phase(f0 * (1 + 0.15 * np.sin(TAU * 1.5 * t))); saw = 2 * ((ph / TAU) % 1) - 1
     y = lp(saw * (0.6 + 0.4 * np.sign(np.sin(TAU * rough * t))), 900) + 0.5 * lp(R.standard_normal(len(t)), 1800)
     env = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 0.8; return a * y * env / (np.abs(y).max() + 1e-9)
+def snore_cut(a=1.0, f0=55):   # a huge snore cut off mid-breath: fast attack, hard stop (6 ms fade)
+    d = 0.27; t = tt(d); ph = phase(f0 * (1 + 0.1 * np.sin(TAU * 2 * t))); saw = 2 * ((ph / TAU) % 1) - 1
+    y = lp(saw * (0.6 + 0.4 * np.sign(np.sin(TAU * 26 * t))), 1000) + 0.5 * lp(R.standard_normal(len(t)), 2000); y = y / (np.abs(y).max() + 1e-9)
+    k = ns(0.006); y[-k:] *= np.linspace(1, 0, k); y[:ns(0.01)] *= np.linspace(0, 1, ns(0.01)); return a * y
 def kitten(a=1.0): t = tt(0.5); y = np.sin(phase(520 * (1 + 0.08 * np.sin(TAU * 11 * t)))) * 0.5 + 0.4 * lp(R.standard_normal(len(t)), 3000); return a * y * np.sin(np.pi * t / 0.5) ** 2 / 1.2
 def goose(a=1.0, dur=0.7):   # a honk: buzzy saw with a falling formant
     t = tt(dur); ph = phase(310 * (1 + 0.25 * np.exp(-t / 0.15))); saw = 2 * ((ph / TAU) % 1) - 1; y = bp(saw, 500, 1800) * (0.7 + 0.3 * np.sign(np.sin(TAU * 60 * t)))
@@ -116,7 +120,7 @@ def rain(dur, a=1.0): n = ns(dur); y = hp(R.standard_normal(n), 2500) * (0.5 + 0
 
 # ---------------------------------------------------------------- cues (frame numbers)
 # FRAME 0: Dad's huge snore cut off mid-breath, 0.3 s of nothing, then claws screech down the glass (the hook sound hit)
-S(snore(0.26, 1.0, 55), 0); S(scratch(1.1, 0.7), 10)
+S(snore_cut(1.0, 55), 0); S(scratch(1.1, 0.7), 10)
 for fr in (40, 66): S(scratch(0.8, 0.5), fr)
 S(snore(0.9, 0.35, 52), 78); S(snore(0.9, 0.32, 54), 100)                     # Dad asleep, snoring
 S(clocktick(0.9), 112); S(thunk(0.5, 60, 0.4), 112)                              # 2:13 -> 2:14
