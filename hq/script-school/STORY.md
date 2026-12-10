@@ -1,6 +1,8 @@
 # STORY: how the viral "In this town" stories are built (owner, 10 Dec 2026: "the storyline is on another level; ours is plain")
 Binding from TOWN Ep07 (and EU v1.05). Source: all 37 goopie.yt reels read in full (`viral/local/`, ~500K views each) + the 42 hits (`outliers.md`).
 `outliers.md` has HOW they write a line; this file is WHAT story they tell. Patterns only: never their worlds, twists, characters or lines.
+**Everything learned from the reels, in one place:** the story = this file; the formula + the line craft = `outliers.md` ("GOOPIE.YT: THE HOUSE FORMULA",
+"HOW THEY WRITE A LINE"); the checks = `PROCESS.md` (Story pass, Entertainment pass, HOOK TEST); the picture (render) = `hq/STYLE-GUIDE.md` ("goopie.yt: the picture").
 Their own rules (said inside reel 25): "If they scroll in the first second, you've already lost." "Every line must earn the next one." "A world needs a hundred small details."
 
 ## Why theirs are on another level and ours were plain
