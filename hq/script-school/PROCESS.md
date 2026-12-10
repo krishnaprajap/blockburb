@@ -7,7 +7,7 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 1. **Angle = the gap.** Each pitched idea names, in one line, what the top videos in the `/yt-viral` research
    *don't* do and this one does. No gap = don't pitch it. Plus the sends question (playbook Part 3): who forwards this to whom, and why?
 2. **Load the context.** CLAUDE.md rules, `hq/PLAYBOOK.md` (header first), `hq/STYLE-GUIDE.md` + `hq/research-2026-12-06-viral-reels.md` (formula),
-   `outliers.md` (the bank) + `voices.md` (the voice sheet), the notes log at the bottom of this file, and the series' last approved `script.md` as the voice reference.
+   `STORY.md` (the story manual: 5 engines, 8 story tests) + `outliers.md` (the bank) + `voices.md` (the voice sheet), the notes log at the bottom of this file, and the series' last approved `script.md` as the voice reference.
 3. **The owner's take.** If the owner gave a brief, brain dump or voice note, build the story around their words and
    their take. That's the part a model can't invent. Don't demand one if they didn't give it.
 
@@ -15,6 +15,8 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 4. **Outline first**, in the outlier bank's 6 slots, with seconds: [HOOK] frame 0 + the rule + "mine" by 4 s / [PROOFS] 3-4, exact numbers, 4-20 s /
    [COUNTDOWN] 20-36 s / [CLUES] 3, dressed up as details / [FLIP] 40-52 s, music cut, the clues listed back / [ECHO] the last line echoes the first, hard cut (loops).
    Pick 1-2 entries from `outliers.md` whose pacing fits and match their beat timing. Every number is real or clearly part of the story.
+   **Story first (owner, 10 Dec 2026, `STORY.md`):** before any beat, pick ONE of its 5 engines + a twist kind and fill its 58 s map;
+   its 8 story tests pass at the outline, not after the draft.
    **TOWN (anchor rule, owner 10 Dec 2026, `town/README.md`):** outline in 4 beats instead: [HOOK] "In this town," + the plain fact + the anchor by ~4 s /
    [BUILD] a new beat every 5-8 s, any engine (proofs, a countdown, a search, suspects, a real-time clock) / [PAYOFF] answers the anchor and every plant /
    [CUT] hard cut on the payoff. The 6 slots above are one option there, not the template.
@@ -82,6 +84,9 @@ so we learn which box moved it.
       information alone; 3+ laugh lines (a specific, weird detail + a deadpan consequence); one character with an attitude of their own
       (a mom, a dad, a grandma, a rival) and one line in their own words; zero lines that would fit any video ("Nobody knew why",
       "Everything changed", "And that's when"). Read it as a stranger: who would you send it to? A line that only explains = cut it or make it funny.
+- [ ] Story pass (owner, 10 Dec 2026: "the storyline is on another level; ours is very plain"): the 8 story tests in `STORY.md` (scale, world,
+      goal, the hero acts, a twist that reframes the world with 2+ clues already shown, wow, ending, ours). Write down the stranger's reaction
+      at the twist ("oh, clever" / "whoa"); "aww" alone = rebuild. A parent rides on the world twist, never replaces it (5 of our 6 were a family secret).
 - [ ] Real scripts first (owner, 10 Dec 2026): before outlining, read the closest hits in `outliers.md` (VIRAL BANK) + their transcripts/sheets in `hq/script-school/viral/raw/`
       and say which one the structure learns from and what ours does better. Write 3 different drafts; only the best reaches the owner.
 
@@ -96,15 +101,16 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 - 10 Ending: the last line echoes the first; a hard cut that loops; no CTA.
 - 10 Tight: 200-220 words in flowing ~9-word sentences, every line moves the story, `slopcheck.py` clean, every line in `voices.md`'s voice.
 - 10 Feeling + sends: one real beat (a laugh, an ache or an "aww") and a clear reason to forward it to someone.
-**TOWN (anchor rule, owner 10 Dec 2026): same 100, three lines read differently** (any structure can score full marks):
+**TOWN (anchor rule, owner 10 Dec 2026): same 100, four lines read differently** (any structure can score full marks):
 - 15 Proofs -> **Build:** a new beat every 5-8 s that pulls the anchor tighter (proofs, steps, suspects, scares), exact numbers, each bigger than the last.
 - 15 Clues -> **Setup:** the payoff is planted early so a rewatch pays (clues, a frame-0 detail, a running gag), and every plant is paid off.
+- 20 Twist -> reframes the world or the rule with 2+ clues already shown (`STORY.md` test 5); a twist that is only a family member's secret love scores 10 at most.
 - 10 Ending -> lands ON the payoff, hard cut that loops, no CTA (echoing the first line is a bonus, not a must).
 **Uniqueness /100**
 - 40 Premise: no video in the `/yt-viral` research, `outliers.md` or a fresh search (vidIQ outliers, YouTube) does this rule. Name the 3 closest and the difference.
 - 30 Twist: not the niche's stock twist (dead all along, a dream, a twin, a time loop) unless the angle on it is new; say what's new.
 - 20 Details: specific images and numbers nobody has used (not "a girl with a secret").
-- 10 Ours: not a repeat of our own posted episodes or the series slate.
+- 10 Ours: not a repeat of our own posted episodes or the series slate, nor the twist kind of our last 3 (`STORY.md` test 8).
 
 ## After the owner's notes
 8. Every change the owner makes or asks for = one line in the log below. If it's an AI-sounding phrase, add it to
@@ -112,6 +118,9 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 10 Dec 2026 | TOWN | "Its about the structure or the formula, but the actual story, the storyline, is on another level; ours is very plain and simple
+  and doesn't make you think 'oh, this is something interesting'. Learn the story writing too; we implement it from Ep07." -> `STORY.md` (all 37
+  goopie storylines, 5 engines, the 8 story tests, the 58 s map), the Story pass box (Pre-flight), the TOWN Twist line (Scores). `hq/MISTAKES.md` F4.
 - 10 Dec 2026 | TOWN Ep06 | "i didnt like this script, make something else with the updated rules" -> Quit Santa dropped
   (`town/rejected/quit-santa-script.md`; no reason given: my guess is the rule "quit Santa, you're 40" needed a second to parse and the
   loophole twist was clever, not felt). New Ep06 "Dad's Snore": a joke everyone knows played for real ("you stop snoring, you die"), a

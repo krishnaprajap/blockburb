@@ -143,6 +143,9 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
   200-220 words at ElevenLabs speed 1.15, and the PROCESS pre-flight boxes "Real scripts first", "Proofs that earn their place", "Entertainment pass".
 - Rule: **read the closest real hits before outlining; judge a script by what the hits do, never by a score I can game; every beat is a laugh,
   a gasp or an ache.**
+- Story (owner, same day: "the storyline is on another level; ours is very plain"): 5 of our 6 TOWN twists were one engine, a family member
+  secretly suffering for Hex, inside one house. The hits run a town-sized rule, a goal the town shares, a hero who acts and a twist that reframes
+  the world. Fix: `hq/script-school/STORY.md` + the PROCESS "Story pass" box + the TOWN Twist score line.
 
 ## 🔴 H. FOUND BY THE NEW CHECKS (4 Dec 2026, in the already-rendered v1.03)
 **🔴 H1. Captions over faces.** Stills never showed the captions, so nobody saw "THE ONE THAT BROKE" across the Boss's face, "HE WAS HOLDING

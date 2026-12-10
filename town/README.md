@@ -96,7 +96,8 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   ("GOOPIE.YT: THE HOUSE FORMULA"). Three questions wait for the owner: allow a "See that ___?" pointer in the first 5 s, frame-0 hook text vs their in-world signs, bright comedy light.
 - **Next step:** **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
-  then `.\research.cmd`). Then the script (Opus chat): Mom's One No (draft 1 under its pitch in `research-2026-12-10.md`, not approved) or Last Pickup.
+  then `.\research.cmd`). Then the script (Opus chat), built by `hq/script-school/STORY.md` (owner, 10 Dec: "the storyline is on another level"; from Ep07):
+  Mom's One No draft 1 fails its story test 8 (the same family-secret twist as Ep01/03-06), so it gets rebuilt or replaced; Last Pickup only if it passes all 8.
   The owner sends Ep06's "stayed to watch" % after ~24 h -> `hq/ANALYTICS.md`.
   "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story Shorts -> `hq/script-school/viral/`),
   then Claude reads them, builds the script bank, checks Ep06 against the closest hits and re-scores the 10 Dec slate
