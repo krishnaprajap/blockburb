@@ -53,6 +53,8 @@ Target "Stayed to watch" **90%** (owner, 10 Dec 2026; best so far TOWN Ep05 65.6
    + a face reacting to it (eyes open, strong expression); an on-topic sound at 0.0 s; 3-6 words of hook text = the danger; the rule + its danger in the first sentence (by 2 s),
    personal by ~3.5 s; with the sound off a stranger still gets it. `checks.txt` names frame 0's stars (`star <who> 0`): the gate checks they are in frame, big, uncovered,
    eyes open (required from TOWN ep06; other series set `"star0": true` in episode.json). Ep05 lost 34%: Mom asleep at frame 0, her battery off screen (`hq/MISTAKES.md` F3).
+14. (owner, 10 Dec 2026) **Parents win views:** our two most-viewed videos put a parent at the heart (EU v1.03 It Rained 300 Dads Today 8.3K, 6.5K in 24 h;
+   TOWN Ep05 Mom's Battery 3.6K; the rest 1.4K-2.4K). Put a mom or dad at the heart of the premise or the payoff (`hq/ANALYTICS.md`).
 **Scores (owner, 8 Dec 2026, replaces 65+ / 80-90+): every new script = hook 95+, script quality 95+, uniqueness 95+.** Hook = `.claude/skills/yt-script/hookscore.py --hook "<everything said in the first 5 s>"`; quality + uniqueness = the rubric in `hq/script-school/PROCESS.md` ("Scores"), scored honestly, never rounded up. Under 95 on any of the three = rewrite before the owner sees it; all three + "2-sec 8/8" (rule 13) go in the hand-over line. The cold-viewer test still comes first: a plain-fact first sentence (14 words or fewer), never a riddle (v1.04's riddle scored 96 and flopped); say honestly where it is weak. The render gate's hard floor stays 65 (`hookcheck.py`, never lowered; LAB-TEST 1 was voiced at 71 before this rule).
 Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
 
@@ -69,6 +71,9 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 - Short casual replies; finished files. The owner approves every script, look and render before the next step.
 - "Don't make/create anything" = talk only. Photos (stills) only for reviews; no videos unless asked.
 - Keep tokens low: don't reread files, don't explore, grep for lookups. One codeword (series) per message; never mix ideas.
+- **Sonnet builds, Opus advises** (owner, 10 Dec 2026, fewer tokens per video): `.claude/settings.json` = `model: sonnet` + `advisorModel: opus` (Claude Code's `/advisor`).
+  Each advisor call re-reads the WHOLE chat at Opus price, no cache (measured: 27k tokens on an empty chat), so consult it ONLY: (1) the outline, (2) the finished script + its scores before the owner sees it,
+  (3) the GREEN stills sheet before the owner sees it, (4) a gate check still RED after 2 fixes. Never for lookups, edits or routine steps. One phase per chat (script / stills / render) keeps every call small.
 - "Lock" = approved + frozen; never change locked work without the owner's OK. Ask before anything destructive. Don't re-shoot posted videos.
 - Commit + push important work to `main` (not re-rendered frames or temp files).
 

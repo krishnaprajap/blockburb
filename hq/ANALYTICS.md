@@ -31,6 +31,14 @@ Share of viewers still watching (over 100% = replays):
   where the script explains the world (proofs, setup) instead of moving the story. The first story event starts by ~5 s; world facts ride
   inside events, never as a list (PROCESS.md pre-flight, "No setup stretch").
 
+## What wins views (owner, 10 Dec 2026): a parent at the heart
+"The mom and the dad rained video got more views than the usual other ones." Our two most-viewed videos put a parent at the heart:
+EU v1.03 It Rained 300 Dads Today (**8,330 views**, 92.9% average viewed; 6,548 in its first 24 h) and TOWN Ep05 Mom's Battery
+(**3.6K**, our best stayed-to-watch, 65.6%). Every other video: 1.4K-2.4K (v1.02 2,369 · Ep03 1,678 · v1.04 1,561 · v1.01 1,393; the
+retention table above; Ep04 not in yet). Do next: a mom or dad at the heart of
+the premise or the payoff (the audience is moms 35-45 first, Ep05 `script.md`), every opening built by the 2-SECOND TEST (90% target).
+First script on it: TOWN Ep06 Quit Santa (dropped by the owner, `town/rejected/quit-santa-script.md`); now TOWN Ep06 Dad's Snore (`town/episodes/ep06-dads-snore/script.md`).
+
 ## What the numbers say -> do next (v1.01-v1.03, 5 Dec 2026)
 - The leak is always the first second (v1.02: stayers watched 0:18 of 0:29; v1.03: ~77%). Put the effort into frame 0: one big subject
   with a face, already moving, bright (light night scenes well), 2-4 big words. No wide shot full of small figures.
