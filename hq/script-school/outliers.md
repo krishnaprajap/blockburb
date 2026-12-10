@@ -105,9 +105,86 @@ Ours carry their real results (`hq/ANALYTICS.md`). Sources for the reels: `hq/re
 - [HOOK] "In this world, everyone is born with superpowers... Me? I'm not from this world."
 - [PROOFS] - / [COUNTDOWN] - / [CLUES] - / [FLIP] - / [ECHO] -
 
+## VIRAL BANK (10 Dec 2026: 42 hits, transcripts + contact sheets from the owner's PC, `hq/script-school/viral/raw/`)
+Beat times from Whisper. w/s = words per second over the whole video (ours: 2.9). hs = hookscore on their first 5 s.
+Patterns and short quotes only: never reuse a story, a character or a line.
+
+### "Walk on hands" (ItsBeans, 19.0M, 41 s, 4.6 w/s, hs 38)
+- [HOOK] 0-5.8 s, the rule + its danger in two lines: everyone walks on their hands / "the moment you use your feet, something will grab you". Frame 0: mid-whip blur; by 2 s a street of people walking on their hands.
+- [PROOFS] no list: at 5.8 s a newcomer who doesn't know the rule walks in on his feet, and the town runs. The rule is shown through one character.
+- [CLUES] 16.7 s "But one day" he sees someone stand up and get swallowed (the proof is an event). [COUNTDOWN] -
+- [FLIP] 32 s: he takes an exhausted old man behind a building "to rest"... and smiles. He is the creature. [ECHO] - (ends on a CTA joke: we never do)
+
+### "Poorest in town" (GreenBroRants, 6.3M, 58 s = our length, 4.5 w/s, hs 34)
+- [HOOK] "Everyone in my town is born with a dollar amount glowing on their wrist, and mine said 3 cents." Rule + mine in ONE sentence (3.9 s). At 4.2 s a rival with an exact number: the mayor's son, $4.2 million.
+- [PROOFS] 7-13 s, social and personal: kids seated by their number, rich up front; the rival flicks my wrist: "You're not even worth a dollar." (this line comes back)
+- [CLUES] 13-17 s, the anchor said as a fact: "Nobody ever asked who put it there."
+- [FLIP] 17.5 s the turn (18th birthday, a letter to everyone); 21 s the reframe: the numbers are what your family OWES. Grandma never borrowed a dime: the 3 cents are "a late fee from 1981".
+- [COUNTDOWN] due in 30 days -> next morning 3,000 people in line; I pay three pennies: "Paid in full." My wrist goes blank.
+- [ECHO] the rival asks to borrow a dollar: "Sorry, I'm not even worth one." (his own insult, flipped)
+
+### "Your name = a dollar" (Crazy Wayne, 44K on a 309-subscriber channel, 60 s, 3.1 w/s)
+- [HOOK] rule (2.8 s) + "Except me. Watch." [PROOFS] 4-18 s: "Bob. Bob. Bob." -> he bought a hat; two best friends sit on a bench all day; Ethan pretends he can't hear; the richest man is named "The".
+- [CLUES] 21 s: Mom told me my name once, through the window of the bus that brought me here, and I couldn't hear her.
+- [COUNTDOWN] 27 s: on Friday anyone with zero gets thrown out; the librarian reads me the dictionary (she only reached "butter").
+- [FLIP] at the gate the librarian waves "Bye!" -> $1. My name is Bye: Mom wasn't saying goodbye. [ECHO] "Bye!"
+
+### "Mom counts to three" (spike, 19K, 71 s, 3.6 w/s)
+- [HOOK] rule (3 s) -> "One, two, three, gone." [PROOFS] even Dad went up once for leaving the milk out; "The moon is full of kids who said 'in a minute'"; I'm the slowest kid in town.
+- [CLUES] 18 s: you can't be launched while you're hugging your mom ("That's why babies never go to space").
+- [COUNTDOWN] Grandma counts at Mom: "Two... two and a half." [FLIP] Grandma is Mom's mom: I push Mom into her arms.
+- [ECHO] Grandma turns to my messy room: "One." I'm already hugging her. (Its subscribe/like lines: never.)
+
+### "Last words before sleep come true" (Doug's History, 17K, 66 s, 4.0 w/s)
+- [PROOFS] Mr. Ortiz wished he was taller -> 11 feet, sleeps in the garage; Mrs. Lee said "goodnight moon" -> the moon sits on her roof; most people just say goodnight. Me: I talk in my sleep (chickens in hats; every Tuesday purple for two years).
+- [CLUES] Grandma: words at night are like seeds, plant good ones. [COUNTDOWN] snow for 7 days; nobody can sleep except me.
+- [FLIP] the whole town tucks me in: "Tomorrow is summer." [ECHO] now the whole town says good night to me every night. "Just in case."
+
+### "A laugh costs $5" (Boola, 17K, 27 s, 4.3 w/s): a whole story in 27 s
+- Rule (2.5 s) -> 2 gags (the class clown is a millionaire; the mayor laughed at his own joke and paid himself) -> Leo hasn't laughed in 3 years -> the clown's mission, 3 tries, each with Leo's reaction -> down to his last dollar -> his little sister sneezes milk -> the whole street laughs -> "Mia, age five, became the richest kid in town."
+
+### "Everyone has a level" (Revan, 11.9M, 144 s, 4.7 w/s, hs 40)
+- [HOOK] rule (2.6 s), mechanics, the danger at 9 s ("hits zero, you turn to stone") + a gag proof: "He's still standing in the gym. They put a plant next to him."
+- Mine: level 1 since birth (15.6 s) + a plant: the hospital lights went out the night I was born. [CLUES] once, my number flickered into a huge one.
+- [FLIP] the monster took my levels at birth; I take them back. [ECHO] when someone laughs at me now, their number goes down.
+
+### "Copycat" (LuckyDuck, 5.5M, 129 s, 4.6 w/s)
+- [HOOK] every step glows, for exactly 24 hours; mine are blue, Dad's are green (7 s); gags: hide-and-seek lasts 4 seconds; a cookie at midnight leaves a trail to the jar.
+- [CLUES] 17 s the kids' game (step inside someone's print and you leave none); 33 s Dad's new helper walks right behind him all day.
+- [FLIP] Dad is framed by his own green prints; they glow twice as bright = two people. A trap with a giant step over the creek makes the helper's own red print appear.
+- [ECHO] "I took the giant steps and he hopped in mine." (the game, roles reversed)
+
+### "Three tries" (VoidCast, 3.9M, 126 s, 4.6 w/s, hs 50)
+- [HOOK] rule (1.8 s) + "You see, fail at anything three times and your body will never do it again. Clunk."
+- [PROOFS] nobody over 20 can swim; Dad ran out of parking tries, so he parks in the next town and walks; Mom ran out of meatloaf tries, so Sundays are "meat cake with ketchup frosting"; me: my swimming tries were gone at six (17.7 s).
+- [FLIP] Grandpa "ran out of walking in 1962": he wasn't leaving, he was telling me. [ECHO] "And Dad still parks in the next town. Nobody's told him." (a side gag returns as the last line)
+
+### Callbacks and stake-first hooks (one line each)
+- "One Must Go" (Gneef, 2.7M): numbers in the hook ("There used to be 900 of us. There are 11 left."); last line reframes Mom: "She was just the first one smart enough to be hated."
+- "Pain Rolls Downhill" (Zuppo, 2.6M): a threat first, the rule at 13 s ("Tomorrow at noon, a rich kid is going to jump off the clock tower... and I'll be dead."). Frame 0 = a poster saying it. Last line flips its 5 s line.
+- "Nobody Pays Full Price" (Plotlight, 334K): "That's my dad's car, $9. No doors, he's very proud." -> the last line: "We have one door. He's very proud."
+- "Snakes and Ladders" (Kiroto, 428K): "Mr. Lee reached 99 in 1990. He's needed a one ever since." -> near the end: "Mr. Lee finally rolled his one. Nobody was watching."
+
 ## WHAT THE BANK SAYS SO FAR
 - Every winner states the rule as a plain fact and puts a stake on the hero ("you die", "mine says death", "mine stopped") inside 4 s.
 - The countdown is days of the week (all 3 stickman reels, and our ep03).
 - 4 of the 8 reels end on someone dying for someone they love. The sacrifice is PG, quick and quiet.
 - Gaps to fill on the next rewatch or `/yt-viral` run: the dashes above. Write down only what was really seen or heard.
 - `/yt-viral` run 10 Dec 2026 (titles + views only, beats not watched yet, so not entries here): `town/research-2026-12-10.md`.
+
+## WHAT THE 42 HITS SAY (10 Dec 2026; numbers by `engine/research/analyze.py`, ours measured the same way)
+- **Pace:** the 14 short hits (80 s or less) speak a median 3.8 words/s (the two biggest: 4.5-4.6); the long ones 4.2. Ours: 2.9 (Ep03-05).
+  Their sentences run ~7 words (ours 5); their longest pause in the first 20 s is ~0.5 s (ours 0.6-1.0).
+- **First sentence = the rule AND its consequence** ("...you die", "...you pay them five dollars", "...you're launched into space"), done by ~2.7 s.
+  "In this town," opens most of them.
+- **No question in the first 5 s in 41 of 42.** The anchor is a stake ("you turn to stone", "nobody who sank has ever come back up") or
+  "mine is different" ("mine said 3 cents", "Except me").
+- **hookscore gives these hooks a median 39 (max 61): none reaches the gate's 65 floor**, and the 19M hook scores 38. It doesn't measure this niche.
+- **Proofs:** 3-5 two-beat gags (a named townsperson + an exact number, then a deadpan consequence line) in ~10-15 s. One usually comes back as
+  the last line (Plotlight's dad, VoidCast's parking dad, Kiroto's Mr. Lee, GreenBroRants' insult).
+- **The turn** ("Then, on my 18th birthday...", "Then one winter...", "Last night...") lands at ~17-27 s in the short hits.
+- **Family at the heart:** Grandma in 6 of the 14 short hits; Mom or Dad drive the biggest long ones (Copycat, One Must Go, the Train).
+- **Frame 0 (16 sheets):** mostly mid-motion (a whip or zoom blur) into the rule happening by 2 s; captions = 1-2 big words mid-screen;
+  hook text over the picture is rare (3 of 16, all in-world: a poster, a timer, name signs).
+- **Our Ep03 against them:** the same structure, but our 4 proofs were world facts at 2.9 words/s with nothing planted (7-19.5 s, where a third
+  of viewers left). Theirs are faster, named, funny, and one pays off at the end.
