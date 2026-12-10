@@ -73,6 +73,9 @@ not strikes): keep every video under 60 s, because YouTube blocks claimed Shorts
 - Story beats: the music may STOP (a sad line, a crash) and come back on a downbeat with the next big line. Synth only as short stings
   inside those silences (never under the track: keys clash). Pitched SFX over the track: `in_key(f, t, bed)` puts them on its chord.
 - bed() cuts a -8 dB voice pocket around 2 kHz (the track is dense). The level stays the EU rule: music exactly 6 dB under the voice (mix.py).
+  Music shorts (episode.json `"format": "music"`: one hook line, then the music IS the video, TOWN-TEST 1, 11 Dec 2026): mix.py plays the music at
+  the voice's own level (at -6 dB the dance sat ~8 LU under the line and the limiter pulled 5.8 dB off the voice: -15.4 LUFS, RED); where they
+  overlap the audio script cuts a -14 dB 2 kHz pocket (= the 6 + 8 dB above, in the speech band only), so the voice stays on top.
 - Example of a stop + return (tried on v1.03, then kept for the next video): stop after a line, back on the next big line.
 
 ## Rules learned

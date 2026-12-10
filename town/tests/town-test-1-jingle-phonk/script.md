@@ -1,6 +1,8 @@
 # TOWN-TEST 1: Jingle Bell Phonk (the owner's idea, 10 Dec 2026, before Ep07)
-**Status:** script OK'd by the owner (11 Dec 2026: sent the voice + the track). NEXT: build in a NEW chat on Sonnet (CLAUDE.md
-"Models per phase"): voice.py, the monster's look sheet (owner's OK), Santa hats, emotes, stills, audio, gate. Files + measurements below.
+**Status:** BUILT (11 Dec 2026, story.js + audio_v001.py + the gate's music format): every check GREEN except ONE: the hook rule
+"first sentence done by 2.2 s". The owner's take ends "phonk." at 2.38 s (Whisper; 2.21 s by energy) even at the x1.08 fit cap
+(hq/MISTAKES.md I1: never stretch more). NEXT: the owner re-records the line ~10% faster (ElevenLabs speed 1.2, "phonk." by ~2.0 s)
+-> `python3 fit_voice.py` (SRC = the new file) + `python3 ../../../engine/voice.py work/voice_fit.wav --raw` -> gate.sh render -> render.
 **What it tests:** a short dance/vibe loop (one line + music) against our 55-59 s narrated stories. Log "stayed to watch" in
 `hq/ANALYTICS.md` with the tag [test-dance].
 
@@ -31,8 +33,12 @@
   step + overhead clap · bars 5-6 the arm wave (the monster's moment: his wave goes way out past the crowd, arms bending wrong) ·
   bars 7-8 robot arms · bar-9 hit: everyone snaps into the frame-0 freeze pose, the monster does one more robot beat, cut.
 
-## Voice (Hex, ElevenLabs Adam, speed 1.15; voice.py as usual)
-> In this town, everyone dances to jingle bell phonk. Even him.
+## Voice script
+In this town, everyone dances to jingle bell phonk. Even him.
+
+## Voice notes (Hex; the owner's take, 11 Dec 2026)
+- Made by `fit_voice.py` (engine/voicefit.py's method in two parts: comma pause after "town" -> 0.08 s, x1.08 max, the gap before
+  "Even him." set to 0.6 s for the drop), then `python3 ../../../engine/voice.py work/voice_fit.wav --raw` (words, captions, mouth).
 
 - Sentence 1 in one breath, fast: 13 syllables, must end by **2.2 s** (hookcheck). Then a short pause, then "Even him." flat, a bit creeped out.
 - "Even him." starts within **0.8 s** of "phonk" ending (the gate's dead-air rule in the first 3 s): cut the pause in silence if needed.
@@ -73,6 +79,36 @@
   the drop: the wide (all feet visible) -> "Even him.": crane up to the monster from low -> Mom + Dad two-shot -> overhead crane, snow
   falling toward the lens -> low from behind the monster, his legs framing the crowd -> orbit around Hex -> the last hit: the wide.
   Faces out of the caption band (0.6-0.72) and the app UI on every frame.
+
+## As built (11 Dec 2026): what changed from the plan above, and why
+- **Cast: 5 dancers + him.** Hex (front centre), Dad (front right), Mom (left), Nana (purple jacket, grey bob, glasses) and a girl
+  (ginger hair, green hoodie), all TOWN cast, all in Santa hats. 6+ never fit the street: a scratch search over the 4 wide cameras
+  (drop wide, overhead, monster wide, last wide) found no layout where every face AND both feet of 6 dancers show (the gate's rule);
+  5 fit with room. Layout `FORM` in story.js (x from Main St's centre, z): hex 0,-4.5 · dad 5.8,-6.5 · mom -5.6,-9.8 · nana 4.2,-10.9 ·
+  girl -4.0,-12.2 · the monster 4.2,-26 (behind everyone, never in front of a face).
+- **The monster (`lanky`)**: x2.3 scale, stretched legs, long thin arms + fingers, too-short knitted sleeves, ugly Christmas sweater, a tiny
+  perched Santa hat, a slightly too-tall head; face (redrawn after the first stills read goofy): void-black eyes in deep sockets with one
+  pinprick of light, a thin grin whose corners curl up to the eyes, rows of pointed teeth, tear tracks. Never blinks.
+  **allow.txt `lanky scaled up`** = intended: the owner asked for "a big long skinny monster" (a giant is the joke). He has his own
+  safe versions of moves 2-4 (V arms + the clap far above his head, a high wave, a left-hand robot pose) so his hands never reach the
+  lamps, the string lights or the shop fronts.
+- **Cheats (normal staging):** the two Hex close-ups (frame 0 + bar 5) show only Hex + the monster, Mom's shot only Mom, Dad's shot
+  Dad + the monster: the others stand just outside those frames (their edges would be cut or half hidden). Every wide shows everyone.
+- **Shots (cut on downbeats, all `H.move` + `H.mood`):** 1 frame 0 low long lens: Hex big, the monster towering behind (legs run the
+  whole frame), hook text above him · 2 the drop wide (camera high: every face + foot shows) · 3 "Even him.": crane up to his face
+  (`H.mood("fear")`) · 4a Mom (long lens) · 4b Dad, the monster over his shoulder · 5 straight down from above (a ring of Santa hats,
+  his head the biggest) · 6 the monster alone, low · 7 the wave: the high wide · 8 Hex close, the monster waving behind · 9 Mom + the
+  girl, the robot · 10 the last wide: robot -> the hit (freeze) -> his extra snap -> hard cut.
+- **Music:** the owner's own track (not one of the 6 songs, the owner's choice; copyrighted or not, the video is 17.6 s < 60 s).
+  audio_v001.py: silent under the first sentence, the drop on frame 67 (track 6.044 s), 8 bars unbroken, a -14 dB 2 kHz pocket under
+  "Even him." (the speech band only: the kick + bass stay full; the line sits ~8 dB over the music there, like a narrated episode), bar 9's downbeat = the last hit (17.117 s), its tail dies in a beat. SFX: sleigh bells + a deep boom at
+  0.0 (the hook hit), the neck creak at f36, a bone click on his extra snap (f520).
+- **Gate:** `"format": "music"` (engine/hookcheck.py): the 50-55 s length, the 3.4 words/s pace and the end-on-the-last-line rules are
+  off for music shorts; instead the music must run from the first sentence to the last frame (no hole > 0.8 s, tail <= 0.6 s).
+  Planted in engine/selftest/music (selftest PASS). Every other rule unchanged.
+- **Mix (mix.py, music format):** the music plays at the voice's own level, not 6 dB under it. At -6 dB the dance sat ~8 LU under the line
+  and the final limiter pulled 5.8 dB off the voice to reach -14 LUFS (still -15.4 = RED). Now: -14.1 LUFS, true peak -1.2 dBTP, the
+  limiter takes 2 dB at most (the voice stays clean). hq/RULES.md (music section) has the rule.
 
 ## Ending: "He keeps going" (the owner's pick)
 On the bar-9 downbeat hit (the music stops there) everyone freezes in the frame-0 pose. The monster keeps dancing alone for one more beat in the hit's tail.

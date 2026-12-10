@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """mix.py voice.mp3 work/music.wav work/sfx.wav -> work/mix.wav (+ work/music_lvl.wav, work/sfx_lvl.wav for checking)
 Music = exactly 50 % (-6.02 dB) of the voice's gated RMS. SFX = 50 % of the voice's gated RMS, then peaks capped at 0.7 x the voice
-peak (so SFX ends at or slightly below 50 %) with the click-free dsp.limit_smooth. Voice untouched. No ducking, no compression."""
-import sys, os, subprocess, numpy as np
+peak (so SFX ends at or slightly below 50 %) with the click-free dsp.limit_smooth. Voice untouched. No ducking, no compression.
+Music shorts ("format": "music" in episode.json): the music plays at the voice's own level (0 dB), see below."""
+import sys, os, json, subprocess, numpy as np
 from dsp import read_wav, write_wav, SR, ns, limit_smooth
 
 voice_src, mus_p, sfx_p = sys.argv[1:4]
@@ -21,10 +22,16 @@ def gated_rms_db(x, block=0.1):
     keep = L > gate
     return 10 * np.log10(p[keep].mean() + 1e-20)
 
-vg = gated_rms_db(V); vpk = np.abs(V).max(); tgt = vg - 6.0206
+# music shorts ("format": "music", TOWN-TEST 1, 11 Dec 2026): one hook line, then the music IS the video. At -6 dB the dance sat ~8 LU
+# under the line, and reaching -14 LUFS made finish_audio's limiter pull 5.8 dB off the voice (final -15.4 LUFS: RED, a crushed voice).
+# So there the music plays at the voice's own level; where they overlap, the audio script cuts a deep 2 kHz pocket (the voice stays on top).
+try: FMT = json.load(open("episode.json")).get("format", "")
+except Exception: FMT = ""
+MUS_DB = 0.0 if FMT == "music" else -6.0206
+vg = gated_rms_db(V); vpk = np.abs(V).max(); tgt = vg - 6.0206; tgt_m = vg + MUS_DB
 # the gate has an absolute floor (-50 dBFS), so a gain change can move it: iterate until the level sits on target
 for _ in range(12):
-    d = gated_rms_db(M) - tgt
+    d = gated_rms_db(M) - tgt_m
     if abs(d) < 0.01: break
     M = M * 10 ** (-d / 20)
 for _ in range(12):
@@ -42,6 +49,6 @@ if mpk > 0.98: mix = mix * (0.98 / mpk)   # never clip the 24-bit file (finish_a
 write_wav("work/mix.wav", mix)
 write_wav("work/music_lvl.wav", M); write_wav("work/sfx_lvl.wav", S)
 print(f"voice gated RMS {vg:6.2f} dBFS, peak {20*np.log10(vpk):6.2f} dBFS")
-print(f"music gated RMS {gated_rms_db(M)-vg:+6.2f} dB vs voice (target -6.0)")
+print(f"music gated RMS {gated_rms_db(M)-vg:+6.2f} dB vs voice (target {MUS_DB:+.1f})")
 print(f"sfx   gated RMS {gated_rms_db(S)-vg:+6.2f} dB vs voice (target <= -6.0), sfx peak {np.abs(S).max()/vpk:.2f} x voice peak (cap 0.70)")
 print(f"mix peak {20*np.log10(np.abs(mix).max()):6.2f} dBFS")

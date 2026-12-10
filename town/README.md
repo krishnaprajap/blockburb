@@ -92,14 +92,18 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   dances to jingle bell phonk. Even him.", then the owner's phonk track drops and everyone in Santa hats dances emotes on the beat, a giant
   creepy monster (new, `lanky`) too; at the end everyone freezes, he keeps going. Script OK'd: the owner sent the voice + the track
   (11 Dec 2026: `Jingle Bells Funk`, 129 BPM, drop at 6.04 s; the line + 8 bars = ~17.5 s). Plan + measurements: `tests/town-test-1-jingle-phonk/script.md`.
+  **BUILT (11 Dec 2026, 17.6 s):** 5 dancers (Hex, Mom, Dad, Nana, a ginger girl) + the monster, 10 shots cut on downbeats, the gate's new
+  `"format": "music"` (hookcheck: the music must run from the first sentence to the end; mix.py: the music at the voice's own level).
+  Every check GREEN except ONE: the first sentence ("phonk.") ends at 2.38 s (max 2.2) even at the x1.08 fit cap: the owner re-records
+  the line ~10% faster (ElevenLabs speed 1.2), then Claude refits it (`python3 fit_voice.py`) and moves DROP/EVEN/NF to the new take.
 - **Reference study (10 Dec 2026, owner):** 37 downloaded videos of one viral "In this town" channel (~500K views each), on the PC in
   `~\Downloads\Mobile Devices` (`engine/research/videos.txt`; the first run found research-videos empty). The owner runs `.\research.cmd` (videos stay on the PC) -> `hq/script-school/viral/local/` (transcripts, frame 0,
   shot sheets: cuts, camera, light). Then Claude breaks down their hook, script and animation style (`analyze.py --dir local` + the sheets,
   compared with our ep06 the same way) into our recipe: their formula, our own stories and lines (never their scripts). Feeds Ep07's script.
 - **Reference study DONE (10 Dec):** the channel is goopie.yt (37 reels); its house formula + how our Ep06 compares = `hq/script-school/outliers.md`
   ("GOOPIE.YT: THE HOUSE FORMULA"). Three questions wait for the owner: allow a "See that ___?" pointer in the first 5 s, frame-0 hook text vs their in-world signs, bright comedy light.
-- **Next step:** **TOWN-TEST 1 first:** voice + track are in the repo; a NEW chat on Sonnet builds it from
-  `tests/town-test-1-jingle-phonk/script.md` (the monster's look sheet for the owner's OK, Santa hats, emotes, the gate's music format, stills).
+- **Next step:** **TOWN-TEST 1:** built; waiting for the owner's faster take of the line ("phonk." done by ~2.0 s), then the refit,
+  `gate.sh render` GREEN and `.\render.cmd town\tests\town-test-1-jingle-phonk` (details: its script.md, top).
   Then: **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
   then `.\research.cmd`). Then the script (Opus chat), built by `hq/script-school/STORY.md` (owner, 10 Dec: "the storyline is on another level"; from Ep07):
