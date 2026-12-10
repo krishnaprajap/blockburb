@@ -1,0 +1,52 @@
+# Viral story Shorts to study (Claude picks them; research.cmd downloads captions + frames on the owner's PC).
+# One per line: <video id> | views | length | channel | title.   Lines starting with # are skipped.
+# Picked 10 Dec 2026 from vidIQ outliers ("In this town", Shorts) + the 10 Dec research (town/research-2026-12-10.md).
+# Dance trends, edits and memes in the outlier feed were left out: story narration only.
+
+# --- A. 1M+ views
+7PY2g3lod54 | 19M   | 0:41 | ItsBeans          | They could only walk using hands..
+Qn8FvNHfy4s | 11.9M | 2:25 | Revan             | Everyone Has A Level..
+5DUhgmNKuAE | 9.9M  | 0:46 | I Mostly Blame Myself | The one that started it all...
+EDsp8YIDKNM | 8M    | 2:36 | 1RBLXray          | The Dumb Powers
+eXFSN9w8e0c | 6.3M  | 0:59 | GreenBroRants     | I Was The Poorest Person In Town
+RPl20WFYN8Y | 5.5M  | 2:10 | LuckyDuck         | The CopyCat
+XfgMosY0RCk | 5.19M | 2:09 | VoidCast          | My CRUSH Sees Everything I Write
+fLM3ZF0b3e4 | 4.4M  | 2:51 | Baseplate         | Catching Up
+BGVKj_RMfu8 | 3.9M  | 2:06 | VoidCast          | If You Fail 3 Times, You Can Never Try Again
+YM9hir6xUbQ | 3.69M | 0:50 | SkyloxStory       | What If MOM Gave You 10 Seconds of Roblox?
+g9FPKW8dVV0 | 3.6M  | 2:06 | Gelo Stories      | In This Town, If You Get Hurt, You Die
+ZW4r-ETtBwQ | 2.75M | 2:10 | VoidCast          | First One Up Picks The WEATHER
+n6RPnjF2glg | 2.7M  | 2:11 | Gneef             | One Must Go
+IvKHKLDzW-8 | 2.6M  | 2:38 | Zuppo             | Pain Rolls Downhill...
+QFLJ0oZItoc | 2.4M  | 1:25 | redfish           | Every saying comes true
+jcobJn9AF6s | 2.2M  | 1:52 | Noobified         | EVERYONE Lives on a GIANT Seesaw...
+FmQHsvrsNm4 | 1.6M  | 2:02 | VoidCast          | Back Seat = KING
+76OvxJ9xJ6g | 1.5M  | 1:38 | Kuku EDITZ        | Everyone Rides Scooters..
+2RqhOodBcg4 | 1.04M | 2:09 | VoidCast          | My Bully Is My BIGGEST Fan
+lzgY-0l-z1o | 1.01M | 2:09 | VoidCast          | Crush's Name on Your HAND
+
+# --- B. 100K-1M
+I6_JB7WM2G4 | 790K  | 2:56 | BlueStarLazer     | In This Town, We Live On A Train
+uJZhcnpttKI | 670K  | 2:02 | VoidCast          | Baby's FIRST WORD = RULE forever
+NZUcmhgP8RM | 539K  | 2:49 | BlueStarLazer     | You Can Only Walk On Your Color
+ufmBtpJK128 | 428K  | 2:01 | Kiroto            | Snake and Ladder
+GknpvJjPVwY | 371K  | 3:00 | (small channel)   | SIMON SAYS?
+OKjqNUIa5kY | 334K  | 2:13 | Plotlight         | In This Town, Nobody Pays Full Price
+Xals-Ny2EGQ | 136K  | 2:32 | BlueStarLazer     | One of Us Is a Copy
+
+# --- C. small channels that broke out with short "In this town" stories (closest to our size and length)
+VXe8UOUlI2U | 43.6K | 1:01 | Crazy Wayne (309 subs) | In this town, hearing your name makes you RICH
+sdeAKGG402Q | 53.9K | 1:18 | Verntix Animations | In this town, everybody watches In This Town videos. Except me.
+9fRV9_io13g | 54.9K | 1:46 | Krys Animations   | In This Town, The Floor Is ACTUALLY Lava
+4riof5sHZ_0 | 28.6K | 1:32 | Night Yogi (66 subs) | If you breathe when the bell rings, it takes you - Part 1
+T-cX8SmZIR0 | 16.9K | 0:27 | Boola             | In This Town, Making Someone LAUGH Costs $5
+y3UGDlJJCgs | 20.3K | 0:26 | KyroBlox          | In My Town, Nice People Grow... and Mean People SHRINK
+PD6uhDfGKl8 | 17.2K | 1:06 | Doug's History    | In This Town, What You Say Before Sleep Comes True
+a_BWONyozkg | 19K   | 1:12 | spike             | Dont let MOM count to 3!
+l1xnPKgXpsg | 33.3K | 1:14 | PritiObbyQueen    | In this town, everyone is watching these In This Town videos!
+EK2i60o7A4I | 24.1K | 1:12 | Fire X jod yt     | In this Town everyone trying to impress Lucia
+R0zZux_A21Q | 26.3K | 1:48 | Bo                | I live in a Town hanging on a balloon
+FSa8WGGEPJ8 | 31.3K | 2:39 | AetherBlox        | Every Map Leads Somewhere Important
+jHnrsIhzESg | 25.7K | 1:07 | In This Town Videos | In this town every huss gives you one dollar
+2SKVHzvePgo | 10.2K | 2:00 | RobloxAnimeYT     | No one crosses the border without permission
+OCs6JMo53gY | 22.1K | 1:11 | dudi              | in my town!!!???

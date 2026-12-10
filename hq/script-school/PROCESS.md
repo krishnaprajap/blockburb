@@ -71,12 +71,22 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 - 20 Details: specific images and numbers nobody has used (not "a girl with a secret").
 - 10 Ours: not a repeat of our own posted episodes or the series slate.
 
+- [ ] No setup stretch (retention data, 10 Dec 2026, hq/ANALYTICS.md): the story's first event starts by ~5 s, and every line after the hook
+      moves the story toward the anchor. Proofs and world facts ride inside events, never as a list that pauses the story
+      (Ep03 lost a third of its viewers in its 4 proof lines at 7-19 s; v1.04 lost a third in 5 s of setup; both held once the story moved).
+- [ ] Real scripts first (owner, 10 Dec 2026): before outlining, read the closest hits in `hq/script-school/viral/` (transcripts + contact sheets)
+      and say which one the structure learns from and what ours does better. Write 3 different drafts; only the best reaches the owner.
+
 ## After the owner's notes
 8. Every change the owner makes or asks for = one line in the log below. If it's an AI-sounding phrase, add it to
    `BANNED` in `slopcheck.py` too. The next script starts from the log, so the first draft keeps getting closer.
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 10 Dec 2026 | ALL | "You can give way better scripts than what you're giving. Why so weak? Tell me any tool you need." -> my scripts came
+  from titles + view counts (never the hits' real scripts) and from my own scores. Now: `.\research.cmd` (owner's PC) downloads the captions +
+  contact sheets of 42 viral story Shorts into `hq/script-school/viral/`; vidIQ is linked to the channel, so I read our own retention curves;
+  pre-flight boxes "No setup stretch" + "Real scripts first" (3 drafts, the best one only).
 - 10 Dec 2026 | TOWN | "Not limited to In this town with a twist and an ending: any idea in the niche that works and is unique, any story, any twist. It just has to start with In this town and hook people like an anchor." -> the anchor rule (town/README.md Format), CLAUDE.md rule 12, hookcheck's opener check, the TOWN lines in step 4, Pre-flight and Scores.
 - 9 Dec 2026 | LAB-TEST 5 Iso | "Refine the script more" (2nd time running): my first hand-over had a 20-word hook that can't fit 5 s (LAB 3/4 were written at 95 and measured 77/74), an unclear "90 lost", a proof that needed a second listen and a rule ("dirt floats") invented at the twist. Now the "Timed hook" + "Logic + refine pass" pre-flight boxes.
 - 9 Dec 2026 | LAB-TEST 3 Line Art | "Refine the script more": the first draft was handed over too early. Run a second full review pass before hand-over: every hook word earns its 5 s, every proof clear in one listen, the flip explains WHY each clue happened (not just lists it).

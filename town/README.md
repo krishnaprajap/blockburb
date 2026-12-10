@@ -82,8 +82,11 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   music comfort_chain + SFX (`audio_ep05.py`), post pack ready (`post.md`). Render gate GREEN on every frame. Hook passes at exactly 65.
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
   POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
-- **Next step:** the owner picks one idea from the 10 Dec slate (Content plan; `research-2026-12-10.md`). The script follows the anchor rule
-  (Format) + `hq/script-school/PROCESS.md` (hook, quality, uniqueness 95+). Quit Santa only works if it's posted by ~23 Dec.
+- **Next step (10 Dec 2026, owner: "you can give way better scripts"):** the owner runs `.\research.cmd` once on the PC (captions + contact
+  sheets of 42 viral story Shorts -> `hq/script-school/viral/`). Then Claude reads them, builds the script bank, re-scores the 10 Dec slate
+  against it, and the owner picks one idea. The script follows the anchor rule (Format) + `hq/script-school/PROCESS.md` (hook, quality,
+  uniqueness 95+, and the new boxes "No setup stretch" + "Real scripts first"). Quit Santa only works if it's posted by ~23 Dec.
+  vidIQ is linked to the channel: Claude reads retention curves itself (hq/ANALYTICS.md); pull Ep04 + Ep05 ~12 Dec (15 credits left until 7 Jan).
 - Also: log Ep03 + Ep04 "stayed to watch" in hq/ANALYTICS.md when the owner sends them. Earlier notes: the owner posts Ep04 (YouTube + Instagram, post pack: `episodes/ep04-room-404/post.md`; first check the fish.audio plan allows
   commercial use of the voice), then logs "stayed to watch" after 48 h in hq/ANALYTICS.md (horror experiment 1 of 5).
   Also: the owner posts Ep03 (post pack: `episodes/ep03-my-twin-stopped/post.md`), then logs "stayed to watch" in hq/ANALYTICS.md.
