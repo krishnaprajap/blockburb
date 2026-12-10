@@ -1,7 +1,7 @@
 # research.ps1 : ONE command on the owner's PC: makes the transcript (Whisper, on this PC) + a contact sheet of every viral Short in
 # engine/research/targets.txt (Claude picks them) and pushes them to GitHub. YouTube blocks Claude's cloud machine, not a home PC.
 # Easiest:  .\research.cmd        (from the repo folder, in PowerShell). About 30 minutes. Safe to run again: it skips what it has.
-# Options:  -Browser firefox  (only if it says YouTube wants a sign-in)   -NoPush  (don't commit/push)
+# Options:  -Browser firefox  (only if it says a site wants a sign-in)   -NoPush  (don't commit/push)
 param([string]$Browser = "", [switch]$NoPush)
 $ErrorActionPreference = "Stop"
 $Repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)

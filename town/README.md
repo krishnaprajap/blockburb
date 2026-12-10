@@ -88,7 +88,7 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
   POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
 - Ep06 Dad's Snore: RENDERED (VIDEO CHECK GREEN, 57.40 s, -14.2 LUFS) and POSTED 10 Dec 2026 ("In This Town, Silence Kills You at 2:14 AM").
-- **Next step:** the owner sends Ep06's "stayed to watch" % after ~24 h -> `hq/ANALYTICS.md`. Next script (Opus chat): Mom's One No or Last Pickup (`research-2026-12-10.md`).
+- **Next step:** the owner sends Ep06's "stayed to watch" % after ~24 h -> `hq/ANALYTICS.md`. **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more script-writing info + more viral videos** (links -> `engine/research/targets.txt`, then `.\research.cmd`; YouTube, Instagram and TikTok links work). Then the script (Opus chat): Mom's One No (draft 1 under its pitch in `research-2026-12-10.md`, not approved) or Last Pickup.
   "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story Shorts -> `hq/script-school/viral/`),
   then Claude reads them, builds the script bank, checks Ep06 against the closest hits and re-scores the 10 Dec slate
   (next after Ep06: Mom's One No or Last Pickup, packages in `research-2026-12-10.md`).
