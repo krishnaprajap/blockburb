@@ -1,0 +1,9 @@
+# one regex per line = an INTENDED pose (also in script.md "Intended contacts"). Everything else must be 0.
+# Grandpa sits on his bench at the edge ("He likes the view"), view shot f263-301
+^f(26[3-9]|2[7-9][0-9]|30[01]) igpa sitting$
+# Mr. Okafor lies in his sleeping bag next to the tomato ("He sleeps next to it"), sleeps shot f373-411
+^f(37[3-9]|3[89][0-9]|40[0-9]|41[01]) iokafor lying$
+# the kid sits on the bench on step 88 at dawn with Grandpa and Grandma ("and got Grandma back"), echo shots f1643-1735
+^f(164[3-9]|16[5-9][0-9]|17[0-3][0-9]) ikid sitting$
+# Grandpa sits on the edge of step 86 when his arms give out (f1516-1642): not flagged now; allowed in case a pose check reads it as sitting
+^f(151[6-9]|15[2-9][0-9]|16[0-3][0-9]|164[0-2]) igpa sitting$
