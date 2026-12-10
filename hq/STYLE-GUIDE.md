@@ -58,3 +58,26 @@ In-video calls to action ("Comment A or B", "check my profile"), unanswered endi
   `cry` / `teary` faces in `blocky.js`; the template uses all of them; the gate flags a still camera > 1 s on `"style": 2` episodes and a video over 59.5 s.
 - Voice: `engine/voice.py` makes ElevenLabs Adam young + fast (auto pitch to ~165 Hz = the reference narrators' median, x1.15 speed).
 - Old (posted / approved) episodes are untouched: none of this is on unless an episode calls it.
+
+## goopie.yt: the picture (the owner's 37 "In this town" reels, ~500K views each; measured + watched 10 Dec 2026; for TOWN Ep07+ renders)
+Measured (`engine/research/analyze.py`; shot sheets `hq/script-school/viral/local/*.shots.jpg`): a new shot every **1.6 s** (1.1-2.0) = **~36 shots in 58 s**
+(our Ep06: ~30, every ~1.9 s); only 3% of shots run past 3 s; the first cut at ~2.6 s. The camera moves in **70%** of shots, and **80% of the moves are a
+push-in** (5-20% zoom per second); pull-outs (9%) only reveal scale. **Bright, saturated daylight:** luma 136; only 2 of 37 reels are dark (the cosmic doors,
+the crime town) and 4% of all shots. Even the creepy one (your reflection is one hour ahead) opens in bright pastel shops and bathrooms and goes dark only in
+the basement. Night = spectacle (a big moon, thousands of glowing eggs), never murk. Sound from 0.0 s, loud (peak ~-9 dB in the first 0.5 s).
+How they shoot a story (frame 0 of all 37 + the full shot sheets of 07, 26 and 32):
+1. **Frame 0 = the rule's world, already moving:** the hero in a money storm, a fast pull-back to the whole mountain by 1.3 s; search bubbles over a kid's head;
+   a shop window whose reflections do something else; a shark with a town in its mouth. The world is the star (we add the reacting face: rule 13 stays).
+2. **Every line = its own literal shot**, mostly a new place or person: "vault" = the vault door, "forty million" = a counter on screen, "nobody" = a crowd,
+   "my name is Eli" = a medium shot of the hero, centered, facing the lens.
+3. **The clue is in the picture from the first seconds:** in 07 the hill sign reads "SH RED" with a gap at 1.3 s, the pet sits on the fallen A in the grass,
+   and the twist shots go back to that sign. Put the twist's object in frame by 2 s, in the open but off-center; script.md says where.
+4. **Sound off still works:** signs in the world ("YOU MUST BE THIS TALL", "FIND THE GOLDEN BALL"), counters, UI panels; one-word captions.
+5. **Full sets + crowds:** every place dressed (awnings, bunting, tiled bathrooms, classrooms with clocks), extras filling every wide.
+6. **The payoff is a spectacle, then a joke:** thousands of the thing (a stadium of glowing eggs, a sky of storks), a light burst on the key word ("crack"),
+   then a comic close-up into the lens as the last shot (Grandpa winks out of his egg; the pet's huge eyes).
+7. **The pet is a mascot:** big round cartoon eyes, close-ups at the clue and at the end.
+**For TOWN Ep07+ (unless the owner says otherwise):** ~36 shots, none over 3 s but frame 0's reveal; `H.move` push-in by default, a pull-out only for scale;
+the clue object in frame by 2 s; a spectacle wide + a light burst on the payoff word + a comic close-up last; dressed sets and extras in every wide; signs or
+counters that tell the gag with the sound off. **OPEN (the owner decides, `town/README.md`):** bright day for comedy stories vs our `H.mood` night/mystery
+looks; frame-0 hook text vs in-world signs only.

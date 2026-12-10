@@ -103,6 +103,7 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
   then `.\research.cmd`). Then the script (Opus chat), built by `hq/script-school/STORY.md` (owner, 10 Dec: "the storyline is on another level"; from Ep07):
   Mom's One No draft 1 fails its story test 8 (the same family-secret twist as Ep01/03-06), so it gets rebuilt or replaced; Last Pickup only if it passes all 8.
+  Render (Sonnet chat): `hq/STYLE-GUIDE.md` "goopie.yt: the picture" + `engine/STAGING.md`.
   The owner sends Ep06's "stayed to watch" % after ~24 h -> `hq/ANALYTICS.md`.
   "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story Shorts -> `hq/script-school/viral/`),
   then Claude reads them, builds the script bank, checks Ep06 against the closest hits and re-scores the 10 Dec slate
