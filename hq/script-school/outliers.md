@@ -220,3 +220,20 @@ Numbers: `analyze.py --dir local`. 1:43-2:49 long (median 128 s, 414 words, 3.2 
 night mystery (theirs: bright comedy), Hex watches the story happen (theirs: the underdog makes it happen), it ends on an ache (theirs: on a joke callback).
 **What fits our 58 s:** rule + "See that ___?" gag by ~5 s, name + mechanics by ~8 s, 5-6 gags (Grandma + one parent) to ~25 s with the underdog's item planted,
 the town-wide turn at ~25-30 s, the item wins at ~45 s, 2 callbacks to the end.
+**HOW THEY WRITE A LINE (10 of the 37 read in full + every opening and ending; counts over all 37):**
+- Every sentence is a picture or a punchline; none only explains. Even the rules are jokes: "Brush the teeth. Somebody else needs them tomorrow."
+- The gag is two or three beats: a normal setup, a deadpan consequence, then a topper (often a family member or a time stamp): "Who's here before the
+  divorce? His wife pinned it." / "Our mayor is a dog today, and the dog is the mayor. Best speech in years." / "He moved. We found him."
+- Words people really say, made literally true (slang, idioms, texting, emoji): a dandelion grows a lion, "touch grass" glues you to the lawn,
+  "you're the goat" makes you a goat. The audience's own internet words ("bro fell off", "aura", "unbothered king") get the biggest laughs.
+- Deadpan: the narrator reports the absurd as normal ("Don't worry, it wears off by Tuesday." / "Those are our newborns.").
+- Each townsperson gets exactly ONE gag (Grandma 27/37, the mayor 21/37, a teacher, an uncle, a neighbor, a pet), so a stranger never has to remember anyone.
+- "And me?" (22/37): after the world gags, the hero's own, worse spot, which is also the stake: "And me? I'm 10... I push my grandpa through the park
+  in his stroller. He's 79. Tomorrow he turns 80 and nobody knows what happens at zero."
+- Plants hide inside jokes ("He never says where he was. He just stares at his thumb." pays off as the twist).
+- Plain turn words (32/37): "Last week," "Then, on Friday," "So that night," "That's when I saw it." The climax runs in short action lines with sound
+  words ("Then pop! A glowing golden egg! Boom!"); the reveal is one sentence ("Nobody disappears at zero. We just hatch again.").
+- About 5 exact numbers a minute; the hero's numbers are tiny (one centimeter, nine straws) against the town's huge ones (4 billion balls, 300 years).
+- The last line is always a laugh (or a chill in the horror ones), never a moral: "...sat mine, steering it without a license."
+- Sentence length isn't the point (their median is 6 words): fragments work when each one is a picture ("Gray beard, glasses, grumpy face.").
+  What reads as AI is moody, abstract fragments ("Eyes shut. Silent.") and lines that only explain.

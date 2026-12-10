@@ -19,8 +19,9 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
    [BUILD] a new beat every 5-8 s, any engine (proofs, a countdown, a search, suspects, a real-time clock) / [PAYOFF] answers the anchor and every plant /
    [CUT] hard cut on the payoff. The 6 slots above are one option there, not the template.
 5. **Draft from the outline.** 200-220 words (owner, 10 Dec 2026: the short hits speak 3.8 words/s, ours were 2.9; the max is 59.5 s), first person,
-   every line in `voices.md`'s voice. Told like a story to a friend: ~9 words a sentence on average (the hits 8.9, ours were 4.5), clauses
-   chained with and / so / but / until, a full stop only where a beat lands. Choppy 3-5-word fragments read as AI and cost a pause each.
+   every line in `voices.md`'s voice. Told like a story to a friend, and every sentence is a picture or a punchline (`outliers.md`, "HOW THEY WRITE
+   A LINE"). Length isn't the point (goopie's median sentence is 6 words, the YouTube hits ~7-9): a fragment works when it's a picture or a punch;
+   moody, abstract fragments ("Eyes shut. Silent.") and lines that only explain read as AI, and each stop costs a pause.
 6. **Review pass, every draft** (the "meta prompt", run on my own draft):
    - Read it aloud line by line: flow, transitions, any line that's awkward to say.
    - Weak sections, confusing parts, missing elements: what doesn't a stranger get?
