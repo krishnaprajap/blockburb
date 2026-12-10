@@ -114,7 +114,7 @@ for f in (736, 797, 848): S(tick(0.3, 2600), f)                        # the nig
 S(grind(1.8, 0.25), 742, p=0.2); S(grind(1.5, 0.25), 802, p=0.2)       # the bench, then the mailbox, sink
 for k in range(4): S(footstep(0.16), 874 + 8 * k, p=0.15)              # I followed him
 S(wind(7.8, 0.2), 913)                                                  # music cut: wind + the saw only
-for k in range(8): S(saw_stroke(0.4, 0.42, k % 2 == 0), 915 + 13 * k, p=0.1)   # sawing off the edge
+for k in range(4): S(saw_stroke(0.4, 0.42, k % 2 == 0), 914 + 13 * k, p=0.1)   # sawing off the edge: one stroke per 13 frames, as in story.js
 S(crack(0.35), 962, p=0.1); S(grind(0.9, 0.2), 975, p=0.0)             # the meter comes free, up onto his hands
 S(whoosh(1.6, 120, 900, 0.3), 1040)                                     # the whole town floats
 S(shimmer(1.4, 0.24, 1900, 10), 1146, p=0.15); S(thud(0.3, 75), 1183)  # he laid it on the air (music back at 1140)

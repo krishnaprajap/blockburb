@@ -1,18 +1,18 @@
-# LAB-TEST 5: Iso Miniature, "1 Meter Every Night" (DRAFT, NOT APPROVED)
+# LAB-TEST 5: Iso Miniature, "1 Meter Every Night" (BUILT, NOT APPROVED)
 Style: **Iso Miniature** (`lab/styles/iso.js`, concept still `lab/styles/stills/iso.jpg`): a tidy low-poly floating island town, soft sun, tilt-shift blur, pastel sky, layered soil + rock underneath. Niche: world-building / "a town where..." / how-it-works sims.
-**Status (9 Dec 2026): script only, refined once on the owner's ask ("refine the script more"). Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
+**Status (10 Dec 2026): the owner's Wren take is in; video built (`## Build` below), render gate GREEN on every frame. Next: the owner renders it on the PC. Nothing is approved until the owner says so** (no `approve.sh`, no "approved" anywhere, without their word).
 LAB test flow (owner, 8 Dec 2026): script -> the owner sends the voice -> I process everything and give the PC render command. No stills to the owner. One test at a time.
 
 **Title:** 1 Meter Every Night (the rule, 4 words; it doesn't give the twist away)
 **Scores:** hook **96** (95 if the 5 s window runs into line 2) · quality **96** · uniqueness **95** (breakdowns below).
 **Length:** 165 spoken words = about 57 s at 2.88 words/s (gate max 59.5 s). voicefit fits the take (pauses first, max x1.08).
 **Narrator:** a kid, about 16, never named (Grandpa's grandchild). Cast: the narrator, Grandpa, Grandma (only at the end, a lamp in a lake below the clouds), Mr. Okafor (1 tomato). All new LAB characters, no EU/TOWN cast.
-Iso people are tiny and faceless: the emotion rides on the voice, the tilt-shift close-ups (Grandpa's back, the wheelbarrow, 2 teacups) and the light (the lamp below the clouds).
+As built: the island, the tilt-shift and the pastel light are the Iso look; the people are the channel's blocky LAB cast with faces, so the feeling rides on the voice, the faces in medium close-ups and the light (the lamp below the clouds).
 **Voice = the Iso identity: "Wren"**, a new **Voice Design** voice on **Eleven v4** (free plan: costs only the preview credits). Prompt + preview text in `## ElevenLabs Voice Design` below.
 Why her: world-building / "a town where..." Shorts are told like a cosy miniature-world documentary by someone who lives inside it. Wren is a crisp, curious, dry young British woman (designed as 19, plays ~16), clearly unlike Noah (soft warm boy), Lily (bright cheeky girl), June (low husky girl) and Roger (laid-back resonant man).
 Ready-made backup (no Voice Design): the premade **"Alice"** (clear British woman), only if her row shows no lock and no $.
 
-**Hook (first 5 s):** "You lose 1 meter of town before 2. But you never hear 1 land. Why?" = **96** (15 words, 18 syllables).
+**Hook (first 5 s):** "You lose 1 meter of town before 2. But you never hear 1 land. Why?" = **96** (15 words, 18 syllables). **Measured on the take = 95** (hookcheck; "Nobody" starts at 4.9 s, inside the window).
 Timed on the real pace of the last two takes (LAB 3 June + LAB 4 Roger, after voicefit: ~5.3 syllables/s inside a sentence, ~0.4 s per sentence break):
 the first sentence (10 syllables) ends at ~1.9 s (gate: by 2.2 s) and "Why?" starts at ~4 s, so all of it is inside 5 s with ~1 s to spare.
 If the window runs on into line 2, that line starts with "Nobody" on purpose: "...Why? Nobody buys edge houses." = **95**. (LAB 3 and 4 were written at 95 but measured 77 and 74 because their hooks ran to 6.5 s.)
@@ -122,8 +122,27 @@ SFX: stone crack + boom at frame 0 (no landing), a snore (Okafor), whistle + net
 - Countdown: our bench, our mailbox, so "our house is next" is felt; the front step is said once, at the climax ("His arms gave out. Mine didn't.").
 - Ending: "Every one was a step to Grandma" -> the exact first line + the trade ("We lost 90, and got Grandma back").
 
+## Build (10 Dec 2026, from the owner's Wren take)
+- Voice: `wren_source.mp3` 62.7 s (ElevenLabs Eleven v4, Wren, stability 40, similarity 75) -> voice.py (natural pitch) -> voicefit pause-tighten + x1.04 -> `voice.wav` 57.5 s; 1736 frames (57.87 s).
+- **Hook measured on the take = 95** (hookcheck): the whole hook ("...Why?") is inside 5 s.
+- Story: `story.js`. The island is its own set on empty land at x 40000 (the locked town is untouched): the jagged edge rows, our edge house with a real kitchen, the clock tower, the FOR SALE houses,
+  Okafor's 1-tomato garden, the 9-meter pitch, the 90-step helix staircase down through the clouds to Grandma's lake bank. Looks isonight / isoday / isodusk / isodawn (one motivated light + rim per shot, the camera always moves).
+  Frame 0 = the clock on a 1-meter slab of the edge breaking off at 1:59, hook text 1 METER. / EVERY NIGHT.
+  Night 90: Grandpa saws the front step off along the threshold, seen from inside the house (where the kid stands): the blade in the cut, the clouds below past the doormat.
+  Finale: the kid lifts the front step overhead, lets it float out and it sinks into place as step 90 (the camera tilts down with it); dawn, the three of them by the bench step; hard cut on "and got Grandma back".
+- Music: `audio_v001.py`, `fallen_down` quiet melody (bars 0-15) from frame 0; cut at frame 913 ("He was sawing off the edge": wind + 4 saw strokes in time with his arm);
+  back on its bar-16 downbeat (the full section) at frame 1140 ("He laid each one on the air") to the hard cut. SFX at frame 0: a low boom + a stone crack, and no landing sound (the clue).
+  Pitched SFX (clock bell, teacup clinks, lamp chime, dawn birds) go through `in_key`. audiocheck GREEN (-14.1 LUFS, -1.2 dBTP, limiter max -2.8 dB, largest gain step 0.006 dB).
+
+## Intended contacts (allow.txt, owner rule: only these may pass the gate)
+- Grandpa sits on his bench at the edge in the view shot (f263-301, "He likes the view"): "igpa sitting".
+- Mr. Okafor lies in his sleeping bag next to the tomato (f373-411, "He sleeps next to it"): "iokafor lying".
+- The kid sits on the bench step (step 88) at dawn with Grandpa and Grandma (f1643-1735): "ikid sitting".
+- Grandpa sits on the edge of step 86 when his arms give out (f1516-1642): allowed as "igpa sitting" (the check doesn't flag it today).
+- The saw's blade is down in the cut along the threshold: it runs in the 0.1 gap between the town and the front step, so it touches nothing. Nobody else touches or sits. Render gate GREEN on every frame (10 Dec 2026).
+
 ## Weak spots (honest)
 - "Every night" is only in the hook text and the picture; the voice says "before 2".
-- Iso people are 20 px tall with no faces: the flip needs tilt-shift close-ups and the lamp light to carry the feeling.
+- The style concept had 20 px faceless people; the build uses the blocky cast with faces in medium close-ups, so "Iso" is the island, the tilt-shift and the light, not the people.
 - The 1 AM wheelbarrow right after "before 2" may make sharp viewers suspect Grandpa early; the WHY (stairs to a living Grandma) is still the surprise.
 - Pixar's "Wind" is the closest existing story (grandparent + floating pieces): different direction and purpose, but a viewer who knows it may feel the echo.

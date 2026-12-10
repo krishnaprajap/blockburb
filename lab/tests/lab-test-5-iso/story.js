@@ -80,7 +80,7 @@ const SHOTS = [
     cam: () => ({ pos: L(24, ISY + 5.2, 2.5), look: L(10.2, ISY + 4.4, 0), fov: 38, o: { push: 0.1, drift: 0.5, keyA: 0.8, center: L(10, 0, 0), shadowR: 20 } }) },
   { id: "saw", f0: 913, f1: 966, mood: "night", st: 3,   // He was sawing off the edge.
     stage: ({ f, G }) => { G.town(f, { door: 1 }); G.saw(f); },
-    cam: (f, G) => G.aim("igpa", Math.PI / 2 + 0.6, 8.0, 38, 0.42, 2.2, { push: 0.12, drift: 0.4, keyA: 0.8 }) },
+    cam: (f, G) => G.aim("igpa", -0.65, 6.5, 44, 0.24, 1.0, { lookX: 0.35, push: 0.12, drift: 0.4, keyA: 0.8 }) },
   { id: "carry", f0: 967, f1: 1039, mood: "night", st: 4,   // 1 meter, all his arms could carry.
     stage: ({ f, G }) => { G.town(f, { door: 1 }); G.carryTop(f); },
     cam: (f, G) => G.aim("igpa", G.ry("igpa") + 0.3, 11, 40, 0.5, -1.0, { push: 0.1, drift: -0.6, keyA: 0.8 }) },
@@ -120,7 +120,8 @@ const SHOTS = [
     cam: (f, G) => G.aim("ikid", G.ry("ikid") + 0.4, 10.5, 40, 0.5, -0.6, { push: 0.14, drift: -0.4, keyA: 0.7 }) },
   { id: "echo1", f0: 1585, f1: 1642, mood: "dawn", st: 4,   // You lose 1 meter of town before 2.
     stage: ({ f, G }) => { G.town(f, { door: 1 }); G.finale(f, 0); },
-    cam: (f, G) => G.aim("ikid", G.ry("ikid") + 0.6, 13, 40, 0.3, 0.8, { lookX: -1.0, push: 0.1, drift: 0.5, keyA: 0.6 }) },
+    cam: (f, G) => { const t = G.ss(G.ramp(f, 1600, 1626));   // tilt down with the step: the kid lifting it, then the step landing on the air under him
+      return { pos: L(17.66, 7.67, -7.35), look: L(31.2 - 0.6 * t, 7.6 - 2.5 * t, -12.82 - 0.05 * t), fov: 42, o: { push: 0.08, drift: 0.4, keyA: 0.6, center: L(31.2, 4.0, -12.8) } }; } },
   { id: "echo2", f0: 1643, f1: 1690, mood: "dawn", st: 6,   // We lost 90,
     stage: ({ f, G }) => { G.town(f, { door: 1 }); G.finale(f, 1); },
     cam: (f, G) => G.aimN(["igma", "igpa", "ikid"], G.outYaw(89) + Math.PI - 0.2, 11, 38, 0.47, 1.0, { push: 0.1, drift: -0.5, keyA: 0.6 }) },
@@ -557,9 +558,12 @@ function build(A) {
 
   // =========================================================================================== held / moving props
   const PR = (name) => { const g = new THREE.Group(); g.userData.name = name; g.visible = false; scene.add(g); return g; };
-  // the saw: origin = the bottom of the grip, grip along +y, blade along +z
-  const SAW = PR("saw"); { const h = mesh(rbox(0.3, 0.9, 0.5, 0.1), mat("#a8524a", 0.6), [0, 0.45, 0], SAW); h.userData.grip = true;
-    const b = mesh(new THREE.BoxGeometry(0.04, 1.0, 3.6), mat("#c9ced6", 0.3, { metalness: 0.6 }), [0, 0.3, 2.05], SAW); }
+  // the saw: a real hand saw (73 cm blade, teeth on its lower edge); origin = the bottom of the grip, grip along +y, blade along +z
+  const SAW = PR("saw"); { const h = mesh(rbox(0.24, 0.75, 0.46, 0.09), mat("#a8524a", 0.6), [0, 0.375, 0], SAW); h.userData.grip = true;
+    const sh = new THREE.Shape(); sh.moveTo(0, 0.62); sh.lineTo(2.25, 0.36); sh.lineTo(2.25, 0.08);
+    for (let u = 2.25; u > 0.06; u -= 0.11) { sh.lineTo(u - 0.055, 0.0); sh.lineTo(Math.max(0, u - 0.11), 0.08); }
+    sh.lineTo(0, 0.08); sh.closePath(); const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.035, bevelEnabled: false }); bg.translate(0, 0, -0.0175); bg.rotateY(-Math.PI / 2);
+    mesh(bg, mat("#c9ced6", 0.3, { metalness: 0.6 }), [0, 0.05, 0.2], SAW); }
   // the lantern: a handle on top (the grip), the glowing lamp hangs below the hand
   const LANT = PR("lantern"); { const hdl = mesh(new THREE.TorusGeometry(0.25, 0.05, 6, 14, Math.PI), mat("#3a3340"), [0, 0.0, 0], LANT); hdl.userData.grip = true;
     mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.18, 12), mat("#3a3340"), [0, -0.1, 0], LANT); mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.75, 12), glow("#ffd98a"), [0, -0.6, 0], LANT, false);
@@ -659,6 +663,7 @@ function build(A) {
       const tx = IX + s.x + (dx / n) * 0.65 * (1 - k3), tz = s.z + (dz / n) * 0.65 * (1 - k3);
       slab.position.set(P.x + (tx - P.x) * k1, P.y + (s.y - P.y) * k2, P.z + (tz - P.z) * k1); slab.rotation.set(0, ry0 + (s.ry - ry0) * k1, 0); slab.updateMatrixWorld(true); },
     hold(u, c, key, side = "R") { G2.H.hold(u, c, key, side); u.updateMatrixWorld(true); },
+    gripRot(u, rx, ry) { const h = u.position.clone(); h.y += 0.3; u.rotation.set(rx, ry, 0, "YXZ"); u.position.copy(h).sub(new V3(0, 0.3, 0).applyEuler(u.rotation)); u.updateMatrixWorld(true); },   // turn a held prop about the fist (H.hold puts the fist 0.3 up its grip)
     ry: (key) => CH[key].root.rotation.y,
     outYaw: (i) => { const s = stepAt(i); return Math.atan2(Math.cos(s.th), Math.sin(s.th)); },   // the camera direction from a step, out of the helix
     // sit c with the pelvis on a seat at pos[1] (pos = the hip over the seat), facing ry
@@ -717,13 +722,14 @@ function build(A) {
       GG.stand(gpa, pos, ry, addPose(POSES.idle(f), { shLX: -0.6, elL: -1.0, neckX: 0.35, neckY: -0.2 }), f > 700 ? "smile" : "soft", 5); },
     // ---- night 90: Grandpa in the doorway with the saw; the kid behind him, inside
     follow(f) { gpa.gaze = 0.3; kid.gaze = -0.3;
-      GG.stand(gpa, GG.world(XD - 0.8, ISY + 0.15, 0.6), Math.PI / 2 + 0.15, addPose(POSES.idle(f), { shRX: -0.3, elR: -0.5, neckY: -0.25 }), "soft", 3); GG.hold(SAW, gpa, "igpa"); SAW.rotation.set(0.9, Math.PI / 2, 0); SAW.updateMatrixWorld(true);
+      GG.stand(gpa, GG.world(XD - 0.8, ISY + 0.15, 0.6), Math.PI / 2 + 0.15, addPose(POSES.idle(f), { shRX: -0.3, elR: -0.5, neckY: -0.25 }), "soft", 3); GG.hold(SAW, gpa, "igpa"); GG.gripRot(SAW, 1.1, 0);   // the saw hangs at his right side, blade down and out (face-on to the camera)
       GG.stand(kid, GG.world(XD - 4.8, ISY + 0.15, -0.9), Math.PI / 2 + 0.2, addPose(POSES.idle(f + 20), { waistZ: 0.12, neckZ: -0.1 }), "wide", 7);
       light(0, GG.world(XD - 3.5, ISY + 7.5, 0), "#ffd9a6", 5, 18); },
-    // ---- sawing the front step off (the blade in the cut line, Grandpa bent in the doorway)
-    saw(f) { gpa.gaze = 0.4; const s = Math.sin(f * 0.75), pos = GG.world(XD - 1.0, ISY + 0.15, 0.4), ry = Math.PI / 2;
-      GG.stand(gpa, pos, ry, addPose(POSES.idle(f), { waistX: 0.55, neckX: -0.25, shRX: -0.75 + 0.25 * s, elR: -0.55 - 0.25 * s, shLX: -0.4, elL: -0.9, shLZ: 0.2 }), "strain", 3);
-      GG.hold(SAW, gpa, "igpa"); SAW.rotation.set(1.05, ry, 0); SAW.updateMatrixWorld(true);
+    // ---- sawing the front step off: Grandpa bent in his doorway, the blade down in the cut along the threshold (the kerf at x = XD + 0.05); seen from inside, where the kid stands
+    saw(f) { gpa.gaze = 0.4; const s = Math.cos((Math.PI * (f - 913)) / 13), ry = 0, KERF = XD + 0.05;   // one stroke every 13 frames (the audio's saw strokes)
+      const pose = addPose(POSES.idle(f), { waistX: 0.72, neckX: -0.4, shRX: -0.6 + 0.42 * s, elR: -0.5 - 0.32 * s, shLX: -0.45, elL: -0.7, shLZ: 0.1 });
+      let x = XD - 0.75; GG.stand(gpa, GG.world(x, ISY + 0.15, -1.0), ry, pose, "strain", 3); GG.hold(SAW, gpa, "igpa");
+      x += KERF - (SAW.position.x - IX); GG.stand(gpa, GG.world(x, ISY + 0.15, -1.0), ry, pose, "strain", 3); GG.hold(SAW, gpa, "igpa"); GG.gripRot(SAW, 1.1, 0);
       light(0, GG.world(XD - 2.5, ISY + 6.5, 0), "#ffd9a6", 6, 16); light(1, GG.world(XD + 5, ISY + 4, 4), "#a9bdff", 2, 16); },
     // ---- the front step over his head, on step 1
     carryTop(f) { gpa.gaze = 0.3; const s = stepAt(3), wob = 0.05 * Math.sin(f * 0.22);
@@ -768,7 +774,8 @@ function build(A) {
         GG.gpaEdge(f, "tearsmile");
         GG.overhead(kid, M89, s9.ry, { neckX: -0.1 }, "strain", FRONT, 0, 4); const P = FRONT.position.clone();
         if (k > 0) {
-          GG.stand(kid, M89, s9.ry, addPose(POSES.idle(f), { shLX: -2.95 + 1.95 * arms, shRX: -2.95 + 1.95 * arms, shLZ: 0.12 * (1 - arms), shRZ: -0.12 * (1 - arms), elL: -0.25 - 0.35 * arms, elR: -0.25 - 0.35 * arms, neckX: 0.25 * arms }), k > 0.9 ? "happy" : "wide", 4);
+          const dn = ss(ramp(f, 1628, 1641));   // the step is in: arms down, relief
+          GG.stand(kid, M89, s9.ry, addPose(POSES.idle(f), { shLX: -2.95 + 1.95 * arms + 0.85 * dn, shRX: -2.95 + 1.95 * arms + 0.85 * dn, shLZ: 0.12 * (1 - arms) + 0.08 * dn, shRZ: -0.12 * (1 - arms) - 0.08 * dn, elL: -0.25 - 0.35 * arms + 0.35 * dn, elR: -0.25 - 0.35 * arms + 0.35 * dn, neckX: 0.25 * arms }), k > 0.9 ? "happy" : "wide", 4);
           GG.floatIn(FRONT, P, s9, s0, s9.ry, k); }
         gma.gaze = 0; const gp = GG.world(s0.x + Math.sin(s0.ry) * 6.5, BANK, s0.z + Math.cos(s0.ry) * 6.5);
         GG.stand(gma, gp, s0.ry + Math.PI, addPose(POSES.idle(f), { shRX: -0.25, shRZ: 0.45, elR: -0.3, neckX: -0.3 }), f > 1620 ? "tearsmile" : "soft", 5); GG.hold(LANT, gma, "igma");
