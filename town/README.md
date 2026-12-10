@@ -35,6 +35,9 @@ It just has to start with In this town and be viral: it has to hook people like 
   a visible number + everyday comedy + a heart payoff. The niche's biggest outliers right now (0.8-5.5M) = ONE absurd everyday law a kid's
   life already has, said in 3-6 words. Best bet: both at once. Saturated (skip unless the angle is new): crush rules, powers at 13,
   body changes at 10, "everyone has X except me", float rules, lies come true, paying with years, faces at 13.
+- **Target: 90% stayed to watch (owner, 10 Dec 2026).** Ep05 lost 34.4% in the first second: Mom asleep at frame 0, her battery off screen,
+  "Mom's almost dead" spoken only at 5 s. Every TOWN script passes the **2-SECOND TEST** (`hq/script-school/PROCESS.md`) and names
+  frame 0's stars in checks.txt (`star <who> 0`; the gate demands it from ep06).
 - Voice: ElevenLabs Adam, made young + fast by `engine/voice.py` (TOWN + new EU episodes) or by the owner in the Voice FX tab of `Kokoro_Voice_Studio.html`.
 - Same quality bar as EU (`eu/README.md` -> Quality checklist).
 - Warning: the format is crowded (many tutorials teach people to make it), so every rule must be fresh. Avoid ideas a big channel already did (e.g. VoidCast's "worry turns Mom's hair grey", so drop "Grey Hair").
@@ -82,8 +85,9 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   music comfort_chain + SFX (`audio_ep05.py`), post pack ready (`post.md`). Render gate GREEN on every frame. Hook passes at exactly 65.
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
   POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
-- **Next step:** the owner picks one idea from the 10 Dec slate (Content plan; `research-2026-12-10.md`). The script follows the anchor rule
-  (Format) + `hq/script-school/PROCESS.md` (hook, quality, uniqueness 95+). Quit Santa only works if it's posted by ~23 Dec.
+- **Next step:** the owner picks one idea from the 10 Dec slate (2-second packages in `research-2026-12-10.md`; my pick: Quit Santa now, Last Pickup next).
+  The script follows the anchor rule (Format) + `hq/script-school/PROCESS.md` (hook, quality, uniqueness 95+, the 2-SECOND TEST 8/8).
+  Quit Santa only works if it's posted by ~23 Dec.
 - Also: log Ep03 + Ep04 "stayed to watch" in hq/ANALYTICS.md when the owner sends them. Earlier notes: the owner posts Ep04 (YouTube + Instagram, post pack: `episodes/ep04-room-404/post.md`; first check the fish.audio plan allows
   commercial use of the voice), then logs "stayed to watch" after 48 h in hq/ANALYTICS.md (horror experiment 1 of 5).
   Also: the owner posts Ep03 (post pack: `episodes/ep03-my-twin-stopped/post.md`), then logs "stayed to watch" in hq/ANALYTICS.md.

@@ -6,3 +6,7 @@ notext "SECRET" 222-233   # planted: removed text must not appear
 nosay "banana"            # planted: removed voice line
 noexpr sam smile 222-233     # planted: Sam must never smile
 noexpr patch laugh|grin 234-257   # control: Patch smiles in the clean shot, so no alarm
+star ava 222-233          # planted: the star (Ava) is not in frame (2-second test)
+star patch 222-233        # planted: the star's face (Patch) is not visible
+star patch 234-257 0.03   # control: Patch's face is clear in the clean shot, so no alarm
+# planted: no star line starts at frame 0 while episode.json says "star0": true

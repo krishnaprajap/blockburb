@@ -11,6 +11,8 @@ H.lieInBed / H.hatLift / H.cam). Write only the shots.
   benchS (4.6 wide): **one sitter per bench**, the other stands by its end. Two sitters on the dock: 3.1 apart AND staggered 1.7 in depth (dock widened to 7.6 on 3 Dec, both sit fully on the planks).
 - Sit on a seat: `POSES.sit()`, root y = seat top - 2.0. Legs-out sit (dock, floor, bed): `A.bedSit`, root y = surface - 1.65.
 - Blink: `(f + k) % 97 > 92` so nobody blinks on frame 0.
+- Frame 0 star (2-second test, 10 Dec 2026): the strange thing + the reacting face go in checks.txt (`star prop:<name> 0`, `star <who> 0`; a UI panel's
+  name = its `W.ov` key). Head-following panels clamp near the top, under the hook text, or leave the frame (Ep05's battery): the gate's star rule catches it.
 - A pose that moves an arm across the body or toward a neighbour: run the exact clip check before rendering.
 
 ## STYLE 2 helpers (6 Dec 2026, `hq/STYLE-GUIDE.md`): use on EVERY shot of a new episode (episode.json `"style": 2`)

@@ -25,6 +25,9 @@
 ^f(22[2-9]|23[0-3]) patch NOTE face must be visible
 ^f(22[2-9]|23[0-3]) NOTE text "SECRET" must not appear
 ^f(22[2-9]|23[0-3]) sam NOTE expression "smile" must never show
+^f(22[2-9]|23[0-3]) ava STAR not in frame|^f(22[2-9]|23[0-3]) ava STAR face
+^f(22[2-9]|23[0-3]) patch STAR face not clearly in frame
+^f0 no star at frame 0
 captions "SUPERCALIFRAGILISTICEXPIALIDOCIOUS" run under the Like/Share buttons
 captions "ONE TWO .*" wrap to [3-9] lines
 ^f258 end card shows 1\.40 s
