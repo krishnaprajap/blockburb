@@ -15,6 +15,9 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 4. **Outline first**, in the outlier bank's 6 slots, with seconds: [HOOK] frame 0 + the rule + "mine" by 4 s / [PROOFS] 3-4, exact numbers, 4-20 s /
    [COUNTDOWN] 20-36 s / [CLUES] 3, dressed up as details / [FLIP] 40-52 s, music cut, the clues listed back / [ECHO] the last line echoes the first, hard cut (loops).
    Pick 1-2 entries from `outliers.md` whose pacing fits and match their beat timing. Every number is real or clearly part of the story.
+   **TOWN (anchor rule, owner 10 Dec 2026, `town/README.md`):** outline in 4 beats instead: [HOOK] "In this town," + the plain fact + the anchor by ~4 s /
+   [BUILD] a new beat every 5-8 s, any engine (proofs, a countdown, a search, suspects, a real-time clock) / [PAYOFF] answers the anchor and every plant /
+   [CUT] hard cut on the payoff. The 6 slots above are one option there, not the template.
 5. **Draft from the outline.** 150-168 words (Hex speaks 2.88 words/s; the max is 59.5 s), first person, every line in `voices.md`'s voice.
 6. **Review pass, every draft** (the "meta prompt", run on my own draft):
    - Read it aloud line by line: flow, transitions, any line that's awkward to say.
@@ -34,7 +37,9 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 - [ ] The first sentence is a plain fact (no `?`, no "If..."), done by ~2 s, and it passes the cold-viewer test.
 - [ ] Frame 0 = ONE big visual idea + a strong face + 3-6 words of hook text (`H.hook`, complementing the spoken line, not repeating it) + an SFX hit in the first 0.5 s.
 - [ ] 150-168 words (55-59 s, strictly under 59.5 s at Hex's 2.88 words/s).
-- [ ] Exact numbers, 3+ proofs, a countdown or escalation, and 3 planted clues, all paid off (listed back) at the end. The last line echoes the first.
+- [ ] EU + LAB: exact numbers, 3+ proofs, a countdown or escalation, and 3 planted clues, all paid off (listed back) at the end. The last line echoes the first.
+- [ ] TOWN (anchor rule): the voice opens with exactly "In this town,"; the anchor is set by ~4 s and only the end answers it; a new beat every 5-8 s;
+      every plant is paid off; the end lands on the payoff (an echo of the first line is a bonus, not a must).
 - [ ] The EU/TOWN cast split holds 100% (TOWN = Hex + new characters only, never EU's cast or rooms).
 - [ ] `slopcheck.py` is clean, there are zero CTAs in the voice or on screen, and the first 5 s score 95+ on hookscore.
 - [ ] Script quality 95+ and uniqueness 95+ on the rubric (Scores), scored honestly, with the 3 closest existing videos named.
@@ -56,6 +61,10 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 - 10 Ending: the last line echoes the first; a hard cut that loops; no CTA.
 - 10 Tight: 150-168 words, every line moves the story, `slopcheck.py` clean, every line in `voices.md`'s voice.
 - 10 Feeling + sends: one real beat (a laugh, an ache or an "aww") and a clear reason to forward it to someone.
+**TOWN (anchor rule, owner 10 Dec 2026): same 100, three lines read differently** (any structure can score full marks):
+- 15 Proofs -> **Build:** a new beat every 5-8 s that pulls the anchor tighter (proofs, steps, suspects, scares), exact numbers, each bigger than the last.
+- 15 Clues -> **Setup:** the payoff is planted early so a rewatch pays (clues, a frame-0 detail, a running gag), and every plant is paid off.
+- 10 Ending -> lands ON the payoff, hard cut that loops, no CTA (echoing the first line is a bonus, not a must).
 **Uniqueness /100**
 - 40 Premise: no video in the `/yt-viral` research, `outliers.md` or a fresh search (vidIQ outliers, YouTube) does this rule. Name the 3 closest and the difference.
 - 30 Twist: not the niche's stock twist (dead all along, a dream, a twin, a time loop) unless the angle on it is new; say what's new.
@@ -68,6 +77,7 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 10 Dec 2026 | TOWN | "Not limited to In this town with a twist and an ending: any idea in the niche that works and is unique, any story, any twist. It just has to start with In this town and hook people like an anchor." -> the anchor rule (town/README.md Format), CLAUDE.md rule 12, hookcheck's opener check, the TOWN lines in step 4, Pre-flight and Scores.
 - 9 Dec 2026 | LAB-TEST 5 Iso | "Refine the script more" (2nd time running): my first hand-over had a 20-word hook that can't fit 5 s (LAB 3/4 were written at 95 and measured 77/74), an unclear "90 lost", a proof that needed a second listen and a rule ("dirt floats") invented at the twist. Now the "Timed hook" + "Logic + refine pass" pre-flight boxes.
 - 9 Dec 2026 | LAB-TEST 3 Line Art | "Refine the script more": the first draft was handed over too early. Run a second full review pass before hand-over: every hook word earns its 5 s, every proof clear in one listen, the flip explains WHY each clue happened (not just lists it).
 - 8 Dec 2026 | LAB-TEST 2 Soft Matte | "The voice you select for each of the 5 will be its identity, used in every video": pick each style's voice for its niche, for good (Soft Matte = Lily, White World = Noah).

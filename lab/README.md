@@ -33,7 +33,7 @@ A LAB idea that does well gets promoted to a full series.
   Refined once on the owner's ask: the hook is timed to fit 5 s at the real pace of the last two takes; every clue gets a "why" line in the flip.
   Voice = "Wren" (new Voice Design voice, crisp dry young British woman, designed as 19). Waiting for the owner's take.
 
-**Next step:** the owner sends the LAB-TEST 5 voice (Wren) -> I build it. Still to render: LAB-TEST 4 on the PC: `.\render.cmd lab\tests\lab-test-4-flat`. LAB-TEST 3 is rendered (`lab/tests/lab-test-3-line-art/out/`) and LAB-TEST 2 is rendered (owner's PC, videocheck GREEN: `lab/tests/lab-test-2-soft-matte/out/`), not judged yet.
+**Next step:** the owner sends the LAB-TEST 5 voice (Wren) -> I build it. LAB-TEST 4 is rendered (videocheck GREEN: `lab/tests/lab-test-4-flat/out/`), LAB-TEST 3 is rendered (`lab/tests/lab-test-3-line-art/out/`) and LAB-TEST 2 is rendered (owner's PC, videocheck GREEN: `lab/tests/lab-test-2-soft-matte/out/`), not judged yet.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June, Flat 2D = Roger (the owner's pick).
 After it: LAB-TEST 5 (iso), one at a time, only when the owner says.
 
