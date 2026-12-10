@@ -88,7 +88,11 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
   POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
 - Ep06 Dad's Snore: RENDERED (VIDEO CHECK GREEN, 57.40 s, -14.2 LUFS) and POSTED 10 Dec 2026 ("In This Town, Silence Kills You at 2:14 AM").
-- **Next step:** the owner sends Ep06's "stayed to watch" % after ~24 h -> `hq/ANALYTICS.md`. Next script (Opus chat): Mom's One No or Last Pickup (`research-2026-12-10.md`).
+- **Reference study (10 Dec 2026, owner):** 37 downloaded videos of one viral "In this town" channel (~500K views each). The owner puts them in
+  `research-videos\` on the PC and runs `.\research.cmd` (videos stay on the PC) -> `hq/script-school/viral/local/` (transcripts, frame 0,
+  shot sheets: cuts, camera, light). Then Claude breaks down their hook, script and animation style (`analyze.py --dir local` + the sheets,
+  compared with our ep06 the same way) into our recipe: their formula, our own stories and lines (never their scripts). Feeds Ep07's script.
+- **Next step:** the owner runs the reference study above, says "research pushed" (+ the channel's name). The owner sends Ep06's "stayed to watch" % after ~24 h -> `hq/ANALYTICS.md`. Next script (Opus chat): Mom's One No or Last Pickup (`research-2026-12-10.md`).
   "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story Shorts -> `hq/script-school/viral/`),
   then Claude reads them, builds the script bank, checks Ep06 against the closest hits and re-scores the 10 Dec slate
   (next after Ep06: Mom's One No or Last Pickup, packages in `research-2026-12-10.md`).

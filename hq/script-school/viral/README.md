@@ -11,3 +11,12 @@ the real scripts of the niche's current hits, and YouTube blocks Claude's cloud 
   Headlines: the short hits speak 3.8 words/s (ours 2.9); 41 of 42 ask no question in the first 5 s; hookscore gives their hooks a median 39
   (none reaches the gate's 65); their proofs are named two-beat gags and one comes back as the last line.
 - Re-run with a new list: edit `engine/research/targets.txt` (ids from vidIQ outliers or a channel's Shorts tab), the owner runs `.\research.cmd`.
+- **`local/` (10 Dec 2026): video files the owner already has.** On the PC they go in `research-videos\` in the repo folder (gitignored: the
+  videos never leave the PC; any names; a subfolder's name = the channel), then `.\research.cmd`. Same files per video as raw/, plus
+  `<id>.f0.jpg` (frame 0, 540x960), `<id>.shots.jpg` (the first 2 s at 10 points, then every shot as its first | last frame + camera move)
+  and `<id>.shots.json` (every cut, shot lengths, camera zoom/pan per shot, light + colour, the sound in 0-3 s). Id = file name slug + 6 characters.
+  Numbers: `python3 engine/research/analyze.py --dir local`. Our own renders the same way, to compare:
+  `python3 engine/research/grab.py --study <mp4> --out <dir> --no-transcript`, then `analyze.py --dir <dir>`.
+  The cut finder found all 30 known cuts of our ep06 (+2 real cuts inside code shots, 0 false) and passes `grab.py --selftest`
+  (a made-up video with known cuts, a zoom, a pan and a flash that is not a cut). New YouTube targets get the shot files too;
+  the 42 done before 10 Dec don't (they are not downloaded again for it).
