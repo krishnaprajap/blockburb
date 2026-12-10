@@ -29,7 +29,7 @@ Share of viewers still watching (over 100% = replays):
   So the "flop" kept its viewers; it lost the feed at frame 0 (the riddle hook) and in its first 10 s, not in the story.
 - **Lesson:** once our stories move, they hold (end-of-video retention is our strength). We lose people in the stretch right after the hook,
   where the script explains the world (proofs, setup) instead of moving the story. The first story event starts by ~5 s; world facts ride
-  inside events, never as a list (PROCESS.md pre-flight, "No setup stretch").
+  inside events, never as a list (PROCESS.md pre-flight "Proofs that earn their place", first named "No setup stretch"; the viral bank showed fast named gags with a callback work).
 
 ## What wins views (owner, 10 Dec 2026): a parent at the heart
 "The mom and the dad rained video got more views than the usual other ones." Our two most-viewed videos put a parent at the heart:
