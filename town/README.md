@@ -100,6 +100,9 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   Next TOWN video: see Next step above. New characters per story are built the same way (an opt-in look in
   engine/web/blocky.js + a sheet).
 
+- **Viral bank (10 Dec 2026):** 42 hits' transcripts + contact sheets (`.\research.cmd` on the PC) -> `hq/script-school/outliers.md`
+  (VIRAL BANK + WHAT THE 42 HITS SAY). For Ep07 on; Ep06 stays as approved. Two proposals wait for the owner's OK: judge hooks by the bank
+  (hookscore gives the hits a median 39, none reaches the gate's 65) and write faster (the short hits speak 3.8 words/s, ours 2.9).
 ## Folder plan
 `town/episodes/ep01-name/`: same layout as an EU episode (script.md, post.md, voice.wav, web/, audio, out/).
 `town/characters/<name>/`: a character sheet: `story.js` (the looks + sheet frames; render command in its header), `compose.py` (review sheets).

@@ -6,5 +6,8 @@ the real scripts of the niche's current hits, and YouTube blocks Claude's cloud 
   (every word with its time), `<id>.jpg` (contact sheet: the first 5 s frame by frame + one frame every 5 s), and `index.tsv`.
   The transcripts come from Whisper (`small.en`) on the PC: YouTube's caption server answers 429 to downloaders (first run, 10 Dec 2026).
   Re-running only fetches what is missing.
-- Next (Claude): readable transcripts with timings -> what the hits do at 0-5 s (hook), 5-20 s (where our videos lose a third,
-  hq/ANALYTICS.md) and at the payoff -> the bank of patterns + the PROCESS.md rules they prove.
+- **Done 10 Dec 2026 (42 of 42):** the beats of the key hits + what they share are in `hq/script-school/outliers.md` (VIRAL BANK,
+  WHAT THE 42 HITS SAY). Numbers: `python3 engine/research/analyze.py` (add `--ours <words.json>:<seconds>` to compare ours).
+  Headlines: the short hits speak 3.8 words/s (ours 2.9); 41 of 42 ask no question in the first 5 s; hookscore gives their hooks a median 39
+  (none reaches the gate's 65); their proofs are named two-beat gags and one comes back as the last line.
+- Re-run with a new list: edit `engine/research/targets.txt` (ids from vidIQ outliers or a channel's Shorts tab), the owner runs `.\research.cmd`.

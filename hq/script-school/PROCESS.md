@@ -71,10 +71,11 @@ so we learn which box moved it.
       It scores 95+ whether the 5 s window ends on its "?" or runs into the next line (start that line with a curiosity word, e.g. "Nobody").
 - [ ] Logic + refine pass: the numbers add up, the flip uses only what the viewer has already seen (no new rule at the twist),
       every clue gets its own "why" line, every proof lands in one listen. Read the whole thing aloud twice before hand-over.
-- [ ] No setup stretch (retention data, 10 Dec 2026, hq/ANALYTICS.md): the story's first event starts by ~5 s, and every line after the hook
-      moves the story toward the anchor. Proofs and world facts ride inside events, never as a list that pauses the story
-      (Ep03 lost a third of its viewers in its 4 proof lines at 7-19 s; v1.04 lost a third in 5 s of setup; both held once the story moved).
-- [ ] Real scripts first (owner, 10 Dec 2026): before outlining, read the closest hits in `hq/script-school/viral/` (transcripts + contact sheets)
+- [ ] Proofs that earn their place (retention + the viral bank, 10 Dec 2026, `outliers.md` VIRAL BANK): after the hook, 3-5 two-beat gags
+      (a named townsperson + an exact number, then a deadpan consequence line), ~10-15 s in all, at least one planted for the end (a callback
+      or the twist's clue), and the turn by ~18-25 s. Never a list of world facts at a slow pace: Ep03 lost a third of its viewers there
+      (4 proofs, 12.5 s, 2.9 words/s, none paid off); v1.04 lost a third in 5 s of setup.
+- [ ] Real scripts first (owner, 10 Dec 2026): before outlining, read the closest hits in `outliers.md` (VIRAL BANK) + their transcripts/sheets in `hq/script-school/viral/raw/`
       and say which one the structure learns from and what ours does better. Write 3 different drafts; only the best reaches the owner.
 
 ## Scores (owner, 8 Dec 2026): hook 95+, script quality 95+, uniqueness 95+, or rewrite
