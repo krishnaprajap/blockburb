@@ -3,7 +3,7 @@
 Two sources, the same results:
   research-videos/  (repo root, gitignored) video files the owner already has: any name, any subfolder (a subfolder's
                     name = the channel). Results -> hq/script-school/viral/local/. The videos never leave the PC.
-  targets.txt       YouTube ids Claude picked. Results -> hq/script-school/viral/raw/ (downloaded small, deleted right after).
+  targets.txt       YouTube ids, or links (YouTube, Instagram reels, TikTok). Results -> hq/script-school/viral/raw/ (downloaded small, deleted right after).
 Per video:
   <id>.info.json   title, channel, length (YouTube also: views, likes, comments, upload date, description, tags)
   <id>.txt         the transcript, one line per sentence with its time   (Whisper on this PC: YouTube's own
@@ -16,7 +16,7 @@ and index.tsv (one line per video). Done videos are skipped, so running it again
 (YouTube videos done before the shot finder, 10 Dec 2026, have no f0/shots files and are not downloaded again for them.)
 
   python engine/research/grab.py                    # research-videos/ + everything in targets.txt
-  python engine/research/grab.py --browser firefox  # only if YouTube asks to sign in (uses that browser's login)
+  python engine/research/grab.py --browser firefox  # only if a site asks to sign in (uses that browser's login)
   python engine/research/grab.py --study a.mp4 ... [--out DIR] [--no-transcript]   # any files, e.g. our own renders
   python engine/research/grab.py --selftest [audio] # offline check (no YouTube): targets, sheets, cut + camera finder
 """
@@ -56,12 +56,28 @@ def say(*a): print(*a, flush=True)
 
 def first_line(e): return (str(e).strip().splitlines() or ["?"])[0][:180]
 def is_429(msg): m = msg.lower(); return "429" in m or "too many requests" in m
-def is_bot(msg): m = msg.lower(); return "not a bot" in m or "sign in to confirm" in m
+def is_bot(msg): m = msg.lower(); return any(k in m for k in ("not a bot", "sign in to confirm", "login required", "log in", "--cookies"))
 
 
 def tempdir():
     try: return tempfile.TemporaryDirectory(ignore_cleanup_errors=True)   # Windows: never stop on a locked temp file
     except TypeError: return tempfile.TemporaryDirectory()
+
+
+YT = re.compile(r"(?:youtu\.be/|youtube\.com/(?:shorts/|watch\?v=|embed/|live/))([A-Za-z0-9_-]{11})")
+
+
+def target(s):
+    """A targets.txt line's first field (a YouTube id or a link) -> (file name key, url); key None = not understood."""
+    if re.fullmatch(r"[A-Za-z0-9_-]{11}", s): return s, f"https://www.youtube.com/shorts/{s}"
+    m = YT.search(s)
+    if m: return m.group(1), f"https://www.youtube.com/shorts/{m.group(1)}"
+    m = re.search(r"instagram\.com/(?:[^/?#]+/)?(?:reels?|p|tv)/([A-Za-z0-9_-]+)", s)
+    if m: return "ig_" + m.group(1), s
+    m = re.search(r"tiktok\.com/.*?/video/(\d+)", s)
+    if m: return "tt_" + m.group(1), s
+    if s.startswith("http"): return "web_" + hashlib.sha1(s.encode()).hexdigest()[:10], s   # short links etc.: yt-dlp follows them
+    return None, s
 
 
 def read_targets(path=TARGETS):
@@ -70,7 +86,8 @@ def read_targets(path=TARGETS):
         s = line.strip()
         if not s or s.startswith("#"): continue
         parts = [p.strip() for p in s.split("|")]
-        out.append((parts[0], parts[-1]))
+        key, url = target(parts[0])
+        out.append((key, url, parts[-1]))
     return out
 
 
@@ -532,13 +549,12 @@ def grab_local(path, out=LOCAL, transcript=True, root=VIDEOS):
 
 
 # ---------------------------------------------------------------- YouTube (targets.txt)
-def grab(vid, note, browser=None):
-    """Returns 'skip' / 'ok ...' / 'FAILED: ...'. Raises on a YouTube error (the caller retries a 429)."""
+def grab(vid, url, note, browser=None):
+    """Returns 'skip' / 'ok ...' / 'FAILED: ...'. Raises on a download error (the caller retries a 429)."""
     import yt_dlp
     base = OUT / vid
     have = {k: Path(f"{base}.{k}").exists() for k in ("info.json", "txt", "jpg")}
     if all(have.values()): return "skip"
-    url = f"https://www.youtube.com/shorts/{vid}"
     with tempdir() as tmp:
         tmp = Path(tmp)
         with yt_dlp.YoutubeDL(ydl_opts(tmp, browser)) as ydl:
@@ -546,6 +562,7 @@ def grab(vid, note, browser=None):
         keep = {k: info.get(k) for k in KEEP}
         keep["description"] = (keep.get("description") or "")[:800]
         keep["picked_from"] = note
+        keep["id"], keep["url"] = vid, url   # the file names' key (Instagram/TikTok get a prefix), so index.tsv finds the files
         Path(f"{base}.info.json").write_text(json.dumps(keep, indent=1, ensure_ascii=False), encoding="utf-8")
         media = [p for p in tmp.iterdir() if p.name.startswith("video.") and p.suffix not in (".part", ".ytdl")]
         if not media: return "FAILED: downloaded nothing"
@@ -602,9 +619,17 @@ def make_test_video(dest):
 def selftest(audio=None):
     import numpy as np, yt_dlp
     t = read_targets()
-    bad = [v for v, _ in t if len(v) != 11]
-    assert t and not bad, f"targets.txt: bad ids {bad}"
-    assert len({v for v, _ in t}) == len(t), "targets.txt: duplicate ids"
+    bad = [u for k, u, _ in t if not k]
+    assert t and not bad, f"targets.txt: not a video id or link: {bad}"
+    assert len({k for k, _, _ in t}) == len(t), "targets.txt: duplicate videos"
+    for s, k in (("7PY2g3lod54", "7PY2g3lod54"), ("https://youtube.com/shorts/7PY2g3lod54?si=x", "7PY2g3lod54"),
+                 ("https://youtu.be/7PY2g3lod54", "7PY2g3lod54"), ("https://www.youtube.com/watch?v=7PY2g3lod54&t=3", "7PY2g3lod54"),
+                 ("https://www.instagram.com/reel/C9xYz_1AbCd/?igsh=abc", "ig_C9xYz_1AbCd"),
+                 ("https://www.instagram.com/some.user/reel/C9xYz_1AbCd/", "ig_C9xYz_1AbCd"),
+                 ("https://www.tiktok.com/@some.user/video/7301234567890123456?lang=en", "tt_7301234567890123456")):
+        assert target(s)[0] == k, (s, target(s))
+    assert target("https://vm.tiktok.com/ZMabc123/")[0].startswith("web_") and target("hello")[0] is None
+    assert is_bot("Requested content is not available, rate-limit reached or login required. Use --cookies")
     assert is_429("ERROR: HTTP Error 429: Too Many Requests") and not is_bot("HTTP Error 429")
     assert is_bot("Sign in to confirm you’re not a bot")
     with tempdir() as tmp:
@@ -663,7 +688,7 @@ def selftest(audio=None):
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--browser", default=None, help="firefox / chrome / edge: use that browser's YouTube login")
+    ap.add_argument("--browser", default=None, help="firefox / chrome / edge: use that browser's login (YouTube, Instagram, TikTok)")
     ap.add_argument("--selftest", nargs="?", const="", default=None, metavar="AUDIO")
     ap.add_argument("--study", nargs="+", metavar="VIDEO", help="study these video files (e.g. our own renders)")
     ap.add_argument("--out", default=None, help="with --study: the results folder (default hq/script-school/viral/local)")
@@ -680,7 +705,7 @@ def main():
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
     t = read_targets(TARGETS)
-    youtube_done = all((OUT / f"{v}.{k}").exists() for v, _ in t for k in ("info.json", "txt", "jpg"))
+    youtube_done = all((OUT / f"{v}.{k}").exists() for v, _, _ in t if v for k in ("info.json", "txt", "jpg"))
     rv = videos_folder(); rv.mkdir(exist_ok=True)
     jobs = gather(rv)
     for folder, expect in read_video_folders(FOLDERS): jobs += gather(folder, expect)
@@ -707,15 +732,17 @@ def main():
             else: lg += 1
         write_index(LOCAL)
     good = fails = skips = 0
-    for n, (vid, note) in enumerate(t, 1):
+    for n, (vid, url, note) in enumerate(t, 1):
+        if not vid:
+            say(f"  {n:2d}/{len(t)} not a video id or link, skipped: {url[:80]}"); fails += 1; continue
         for attempt in range(3):
             try:
-                r = grab(vid, note, a.browser); break
+                r = grab(vid, url, note, a.browser); break
             except Exception as e:
                 r = "FAILED: " + first_line(e)
                 if is_429(r) and attempt < 2:
                     wait = 120 * (attempt + 1)
-                    say(f"  {n:2d}/{len(t)} {vid}  YouTube says slow down: waiting {wait} s, then trying again...")
+                    say(f"  {n:2d}/{len(t)} {vid}  the site says slow down: waiting {wait} s, then trying again...")
                     time.sleep(wait); continue
                 break
         if r == "skip": skips += 1; continue
@@ -723,8 +750,8 @@ def main():
         if r.startswith("FAILED"):
             fails += 1
             if is_bot(r):
-                say("\nYouTube wants a sign-in. If Firefox is signed in to YouTube on this PC: close Firefox, then run"
-                    "  .\\research.cmd -Browser firefox   (no Firefox? send Claude a screenshot)")
+                say("\nThe site wants a sign-in (YouTube, Instagram or TikTok). If Firefox is signed in to it on this PC: close Firefox, then run"
+                    "  .\\research.cmd -Browser firefox   (Chrome/Edge: -Browser chrome / edge; nothing works? send Claude a screenshot)")
                 break
             if is_429(r):
                 say("\nYouTube is slowing this PC down. Run  .\\research.cmd  again in about an hour: it continues where it stopped.")

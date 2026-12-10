@@ -1,5 +1,6 @@
 # Viral story Shorts to study (Claude picks them; research.cmd downloads captions + frames on the owner's PC).
-# One per line: <video id> | views | length | channel | title.   Lines starting with # are skipped.
+# One per line: <YouTube id, or a YouTube / Instagram reel / TikTok link> | views | length | channel | title (all but the first are optional).
+# Lines starting with # are skipped.
 # Picked 10 Dec 2026 from vidIQ outliers ("In this town", Shorts) + the 10 Dec research (town/research-2026-12-10.md).
 # Dance trends, edits and memes in the outlier feed were left out: story narration only.
 
