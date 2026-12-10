@@ -1,6 +1,6 @@
 {
-  "model": "sonnet",
-  "advisorModel": "opus",
+  "model": "claude-sonnet-5-5",
+  "advisorModel": "claude-opus-5-5",
   "effortLevel": "high",
   "hooks": {
     "PreToolUse": [
