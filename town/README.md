@@ -57,8 +57,8 @@ average % viewed, subscribers, shares + comments, returning viewers (start each 
 Starting premises (tropes, not the shows): letters from the future arrive 30 years late (Dad's came today); a notebook that predicts deaths
 writes my name in my handwriting; something under the town says every kid's name at night and skipped mine; the wall nobody touches is warm
 and breathes; the school game's one rule; I woke up and everyone remembered a different, nicer me.
-**Slate 10 Dec 2026** (Quit Santa = Ep06, scripted 10 Dec, waiting for the owner's OK; full pitches + the research: `research-2026-12-10.md`; hook · uniqueness · idea score):
-Mom's One No 95 · 89 · 9.6 | Quit Santa 96 · 90 · 9.5 (Christmas: post by ~23 Dec) | Last Pickup 76 · 92 · 9.2 | Rent-a-Grandma 83 · 93 · 9.1 |
+**Slate 10 Dec 2026** (Quit Santa was scripted as Ep06 on 10 Dec; the owner didn't like it, so it's dropped: `rejected/quit-santa-script.md`. Ep06 = Dad's Snore, a new idea; full pitches + the research: `research-2026-12-10.md`; hook · uniqueness · idea score):
+Mom's One No 95 · 89 · 9.6 | Quit Santa 96 · 90 · 9.5 (dropped 10 Dec) | Last Pickup 76 · 92 · 9.2 | Rent-a-Grandma 83 · 93 · 9.1 |
 Hiccups 84 · 91 · 9.0 | Hide-and-Seek Mayor 81 · 94 · 8.8. Hooks under 95 get pushed to 95+ in the script, or the idea is dropped.
 Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` Part 6, which fail the gate's 65 hook floor until reworked through PROCESS.md):
 - (owner, 7 Dec 2026: build new sets when the picked script needs them; the rest stays unchanged.)
@@ -87,12 +87,13 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   music comfort_chain + SFX (`audio_ep05.py`), post pack ready (`post.md`). Render gate GREEN on every frame. Hook passes at exactly 65.
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
   POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
-- **Next step:** the owner reads the Ep06 Quit Santa script (`episodes/ep06-quit-santa/script.md`: Mom quit Santa at 8 but she's still 32;
-  picked by the data, parents win views) and OKs it or sends notes. Then the voice (ElevenLabs Adam, no pause after "town,") ->
-  `python3 ../../../engine/voice.py` -> stills (the 2-SECOND TEST + `star milo 0`). Post by ~23 Dec. Written to the new boxes
-  "No setup stretch" + 3 drafts; "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story
-  Shorts -> `hq/script-school/viral/`), then Claude reads them, builds the script bank, checks Ep06 against the closest hits and
-  re-scores the 10 Dec slate (next after Ep06: Mom's One No or Last Pickup, packages in `research-2026-12-10.md`).
+- **Next step:** the owner reads the Ep06 Dad's Snore script (`episodes/ep06-dads-snore/script.md`: "In this town, you stop snoring, you die.
+  Dad's never stopped. Until 2:14." He wasn't dying, he was finally sleeping; Dad in the premise + the answer) and OKs it or sends notes.
+  Then the voice (ElevenLabs Adam, no pause after "town,"; "But why?" must end by ~5.0 s) -> `python3 ../../../engine/voice.py` -> stills
+  (the 2-SECOND TEST + `star hex 0` + `star prop:monster 0`). Quit Santa (the first Ep06 script) was dropped by the owner on 10 Dec.
+  "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story Shorts -> `hq/script-school/viral/`),
+  then Claude reads them, builds the script bank, checks Ep06 against the closest hits and re-scores the 10 Dec slate
+  (next after Ep06: Mom's One No or Last Pickup, packages in `research-2026-12-10.md`).
   vidIQ is linked to the channel: Claude reads retention curves itself (hq/ANALYTICS.md); pull Ep04 + Ep05 ~12 Dec (15 credits left until 7 Jan).
 - Also: log Ep03 + Ep04 "stayed to watch" in hq/ANALYTICS.md when the owner sends them. Earlier notes: the owner posts Ep04 (YouTube + Instagram, post pack: `episodes/ep04-room-404/post.md`; first check the fish.audio plan allows
   commercial use of the voice), then logs "stayed to watch" after 48 h in hq/ANALYTICS.md (horror experiment 1 of 5).

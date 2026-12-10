@@ -1,4 +1,4 @@
-# TOWN Ep06: Quit Santa (DRAFT, 10 Dec 2026: waiting for the owner's OK)
+# REJECTED (owner, 10 Dec 2026: "i didnt like this script"). Was TOWN Ep06 "Quit Santa"; kept for the record only. Ep06 = `town/episodes/ep06-dads-snore/`.
 **Group: [movie-tv, Christmas].** Audience: moms 35-45 first (as Ep05), plus everyone who ever found the gifts in a parent's closet.
 **Why this one (owner, 10 Dec 2026):** "the mom and the dad rained video got more views than the usual other ones": our two most-viewed
 videos put a parent at the heart (EU v1.03 It Rained 300 Dads Today, 8,330 views; TOWN Ep05 Mom's Battery, 3.6K). Here Mom is the premise
