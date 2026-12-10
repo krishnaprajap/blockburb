@@ -99,6 +99,8 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 10 Dec 2026 | TOWN Ep06 | "Give me the next script according to the analytics: the mom and the dad rained video got more views."
+  -> a parent at the heart (CLAUDE.md GO VIRAL 14): Quit Santa, Mom is the answer. First script written to the 2-SECOND TEST.
 - 10 Dec 2026 | TOWN Ep05 stats (65.6% stayed) | "Make scripts that hook and engage so hard that I see 90 here." -> the 2-SECOND TEST (above) +
   the gate's `star` rule. Ep05's frame 0 had the face asleep and the strange thing off screen; the stake came at 5 s.
 - 10 Dec 2026 | TOWN | "Not limited to In this town with a twist and an ending: any idea in the niche that works and is unique, any story, any twist. It just has to start with In this town and hook people like an anchor." -> the anchor rule (town/README.md Format), CLAUDE.md rule 12, hookcheck's opener check, the TOWN lines in step 4, Pre-flight and Scores.

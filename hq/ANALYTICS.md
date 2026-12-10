@@ -10,6 +10,13 @@ TOWN rows: start Notes with the group [anime] / [movie-tv] / [original] (owner's
 | v1.04 You Laughed? You Lost. (You Laugh, You Lose, Part 1) | 5 Dec 2026 | ? | ? | **1.4K views** (owner, 6 Dec; stayed % not sent yet). Flop: see "v1.04 flop" below + hq/MISTAKES.md F2. |
 | TOWN ep05 Mom's Battery | Dec 2026 (date not sent) | **65.6%** | 34.4% | [original] YouTube, since published (owner, 10 Dec 2026): **3.6K views**. Our best stayed-to-watch so far (v1.01: 60.7%). The owner: "this type is working, let's make more" -> the TOWN anchor rule (town/README.md). Frame 0 = ONE idea with a family stake: Mom asleep at the table, a big "1%" over her head, hook text "MY MOM IS ALMOST DEAD". Its first 5 s scored only 65 at the gate (the floor): hookscore again didn't predict the result. |
 
+## What wins views (owner, 10 Dec 2026): a parent at the heart
+"The mom and the dad rained video got more views than the usual other ones." Our two most-viewed videos put a parent at the heart:
+EU v1.03 It Rained 300 Dads Today (**6,548 views in 24 h**) and TOWN Ep05 Mom's Battery (**3.6K**, and our best stayed-to-watch, 65.6%).
+Every other video we have numbers for got 1.4K or less (v1.04 1.4K, v1.02 41 in its first hour). Do next: a mom or dad at the heart of
+the premise or the payoff (the audience is moms 35-45 first, Ep05 `script.md`), every opening built by the 2-SECOND TEST (90% target).
+First script on it: TOWN Ep06 Quit Santa (`town/episodes/ep06-quit-santa/script.md`).
+
 ## What the numbers say -> do next (v1.01-v1.03, 5 Dec 2026)
 - The leak is always the first second (v1.02: stayers watched 0:18 of 0:29; v1.03: ~77%). Put the effort into frame 0: one big subject
   with a face, already moving, bright (light night scenes well), 2-4 big words. No wide shot full of small figures.
