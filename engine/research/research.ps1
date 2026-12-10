@@ -1,6 +1,6 @@
-# research.ps1 : ONE command on the owner's PC: downloads the captions + a contact sheet of every viral Short in
+# research.ps1 : ONE command on the owner's PC: makes the transcript (Whisper, on this PC) + a contact sheet of every viral Short in
 # engine/research/targets.txt (Claude picks them) and pushes them to GitHub. YouTube blocks Claude's cloud machine, not a home PC.
-# Easiest:  .\research.cmd        (from the repo folder, in PowerShell). About 10 minutes. Safe to run again: it skips what it has.
+# Easiest:  .\research.cmd        (from the repo folder, in PowerShell). About 30 minutes. Safe to run again: it skips what it has.
 # Options:  -Browser firefox  (only if it says YouTube wants a sign-in)   -NoPush  (don't commit/push)
 param([string]$Browser = "", [switch]$NoPush)
 $ErrorActionPreference = "Stop"
@@ -20,18 +20,24 @@ if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { $miss += "ffmpeg 
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { $miss += "Node.js (nodejs.org)" }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { $miss += "Git (git-scm.com)" }
 if ($miss.Count) { Write-Host "Missing on this PC (install these, then run the same command again):" -ForegroundColor Red; $miss | ForEach-Object { Write-Host " - $_" -ForegroundColor Red }; exit 1 }
-Write-Host "updating the YouTube downloader (yt-dlp, always the newest: YouTube changes often)..."
+Write-Host "updating the YouTube downloader (yt-dlp, always the newest: YouTube changes often) + the speech-to-text tool..."
 $global:LASTEXITCODE = 0
-& $Py -m pip install -U -q "yt-dlp[default]" pillow
+& $Py -m pip install -U -q "yt-dlp[default]"
 if ($LASTEXITCODE -ne 0) { Write-Host "STOPPED: pip could not install yt-dlp. Send Claude a screenshot of the red text above." -ForegroundColor Red; exit 1 }
+& $Py -c "import importlib.util as u, sys; sys.exit(0 if u.find_spec('faster_whisper') and u.find_spec('PIL') else 1)"
+if ($LASTEXITCODE -ne 0) {
+  Write-Host "installing faster-whisper (speech-to-text, once)..."; $global:LASTEXITCODE = 0
+  & $Py -m pip install -q faster-whisper pillow
+  if ($LASTEXITCODE -ne 0) { Write-Host "STOPPED: pip could not install faster-whisper. Send Claude a screenshot of the red text above." -ForegroundColor Red; exit 1 }
+}
 Write-Host "all good" -ForegroundColor Green
 Step "1/3 get the latest from GitHub (Claude's video list)" { git pull --no-edit }
 $GrabArgs = @("engine/research/grab.py")
 if ($Browser) { $GrabArgs += @("--browser", $Browser) }
-Step "2/3 download captions + frames (about 10 minutes, one line per video)" { & $Py @GrabArgs }
+Step "2/3 per video: download small, frames, transcript (about 30 minutes, one line per video)" { & $Py @GrabArgs }
 if (-not $NoPush) {
   Step "3/3 save to GitHub" {
-    git add hq/script-school/viral; git commit -q -m "research: viral Shorts captions + contact sheets"; $global:LASTEXITCODE = 0
+    git add hq/script-school/viral; git commit -q -m "research: viral Shorts transcripts + contact sheets"; $global:LASTEXITCODE = 0
     git pull --no-edit; if ($LASTEXITCODE -ne 0) { return }
     git push
   }
