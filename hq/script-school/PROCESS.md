@@ -109,6 +109,7 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
   loophole twist was clever, not felt). New Ep06 "Dad's Snore": a joke everyone knows played for real ("you stop snoring, you die"), a
   monster at the window at frame 0, Dad in the premise + the answer, the twist felt, not figured out ("he wasn't dying, he was finally
   sleeping"). 3 drafts again (B Mom's One No: hook 70, a new rule at the twist; C Moms stop time: no danger at frame 0, hook 54).
+  -> the owner: "ok go on" = OK'd as written (kept 100%), voice next.
 - 10 Dec 2026 | TOWN Ep06 | "Give me the next script according to the analytics: the mom and the dad rained video got more views."
   -> a parent at the heart (CLAUDE.md GO VIRAL 14): Quit Santa, "Mom quit before 9, why is she still 32?" (Mom = premise + answer).
   Written to the 2-SECOND TEST + the other chat's new boxes the same day: no setup stretch (the first event at ~5 s, no proof list),

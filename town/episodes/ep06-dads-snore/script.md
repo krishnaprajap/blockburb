@@ -1,4 +1,4 @@
-# TOWN Ep06: Dad's Snore (DRAFT, 10 Dec 2026: waiting for the owner's OK)
+# TOWN Ep06: Dad's Snore (APPROVED by the owner 10 Dec 2026, "ok go on": LOCKED. Next: the owner's voice file)
 **Group: [horror-comedy, family].** Audience: moms 35-45 first (as Ep05), plus every kid whose dad snores or falls asleep in his chair.
 **Why this one (owner, 10 Dec 2026):** "i didnt like this script, make something else with the updated rules" (Quit Santa dropped:
 `town/rejected/quit-santa-script.md`). Parents win views (EU v1.03 300 Dads 8.3K, TOWN Ep05 Mom's Battery 3.6K): here Dad is the premise

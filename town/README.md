@@ -87,9 +87,8 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   music comfort_chain + SFX (`audio_ep05.py`), post pack ready (`post.md`). Render gate GREEN on every frame. Hook passes at exactly 65.
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
   POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
-- **Next step:** the owner reads the Ep06 Dad's Snore script (`episodes/ep06-dads-snore/script.md`: "In this town, you stop snoring, you die.
-  Dad's never stopped. Until 2:14." He wasn't dying, he was finally sleeping; Dad in the premise + the answer) and OKs it or sends notes.
-  Then the voice (ElevenLabs Adam, no pause after "town,"; "But why?" must end by ~5.0 s) -> `python3 ../../../engine/voice.py` -> stills
+- **Next step:** the owner sends the voice for the Ep06 Dad's Snore script (APPROVED + locked 10 Dec, "ok go on") (`episodes/ep06-dads-snore/script.md`: "In this town, you stop snoring, you die.
+  Dad's never stopped. Until 2:14." He wasn't dying, he was finally sleeping; Dad in the premise + the answer). The voice: ElevenLabs Adam, no pause after "town,"; "But why?" must end by ~5.0 s -> `python3 ../../../engine/voice.py` -> stills
   (the 2-SECOND TEST + `star hex 0` + `star prop:monster 0`). Quit Santa (the first Ep06 script) was dropped by the owner on 10 Dec.
   "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story Shorts -> `hq/script-school/viral/`),
   then Claude reads them, builds the script bank, checks Ep06 against the closest hits and re-scores the 10 Dec slate
