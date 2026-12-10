@@ -1,0 +1,21 @@
+[0:00.0] how is everyone's Claude code running all day
+[0:02.3] while mine taps out in 10 minutes?
+[0:04.6] Anthropic just released a solution
+[0:06.1] that'll cut your usage by 50% or more.
+[0:08.9] All you have to do is run this command
+[0:10.4] and Claude will start using all of its three models at once,
+[0:13.3] depending on the task,
+[0:14.3] where the expensive model does the thinking
+[0:15.9] and the cheaper models do the actual work.
+[0:18.0] So Sonnet will become your main coder,
+[0:20.0] both writing and running the code
+[0:21.4] and Opus will act as its advisor,
+[0:23.3] only jumping in on the hard parts,
+[0:24.8] like writing the plan or fixing an error
+[0:26.6] that keeps coming back
+[0:27.5] or checking the work once it's done.
+[0:28.9] Plus, it runs your sub-agents on Haiku to handle the small tasks, like searching files
+[0:33.4] and web pages.
+[0:34.6] That way, Opus only ever has to run on the parts that matter, and your limits will last
+[0:38.4] way longer.
+[0:39.5] So, if you want the full setup guide, comment Advisor.
