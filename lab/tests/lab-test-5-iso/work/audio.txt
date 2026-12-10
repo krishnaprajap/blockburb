@@ -1,0 +1,3 @@
+note: voice fit 62.67 s -> 57.5 s (pause-tighten + atempo, x1.0406)
+note: mix -18.81 LUFS -> gain +4.81 dB; final -14.15 LUFS, true peak -1.20 dBTP, limiter max GR -2.74 dB, 2.8% of the time over 0.5 dB, largest gain step 0.006 dB
+0 problems
