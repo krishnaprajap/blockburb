@@ -119,6 +119,10 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 11 Dec 2026 | TOWN genre test, round 2 | "i liked 1, 7 , 8 , 9 ,10 / give something better and different from what you gave for other" -> kept
+  Two Notes From Mom, Someone Steals an Hour, Musical Chairs Is Deadly, My Power Is Shh, Our Town Stands Up; days 2-6 rewritten as new stories
+  (`town/genre-test/`). Lesson: the owner picks plot stories (a threat or a game, a plan, Hex acts, a world secret, spectacle) over a
+  parent's habit made literal at home (Mom's "fine", Mom in zero photos, yelling "Mom", dancing parents, Dad counting sheep), even when those score higher.
 - 11 Dec 2026 | TOWN genre test | "now give 1 top unique script for every genre ... dont think of scripts as scripts, treat them as
   stories people listen and hooks them ... analyze, test and think before the final script ... a 10 day test" -> 10 scripts in
   `town/genre-test/`. Applied the rejected Ep07's lesson: every story has a danger or a puzzle by ~5 s, and Hex acts to solve it.

@@ -108,7 +108,8 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
 - Ep07 draft "The Mayor Said My Dad Is His" (dibs -> "mine"): REJECTED by the owner (11 Dec 2026, "not that good"): `rejected/mayor-says-mine-script.md`.
   The owner asked for the story/script formats we can use; Ep07 waits for the owner's pick of a format.
 - **Genre test (11 Dec 2026):** the owner asked for one script per top-10 genre as a 10-day test: the plan + 10 scripts are in
-  `genre-test/` (README = order, constants, metrics, decision rule). Scored honestly: 6 of 10 under 95 on uniqueness (crowded genres).
+  `genre-test/` (README = order, constants, metrics, decision rule). The owner kept days 1, 7, 8, 9, 10; days 2-6 were rewritten as
+  new stories (11 Dec 2026; the first five are in `rejected/genre-test-v1/`). Scored honestly: all 10 under 95 on uniqueness (crowded genres).
 - **Next step:** **Ep07-Ep16 = the genre test:** the owner OKs or changes the 10 scripts (`genre-test/`), then a NEW Sonnet chat makes day 1's voice. **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
   title "A 17-Foot Monster Out-Danced My Dad"). The owner posts it, then sends "stayed to watch" for `hq/ANALYTICS.md` [test-dance].
   Then: **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
