@@ -1,7 +1,10 @@
 # In This Town · TEST 1 Jingle Bell Phonk · post pack (YouTube + Instagram)
 
 Video: the .mp4 that `.\render.cmd town\tests\town-test-1-jingle-phonk` wrote to `out/` (17.4 s, under 60 s so the music claim can't block it).
-The PC already said **VIDEO CHECK GREEN** (11 Dec 2026). Cover: the frame at 0 s (Hex grinning in his Santa hat, the monster towering behind him, "NOBODY INVITED HIM").
+The PC already said **VIDEO CHECK GREEN** (11 Dec 2026). Cover: `thumbnail.jpg` (1080x1920; `python3 thumb.py` rebuilds it): frame 0 (Hex grinning in his Santa hat, the monster towering
+behind him) with its hook "NOBODY INVITED HIM" set big in the sky at the top left, inside Instagram's 3:4 grid crop, his face lifted a little.
+Instagram: Edit cover, Add from camera roll. YouTube: use it if the upload screen takes a thumbnail from the gallery; if it only lets you
+pick a frame, pick the very first one (the same shot, smaller text).
 The ending (everyone freezes on the last hit, he keeps going) stays in the video: never in the title, description or tags.
 The monster is the owner's Tripo model: before the channel is monetised, check the Tripo plan allows commercial use.
 
