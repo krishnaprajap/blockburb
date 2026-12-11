@@ -1,5 +1,5 @@
 # World story 4 · "In This Town, We Live in an Oyster"
-**Status:** NEW (11 Dec 2026), waiting for the owner's OK (not locked).
+**LOCKED** (owner, 11 Dec 2026: "lock all 4 world stories"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 96 · uniqueness 95 · 2-sec 8/8 (planned; the stills prove it) · 207 words · est. 57.6 s (6.0 syl/s, the slow estimate)
 **Angle:** The closest to the shark reel you picked: a town inside a sea animal, a pearl everyone digs for, and a sky that comes down ten centimeters a year. The twist is a real fact: oysters make pearls around whatever bugs them, and for 300 years that's been the town.
 **Why this world:** Mythic and physical like the shark (a whole town under a closing shell), a dad at the heart (30 years of digging), and a whoa twist built on something true, so it lands as "oh, clever" and not as a trick.
@@ -61,4 +61,4 @@ Still open: it is the closest of the four to the shark reel (a town inside a sea
 
 ## Build notes
 A giant oyster on empty land (two shell halves, the inside pearly white-pink), a small town on its floor, 300 dug holes, bright turquoise water light from above (daylight underwater, moving caustics, bubbles). The shell "sky" lowers across the episode; the reveal shot = the sky smooth and white, like Mom's windows.
-**Models:** the oyster (a real oyster shell: ask the owner for the model after the script's OK, free, CC0, .glb) with a pearly lining; 300 holes (kit: pile). A sea-town cast: Hex in a yellow raincoat, Dad in fishing overalls + a knit beanie with his shovel, Mom in rubber gloves (gloves) at the windows, extras in navy and white stripes. Roofs and windows get pearlier shot by shot (the twist, growing on screen).
+**Models:** the oyster (a real oyster shell: the owner downloads it, free, CC0, .glb; asked 11 Dec 2026, needed before plan day 9) with a pearly lining; 300 holes (kit: pile). A sea-town cast: Hex in a yellow raincoat, Dad in fishing overalls + a knit beanie with his shovel, Mom in rubber gloves (gloves) at the windows, extras in navy and white stripes. Roofs and windows get pearlier shot by shot (the twist, growing on screen).

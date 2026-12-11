@@ -111,13 +111,13 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   `genre-test/` (README = order, constants, metrics, decision rule). The owner kept days 1, 7, 8, 9, 10; days 2-6 were rewritten as
   new stories, then their weak spots fixed (v3, 11 Dec 2026: all five 95+ on both scores; the first five are in `rejected/genre-test-v1/`).
   The kept five are still 89-94 on uniqueness. **All 10 LOCKED** (owner, 11 Dec 2026: "ok so lock all this").
-- **World stories (11 Dec 2026):** the owner loved goopie's shark-mouth reel ("why dont you make more script like this"): 4 NEW scripts in
-  `world-stories/` (piñata, mom's purse, cereal box, oyster; all hook test 3/3, Q 96-97, U 95-96), waiting for the owner's OK (not locked).
+- **World stories (11 Dec 2026):** the owner loved goopie's shark-mouth reel ("why dont you make more script like this"): 4 scripts in
+  `world-stories/` (piñata, mom's purse, cereal box, oyster; all hook test 3/3, Q 96-97, U 95-96), **all 4 LOCKED** (owner, 11 Dec 2026: "lock all 4 world stories").
 - **Per-story models (owner, 11 Dec 2026, like goopie):** every story gets its own looks (Hex keeps his face + hair, new clothes; a new side cast; the world
   from a CC0 model or the kit). Rule: `hq/STYLE-GUIDE.md` 4; models list: `engine/STAGING.md`.
-- **Next step:** **Ep07-Ep16 = the genre test, all 10 scripts LOCKED:** the owner says what's next (by the workflow: the owner makes day 1's voice in ElevenLabs, Adam, speed 1.15, then a NEW Sonnet chat runs voice.py + staging in a new episode folder). **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
+- **Next step:** **the 14-day plan `PLAN-14-DAYS.md` (Ep07-Ep20 = the 10 genre-test scripts + the 4 world stories, all LOCKED, interleaved), waiting for the owner's OK.** Then make videos 1 + 2 before day 1: Ep07 We Live in a Piñata, Ep08 Two Notes From Mom (the owner makes the voice in ElevenLabs, Adam, speed 1.15; a NEW Sonnet chat runs voice.py + staging in `episodes/ep07-pinata/`). **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
   title "A 17-Foot Monster Out-Danced My Dad"). The owner posts it, then sends "stayed to watch" for `hq/ANALYTICS.md` [test-dance].
-  Older plan (10 Dec; the genre test now fills Ep07-Ep16): **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
+  Older plan (10 Dec; the 14-day plan now fills Ep07-Ep20): **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
   then `.\research.cmd`). Then the script (Opus chat), built by `hq/script-school/STORY.md` (owner, 10 Dec: "the storyline is on another level"; from Ep07):
   Mom's One No draft 1 fails its story test 8 (the same family-secret twist as Ep01/03-06), so it gets rebuilt or replaced; Last Pickup only if it passes all 9.

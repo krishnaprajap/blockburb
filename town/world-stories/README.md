@@ -1,5 +1,5 @@
 # TOWN world stories (the shark-reel style)
-**Status:** 4 NEW scripts (11 Dec 2026), waiting for the owner's OK (not locked). The genre test (`../genre-test/`, Ep07-Ep16) stays LOCKED; these come on top.
+**Status: ALL 4 LOCKED** (owner, 11 Dec 2026: "lock all 4 world stories"). Never change a script without the owner's OK. Posting order + dates: `../PLAN-14-DAYS.md` (days 1, 5, 8, 11). The genre test (`../genre-test/`, Ep07-Ep16) stays LOCKED; these come on top.
 
 The owner (11 Dec 2026): "did you noticed that in this town we live inside a sharks mouth / why dont you make more script like this / this is unique and is very entertaining"
 (goopie.yt reel 12, our transcript in `hq/script-school/viral/local/`; STORY.md engine 1.)
@@ -21,9 +21,9 @@ The owner (11 Dec 2026): "did you noticed that in this town we live inside a sha
 | 4 | [In This Town, We Live in an Oyster](w4-oyster.md) | OUR OYSTER IS CLOSING | 96 | 95 | 207 / 57.6 s | 7_weeks_3_days | the danger is nature (the town is the pearl) |
 
 All four: hook test 3/3, 2-sec 8/8 planned (the stills prove it), `slopcheck.py` clean, est. at 6.0 syl/s (the slow estimate), no feeling words,
-the town reacting as one 3-4 times. Order 1 -> 4: no song two days in a row; the oyster goes last (closest to the shark, and never right after genre-test day 10, also a world secret).
+the town reacting as one 3-4 times. Posted on plan days 1, 5, 8, 11 (`../PLAN-14-DAYS.md`).
 
-**Models:** per-story looks (`hq/STYLE-GUIDE.md` 4). Downloads: only the oyster's shell (ask the owner after its script's OK); the other three are simple shapes we build.
+**Models:** per-story looks (`hq/STYLE-GUIDE.md` 4). Downloads: only the oyster's shell (asked 11 Dec 2026, needed before plan day 9); the other three are simple shapes we build.
 
 ## Honest weak spots
 - "We live inside ___" is a crowded corner on YouTube (snow globe, volcano, pencil case, giant, toilet, clock, sleeping giant): the object, its mechanism and the twist carry the uniqueness.

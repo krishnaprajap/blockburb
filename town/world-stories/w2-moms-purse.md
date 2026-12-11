@@ -1,5 +1,5 @@
 # World story 2 · "In This Town, We Live in a Mom's Purse"
-**Status:** NEW (11 Dec 2026), waiting for the owner's OK (not locked).
+**LOCKED** (owner, 11 Dec 2026: "lock all 4 world stories"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 97 · uniqueness 96 · 2-sec 8/8 (planned; the stills prove it) · 211 words · est. 56.7 s (6.0 syl/s, the slow estimate)
 **Angle:** Everybody knows a mom's purse holds everything. Here a whole town lives in one, pays in mints, and every morning a hand comes down and takes their money. The town blames Mom. The hand is growing.
 **Why this world:** An everyday object with a giant parent at the heart, a town economy that runs on mints, and a culprit twist with its own one-line logic ("Moms' hands don't grow. Kids' hands do."). Every kid who ever raided a purse is in on the joke.

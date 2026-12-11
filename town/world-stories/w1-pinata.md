@@ -1,5 +1,5 @@
 # World story 1 · "In This Town, We Live in a Piñata"
-**Status:** NEW (11 Dec 2026), waiting for the owner's OK (not locked).
+**LOCKED** (owner, 11 Dec 2026: "lock all 4 world stories"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 97 · uniqueness 96 · 2-sec 8/8 (planned; the stills prove it) · 212 words · est. 57.4 s (6.0 syl/s, the slow estimate)
 **Angle:** Everybody has hit a piñata, and every party has the dad on the rope who yanks it up just as the stick swings. Here a whole town lives inside the piñata, calls that yank "the Miracle", and Hex climbs the rope to see who does it.
 **Why this world:** The shark-reel recipe in a world every kid knows: a mythic-sized object, a town living inside it, jokes that come from the object's own logic (the dentist owns half the town, nobody hits the head), and a twist that explains the town's big mystery. Parents win views: the twist is a dad.

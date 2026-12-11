@@ -1,5 +1,5 @@
 # World story 3 · "In This Town, We Live in a Cereal Box"
-**Status:** NEW (11 Dec 2026), waiting for the owner's OK (not locked).
+**LOCKED** (owner, 11 Dec 2026: "lock all 4 world stories"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 97 · uniqueness 95 · 2-sec 8/8 (planned; the stills prove it) · 206 words · est. 57.5 s (6.0 syl/s, the slow estimate)
 **Angle:** Everybody dug through a cereal box for the free toy. Here a whole town lives at the bottom of the box, under a sky of backward words nobody can read, and the box is almost empty.
 **Why this world:** A known childhood ritual made literal, a countdown built in (seven bowls, three, one), and a misread twist the viewer can solve from the very first shot: the backward letters are on screen from frame 0, so the rewatch pays and the comments fill up.
