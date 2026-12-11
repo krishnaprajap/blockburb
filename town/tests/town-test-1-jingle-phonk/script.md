@@ -138,3 +138,6 @@ Hard cut. It loops: frame 0 has everyone frozen in that same pose, the monster t
 - Audio: the owner's track = the music stem (start on its drop, a tight cut, no fade-in), ducked a few dB under "Even him."; SFX stem =
   sleigh bells + boom at 0.0, the head creak at ~1.2 s. audiocheck GREEN (-14 LUFS, no limiter jumps).
 - Render: `.\render.cmd town\tests\town-test-1-jingle-phonk`.
+- **v2 results (11 Dec 2026):** stills gate GREEN (32 stills + every 2nd frame) · **render gate GREEN, every frame 0-522** · audio
+  -14.12 LUFS, true peak -1.20 dBTP, limiter max 2.95 dB (smooth) · `node skin_cover.mjs` PASS (no model vertex outside the proxy
+  boxes in any 3rd frame; the planted 1.0 shift reads 0.90). Render: `.\render.cmd town\tests\town-test-1-jingle-phonk`.
