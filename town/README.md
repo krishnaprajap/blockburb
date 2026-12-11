@@ -105,8 +105,8 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   compared with our ep06 the same way) into our recipe: their formula, our own stories and lines (never their scripts). Feeds Ep07's script.
 - **Reference study DONE (10 Dec):** the channel is goopie.yt (37 reels); its house formula + how our Ep06 compares = `hq/script-school/outliers.md`
   ("GOOPIE.YT: THE HOUSE FORMULA"). Three questions wait for the owner: allow a "See that ___?" pointer in the first 5 s, frame-0 hook text vs their in-world signs, bright comedy light.
-- **Next step:** **TOWN-TEST 1 v2:** the owner renders it: `.\render.cmd town\tests\town-test-1-jingle-phonk` (render gate GREEN), posts it, logs
-  "stayed to watch" in `hq/ANALYTICS.md` [test-dance] (details: its script.md).
+- **Next step:** **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
+  title "Mom and Dad Dance to Jingle Bell Phonk"). The owner posts it, then sends "stayed to watch" for `hq/ANALYTICS.md` [test-dance].
   Then: **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
   then `.\research.cmd`). Then the script (Opus chat), built by `hq/script-school/STORY.md` (owner, 10 Dec: "the storyline is on another level"; from Ep07):

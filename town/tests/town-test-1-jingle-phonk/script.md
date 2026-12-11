@@ -1,5 +1,5 @@
 # TOWN-TEST 1: Jingle Bell Phonk (the owner's idea, 10 Dec 2026, before Ep07)
-**Status:** BUILT v2 (11 Dec 2026): the owner's take 2 (x1.0, no stretch: "phonk." ends at 1.98 s, Whisper) + the owner's own
+**Status:** RENDERED v2 on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`post.md`). Built v2 (11 Dec 2026): the owner's take 2 (x1.0, no stretch: "phonk." ends at 1.98 s, Whisper) + the owner's own
 monster model (`monster.glb`, made in Tripo), rigged and dancing. Gate: see the end of this file. Render: `.\render.cmd town\tests\town-test-1-jingle-phonk`.
 **What it tests:** a short dance/vibe loop (one line + music) against our 55-59 s narrated stories. Log "stayed to watch" in
 `hq/ANALYTICS.md` with the tag [test-dance].
