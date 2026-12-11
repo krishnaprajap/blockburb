@@ -6,9 +6,12 @@ The ending (everyone freezes on the last hit, he keeps going) stays in the video
 The monster is the owner's Tripo model: before the channel is monetised, check the Tripo plan allows commercial use.
 
 ## YouTube Shorts
-**Title:** Mom and Dad Dance to Jingle Bell Phonk
-(title.py with the cover text "NOBODY INVITED HIM": 94/100, 38 characters. The title gives the parents + the song people search in December, the cover gives the monster, no repeated words.
-The one miss is "no number": this video has none, and a made-up one would mislead. Runners-up, also 94: "This Town Dances to Jingle Bell Phonk" · "In This Town, Everyone Dances to Phonk" (loses "jingle bell", the search words).)
+**Title:** A 17-Foot Monster Out-Danced My Dad
+(title.py with the cover text "NOBODY INVITED HIM": 100/100, 35 characters. The strange thing first, an exact number (he is 16.5 units = 5.3 m = 17.5 ft
+at the town's real scale), a dad (parents win views), and it pairs with the cover: he crashed the dance and beat Dad at it. True to the video: Dad dances
+in it, and the monster's moves are the biggest on the street; the ending (the freeze) stays a surprise.
+Runners-up: "Our Christmas Dance Got a 17-Foot Guest" (100) · "17-Foot Monster Dances to Jingle Bell Phonk" (98: keeps the song's search words, 43 characters).
+The first title, "Mom and Dad Dance to Jingle Bell Phonk", scored 94 (no number) and the owner asked for a better one: the video is about him, not the parents.)
 
 **Description:**
 ```
@@ -25,7 +28,7 @@ In This Town: blocky animated stories from Blockburb, where every town has one s
 
 **Tags:**
 ```
-jingle bell phonk, jingle bells phonk, christmas phonk, phonk, phonk dance, christmas, santa hat, mom and dad, family christmas, monster dance, creepy monster, horror comedy, animated story, roblox story, blocky animation, in this town, blockburb
+jingle bell phonk, jingle bells phonk, christmas phonk, phonk, phonk dance, christmas, santa hat, dad dancing, family christmas, monster dance, creepy monster, horror comedy, animated story, roblox story, blocky animation, in this town, blockburb
 ```
 
 **Settings:** Not made for kids · Altered content: No (clearly animated) · Film & Animation · English · Comments On, sort by Top · Remix allowed.
