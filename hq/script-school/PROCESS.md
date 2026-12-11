@@ -119,6 +119,9 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 11 Dec 2026 | TOWN genre test | "now give 1 top unique script for every genre ... dont think of scripts as scripts, treat them as
+  stories people listen and hooks them ... analyze, test and think before the final script ... a 10 day test" -> 10 scripts in
+  `town/genre-test/`. Applied the rejected Ep07's lesson: every story has a danger or a puzzle by ~5 s, and Hex acts to solve it.
 - 11 Dec 2026 | TOWN Ep07 | "no this is not that good. Can you tell me different formats of story/script we can use" -> "The Mayor Said My
   Dad Is His" dropped (`town/rejected/mayor-says-mine-script.md`; no reason given: my guess is a clever word-rule with no danger, a world-gag
   stretch before the story moves, and Hex mostly watching). Listed the formats of the 42 hits + goopie for the owner to pick from.

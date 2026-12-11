@@ -107,7 +107,9 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   ("GOOPIE.YT: THE HOUSE FORMULA"). The owner answered (11 Dec): "See that ___?" pointers are allowed in the first 5 s, our frame-0 hook text stays, bright daylight from Ep07.
 - Ep07 draft "The Mayor Said My Dad Is His" (dibs -> "mine"): REJECTED by the owner (11 Dec 2026, "not that good"): `rejected/mayor-says-mine-script.md`.
   The owner asked for the story/script formats we can use; Ep07 waits for the owner's pick of a format.
-- **Next step:** **Ep07:** the owner picks a genre from the top 10 by data (`research-2026-12-11-genres.md`, 11 Dec 2026), then 3 ideas in it. **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
+- **Genre test (11 Dec 2026):** the owner asked for one script per top-10 genre as a 10-day test: the plan + 10 scripts are in
+  `genre-test/` (README = order, constants, metrics, decision rule). Scored honestly: 6 of 10 under 95 on uniqueness (crowded genres).
+- **Next step:** **Ep07-Ep16 = the genre test:** the owner OKs or changes the 10 scripts (`genre-test/`), then a NEW Sonnet chat makes day 1's voice. **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
   title "A 17-Foot Monster Out-Danced My Dad"). The owner posts it, then sends "stayed to watch" for `hq/ANALYTICS.md` [test-dance].
   Then: **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
