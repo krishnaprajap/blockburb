@@ -1,5 +1,6 @@
 # Every planted mistake the checks MUST catch (one regex per output line). If one is missed, the gate is red for every episode.
 # "clean a-b" = the clean control shot: nothing may be flagged there (false alarms waste the owner's time too).
+# "absent <regex>" = an allowed case planted on purpose: no output line may match it.
 ^f0 hook text has 8 words
 ^f0 nothing moves in the first 0\.4 s
 ^f(1[89]|2[0-9]) patch into prop@-4013\.0,4\.5,-40\.0
@@ -48,3 +49,5 @@ captions "ONE TWO .*" wrap to [3-9] lines
 ^captions start late
 ^captions 1 spoken words never captioned: else\.
 clean 234-257
+# the owner allows a short "See that ___?" pointer in the first 5 s (11 Dec 2026): planted in work/words.json, must not be flagged
+absent ^hook question in the first 5 s \("banana\?"

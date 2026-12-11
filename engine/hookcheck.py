@@ -6,7 +6,8 @@ Prints one line per problem ("hook ...", "end ...", "captions ...") and a last l
   - TOWN anchor rule (owner, 10 Dec 2026): TOWN episodes from ep06 open with "In this town," (episode.json "opener" sets one for any episode)
   - first sentence done by ~2 s (<= 2.2 s), no dead air (> 0.8 s silence in the first 3 s, > 1.5 s anywhere)
   - the HOOK TEST (owner, 10 Dec 2026; replaces the hookscore 65 floor: hookscore gave the 42 viral hits a median 39, none reached 65):
-    from TOWN ep07 / EU v1.05 (episode.json "hooktest" overrides): no question in the first 5 s (41 of the 42 hits ask none)
+    from TOWN ep07 / EU v1.05 (episode.json "hooktest" overrides): no question in the first 5 s (41 of the 42 hits ask none), except a short "See that ___?" pointer at something on screen
+    (owner, 11 Dec 2026: 28 of the 37 goopie.yt reels use one)
     and the voice runs 3.4+ words/s = 200-220 words in 55-59 s (the short viral hits speak 3.8; ours were 2.9).
     Older episodes (already in production) keep the hookscore 65 floor they were written to.
   - a sound hit in the first 0.5 s (work/sfx.wav; before the stems exist: the S(..., frame) calls in audio_vXXX.py)
@@ -75,8 +76,16 @@ else:
     new = epj["hooktest"] if "hooktest" in epj else bool((tm and int(tm.group(1)) >= 7) or (em and int(em.group(1)) >= 5))
     hook = " ".join(w["w"] for w in W if w["s"] < 5.0)
     if new:
-        q = next((w for w in W if w["s"] < 5.0 and "?" in w["w"]), None)
-        if q: P.append(f'hook question in the first 5 s ("{q["w"]}" at {q["s"]:.1f} s): 41 of the 42 viral hits ask none. State the rule + its consequence as plain facts')
+        # every "?" in the first 5 s is a problem, except a short "See that guy?" pointer (owner, 11 Dec 2026; the selftest plants both)
+        for i, q in enumerate(W):
+            if q["s"] >= 5.0: break
+            if "?" not in q["w"]: continue
+            j = i
+            while j > 0 and not re.search(r"[.!?…]+[\"')]*$", W[j - 1]["w"]): j -= 1
+            sent = [x["w"] for x in W[j:i + 1]]
+            if re.match(r"(?i)[\"']?see\b", sent[0]) and len(sent) <= 6:
+                N.append(f'note: pointer "{" ".join(sent)}" at {W[j]["s"]:.1f} s (a "See that ___?" pointer is allowed, owner 11 Dec 2026)'); continue
+            P.append(f'hook question in the first 5 s ("{q["w"]}" at {q["s"]:.1f} s): 41 of the 42 viral hits ask none. State the rule + its consequence as plain facts (only a short "See that ___?" pointer is allowed)')
         if secs:
             wps = len(W) / secs
             if wps < 3.4: P.append(f"pace {wps:.1f} words/s ({len(W)} words in {secs:.1f} s): write 200-220 words for 55-59 s (the short viral hits speak 3.8 words/s)")

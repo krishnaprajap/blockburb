@@ -7,7 +7,7 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 1. **Angle = the gap.** Each pitched idea names, in one line, what the top videos in the `/yt-viral` research
    *don't* do and this one does. No gap = don't pitch it. Plus the sends question (playbook Part 3): who forwards this to whom, and why?
 2. **Load the context.** CLAUDE.md rules, `hq/PLAYBOOK.md` (header first), `hq/STYLE-GUIDE.md` + `hq/research-2026-12-06-viral-reels.md` (formula),
-   `STORY.md` (the story manual: 5 engines, 8 story tests) + `outliers.md` (the bank) + `voices.md` (the voice sheet), the notes log at the bottom of this file, and the series' last approved `script.md` as the voice reference.
+   `STORY.md` (the story manual: 5 engines, 9 story tests, how the story is told, what type of story) + `outliers.md` (the bank) + `voices.md` (the voice sheet), the notes log at the bottom of this file, and the series' last approved `script.md` as the voice reference.
 3. **The owner's take.** If the owner gave a brief, brain dump or voice note, build the story around their words and
    their take. That's the part a model can't invent. Don't demand one if they didn't give it.
 
@@ -16,7 +16,7 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
    [COUNTDOWN] 20-36 s / [CLUES] 3, dressed up as details / [FLIP] 40-52 s, music cut, the clues listed back / [ECHO] the last line echoes the first, hard cut (loops).
    Pick 1-2 entries from `outliers.md` whose pacing fits and match their beat timing. Every number is real or clearly part of the story.
    **Story first (owner, 10 Dec 2026, `STORY.md`):** before any beat, pick ONE of its 5 engines + a twist kind and fill its 58 s map;
-   its 8 story tests pass at the outline, not after the draft.
+   its 9 story tests pass at the outline, not after the draft.
    **TOWN (anchor rule, owner 10 Dec 2026, `town/README.md`):** outline in 4 beats instead: [HOOK] "In this town," + the plain fact + the anchor by ~4 s /
    [BUILD] a new beat every 5-8 s, any engine (proofs, a countdown, a search, suspects, a real-time clock) / [PAYOFF] answers the anchor and every plant /
    [CUT] hard cut on the payoff. The 6 slots above are one option there, not the template.
@@ -31,7 +31,8 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
    - **HOOK TEST** (owner, 10 Dec 2026, replaces hookscore 95+; from the 42 transcribed hits, `outliers.md` "WHAT THE 42 HITS SAY"), 3 boxes:
      (1) the first sentence = the rule + its consequence, both plain facts, done by ~2 s (the gate allows 2.2 s);
      (2) a stake that makes it personal by ~5 s ("mine", a mom or dad, an exact deadline);
-     (3) no "?" in the first 5 s (41 of the 42 hits ask none; the render gate checks it from TOWN ep07 / EU v1.05).
+     (3) no question in the first 5 s, except a short "See that ___?" pointer at something on screen (owner, 11 Dec 2026; 41 of the 42 hits
+     ask none, 28 of the 37 goopie.yt reels point; the render gate checks it from TOWN ep07 / EU v1.05).
      hookscore.py is retired for scripts: it counts "you", curiosity words and riddles, and gave the hits a median 39 (max 61).
      Then quality 95+ and uniqueness 95+ (rubric: "Scores" below), and `python3 .claude/skills/yt-script/slopcheck.py script.md` = clean.
    - Every line and action matches `voices.md`.
@@ -73,7 +74,7 @@ so we learn which box moved it.
 - [ ] Sends: who forwards this to whom, and why (a friendship, a family sacrifice, a sharp dilemma)?
 - [ ] Timed hook (owner, 9 Dec 2026): the first sentence is 10-12 syllables (the gate wants it done by 2.2 s), and the hook fits 5 s at the
       pace of our takes (~5.3 syllables/s inside a sentence at ElevenLabs speed 1.0, ~6 at 1.15; ~0.4 s per sentence break).
-      No "?" in the 5 s window: the line that runs past 5 s carries the story on, it doesn't tease.
+      No question in the 5 s window but a "See that ___?" pointer (owner, 11 Dec 2026): the line that runs past 5 s carries the story on, it doesn't tease.
 - [ ] Logic + refine pass: the numbers add up, the flip uses only what the viewer has already seen (no new rule at the twist),
       every clue gets its own "why" line, every proof lands in one listen. Read the whole thing aloud twice before hand-over.
 - [ ] Proofs that earn their place (retention + the viral bank, 10 Dec 2026, `outliers.md` VIRAL BANK): after the hook, 3-5 two-beat gags
@@ -84,8 +85,8 @@ so we learn which box moved it.
       information alone; 3+ laugh lines (a specific, weird detail + a deadpan consequence); one character with an attitude of their own
       (a mom, a dad, a grandma, a rival) and one line in their own words; zero lines that would fit any video ("Nobody knew why",
       "Everything changed", "And that's when"). Read it as a stranger: who would you send it to? A line that only explains = cut it or make it funny.
-- [ ] Story pass (owner, 10 Dec 2026: "the storyline is on another level; ours is very plain"): the 8 story tests in `STORY.md` (scale, world,
-      goal, the hero acts, a twist that reframes the world with 2+ clues already shown, wow, ending, ours). Write down the stranger's reaction
+- [ ] Story pass (owner, 10 Dec 2026: "the storyline is on another level; ours is very plain"): the 9 story tests in `STORY.md` (scale + source, world,
+      goal, the hero acts, a twist that reframes the world with 2+ clues already shown, wow, ending, ours, telling). Write down the stranger's reaction
       at the twist ("oh, clever" / "whoa"); "aww" alone = rebuild. A parent rides on the world twist, never replaces it (5 of our 6 were a family secret).
 - [ ] Real scripts first (owner, 10 Dec 2026): before outlining, read the closest hits in `outliers.md` (VIRAL BANK) + their transcripts/sheets in `hq/script-school/viral/raw/`
       and say which one the structure learns from and what ours does better. Write 3 different drafts; only the best reaches the owner.
@@ -118,6 +119,10 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 11 Dec 2026 | TOWN | "Yes allow See that guy, keep hook text, bright daylight. Also learn about the story, how it is said and what type of story it is,
+  and save all this so next time you apply it automatically: scripts that hook like an anchor and are entertaining." -> hookcheck allows a short
+  "See that ___?" pointer (planted in the selftest), CLAUDE.md HOOK TEST box 3 + rule 10 (TOWN daylight from Ep07), `STORY.md` "How the story is told" +
+  "What type of story it is" + story test 9 (telling), the voice sheet's TOWN telling, the /blockburb skill reads `STORY.md` before any script.
 - 10 Dec 2026 | TOWN | "Its about the structure or the formula, but the actual story, the storyline, is on another level; ours is very plain and simple
   and doesn't make you think 'oh, this is something interesting'. Learn the story writing too; we implement it from Ep07." -> `STORY.md` (all 37
   goopie storylines, 5 engines, the 8 story tests, the 58 s map), the Story pass box (Pre-flight), the TOWN Twist line (Scores). `hq/MISTAKES.md` F4.
