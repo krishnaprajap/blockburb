@@ -105,7 +105,12 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   compared with our ep06 the same way) into our recipe: their formula, our own stories and lines (never their scripts). Feeds Ep07's script.
 - **Reference study DONE (10 Dec):** the channel is goopie.yt (37 reels); its house formula + how our Ep06 compares = `hq/script-school/outliers.md`
   ("GOOPIE.YT: THE HOUSE FORMULA"). The owner answered (11 Dec): "See that ___?" pointers are allowed in the first 5 s, our frame-0 hook text stays, bright daylight from Ep07.
-- **Next step:** **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
+- **Ep07 "The Mayor Called Dibs On My Dad"** (11 Dec 2026, the owner: "best story and hook and unique, an entirely new script"): DRAFT in
+  `episodes/ep07-dibs-on-dad/script.md`, waiting for the owner's OK. "In this town, whoever calls dibs on you owns you. This morning, the mayor
+  called dibs on my dad." Twist: every mom calls dibs the second her baby's born (the collar tags we all thought were shirt labels). 219 words,
+  ~57 s, hook test 3/3, quality 95, uniqueness 96, 2-sec 8/8 planned, music `numbers`. Replaces the Mom's One No / Last Pickup plan.
+  After the OK: the owner records it (ElevenLabs Adam, speed 1.15) -> a NEW Sonnet chat for voice, staging, stills.
+- **Next step:** **Ep07:** the owner OKs the script (or sends notes). **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
   title "A 17-Foot Monster Out-Danced My Dad"). The owner posts it, then sends "stayed to watch" for `hq/ANALYTICS.md` [test-dance].
   Then: **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
