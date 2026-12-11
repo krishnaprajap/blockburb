@@ -119,6 +119,7 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 11 Dec 2026 | TOWN world stories | "did you noticed that in this town we live inside a sharks mouth / why dont you make more script like this / this is unique and is very entertaining" -> 4 world stories in `town/world-stories/` (piñata, mom's purse, cereal box, oyster). Lesson: the owner loves WORLD premises (a town inside an absurd everyday object, its own jokes, a twist hidden in plain sight); the "we live inside X" corner is crowded (snow globe, pencil case, volcano, giant, toilet, clock), so the object + its mechanism + the twist must be new; search films too (a claw-machine town is a famous animated film's scene: cut). Cut honestly under 95: vending machine, apple, piggy bank, microwave.
 - 11 Dec 2026 | TOWN genre test | "ok so lock all this" -> all 10 scripts LOCKED as they are (the kept five stay at 89-94 uniqueness by the owner's choice).
 - 11 Dec 2026 | TOWN genre test, round 3 | "fix all the weak spots" -> days 2-6 v3. Every rule searched BEFORE writing: this format has
   already used shrinking, floating, frogs, freezing, giants, hand-holding and "monsters can't see under blankets", so a fresh rule needs an

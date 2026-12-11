@@ -111,6 +111,8 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   `genre-test/` (README = order, constants, metrics, decision rule). The owner kept days 1, 7, 8, 9, 10; days 2-6 were rewritten as
   new stories, then their weak spots fixed (v3, 11 Dec 2026: all five 95+ on both scores; the first five are in `rejected/genre-test-v1/`).
   The kept five are still 89-94 on uniqueness. **All 10 LOCKED** (owner, 11 Dec 2026: "ok so lock all this").
+- **World stories (11 Dec 2026):** the owner loved goopie's shark-mouth reel ("why dont you make more script like this"): 4 NEW scripts in
+  `world-stories/` (piñata, mom's purse, cereal box, oyster; all hook test 3/3, Q 96-97, U 95-96), waiting for the owner's OK (not locked).
 - **Next step:** **Ep07-Ep16 = the genre test, all 10 scripts LOCKED:** the owner says what's next (by the workflow: the owner makes day 1's voice in ElevenLabs, Adam, speed 1.15, then a NEW Sonnet chat runs voice.py + staging in a new episode folder). **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
   title "A 17-Foot Monster Out-Danced My Dad"). The owner posts it, then sends "stayed to watch" for `hq/ANALYTICS.md` [test-dance].
   Older plan (10 Dec; the genre test now fills Ep07-Ep16): **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
