@@ -62,9 +62,13 @@ Step "5/7 mix voice + music + sound" { python "$Eng\mix.py" work/voice28.wav wor
 Step "6/7 final video + captions + QA" { & $Bash "$EngFwd/finish.sh" "$($c.title)" }
 if (-not $NoPush) {
   Step "7/7 save to GitHub" {
-    git add out; git commit -q -m "$($c.title): final render"; $global:LASTEXITCODE = 0
-    git pull --no-edit; if ($LASTEXITCODE -ne 0) { return }
-    git push
+    # commit only when out/ has something new: a test's out/ never goes to GitHub, and "git commit" with
+    # nothing to save prints a red list of the PC's leftover files that looks like an error (TOWN-TEST 1)
+    if (git status --porcelain out) { git add out; git commit -q -m "$($c.title): final render" }
+    else { Write-Host "nothing new to save (a test's video stays on this PC)" }
+    $global:LASTEXITCODE = 0
+    git pull --no-edit -q; if ($LASTEXITCODE -ne 0) { return }
+    git push -q
   }
 }
 Write-Host ""; Write-Host "DONE. Video: $Episode\out\" -ForegroundColor Green

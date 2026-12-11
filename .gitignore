@@ -38,3 +38,6 @@ hq/town/work/
 town/tests/*/frames/
 town/tests/*/out/
 town/tests/*/work/fit/
+# made on the PC by render.ps1 step 0 (npm i playwright in engine/): never on GitHub
+engine/package.json
+engine/package-lock.json

@@ -45,6 +45,12 @@ page.on("console", (m) => { const t = m.text(); if (!/GPU stall|swiftshader/i.te
 page.on("pageerror", (e) => { console.error("[pageerror]", e.message); process.exitCode = 2; });
 await page.goto(`http://127.0.0.1:${port}/index.html${process.env.SCALE ? "?scale=" + process.env.SCALE : ""}`);
 await page.waitForFunction("window.ready === true", null, { timeout: 180000 });
+// main.js quietly draws the old v1.01 story when an episode's story.js fails to load (a typo, a missing file),
+// and every later check would pass on those wrong frames: stop here instead (hq/MISTAKES.md E5)
+if (fs.existsSync("story.js")) {
+  const bad = await page.evaluate(() => import("/ep/story.js").then(() => "", (e) => String((e && e.stack) || e)));
+  if (bad) { console.error("STORY DID NOT LOAD (the frames would show the old v1.01 story): " + bad); await browser.close(); server.close(); process.exit(2); }
+}
 const q = Number(process.env.Q || 0.95);
 let done = 0; const t0 = Date.now();
 for (const f of frames) {
