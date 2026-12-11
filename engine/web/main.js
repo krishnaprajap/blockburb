@@ -555,7 +555,7 @@ window.renderFrame = (f, qual = 0.95) => {
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   // normal / depth
   const saved = [], fog = scene.fog; scene.fog = null;
-  scene.traverse((o) => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); const nd = o.userData.nd || "world"; if (nd === "hide" || nd === "skip") o.visible = false; else o.material = ndWorld; });
+  scene.traverse((o) => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); const nd = o.userData.nd || "world"; if ((nd === "hide" && !o.userData.ndDraw) || nd === "skip") o.visible = false; else o.material = ndWorld; });   // ndDraw: hidden from the checks, drawn here (a CPU-skinned GLB: its invisible proxies are what the gate checks)
   renderer.setRenderTarget(rtND); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
   for (const [o, m, v] of saved) { o.material = m; o.visible = v; }
   scene.fog = fog;

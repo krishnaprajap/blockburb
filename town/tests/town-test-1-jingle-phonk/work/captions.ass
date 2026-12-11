@@ -12,13 +12,13 @@ Style: Cap,Anton,167,&H00FFFFFF&,&H00FFFFFF&,&H00261724&,&H80000000&,0,0,0,0,100
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:00.09,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}IN {\c&H00FFFFFF&}THIS {\c&H00FFFFFF&}TOWN
-Dialogue: 0,0:00:00.09,0:00:00.25,Cap,,0,0,556,,{\c&H00FFFFFF&}IN {\c&H004AD8FF&}THIS {\c&H00FFFFFF&}TOWN
-Dialogue: 0,0:00:00.25,0:00:00.71,Cap,,0,0,556,,{\c&H00FFFFFF&}IN {\c&H00FFFFFF&}THIS {\c&H004AD8FF&}TOWN
-Dialogue: 0,0:00:00.71,0:00:00.89,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}EVERYONE {\c&H00FFFFFF&}DANCES
-Dialogue: 0,0:00:00.89,0:00:01.21,Cap,,0,0,556,,{\c&H00FFFFFF&}EVERYONE {\c&H004AD8FF&}DANCES
-Dialogue: 0,0:00:01.21,0:00:01.41,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}TO {\c&H00FFFFFF&}JINGLE
-Dialogue: 0,0:00:01.41,0:00:01.59,Cap,,0,0,556,,{\c&H00FFFFFF&}TO {\c&H004AD8FF&}JINGLE
-Dialogue: 0,0:00:01.59,0:00:01.79,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}BELL {\c&H00FFFFFF&}PHONK
-Dialogue: 0,0:00:01.79,0:00:02.59,Cap,,0,0,556,,{\c&H00FFFFFF&}BELL {\c&H004AD8FF&}PHONK
-Dialogue: 0,0:00:02.59,0:00:02.83,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}EVEN {\c&H00FFFFFF&}HIM
-Dialogue: 0,0:00:02.83,0:00:03.74,Cap,,0,0,556,,{\c&H00FFFFFF&}EVEN {\c&H004AD8FF&}HIM
+Dialogue: 0,0:00:00.09,0:00:00.21,Cap,,0,0,556,,{\c&H00FFFFFF&}IN {\c&H004AD8FF&}THIS {\c&H00FFFFFF&}TOWN
+Dialogue: 0,0:00:00.21,0:00:00.63,Cap,,0,0,556,,{\c&H00FFFFFF&}IN {\c&H00FFFFFF&}THIS {\c&H004AD8FF&}TOWN
+Dialogue: 0,0:00:00.63,0:00:00.83,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}EVERYONE {\c&H00FFFFFF&}DANCES
+Dialogue: 0,0:00:00.83,0:00:01.11,Cap,,0,0,556,,{\c&H00FFFFFF&}EVERYONE {\c&H004AD8FF&}DANCES
+Dialogue: 0,0:00:01.11,0:00:01.31,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}TO {\c&H00FFFFFF&}JINGLE
+Dialogue: 0,0:00:01.31,0:00:01.49,Cap,,0,0,556,,{\c&H00FFFFFF&}TO {\c&H004AD8FF&}JINGLE
+Dialogue: 0,0:00:01.49,0:00:01.67,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}BELL {\c&H00FFFFFF&}PHONK
+Dialogue: 0,0:00:01.67,0:00:02.47,Cap,,0,0,556,,{\c&H00FFFFFF&}BELL {\c&H004AD8FF&}PHONK
+Dialogue: 0,0:00:02.47,0:00:02.63,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}EVEN {\c&H00FFFFFF&}HIM
+Dialogue: 0,0:00:02.63,0:00:03.48,Cap,,0,0,556,,{\c&H00FFFFFF&}EVEN {\c&H004AD8FF&}HIM

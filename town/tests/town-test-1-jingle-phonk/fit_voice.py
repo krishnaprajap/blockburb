@@ -10,13 +10,17 @@ every pause alike, so it runs once per part:
   part B "Even him."  the same x1.08, so both parts run at one speed.
 Then A + silence + B with the gap "phonk." -> "Even" = GAP s. The voice itself is never stretched past x1.08.
 Writes voice.wav (48 kHz, 24-bit) + work/voicefit.json (read by the gate's audio check). Then: python3 ../../../engine/voice.py work/voice_fit.wav --raw
-Usage (in this folder): python3 fit_voice.py"""
+Usage (in this folder): python3 fit_voice.py [EVEN_T]   (first run without it: it prints where "phonk." ends; pick the drop frame
+right after it, EVEN_T = drop/30 + 60/129 s, run again with it)"""
 import json, os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engine"))
 import voicefit as vf
 
-SRC, SPLIT, GAP, TEMPO, COMMA, LEAD = "work/voice_owner_original.mp3", 2.725, 0.488, 1.0799, 0.06, 0.005   # SPLIT = mid of the 0.37 s pause (measured)
+# take 2 (owner, 11 Dec 2026: the line again, faster): 2.80 s, "phonk." ends 2.11 s raw, so NO speed-up is needed (x1.0 = the cleanest sound).
+# Take 1 (work/voice_owner_original.mp3, 3.63 s) needed x1.08 and still ended "phonk." at 2.38 s (the gate's limit is 2.2 s).
+SRC, SPLIT, TEMPO, COMMA, LEAD = "work/voice_owner_take2.mp3", 2.185, 1.0, 0.06, 0.005   # SPLIT = mid of the 0.15 s pause before "Even" (measured)
+EVEN_T = float(sys.argv[1]) if len(sys.argv) > 1 else None   # where "Even" must start (s): the beat after the drop (story.js EVEN), set from the printed "phonk." end
 SR = vf.SR
 x = vf._load(SRC)
 os.makedirs("work/fit", exist_ok=True)
@@ -66,7 +70,8 @@ def edges(y):   # first / last sample above the speech threshold (voicefit's own
     hop = SR // 100; n = len(y) // hop; e = 10 * np.log10((y[: n * hop].reshape(n, hop) ** 2).mean(1) + 1e-12)
     on = np.where(e >= max(np.percentile(e, 95) - 35.0, -55.0))[0]; return on[0] * hop, (on[-1] + 1) * hop
 a_end, b_start = edges(A)[1], edges(B)[0]
-fill = max(0, int(GAP * SR) - (len(A) - a_end) - b_start)
+GAP = (EVEN_T - a_end / SR) if EVEN_T else 0.5   # 'phonk.' (energy end) -> 'Even' (energy start)
+fill = max(0, int(round(GAP * SR)) - (len(A) - a_end) - b_start)
 y = np.concatenate([A, np.zeros(fill), B])
 save("work/voice_fit.wav", y)
 rep = {"source_s": round(len(x) / SR, 2), "trimmed_s": round(ra["trimmed_s"] + rb["trimmed_s"], 2), "after_pauses_s": round(ra["after_pauses_s"] + rb["after_pauses_s"], 2),

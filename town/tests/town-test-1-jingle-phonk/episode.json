@@ -1,1 +1,11 @@
-{ "title": "TOWN-TEST 1 Jingle Bell Phonk", "frames": 528, "seconds": 17.6, "audio": "audio_v001.py", "style": 2, "opener": "In this town", "star0": true, "hooktest": true, "format": "music" }
+{
+  "title": "TOWN-TEST 1 Jingle Bell Phonk",
+  "frames": 523,
+  "seconds": 17.4333,
+  "audio": "audio_v001.py",
+  "style": 2,
+  "opener": "In this town",
+  "star0": true,
+  "hooktest": true,
+  "format": "music"
+}

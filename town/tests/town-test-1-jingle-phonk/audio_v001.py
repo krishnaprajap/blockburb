@@ -2,7 +2,7 @@
 """TOWN-TEST 1 "Jingle Bell Phonk": music + SFX stems (render.ps1 step 3 runs it; mix.py: a music short ("format": "music") plays
 the music at the voice's own level, SFX 6 dB under it).
 Music = the owner's own track (jingle_bells_funk.mp3, sent 11 Dec 2026 for this test; 129.0 BPM, measured in script.md), not one
-of the 6 library songs: the owner chose it. Under 60 s (17.6 s). Silent under the first sentence, then the drop lands on frame 67
+of the 6 library songs: the owner chose it. Under 60 s (17.43 s). Silent under the first sentence, then the drop lands on frame 62
 (the track's first kick, 6.044 s) and plays 8 bars without a stop; bar 9's downbeat = the last hit (everyone freezes), its
 tail dies in a beat, hard cut. A -14 dB 2 kHz pocket under "Even him." (= a narrated episode's 6 dB level gap + its 8 dB pocket, in the
 speech band only) keeps the line on top without killing the drop: the kick and the bass stay at full level.
@@ -11,11 +11,11 @@ import os, sys, subprocess; HERE = os.path.dirname(os.path.abspath(__file__)); s
 import numpy as np
 from dsp import SR, ns, tt, rng, lp, hp, bp, fades, phase, modal, pan, place, write_wav
 from music import pocket
-NF = 528; DUR = NF / 30.0; N = ns(DUR); F = lambda f: f / 30.0; R = rng(29)   # NF = episode.json "frames"
+NF = 523; DUR = NF / 30.0; N = ns(DUR); F = lambda f: f / 30.0; R = rng(29)   # NF = episode.json "frames"
 BEAT = 60.0 / 129.0
-DROP_V, DROP_T = 67 / 30.0, 6.044        # video time of the drop (frame 67) <- the track's first kick
-HIT_T = 20.928                            # bar 9's downbeat in the track: the last hit (video 17.117 s = frame 513.5)
-EVEN0, EVEN1 = 2.62, 3.20                 # "Even him." (work/words.json: 2.66-3.14 s)
+DROP_V, DROP_T = 62 / 30.0, 6.044        # video time of the drop (frame 62, right after "phonk." in take 2) <- the track's first kick
+HIT_T = 20.928                            # bar 9's downbeat in the track: the last hit (video 16.951 s = frame 508.5)
+EVEN0, EVEN1 = 2.50, 2.94                 # "Even him." (work/words.json: 2.54-2.88 s)
 
 # ---------------------------------------------------------------- music: the owner's track, cut to the drop + 8 bars + the hit
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(HERE, "jingle_bells_funk.mp3"), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
@@ -56,8 +56,8 @@ def click(a=1.0):   # a dry bone click (knuckle crack): a tiny noise snap + a ho
     t = tt(0.18); y = bp(R.standard_normal(len(t)), 1500, 5000) * np.exp(-t / 0.006) + 0.5 * modal(0.18, [(820, 1, 0.03), (1730, 0.5, 0.02)])
     return a * fades(y / np.abs(y).max(), 0.0005, 0.03)
 S(boom(1.0), 0); S(sleigh(0.55, 0.55), 0, pn=0.15)       # frame 0: the hook hit (on topic: sleigh bells), under "In this town"
-S(creak(0.45), 36, pn=0.25)                              # the monster's head creaks round to the camera (f36-52)
-S(click(0.8), 520, pn=0.2)                               # after the last hit: his one extra snap (story.js b 32.5 = f520.5)
+S(creak(0.45), 32, pn=0.25)                              # the monster's head creaks round to the camera (f32-48)
+S(click(0.8), 515, pn=0.2)                               # after the last hit: his one extra snap (story.js b 32.5 = f515.5)
 
 mus = mus[:, :N]; sfx = sfx[:, :N]
 write_wav("work/music.wav", mus / (np.abs(mus).max() + 1e-9) * 0.8)
