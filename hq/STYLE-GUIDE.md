@@ -79,5 +79,5 @@ How they shoot a story (frame 0 of all 37 + the full shot sheets of 07, 26 and 3
 7. **The pet is a mascot:** big round cartoon eyes, close-ups at the clue and at the end.
 **For TOWN Ep07+ (unless the owner says otherwise):** ~36 shots, none over 3 s but frame 0's reveal; `H.move` push-in by default, a pull-out only for scale;
 the clue object in frame by 2 s; a spectacle wide + a light burst on the payoff word + a comic close-up last; dressed sets and extras in every wide; signs or
-counters that tell the gag with the sound off. **OPEN (the owner decides, `town/README.md`):** bright day for comedy stories vs our `H.mood` night/mystery
-looks; frame-0 hook text vs in-world signs only.
+counters that tell the gag with the sound off. **DECIDED (owner, 11 Dec 2026):** TOWN from Ep07 = bright, saturated daylight by
+default (`H.day()` + `H.mood("day")` graded up to ~130 mean luma; theirs: 136), a dark look only where the story goes dark; our 3-6 word frame-0 hook text stays, plus their in-world signs.

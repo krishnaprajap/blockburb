@@ -104,13 +104,18 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   shot sheets: cuts, camera, light). Then Claude breaks down their hook, script and animation style (`analyze.py --dir local` + the sheets,
   compared with our ep06 the same way) into our recipe: their formula, our own stories and lines (never their scripts). Feeds Ep07's script.
 - **Reference study DONE (10 Dec):** the channel is goopie.yt (37 reels); its house formula + how our Ep06 compares = `hq/script-school/outliers.md`
-  ("GOOPIE.YT: THE HOUSE FORMULA"). Three questions wait for the owner: allow a "See that ___?" pointer in the first 5 s, frame-0 hook text vs their in-world signs, bright comedy light.
-- **Next step:** **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
+  ("GOOPIE.YT: THE HOUSE FORMULA"). The owner answered (11 Dec): "See that ___?" pointers are allowed in the first 5 s, our frame-0 hook text stays, bright daylight from Ep07.
+- Ep07 draft "The Mayor Said My Dad Is His" (dibs -> "mine"): REJECTED by the owner (11 Dec 2026, "not that good"): `rejected/mayor-says-mine-script.md`.
+  The owner asked for the story/script formats we can use; Ep07 waits for the owner's pick of a format.
+- **Genre test (11 Dec 2026):** the owner asked for one script per top-10 genre as a 10-day test: the plan + 10 scripts are in
+  `genre-test/` (README = order, constants, metrics, decision rule). The owner kept days 1, 7, 8, 9, 10; days 2-6 were rewritten as
+  new stories (11 Dec 2026; the first five are in `rejected/genre-test-v1/`). Scored honestly: all 10 under 95 on uniqueness (crowded genres).
+- **Next step:** **Ep07-Ep16 = the genre test:** the owner OKs or changes the 10 scripts (`genre-test/`), then a NEW Sonnet chat makes day 1's voice. **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
   title "A 17-Foot Monster Out-Danced My Dad"). The owner posts it, then sends "stayed to watch" for `hq/ANALYTICS.md` [test-dance].
   Then: **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
   then `.\research.cmd`). Then the script (Opus chat), built by `hq/script-school/STORY.md` (owner, 10 Dec: "the storyline is on another level"; from Ep07):
-  Mom's One No draft 1 fails its story test 8 (the same family-secret twist as Ep01/03-06), so it gets rebuilt or replaced; Last Pickup only if it passes all 8.
+  Mom's One No draft 1 fails its story test 8 (the same family-secret twist as Ep01/03-06), so it gets rebuilt or replaced; Last Pickup only if it passes all 9.
   Render (Sonnet chat): `hq/STYLE-GUIDE.md` "goopie.yt: the picture" + `engine/STAGING.md`.
   The owner sends Ep06's "stayed to watch" % after ~24 h -> `hq/ANALYTICS.md`.
   "Real scripts first" waits for `.\research.cmd` on the PC (captions + contact sheets of 42 viral story Shorts -> `hq/script-school/viral/`),

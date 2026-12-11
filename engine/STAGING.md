@@ -16,7 +16,8 @@ H.lieInBed / H.hatLift / H.cam). Write only the shots.
 - A pose that moves an arm across the body or toward a neighbour: run the exact clip check before rendering.
 
 ## STYLE 2 helpers (6 Dec 2026, `hq/STYLE-GUIDE.md`): use on EVERY shot of a new episode (episode.json `"style": 2`)
-TOWN Ep07+: also `hq/STYLE-GUIDE.md` "goopie.yt: the picture" (~36 shots in 58 s, push-ins, the clue in frame by 2 s, a spectacle payoff + a comic close-up last).
+TOWN Ep07+: bright, saturated daylight by default (`H.day()` + `H.mood("day")`, owner 11 Dec 2026; the day mood's grade is expo 0.96 / vig 0.26: raise `S.grade` expo + sat,
+lower vig until the stills' mean luma is ~130, theirs 136; dark only where the story goes dark) + `hq/STYLE-GUIDE.md` "goopie.yt: the picture" (~36 shots in 58 s, push-ins, the clue in frame by 2 s, a spectacle payoff + a comic close-up last).
 - `H.move(f0, f1, pos, look, fov, { push: 0.08, drift: 0.8, rise: 0, fovTo, blur })`: the camera moves over the shot (push-in toward the look point,
   sideways drift, + = screen right), auto background blur focused on the look point (close shots blur more; `blur: 0` = none). The gate flags a still camera > 1 s.
 - `H.mood("night" | "mystery" | "fear" | "amber" | "sunset" | "day")`: call AFTER `H.move` and after `H.night()/H.bedroom()/H.day()`.

@@ -26,20 +26,21 @@ on a world twist, never replace it.
    people sell everything for bigger machines; the pile shrinks to the last one: nothing. "Nobody said a word. Everybody went home." The hero stays,
    and Grandma's habit or the pet shows the truth. Twist kinds: hidden in plain sight (the dirty ball, the hill = the pea, the town hall = the ship),
    misread (SHRED/SHARED, the dust WAS the gold), the other side (a mirror town digging toward us), the boss is a fraud (a tree in a suit).
-2. **The underdog training arc** (08 23 28 33 35 36): the weakest kid gets a joke result (a lizard, a chicken, a frog), everyone laughs, a training montage
+2. **The underdog training arc** (08 23 28 33 35): the weakest kid gets a joke result (a lizard, a chicken, a frog), everyone laughs, a training montage
    of absurd feats ("Day 300, I watched paint dry. Twice."), the legendary item, an epic win, then the world gets bigger (a sky-sized watering can:
    "somebody planted us"; something is throwing food at US; "World 2 loading"). Insults come true: the kids nicknamed him "Tutorial"; he was in the tutorial.
-3. **The world is a lie / bigger** (06 08 19 27 31 32, + 01 15 16 meta): clues that the world is staged (a cloud that repeats every 40 minutes,
+3. **The world is a lie / bigger** (05-06 08 19 27 31 35, + 01 15 16 21 meta): clues that the world is staged (a cloud that repeats every 40 minutes,
    grass under the forbidden door, "the sky had stairs"), door after door to bigger worlds; often the last world is the viewer's ("you've been
    watching us the whole time"). The best ones loop: the last line leads into the first.
-4. **The rule's hidden trap or mechanic** (15 26 30 32 37): follow the rule to its end and it bites or opens: become #1 thief and you're the new target
+4. **The rule's hidden trap or mechanic** (15 26 30 32 36 37): follow the rule to its end and it bites or opens: become #1 thief and you're the new target
    (the old #1 was waiting 40 years to be robbed); "if you don't sleep, you don't switch"; at zero you don't die, you hatch; the quiet new kid is a T-Rex.
 5. **Chaos / satire** (01 04 18 21 22 24): the rule unleashed on everyone (one word every 15 s, texts come true), the hero's one big chance goes
    comically wrong ("peace" comes out "peas") or he wins with one clever use of the rule ("The meteor is super tiny").
 Never: a movie or show retold (reels 29 and 34 are; CLAUDE.md rule 8 forbids it). Never their exact skin (a pile of X hiding one golden X): their engine, our world.
 
-## The 8 story tests (pre-flight, from Ep07; every box or rewrite)
-1. **Scale:** the premise is an image a stranger can see and wonders "how would that even work?" (bigger than one house).
+## The 9 story tests (pre-flight, from Ep07; every box or rewrite)
+1. **Scale + source:** the premise is something every viewer already knows (a fairy tale, a saying, a kid's belief, an internet thing, a game rule;
+   "What type of story" below) made literally true for a whole town: an image a stranger sees and wonders "how would that even work?"
 2. **World:** the rule runs the town: 5+ details that are jokes (a job, money, the rich, the mayor, a fake, a disaster), one gag per person.
 3. **Goal:** a goal, mystery or threat the town shares or the hero chases, set by ~5 s (the TOWN anchor) and answered only at the end.
 4. **Hero:** Hex is the underdog of the rule (the worst tool or rank, said as a joke) and HE acts: trains, builds, climbs, opens, stays.
@@ -49,9 +50,46 @@ Never: a movie or show retold (reels 29 and 34 are; CLAUDE.md rule 8 forbids it)
 7. **Ending:** a comic callback to 1-2 early gags, or a door to a bigger world (8 of the 37 open it onto the viewer: "Somebody planted us."; loop it
    into the first line if it can). A statement that sends them back to frame 0 ("It was in the very first shot.") beats a question. Never a moral, never a CTA.
 8. **Ours:** a new engine or a new twist kind vs our last 3 episodes; not a movie; not their skin.
-**58 s map:** "In this town," + rule (~2 s) -> "See that guy?" gag (~5 s) -> "My name is Hex, and in our town..." + world gags with Grandma/a parent
+9. **Telling:** told like theirs ("How the story is told" below): Hex gives a stranger the tour in the present tense, "Last week," switches to the past;
+   the town reacts as one ("nobody / everybody / the whole town" 3+ times); no feeling words (feelings = what people do); 1-3 quoted lines, each a
+   punchline or a clue; flowing ~6-word sentences, never moody fragments; the reveal in one plain sentence + one picture line.
+**58 s map:** "In this town," + rule (~2 s, under our 3-6 word hook text) -> "See that guy?" gag (~5 s; owner OK 11 Dec 2026) -> "My name is Hex, and in our town..." + world gags with Grandma/a parent
 (~6-22 s, clues planted inside them) -> "And me?" the underdog (~22 s) -> the turn: the town's big push or the danger (~25-30 s) -> it fails /
 the hero acts (~30-42 s) -> the discovery (~42-50 s) -> the callback or the bigger door (~50-58 s).
+
+## How the story is told (measured over all 37, and our Ep05/Ep06 the same way; owner, 11 Dec 2026: "learn how it is said")
+1. **A kid with a name gives a stranger a tour of his town, then confesses his own story.** First person all through (6 of every 100 words are
+   I/me/my); "you" only to point things out ("See that guy?", "Here's how it works."). Never a narrator floating above the story.
+2. **Two tenses, one switch.** The town in the present (86% present tense in the first fifth: "In this town, there's...", "See that guy? He's our
+   doctor."), then a time word turns it ("Last week," "Last summer, the mayor had an idea." "Last winter, the town had enough.": ~25 of 37) and the
+   story runs in the past (~70% past tense). Our Ep06 jumped straight into the past ("Before I got up, something scratched my window."): no tour,
+   so the viewer never learned the town.
+3. **The town is a character.** "nobody / everybody / the whole town" ~4 times a reel (ours 0-1): the crowd cheers, gives up, goes home
+   ("Nobody said a word. Everybody went home."), so the hero never has to explain how big a moment is.
+4. **Feelings are never named.** The median reel uses zero feeling words (sad, scared, love, proud, alone...). A feeling is what someone does
+   ("She just sits by the door every afternoon with cookies.") or a fact with a number ("I'm one centimeter too short.").
+5. **Deadpan kid logic.** The absurd is normal, and a kid's priorities rank things ("Grandma got her glasses back." weighs as much as the treasure);
+   a kid's brag ("Best day of my life."), internet words only where the topic is the internet.
+6. **Dialogue is rare and sharp:** ~2 quoted lines a reel, from Grandma, the mayor or a rival, and each is a punchline or a clue ("I found it in
+   the hay when I was six. It holds my bun.").
+7. **Rhythm:** flowing ~6-word sentences (ours: 4-word fragments, "Eyes shut. 9 empty coffee cups. Silent."). The climax speeds up into short
+   action lines with one sound word ("Then pop! A glowing golden egg!"); the reveal is one plain sentence + one picture line ("Clocks don't do
+   that. Steering wheels do.").
+8. **Numbers carry jokes:** ~5 a minute; the town's are huge (five million straws, 300 years), the hero's tiny (one centimeter, a spoon).
+9. **The end is said fast and light:** the reveal, 2-3 callbacks of one line each, the last one a laugh or a chill. Never a lesson, never "and that's why".
+
+## What type of story it is
+- **A modern tall tale / fable:** fairy-tale logic, a kid hero, a whole town under one magic rule, a golden prize, a trick ending.
+- **Genre = comedy first, always** (6-10 jokes a reel), mixed with ONE of: adventure/fantasy (quests, dragons, a kraken: 16 reels), the world is
+  bigger (8), internet satire (7), light creepy (3: the reflection, the doors, the bunker). Heart is light and warm (Grandma's cookies, a T-Rex who
+  wants a friend, a grandpa reborn); no tearjerker, nobody dies for the hero.
+- **The premise is something the viewer already knows, made literally true for a whole town** (that is why a stranger gets it in 2 s):
+  a fairy tale, saying or kid's belief (the princess's pea 09, a needle in a haystack 20, swallowed by a giant fish 12, dig to the other side of the
+  world 17, storks bring babies 32, where lost keys go 03, drink the ocean 14); an internet thing (search history 01, comment sections 04 21,
+  viewers 16, texting 22, aura 24); a game rule (XP and levels 36; plant, fish, steal or throw to get a pet 08 23 28 33 35; crime pays 30);
+  a classic "what if" (a new body every morning 15, your reflection is ahead 26, never been outside 19, towns inside towns 27 31).
+- **Ours that did best fit it too:** EU v1.03 It Rained 300 Dads Today (8.3K: a saying, "it's raining...", made literal) and TOWN Ep05
+  Mom's Battery (3.6K: "my social battery" made literal). Start every pitch from a thing people already say, believe or do.
 
 ## The 37 storylines (premise -> hero -> twist), engine in brackets
 01 Your search history floats over your head -> fakes cool searches, starts a $5 search business -> turns on the viewer: "You've been laughing at us, with THAT search history?" [5, meta]

@@ -5,12 +5,14 @@ update this sheet and log the note in PROCESS.md.
 
 ## Hex: narrator + face (EU + TOWN)
 - First person (I / my). He narrates every EU and TOWN video.
-- **Dry, punchy, fast.** Sentences of 4-10 words, nearly all of them statements. One short question at most, and never the first sentence.
+- **Dry, punchy, fast.** Sentences of 4-10 words, nearly all of them statements. One short question at most, and never the first sentence (in TOWN a "See that ___?" pointer at something on screen is fine, owner 11 Dec 2026).
 - He's the one who spots the flaw in the rule. In EU he's the deadpan straight man next to Patch. In TOWN he's the sharp, slightly
   rebellious outsider who notices when the town's rule stops making sense.
 - He gives facts with exact numbers. His feeling comes in a short line after the fact, not in adjectives: "Five days. Alone."
 - Other characters' lines come out in Hex's own voice ("Patch said, '...'"). We only ever hear Hex.
 - Never: "Earth update one point zero X" out loud (EU), slop words (`slopcheck.py`), a CTA.
+- Never US-only kid slang a viewer elsewhere may not know (owner, 11 Dec 2026: "what is dibs?"): "mine" not "dibs", "no take-backs" not
+  "no backsies". The rule word must be one a kid anywhere already says.
 - Sound: ElevenLabs Adam (speed slider 1.15 from TOWN ep07 / EU v1.05) through `engine/voice.py` (about 165 Hz, x1.15). At slider 1.0 he spoke
   2.88 words/s (ep03); at 1.15 with ~9-word sentences he runs ~3.7, so 200-220 words fill 55-59 s (the short viral hits: 3.8).
 - He tells it like a story to a friend: flowing sentences chained with and / so / but, contractions, a full stop only where a beat lands.
@@ -26,6 +28,9 @@ Hex spots the flaw; Patch takes the rule literally or breaks it. That gives ever
 Example (playbook): Patch's price tag says $0.01, because that's what he charges a friend.
 
 ## TOWN: Hex + that story's own new characters
+- Told like the reels (from Ep07, `STORY.md` "How the story is told"): Hex gives a stranger the tour in the present tense ("See that guy?", "Here's how
+  it works."), "Last week," turns it into the past; the town reacts as one ("Nobody said a word."); no feeling words; 1-3 quoted lines from
+  Grandma, the mayor or a rival, each a punchline or a clue.
 - Never EU's other cast or rooms. Every new character (Mom, a classmate, a clerk, a rival...) gets ONE trait that a single line can show,
   e.g. "Mr. Doyle's twin has mowed an upside-down lawn for forty years."
 
