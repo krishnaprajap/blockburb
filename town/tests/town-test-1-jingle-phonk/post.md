@@ -37,7 +37,17 @@ jingle bell phonk, jingle bells phonk, christmas phonk, phonk, phonk dance, chri
 **Settings:** Not made for kids · Altered content: No (clearly animated) · Film & Animation · English · Comments On, sort by Top · Remix allowed.
 
 ## Instagram Reels
-Same video, caption: In this town, everyone dances to jingle bell phonk. Even him. Who in your family dances like him?
+Same video, cover `thumbnail.jpg`. Caption (the Reel carries the hook, so line 1 is the ONE ask, the same question as YouTube's pinned comment;
+ig-caption lint READY, ig-human score 85.6 PASS, slopcheck clean; search words "jingle bell phonk" + "Christmas animation" in the text, 3 hashtags as labels):
+```
+Tell me who in your family dances like him 👇
+
+In this town, everyone dances to jingle bell phonk. Even the 17-foot guy nobody invited. Mom and Dad tried to keep up with him. Nope.
+
+It's a blocky Christmas animation from In This Town, where every town's got one strange rule and this one's got a beat.
+
+#jinglebellphonk #christmas #animation
+```
 
 ## After posting
 Send Claude the "stayed to watch" % after 24 h (YouTube Studio: the Short, Analytics, Engagement). It is the number this test measures; it goes in `hq/ANALYTICS.md` [test-dance].
