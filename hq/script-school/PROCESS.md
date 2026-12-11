@@ -119,6 +119,9 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 11 Dec 2026 | TOWN Ep07 | "what is dibs?" -> "switch to mine": I built the premise on US kid slang the owner (and most viewers outside the US)
+  doesn't know. Now: every rule word is one a kid anywhere knows ("mine", not "dibs"; "no take-backs", not "no backsies"); voices.md "Never".
+  Kept ~100% of the draft otherwise.
 - 11 Dec 2026 | TOWN Ep07 | "ep07 script with a best story and hook and unique; give me entirely new script based on what you have recently
   learned; remember and apply all the things you have learned and analyzed" -> a new premise from STORY.md (a kid law everyone knows, made true
   for a whole town, even people): "The Mayor Called Dibs On My Dad". 3 drafts (B Last Kid Picked Up, C Middle Kids Are Invisible), a fresh
