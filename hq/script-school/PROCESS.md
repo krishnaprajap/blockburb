@@ -119,6 +119,10 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 11 Dec 2026 | TOWN genre test, round 3 | "fix all the weak spots" -> days 2-6 v3. Every rule searched BEFORE writing: this format has
+  already used shrinking, floating, frogs, freezing, giants, hand-holding and "monsters can't see under blankets", so a fresh rule needs an
+  unused object (a mailbox, an umbrella, a dads-only door) or an unused cause (the vegetable trick). Day 2's guessable meme twist -> Hex's
+  hidden plan; day 6 no longer repeats day 9's twist kind; day 3 is now the shortest read; all five 95+ on both scores.
 - 11 Dec 2026 | TOWN genre test, round 2 | "i liked 1, 7 , 8 , 9 ,10 / give something better and different from what you gave for other" -> kept
   Two Notes From Mom, Someone Steals an Hour, Musical Chairs Is Deadly, My Power Is Shh, Our Town Stands Up; days 2-6 rewritten as new stories
   (`town/genre-test/`). Lesson: the owner picks plot stories (a threat or a game, a plan, Hex acts, a world secret, spectacle) over a
