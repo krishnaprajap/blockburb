@@ -1,6 +1,9 @@
 # TOWN genre test: 10 genres in 10 days (11 Dec 2026)
 **Status: ALL 10 LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change a script without the owner's OK; the owner names the next step.
 **Models (owner, 11 Dec 2026):** each day's staging dresses the cast for its story (`hq/STYLE-GUIDE.md` 4); the scripts don't change.
+Downloads: none (checked 11 Dec 2026). The town has 80+ props (chairs, mailboxes, cars, beds, the water tower, the town hall, the sports field); the new
+pieces are simple shapes we build (the nine-lock door, the gold door, 300 umbrellas, 300 alarm clocks, the crib); day 9's giant baby and day 10's legs
+under the town are made in our blocky style, to match the cast.
 Owner (11 Dec 2026): "give 1 top unique script for every genre ... treat them as stories people listen to and that hook them ...
 analyze, test and think before the final script ... a 10 day test to see which genre works."
 Owner, same day, on the first ten: "i liked 1, 7, 8, 9, 10 / give something better and different from what you gave for other".

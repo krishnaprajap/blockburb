@@ -29,6 +29,8 @@ EVERY EPISODE
        Always pick the model in the menu. Don't type /model sonnet: the app calls that "Unsupported model".
   2. Say "give me ideas"      -> Claude sends a scored list. Pick one.
   3. Say "write the script"   -> script comes in chat. Approve or ask for changes.
+     After your OK, Claude may ask for a 3D model it can't build well (an animal, a creature, a shell, a vehicle):
+       download it free (marked CC0, a .glb file) and send it in the chat, or say "make it".
   4. Make the voice in ElevenLabs and send the file to Claude:
      EU and TOWN (the narrator is Hex in both): Voice: Adam. Model: Multilingual v2. Speed slider: 1.15 (TOWN Ep07+ / EU v1.05+;
        Ep06 and older: 1.0). Stability ~40%, Similarity ~75%, Style 0.

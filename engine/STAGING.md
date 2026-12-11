@@ -95,7 +95,8 @@ lower vig until the stills' mean luma is ~130, theirs 136; dark only where the s
   mustache, stubble, freckles, belly, plaster, lanyard, anime, girl. The first staging chat that dresses a cast writes each option's format here (one line
   each), so no chat reads blocky.js again. Hex: locked face + hair, clothes per story.
 - CC0 models: per episode `/ep/<name>.glb` via `GLTFLoader` (TOWN-TEST 1: monster.glb); shared ones in `engine/web/models/` + LICENSE.txt. List each here
-  (name, source, scale to 1 m = 3.1 units). None shared yet.
+  (name, source, scale to 1 m = 3.1 units). None shared yet. The owner downloads them when the script chat asks (after the script's OK); simple shapes
+  are built as kit pieces instead.
 - Kit pieces (new code, reused; e.g. pile, printed box, shell, bag): none yet. Add each here (name + its one-line call).
 
 ## Token-saving workflow (every episode)

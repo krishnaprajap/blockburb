@@ -45,7 +45,7 @@ Target "Stayed to watch" **90%** (owner, 10 Dec 2026; best so far TOWN Ep05 65.6
    one motivated light, rim, grade, glow); faces act on every emotional line (`cry`, `teary`); episode.json `"style": 2` (gate flags a still camera > 1 s). `engine/STAGING.md`.
    **TOWN from Ep07 (owner, 11 Dec 2026): bright, saturated daylight by default (`H.day()` + `H.mood("day")`, graded up until the stills measure ~130 luma like the reels the owner studies); a dark look only where
    the story itself goes dark (a basement, a night spectacle). Our 3-6 word frame-0 hook text stays.** The picture lessons: `hq/STYLE-GUIDE.md` "goopie.yt: the picture".
-   **Per-story models (owner, 11 Dec 2026, like goopie):** every story dresses its cast for its world + genre (Hex keeps his face + hair, new clothes; a new family/side cast; extras in the story's palette)
+   **Per-story models (owner, 11 Dec 2026, like goopie):** every story dresses its cast for its world + genre (Hex keeps his face + hair, only new clothes: the owner's choice; a new family/side cast; extras in the story's palette)
    and takes the world's big object from a CC0 model or the kit: data, not new model code (`hq/STYLE-GUIDE.md` 4, models list in `engine/STAGING.md`).
 11. (owner, 7 Dec 2026) **Playbook: `hq/PLAYBOOK.md`. Read it before pitching ideas, outlining or writing any script** (its header = the repo fixes and wins over the text under it).
    The cold-viewer test decides first; then the HOOK TEST, quality 95+ and uniqueness 95+ (Scores, below). Stories start from `hq/script-school/STORY.md` (owner, 10 Dec 2026: one of its 5 engines, a twist that reframes the world, its 9 story tests, told the way the reels tell it); outlines use the outlier bank (`hq/script-school/outliers.md`; read its VIRAL BANK = 42 real transcribed hits first); lines match the voice sheet (`hq/script-school/voices.md`);
@@ -64,7 +64,7 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 
 ## Episode workflow (owner, 3 Dec 2026): ALWAYS, in this order
 1. Research the niche's top videos (`/yt-viral`). 2. Owner asks for ideas -> list with scores from that research (+ the slate in the series README, `hq/PLAYBOOK.md`). 3. Owner picks one.
-4. Owner asks for the script. 5. Script in chat (cold-viewer test + hook test 3/3 + quality 95+ + uniqueness 95+ + the pre-flight checklist), written by `hq/script-school/PROCESS.md` (outline -> draft -> review pass -> `slopcheck.py` clean; owner notes go in its log). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
+4. Owner asks for the script. 5. Script in chat (cold-viewer test + hook test 3/3 + quality 95+ + uniqueness 95+ + the pre-flight checklist), written by `hq/script-school/PROCESS.md` (outline -> draft -> review pass -> `slopcheck.py` clean; owner notes go in its log). After the OK: ask for any model too hard to build (the owner downloads it: free, CC0, .glb; or says make it). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
 7. Stills (`bash engine/stills.sh "frames"`), and **fix every problem yourself first** (clipping, framing, hidden faces, overlays covering things,
    weak frame 0, lighting). If something can be better, improve it without asking. Show only the best version.
 8. After the stills ask only: "Do you want to change anything, or should I go on?" When the owner OKs: `bash ../../../engine/approve.sh` (saves what they approved; the gate then lists every later change).

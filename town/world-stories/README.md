@@ -23,6 +23,8 @@ The owner (11 Dec 2026): "did you noticed that in this town we live inside a sha
 All four: hook test 3/3, 2-sec 8/8 planned (the stills prove it), `slopcheck.py` clean, est. at 6.0 syl/s (the slow estimate), no feeling words,
 the town reacting as one 3-4 times. Order 1 -> 4: no song two days in a row; the oyster goes last (closest to the shark, and never right after genre-test day 10, also a world secret).
 
+**Models:** per-story looks (`hq/STYLE-GUIDE.md` 4). Downloads: only the oyster's shell (ask the owner after its script's OK); the other three are simple shapes we build.
+
 ## Honest weak spots
 - "We live inside ___" is a crowded corner on YouTube (snow globe, volcano, pencil case, giant, toilet, clock, sleeping giant): the object, its mechanism and the twist carry the uniqueness.
 - The oyster is the closest to the shark (a town inside a sea animal): premise 36/40, uniqueness 95 at the edge.
