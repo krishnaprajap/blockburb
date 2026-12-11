@@ -1,0 +1,3 @@
+note: voice fit 2.8 s -> 3.07 s (pause-tighten + atempo, in two parts (gap before 'Even him.' set to 0.48180000000000023 s: 'Even' on the beat after the drop), x1.0)
+note: mix -22.29 LUFS -> gain +8.29 dB; final -14.12 LUFS, true peak -1.20 dBTP, limiter max GR -2.95 dB, 4.0% of the time over 0.5 dB, largest gain step 0.006 dB
+0 problems

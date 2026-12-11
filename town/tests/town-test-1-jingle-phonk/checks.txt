@@ -1,0 +1,5 @@
+# The owner's notes as automatic checks: gate.sh runs them on every frame, every time. One rule per line + "# owner <date>: <note>".
+nosay "update"                          # TOWN format (owner, 3 Dec 2026): no spoken update line
+star hex 0                              # 2-second test (owner, 10 Dec 2026): frame 0 = Hex, eyes wide, big grin, uncovered
+star lanky 0                            # ... and the strange thing itself: the giant monster in the Santa hat, uncovered, eyes open
+absent patch all                        # TOWN never uses EU's cast (owner, 6 Dec 2026)

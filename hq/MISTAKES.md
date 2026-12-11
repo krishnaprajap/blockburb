@@ -115,6 +115,7 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 **🔴 E2.** Delayed physics bodies moved before their start time. Fix: `physics.js` keeps them still until `start`.
 **🔴 E3.** The checker treated hollow shapes (fountain rim, umbrella canopy, water arcs, ripple rings) as solid boxes, which gave false alarms. Fix: rings of small boxes.
 **🔴 E4.** The floating check called the top of Patch's jump "hovering" (1 frame at the same height). Fix: a character must hang still for 3+ frames to count as floating.
+**🔴 E5.** A story.js that failed to load (a duplicate name, `geo`, TOWN-TEST 1) made main.js quietly draw the old v1.01 story, and every later check passed on those wrong frames (the video check compares the video with frames/). Fix: `render.mjs` (stills + the PC render) re-imports `/ep/story.js` once the page is ready and stops with "STORY DID NOT LOAD" when the episode's story.js fails.
 
 ## 🔴 F. HOOKS (views)
 **🔴 F1. v1.02 got 21.7% stayed-to-watch (v1.01: 60.7%).**
@@ -182,3 +183,8 @@ Patch's pointing arm; a lower camera hid the landing behind a plant. After every
 **🔴 G2. Wasting the owner's time and tokens.**
 - Showed work with problems the owner then had to find.
 - Rule: **fix everything yourself first, show only the best version, short replies, no re-explaining.**
+
+**🔴 G3. A GREEN render that looked like an error (TOWN-TEST 1, 11 Dec 2026).**
+- What happened: step 7 ran `git commit` with nothing to save (a test's `out/` never goes to GitHub), and git printed the PC's leftover files in red under the green DONE lines; the owner read it as an error.
+- Fix: step 7 commits only when `out/` changed; pull + push run quiet; npm's `engine/package.json` + `package-lock.json` (made by step 0) are ignored.
+- Rule: **what the PC prints after a GREEN render must look GREEN. Red text only when something is really wrong.**

@@ -1,0 +1,38 @@
+{
+ "source_s": 2.8,
+ "trimmed_s": 2.73,
+ "after_pauses_s": 2.73,
+ "final_s": 3.07,
+ "pauses": 0,
+ "pause_alpha": 0.0,
+ "pause_floor_s": 0.06,
+ "tempo": 1.0,
+ "method": "pause-tighten + atempo, in two parts (gap before 'Even him.' set to 0.48180000000000023 s: 'Even' on the beat after the drop)",
+ "warn": null,
+ "parts": [
+  {
+   "source_s": 2.12,
+   "trimmed_s": 2.12,
+   "after_pauses_s": 2.12,
+   "final_s": 2.12,
+   "pauses": 0,
+   "pause_alpha": 1.0,
+   "pause_floor_s": 0.06,
+   "tempo": 1.0,
+   "method": "pause-tighten only",
+   "warn": null
+  },
+  {
+   "source_s": 0.61,
+   "trimmed_s": 0.61,
+   "after_pauses_s": 0.61,
+   "final_s": 0.61,
+   "pauses": 0,
+   "pause_alpha": 1.0,
+   "pause_floor_s": 0.14,
+   "tempo": 1.0,
+   "method": "pause-tighten only",
+   "warn": null
+  }
+ ]
+}

@@ -20,6 +20,12 @@ Reference: `hq/characters/` (cast lineup, 12 expressions, lip-sync mouths, hair)
   Mouths (lip sync): A E O M F. `blinkAt(frame, seed)` gives natural blinks.
 - Lip sync: `python3 lipsync.py voice.wav work/mouth.json` -> one mouth per frame; pass it as the 3rd setFace argument while a character talks.
 - Do not change a locked look without the owner's OK. New characters (Mom, sibling, best friend, neighbour) are designed only when a script needs them.
+- **The owner's own 3D models (GLB, e.g. from Tripo; first: TOWN-TEST 1's monster, 11 Dec 2026):** never re-model them; rig them. Copy
+  `town/tests/town-test-1-jingle-phonk/monster_skin.py` + its block in that story.js: measure the joints on the mesh, skin by surface
+  distance onto a makeChar rig (16 joints), CPU skinning every frame. The gate checks invisible proxy boxes (one per bone, `nd "skip"`,
+  material invisible); the model is `nd "hide"` + `ndDraw` (main.js still draws it in the depth pass). Prove every vertex stays inside
+  the proxies in every frame (scratch probe, plus a shifted-model test that must read out). Hats/props on it: fit them to the measured
+  mesh (the hat solver in monster_skin.py), never by eye. Tripo's free plan may not allow commercial use: tell the owner once.
 
 ## PROPS + MOTION LOCKED (2 Dec 2026)
 - Prop library (`web/props.js`) and town are locked at **realistic scale**: 1 m is about 3.1 units, Patch is 5.3 tall, doors 6.6-6.8, shop ground floors 9,
@@ -73,6 +79,9 @@ not strikes): keep every video under 60 s, because YouTube blocks claimed Shorts
 - Story beats: the music may STOP (a sad line, a crash) and come back on a downbeat with the next big line. Synth only as short stings
   inside those silences (never under the track: keys clash). Pitched SFX over the track: `in_key(f, t, bed)` puts them on its chord.
 - bed() cuts a -8 dB voice pocket around 2 kHz (the track is dense). The level stays the EU rule: music exactly 6 dB under the voice (mix.py).
+  Music shorts (episode.json `"format": "music"`: one hook line, then the music IS the video, TOWN-TEST 1, 11 Dec 2026): mix.py plays the music at
+  the voice's own level (at -6 dB the dance sat ~8 LU under the line and the limiter pulled 5.8 dB off the voice: -15.4 LUFS, RED); where they
+  overlap the audio script cuts a -14 dB 2 kHz pocket (= the 6 + 8 dB above, in the speech band only), so the voice stays on top.
 - Example of a stop + return (tried on v1.03, then kept for the next video): stop after a line, back on the next big line.
 
 ## Rules learned

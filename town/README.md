@@ -88,13 +88,26 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   RENDERED on the PC (9 Dec 2026): VIDEO CHECK GREEN, 0 problems (57.43 s, -14.2 LUFS): `episodes/ep05-moms-battery/out/In_This_Town_ep05_-_Mom's_Battery.mp4`.
   POSTED: **65.6% stayed to watch, 3.6K views** on YouTube (owner, 10 Dec 2026), our best stayed-to-watch so far (`hq/ANALYTICS.md`).
 - Ep06 Dad's Snore: RENDERED (VIDEO CHECK GREEN, 57.40 s, -14.2 LUFS) and POSTED 10 Dec 2026 ("In This Town, Silence Kills You at 2:14 AM").
+- **TOWN-TEST 1 "Jingle Bell Phonk"** (the owner's idea, 10 Dec 2026, before Ep07): a ~20-30 s dance loop. Hex: "In this town, everyone
+  dances to jingle bell phonk. Even him.", then the owner's phonk track drops and everyone in Santa hats dances emotes on the beat, a giant
+  creepy monster (new, `lanky`) too; at the end everyone freezes, he keeps going. Script OK'd: the owner sent the voice + the track
+  (11 Dec 2026: `Jingle Bells Funk`, 129 BPM, drop at 6.04 s; the line + 8 bars = ~17.5 s). Plan + measurements: `tests/town-test-1-jingle-phonk/script.md`.
+  **BUILT (11 Dec 2026, 17.6 s):** 5 dancers (Hex, Mom, Dad, Nana, a ginger girl) + the monster, 10 shots cut on downbeats, the gate's new
+  `"format": "music"` (hookcheck: the music must run from the first sentence to the end; mix.py: the music at the voice's own level).
+  **v2 (11 Dec 2026, 17.4 s):** the owner's take 2 (x1.0, "phonk." 1.98 s) + **the owner's own monster model** (`monster.glb`, Tripo):
+  skinned onto the blocky rig on the CPU (`monster_skin.py`); the gate checks his invisible proxy boxes (every model vertex stays
+  inside them), his hat fitted to the measured crown, his own moves for 14-long arms. Tripo's free plan may not allow commercial use.
+  Every check GREEN except ONE: the first sentence ("phonk.") ends at 2.38 s (max 2.2) even at the x1.08 fit cap: the owner re-records
+  the line ~10% faster (ElevenLabs speed 1.2), then Claude refits it (`python3 fit_voice.py`) and moves DROP/EVEN/NF to the new take.
 - **Reference study (10 Dec 2026, owner):** 37 downloaded videos of one viral "In this town" channel (~500K views each), on the PC in
   `~\Downloads\Mobile Devices` (`engine/research/videos.txt`; the first run found research-videos empty). The owner runs `.\research.cmd` (videos stay on the PC) -> `hq/script-school/viral/local/` (transcripts, frame 0,
   shot sheets: cuts, camera, light). Then Claude breaks down their hook, script and animation style (`analyze.py --dir local` + the sheets,
   compared with our ep06 the same way) into our recipe: their formula, our own stories and lines (never their scripts). Feeds Ep07's script.
 - **Reference study DONE (10 Dec):** the channel is goopie.yt (37 reels); its house formula + how our Ep06 compares = `hq/script-school/outliers.md`
   ("GOOPIE.YT: THE HOUSE FORMULA"). The owner answered (11 Dec): "See that ___?" pointers are allowed in the first 5 s, our frame-0 hook text stays, bright daylight from Ep07.
-- **Next step:** **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
+- **Next step:** **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
+  title "A 17-Foot Monster Out-Danced My Dad"). The owner posts it, then sends "stayed to watch" for `hq/ANALYTICS.md` [test-dance].
+  Then: **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
   then `.\research.cmd`). Then the script (Opus chat), built by `hq/script-school/STORY.md` (owner, 10 Dec: "the storyline is on another level"; from Ep07):
   Mom's One No draft 1 fails its story test 8 (the same family-secret twist as Ep01/03-06), so it gets rebuilt or replaced; Last Pickup only if it passes all 9.

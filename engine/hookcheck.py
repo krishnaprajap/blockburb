@@ -12,6 +12,10 @@ Prints one line per problem ("hook ...", "end ...", "captions ...") and a last l
     Older episodes (already in production) keep the hookscore 65 floor they were written to.
   - a sound hit in the first 0.5 s (work/sfx.wav; before the stems exist: the S(..., frame) calls in audio_vXXX.py)
   - ends on the last line: the voice is not cut off and the tail after it (end card) is <= 1.3 s
+  - MUSIC SHORTS (episode.json "format": "music", owner 11 Dec 2026, TOWN-TEST 1: one spoken line, then a dance to a track): only the
+    story rules are swapped (the 50-59.5 s story length, the 3.4 words/s pace, "end on the last line"); instead the music carries the
+    video: it plays from the end of the first sentence with no silence > 0.8 s and runs to the last frame (tail <= 0.6 s, one beat).
+    Every other rule above still applies (voice from frame 0, the first sentence by 2.2 s, the opener, the hook test's "?" rule, ...).
   - captions: work/captions.ass exists, starts at frame 0 and covers every spoken word
   - the owner's notes on the voice: checks.txt lines  nosay "<regex>"  # note
   - no call to action in the video: the voice or any text in story.js asking to subscribe / like / comment / follow ("cta ...")
@@ -43,7 +47,8 @@ secs = epj.get("seconds") or (epj.get("frames", 0) / 30) or None
 W = json.loads(rd("work/words.json") or "[]")
 # 🔴 length (owner, 6 Dec 2026): under 60 s, the 6 songs are copyrighted (claimed Shorts over 1 min are blocked). style 2 episodes: 55-59.5 s, one story.
 if secs and secs > 59.5: P.append(f"length {secs:.1f} s: max 59.5 s (the songs are copyrighted; claimed Shorts over 1 min get blocked)")
-if secs and epj.get("style", 1) >= 2 and secs < 50: P.append(f"length {secs:.1f} s: style 2 episodes run 55-59.5 s (owner, 6 Dec 2026: one full story)")
+MUSIC = epj.get("format") == "music"   # a music short (see the top): the story-length rules don't apply, the music rule below does
+if secs and epj.get("style", 1) >= 2 and secs < 50 and not MUSIC: P.append(f"length {secs:.1f} s: style 2 episodes run 55-59.5 s (owner, 6 Dec 2026: one full story)")
 
 if not W: P.append("hook no work/words.json (run voice.py on the voice first)")
 else:
@@ -88,7 +93,8 @@ else:
             P.append(f'hook question in the first 5 s ("{q["w"]}" at {q["s"]:.1f} s): 41 of the 42 viral hits ask none. State the rule + its consequence as plain facts (only a short "See that ___?" pointer is allowed)')
         if secs:
             wps = len(W) / secs
-            if wps < 3.4: P.append(f"pace {wps:.1f} words/s ({len(W)} words in {secs:.1f} s): write 200-220 words for 55-59 s (the short viral hits speak 3.8 words/s)")
+            if MUSIC: N.append(f"note: music short, {len(W)} words (no pace rule)")
+            elif wps < 3.4: P.append(f"pace {wps:.1f} words/s ({len(W)} words in {secs:.1f} s): write 200-220 words for 55-59 s (the short viral hits speak 3.8 words/s)")
             else: N.append(f"note: pace {wps:.1f} words/s ({len(W)} words)")
     else:
         hs = os.path.join(root, ".claude/skills/yt-script/hookscore.py")
@@ -99,7 +105,21 @@ else:
             elif m: N.append(f"note: hook {m.group(1)} {m.group(2)}: \"{hook}\"")
     if secs:
         if W[-1]["e"] > secs - 0.1: P.append(f"end voice cut off: last word ends at {W[-1]['e']:.2f} s, video is {secs:.2f} s")
-        elif secs - W[-1]["e"] > 1.3: P.append(f"end {secs - W[-1]['e']:.2f} s after the last word (end card 1 s max: end on the twist)")
+        elif not MUSIC and secs - W[-1]["e"] > 1.3: P.append(f"end {secs - W[-1]['e']:.2f} s after the last word (end card 1 s max: end on the twist)")
+
+# music short: the track carries the video from the end of the first sentence to the last frame (no silent holes, no silent tail)
+if MUSIC and secs and W:
+    m, srm = wav("work/music.wav")
+    if m is None: (P if final else N).append(("music " if final else "note: music not checked yet: ") + "no work/music.wav (the audio script makes it)")
+    else:
+        hop = srm // 20; k = len(m) // hop; e = 10 * np.log10((m[: k * hop].reshape(k, hop) ** 2).mean(1) + 1e-20)   # 50 ms blocks
+        on = e > e.max() - 40; t0 = next((w["e"] for w in W if re.search(r"[.!?…]+[\"')]*$", w["w"])), W[-1]["e"])
+        idx = np.where(on)[0]; last = (idx[-1] + 1) * 0.05 if len(idx) else 0.0
+        if secs - last > 0.6: P.append(f"music stops {secs - last:.1f} s before the end (a music short ends on its last hit: <= 0.6 s of tail)")
+        a, gap, run = int(t0 / 0.05) + 10, 0.0, 0   # from 0.5 s after the first sentence
+        for i in range(a, min(k, int(last / 0.05))):   # holes before the last hit (the tail is the rule above)
+            run = 0 if on[i] else run + 1; gap = max(gap, run * 0.05)
+        if gap > 0.8: P.append(f"music silent for {gap:.1f} s after the first sentence (dead air: max 0.8 s)")
 
 # the owner's notes on the voice (checks.txt: nosay "<regex>"  # note): a line the owner removed must never come back
 for l in (rd("checks.txt") or "").splitlines():
