@@ -1,4 +1,4 @@
-# TOWN Ep07: The Mayor Said My Dad Is His (DRAFT 11 Dec 2026, "mine" version; waiting for the owner's OK)
+# REJECTED (owner, 11 Dec 2026: "no this is not that good"). Was the TOWN Ep07 draft "The Mayor Said My Dad Is His" ("mine" version)
 **Group: [original], comedy + satire.** Audience: everyone who ever yelled "Mine!" as a kid; moms 35-45 (the payoff is theirs), kids 8-16.
 **Why this one (owner, 11 Dec 2026):** "ep07 script with a best story and hook and unique. Give me an entirely new script based on what you
 have recently learned." A new premise (not the 10 Dec slate), built by `hq/script-school/STORY.md` from the first line: a kid law everyone knows

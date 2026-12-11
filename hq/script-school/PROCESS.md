@@ -119,6 +119,9 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 11 Dec 2026 | TOWN Ep07 | "no this is not that good. Can you tell me different formats of story/script we can use" -> "The Mayor Said My
+  Dad Is His" dropped (`town/rejected/mayor-says-mine-script.md`; no reason given: my guess is a clever word-rule with no danger, a world-gag
+  stretch before the story moves, and Hex mostly watching). Listed the formats of the 42 hits + goopie for the owner to pick from.
 - 11 Dec 2026 | TOWN Ep07 | "what is dibs?" -> "switch to mine": I built the premise on US kid slang the owner (and most viewers outside the US)
   doesn't know. Now: every rule word is one a kid anywhere knows ("mine", not "dibs"; "no take-backs", not "no backsies"); voices.md "Never".
   Kept ~100% of the draft otherwise.

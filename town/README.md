@@ -105,13 +105,9 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   compared with our ep06 the same way) into our recipe: their formula, our own stories and lines (never their scripts). Feeds Ep07's script.
 - **Reference study DONE (10 Dec):** the channel is goopie.yt (37 reels); its house formula + how our Ep06 compares = `hq/script-school/outliers.md`
   ("GOOPIE.YT: THE HOUSE FORMULA"). The owner answered (11 Dec): "See that ___?" pointers are allowed in the first 5 s, our frame-0 hook text stays, bright daylight from Ep07.
-- **Ep07 "The Mayor Said My Dad Is His"** (11 Dec 2026, the owner: "best story and hook and unique, an entirely new script"; then
-  "what is dibs?" -> "switch to mine"): DRAFT in `episodes/ep07-mayor-says-mine/script.md`, waiting for the owner's OK. "In this town, whoever
-  calls you "mine" first owns you. This morning, the mayor called my dad "mine."" Twist: every mom says "mine" the second her baby's born
-  (the collar tags we all thought were shirt labels). 220 words, ~57 s, hook test 3/3, quality 96, uniqueness 96, 2-sec 8/8 planned, music
-  `numbers`. Replaces the Mom's One No / Last Pickup plan. After the OK: the owner records it (ElevenLabs Adam, speed 1.15) -> a NEW Sonnet
-  chat for voice, staging, stills.
-- **Next step:** **Ep07:** the owner OKs the script (or sends notes). **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
+- Ep07 draft "The Mayor Said My Dad Is His" (dibs -> "mine"): REJECTED by the owner (11 Dec 2026, "not that good"): `rejected/mayor-says-mine-script.md`.
+  The owner asked for the story/script formats we can use; Ep07 waits for the owner's pick of a format.
+- **Next step:** **Ep07:** the owner picks a story format, then 3 ideas in it. **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,
   title "A 17-Foot Monster Out-Danced My Dad"). The owner posts it, then sends "stayed to watch" for `hq/ANALYTICS.md` [test-dance].
   Then: **Ep07 ON HOLD (owner, 10 Dec): the owner first sends more
   script-writing info + more viral videos** (links -> `engine/research/targets.txt`, YouTube, Instagram reel and TikTok links all work; or files in `research-videos\`;
