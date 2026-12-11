@@ -60,3 +60,4 @@ Still open: the twist kind (a misread) is the one goopie used for SHRED/SHARED; 
 
 ## Build notes
 A cereal box interior on empty land (cardboard walls printed with big backward letters, golden flake dunes, raisins as boulders, the open top as the light), the tiny town on a plastic toy base at the bottom (it is the prize), a giant hand + a kitchen table with a kid and his dad for the last shots. Bright morning kitchen light from the top.
+**Models:** the box (kit: printed box; the backward letters are its texture, an `allow.txt` line); flakes + raisins (kit: pile); the town on a plastic toy base. Hex and the townspeople look like shiny plastic toys in primary colours (the twist in plain sight: they ARE the prize); Mom's little mirror (one prop); the kid in pajamas, his dad in a bathrobe.

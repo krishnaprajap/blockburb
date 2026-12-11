@@ -63,3 +63,4 @@ Still open: container towns are a crowded corner (the purse, the mint economy an
 
 ## Build notes
 A handbag interior on empty land (fabric walls, a zipper sky lit from above, lipstick towers, mint piles, a tissue pack, receipts, one gum blob), a giant kid's hand + sleeve (the TOWN kid model scaled ~x10; a dinosaur bandage), a bathroom door with steam for the outside shots, Mom (giant) for the last shot. Bright daylight through the open zipper.
+**Models:** the bag = fabric walls + a zipper sky (kit: bag); lipstick towers, a tissue pack, receipts (CC0 or kit: printed box); mints (kit: pile). Everything in mint green + lipstick red (the money is mints); Hex in a mint-striped shirt; the kid's giant hand + sleeve with the dinosaur bandage (plaster); Mom in a towel turban for the last shot.

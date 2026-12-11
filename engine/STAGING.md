@@ -90,6 +90,14 @@ lower vig until the stills' mean luma is ~130, theirs 136; dark only where the s
 - Captions burn in at 0.645-0.70 of the height (Anton, measured): keep faces out of 0.6-0.72. App UI: top 8%, right 11% below 0.4, bottom 20% (gate checks all).
 - Counter tags follow heads automatically (v1.02 `tagOn`). Hide a tag when a panel would cover it.
 
+## Models (reuse first; owner, 11 Dec 2026: every story gets its own looks, `hq/STYLE-GUIDE.md` 4)
+- Cast looks = makeChar options (data): shirt, pants, skirt, hair, skin, cap, beanie, fedora, glasses, headphones, gloves, socks, shoes, sandals, hightops,
+  mustache, stubble, freckles, belly, plaster, lanyard, anime, girl. The first staging chat that dresses a cast writes each option's format here (one line
+  each), so no chat reads blocky.js again. Hex: locked face + hair, clothes per story.
+- CC0 models: per episode `/ep/<name>.glb` via `GLTFLoader` (TOWN-TEST 1: monster.glb); shared ones in `engine/web/models/` + LICENSE.txt. List each here
+  (name, source, scale to 1 m = 3.1 units). None shared yet.
+- Kit pieces (new code, reused; e.g. pile, printed box, shell, bag): none yet. Add each here (name + its one-line call).
+
 ## Token-saving workflow (every episode)
 1. Voice in: `python3 $E/voice.py <uploaded wav>` (in the episode folder) = voice.wav + words.json (script spelling) + mouth + captions,
    and it prints every word with its FRAME number + the suggested END. Plan the shots from that printout.

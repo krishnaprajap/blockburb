@@ -40,6 +40,17 @@ Every noun gets its own picture. About 1 in 4 shots is an insert of something wi
   Faces are simple decals but **always acting**: brows angled, tears, wide pupils, blush, a mouth for every emotion.
 - Ours: good, clean models (locked); faces have expressions (smile, grin, laugh, wink, sad, angry...) but we use them too little; extras look alike.
 - Do: an expression change on every emotional line (tears on sad beats); each character one signature silhouette item; extras varied in hair/colour.
+- **Per-story models** (owner, 11 Dec 2026: "did you notice they use different models everytime according to the story and genre / we should also do that /
+  without burning tokens excessively"). Theirs (all 37 frame 0s checked): the same blocky body, but every story gets its own looks: the hero (called Eli in
+  22 reels) in new hair, clothes and colours each time, new families and crowds; only the two reels at one town hall share a look. Their worlds come from
+  low-poly kits (one city kit in reels 31-37), so a new world costs them little.
+- Ours, from TOWN Ep07: Hex keeps his locked face + hair (the channel's face) in clothes made for the story; Mom, Dad and the side cast get a new look per
+  story; extras take the story's palette (varied hair/colour). The best looks plant the twist (cereal: the town looks like shiny plastic toys, because it is
+  the prize). The world's big object = a CC0 model if one fits (Kenney, Quaternius, Poly Pizza CC0 only; `GLTFLoader` as in TOWN-TEST 1's monster.glb;
+  scaled to 1 m = 3.1 units; its license file next to it), else a kit piece (pile, printed box, shell, bag).
+- Cheap by design: looks are data (makeChar's options + the story palette + one signature item each). New code only for an item no option covers, added
+  opt-in (defaults unchanged) and listed in `engine/STAGING.md` "Models" for reuse; the staging chat reads that list, never blocky.js/props.js. The script's
+  build notes name the looks in one line; one model sheet (the cast in costume + the world object) is the owner's look OK before the shots.
 
 ## 5. Sets and depth
 - Theirs: dressed, slightly dark interiors (bedrooms with posters, classrooms, garages, attics), props on every surface, depth with a foreground object.

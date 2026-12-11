@@ -62,3 +62,4 @@ Still open: "we live inside X" is a crowded corner (snow globe, volcano, giant, 
 
 ## Build notes
 A backyard party in bright daylight on empty land: a tree, a big paper star piñata (crepe-paper fringe, a taped patch), a paper town inside (folded-paper houses, candy coins), giant party kids (the TOWN kid models scaled ~x8, one blindfolded with a stick), a dad at a grill holding the rope over a branch. Shots from inside the piñata (paper walls glowing in the sun) and outside (scale). The "dodging" = the hanging piñata swinging aside (`S.physics` for the swings).
+**Models:** the piñata = a crepe-paper star (kit: shell + fringe, or a CC0 piñata); the town inside = folded-paper houses (kit: printed box); candy coins (kit: pile). The townspeople look paper-made in piñata colours (pink, yellow, teal); Hex in a confetti-print shirt + a paper party hat; the giant party kids in party hats, one blindfolded; the dad at the grill: apron, cap, belly.

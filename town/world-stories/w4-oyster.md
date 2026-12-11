@@ -61,3 +61,4 @@ Still open: it is the closest of the four to the shark reel (a town inside a sea
 
 ## Build notes
 A giant oyster on empty land (two shell halves, the inside pearly white-pink), a small town on its floor, 300 dug holes, bright turquoise water light from above (daylight underwater, moving caustics, bubbles). The shell "sky" lowers across the episode; the reveal shot = the sky smooth and white, like Mom's windows.
+**Models:** the oyster (a CC0 clam/oyster, else kit: shell) with a pearly lining; 300 holes (kit: pile). A sea-town cast: Hex in a yellow raincoat, Dad in fishing overalls + a knit beanie with his shovel, Mom in rubber gloves (gloves) at the windows, extras in navy and white stripes. Roofs and windows get pearlier shot by shot (the twist, growing on screen).
