@@ -1,4 +1,5 @@
 # Day 10 · Sci-fi · "Our Town Stands Up"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 96 · uniqueness 94 · 2-sec 8/8 (planned; the stills prove it) · 219 words · est. 55.2 s (6.0 syl/s, the slow estimate)
 **Angle:** The town is a giant robot. The dads drive it every Sunday, "at the game".
 **Why this genre:** #8 in the pull: LuckyDuck Trapped In A Headset 8.5x, Robot Parents 3.6x (sci-fi + parents).

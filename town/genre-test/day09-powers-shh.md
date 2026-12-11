@@ -1,4 +1,5 @@
 # Day 9 · Superpowers · "My Power Is Shh"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 93 · uniqueness 89 · 2-sec 8/8 (planned; the stills prove it) · 218 words · est. 57.5 s (6.0 syl/s, the slow estimate)
 **Angle:** Your power is your dad's job. The librarian's kid gets "shh", the dumbest power in town.
 **Why this genre:** #9 in the pull: Revan Everyone Has A Level 5.6x; bank: Dumb Powers 8M. Our v1.04 powers video flopped (1.4K).

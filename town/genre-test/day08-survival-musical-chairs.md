@@ -1,4 +1,5 @@
 # Day 8 · Survival (a deadly game) · "Musical Chairs Is Deadly"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 95 · uniqueness 92 · 2-sec 8/8 (planned; the stills prove it) · 209 words · est. 56.8 s (6.0 syl/s, the slow estimate)
 **Angle:** The party game everyone knows as a once-a-year death game. Mom has a sprained ankle.
 **Why this genre:** #3 in the pull: Noobified Death World 33.2M (the biggest video in the pull), KukuEDITZ The Host's Game 34x; bank: One Must Go 2.7M.

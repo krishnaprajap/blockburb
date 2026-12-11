@@ -1,4 +1,5 @@
 # Day 3 · Romance / crush · "If She Finds Out, I'm a Mailbox"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 96 · uniqueness 95 · 2-sec 8/8 (planned; the stills prove it) · 204 words · est. 55.5 s (6.0 syl/s, the slow estimate)
 **Angle:** The worst thing a kid can lose: the notebook with her name in it 400 times. In this town, being found out turns you into a mailbox, and the street is full of them. Then the rule turns out to have a second half.
 **Why this genre:** #7 in the pull: VoidCast My CRUSH Sees Everything I Write 141x, the biggest jump in the pull (one channel only). Ours rides the same fear (she reads what I wrote) with a rule nobody has used and a twist on the rule itself.

@@ -1,4 +1,5 @@
 # Day 6 · Horror twist · "Dad Gave Me His Umbrella"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 97 · uniqueness 95 · 2-sec 8/8 (planned; the stills prove it) · 211 words · est. 56.9 s (6.0 syl/s, the slow estimate)
 **Angle:** Every kid's belief that hiding under something keeps the monster away, made into the town's one rule. Dad gave his umbrella to Hex. Then the umbrella turns out to hide the monsters too.
 **Why this genre:** #4 in the pull: ItsBeans The Good Boy 10x, The Parasite 4.2x; the bank's #1 hit (19M) is a horror twist.

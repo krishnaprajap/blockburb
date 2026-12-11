@@ -1,4 +1,5 @@
 # Day 2 · Family (a parent at the heart) · "The Worst Dad Loses 'Dad'"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 96 · uniqueness 96 · 2-sec 8/8 (planned; the stills prove it) · 213 words · est. 57.3 s (6.0 syl/s, the slow estimate)
 **Angle:** A town game with the worst prize a dad can lose: the word "Dad". Hex has called his own dad Gary for three years, and one more loss makes it forever. Hex wins it back by carrying his dad up the stairs, the way his dad has always carried him.
 **Why this genre:** #5 in the pull: Plotlight 13-15x, ItsBeans Our Sweet Mom 15x. Our own two best videos are this genre (8.3K, 3.6K). Day 2 = the baseline. 300 dads on one field is also the picture of our best video ever (EU v1.03 It Rained 300 Dads, 8.3K).

@@ -1,4 +1,5 @@
 # Day 4 · Suspense / countdown · "The Wishing Door"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 96 · uniqueness 95 · 2-sec 8/8 (planned; the stills prove it) · 214 words · est. 56.2 s (6.0 syl/s, the slow estimate)
 **Angle:** A door that only opens for dads, one wish a year, and nobody has ever come back. Dad goes in at noon and won't say what he's wishing for. The handles were the dads all along.
 **Why this genre:** #6 in the pull: Zuppo Pain Rolls Downhill 9.8x (thin data: 1 of 2). Suspense = a deadline the viewer watches run out: here, noon.

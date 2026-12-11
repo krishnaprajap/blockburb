@@ -1,4 +1,5 @@
 # Day 7 · Mystery · "Someone Steals an Hour"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 95 · uniqueness 89 · 2-sec 8/8 (planned; the stills prove it) · 218 words · est. 57.0 s (6.0 syl/s, the slow estimate)
 **Angle:** The clocks jump from 2 to 3 every night (like the spring clock change), and Dad gets the blame.
 **Why this genre:** #10 in the pull: GreenBroRants Second Bus 3.9x; bank: Copycat 5.5M. Our Ep03 mystery got 1.7K.

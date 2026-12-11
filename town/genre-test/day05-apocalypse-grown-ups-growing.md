@@ -1,4 +1,5 @@
 # Day 5 · Apocalypse / disaster · "The Grown-Ups Won't Stop Growing"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 96 · uniqueness 95 · 2-sec 8/8 (planned; the stills prove it) · 199 words · est. 55.8 s (6.0 syl/s, the slow estimate)
 **Angle:** A disaster every kid at a dinner table has helped cause: we hide our vegetables on Dad's plate. Eat your vegetables and you'll grow. Nobody said who.
 **Why this genre:** #2 in the pull: Zuppo Every Man On Earth Disappeared 40x, its Part Two 12x. Our best video ever is a disaster comedy (EU v1.03 It Rained 300 Dads, 8.3K). v2 copied the hit's shape too closely (every grown-up vanished); this one keeps the scale and the parents and changes the disaster.

@@ -119,6 +119,7 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 11 Dec 2026 | TOWN genre test | "ok so lock all this" -> all 10 scripts LOCKED as they are (the kept five stay at 89-94 uniqueness by the owner's choice).
 - 11 Dec 2026 | TOWN genre test, round 3 | "fix all the weak spots" -> days 2-6 v3. Every rule searched BEFORE writing: this format has
   already used shrinking, floating, frogs, freezing, giants, hand-holding and "monsters can't see under blankets", so a fresh rule needs an
   unused object (a mailbox, an umbrella, a dads-only door) or an unused cause (the vegetable trick). Day 2's guessable meme twist -> Hex's

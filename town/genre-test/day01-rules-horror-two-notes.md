@@ -1,4 +1,5 @@
 # Day 1 · Rules horror · "Two Notes From Mom"
+**LOCKED** (owner, 11 Dec 2026: "ok so lock all this"). Never change it without the owner's OK.
 **Hand-over:** hook test 3/3 · quality 92 · uniqueness 90 · 2-sec 8/8 (planned; the stills prove it) · 220 words · est. 56.8 s (6.0 syl/s, the slow estimate)
 **Angle:** It can't open doors, so it forges Mom's notes. Two notes, one fake, a countdown to the knock: the viewer plays along.
 **Why this genre:** #1 in the pull: KukuEDITZ job-rules videos 35-79x their channel, Revan "X Is DEADLY" 6x.
