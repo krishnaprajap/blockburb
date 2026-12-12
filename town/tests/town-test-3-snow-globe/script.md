@@ -1,5 +1,5 @@
 # TOWN-TEST 3: We Live Inside a Snow Globe (the owner's idea, 12 Dec 2026)
-**Status:** SCRIPT OK'd by the owner (12 Dec 2026: "ok script is good"). Voice = the owner's fish.audio "Roblox rant" voice (like Ep04; run voice.py with `--raw`, fit with voicefit, never stretch past x1.08). Waiting for the voice. Next: a new Sonnet chat builds it.
+**Status:** SCRIPT OK'd by the owner (12 Dec 2026: "ok script is good"). Voice = the owner's fish.audio "Roblox rant" voice (like Ep04; run voice.py with `--raw`, fit with voicefit, never stretch past x1.08). **Voice IN** (12 Dec 2026, below). Next: a new Sonnet chat builds it (staging -> stills -> the owner's OK -> gate -> render). **Its own video: never mix it with TEST 2's snow globe** (the owner, 12 Dec 2026: "that is different video dont mix them").
 **What it tests:** TEST 1's short music-loop format (17 s, 10K+ views, 66.7% stayed) with the leak fixed: music + motion from 0.00, the
 danger on screen at frame 0, the first shake by ~3 s. Log "stayed to watch" in `hq/ANALYTICS.md` with the tag [test-dance].
 
@@ -42,6 +42,14 @@ danger on screen at frame 0, the first shake by ~3 s. Log "stayed to watch" in `
 - "Merry Christmas, Santa.": a big cheeky grin, like he's about to push a button.
 - "Worth it.": laughing, out of breath.
 - Leave about half a second of silence between the five lines (staging cuts them into the song's gaps). Captions: these lines only.
+
+## The voice take (12 Dec 2026, the owner's fish.audio "Roblox rant" voice; measured with Whisper)
+`work/voice_owner_original.mp3` (7.55 s, mono 44.1 kHz, untouched). All 27 words, one take:
+"In this town, we live inside a snow globe." 0.00-**1.60** (the gate: <= 2.2, passes with no fitting) · "Every Christmas Santa shakes it."
+2.18-3.36 · "So this year, Dad and I got him a present." 3.72-5.18 · "Merry Christmas, Santa." 5.82-6.42 · "Worth it." 6.88-7.18.
+Run `python3 ../../../engine/voice.py work/voice_owner_original.mp3 --raw` (the owner's own voice: no pitch shift; never stretch it).
+**Timing change from the plan:** lines 1-3 end at **5.18 s** (planned ~6.0), so the singing ("Jingle bell") must come in ~5.4 s: move the
+track start or cut part of the intro's quiet tail on a downbeat. Lines 4 + 5 get cut apart and placed in the song's gaps (17.5 s, 21.1 s).
 
 ## The story in one breath
 Our whole town is inside a snow globe on Santa's table, and every Christmas Santa grabs it and shakes it: the town goes flying.
