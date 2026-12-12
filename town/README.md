@@ -100,12 +100,12 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   Every check GREEN except ONE: the first sentence ("phonk.") ends at 2.38 s (max 2.2) even at the x1.08 fit cap: the owner re-records
   the line ~10% faster (ElevenLabs speed 1.2), then Claude refits it (`python3 fit_voice.py`) and moves DROP/EVEN/NF to the new take.
 - **TOWN-TEST 2, 3 more pitches** (12 Dec 2026, another chat): `tests/town-test-2/pitches.md` (He Eats One Dad a Year · Don't Let Mom See · Stop Dancing = Snowman; all start ON the drop at 0.00). The owner picks ONE of the 4.
-- **TOWN-TEST 2** (the owner's ask, 12 Dec 2026, after TEST 1 passed 10K: "write a similar reel ... keep aside the 14 video ideas, lets do
-  this first"). "Dad Wants a Rematch" (a dad-vs-monster dance-off) was REJECTED ("garbage"). 3 new pitches, waiting for the owner's pick:
-  1 **Dad Pressed Play** (my pick): "In this town, phonk wakes a 17-foot monster. Dad just pressed play." Every beat he is closer (a roof,
-  a car, right behind Dad); on the last hit his finger reaches over Dad's shoulder and presses REPLAY (the loop). 2 **His Mom Is 40 Feet**:
-  the family dances in a wall to hide him from his giant mom, his head pops up on every beat; she grabs his ear and starts dancing too
-  (needs a Tripo mom model). 3 **We Live in His Snow Globe**: the ground shakes on every beat; the pull-back: he is shaking the globe to phonk.
+- **TOWN-TEST 2 "We Live Inside a Snow Globe"** (the owner's ask, 12 Dec 2026, after TEST 1 passed 10K: "write a similar reel ... keep
+  aside the 14 video ideas, lets do this first"; a dad-vs-monster dance-off was rejected as "garbage"; the owner picked the snow globe of 3
+  pitches and sent a blocky Santa (STL), a sleigh + a blocky reindeer (both CC BY: credit them)). Our town is inside a snow globe; a giant
+  hand shakes it on the beat: the family flaps like a flag, the 4 reindeer bonk the glass, the presents land, everyone ends up dancing; the
+  pull-back: TEST 1's monster in headphones; the town shouts "AGAIN!" and he shakes it again (the loop). ~17 s, TEST 1's track.
+  **SCRIPT, waiting for the owner's OK + the voice + the Santa photo:** `tests/town-test-2-snow-globe/script.md`.
 - **Reference study (10 Dec 2026, owner):** 37 downloaded videos of one viral "In this town" channel (~500K views each), on the PC in
   `~\Downloads\Mobile Devices` (`engine/research/videos.txt`; the first run found research-videos empty). The owner runs `.\research.cmd` (videos stay on the PC) -> `hq/script-school/viral/local/` (transcripts, frame 0,
   shot sheets: cuts, camera, light). Then Claude breaks down their hook, script and animation style (`analyze.py --dir local` + the sheets,

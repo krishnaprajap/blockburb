@@ -119,6 +119,11 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 12 Dec 2026 | TOWN-TEST 2 | picked pitch 3 + "make in this town we live inside a snow globe more interesting and fun so that kids enjoy
+  it seeing" + sent Santa (STL), a sleigh and a reindeer: "use that to make the script more interesting and engaging" -> `town/tests/
+  town-test-2-snow-globe/`: a gag on every bar (the family flag, 4 reindeer bonking the glass, Dad in a chimney, the tip + the pile on the
+  glass), the shake turns into a dance, the shaker = TEST 1's monster, the town shouts "AGAIN!" (the loop). Lesson: for kids = slapstick
+  you can read on mute + the owner's models used as stars.
 - 12 Dec 2026 | TOWN-TEST 2 | picked pitch 1 + "santa saves his dad and gives present to hex" / "make it more interesting and fun so that kids enjoy it" -> `town/tests/town-test-2-santas-son/` Sorry About My Son (the monster = Santa's son; kid gags: upside-down Dad, juggling, the lick, pulled by the ear, a baby reindeer); "ok" = approved.
 - 12 Dec 2026 | TOWN-TEST 2 | "nah bro something more good this is garbage" -> "Dad Wants a Rematch" rejected + deleted. Lesson (again): Dad's
   sprinkler/robot/mic-drop vs the monster = a parent's habit made literal, a sitcom; the owner wants TEST 1's vibe with a threat, a world
