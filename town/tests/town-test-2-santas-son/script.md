@@ -1,5 +1,5 @@
 # TOWN-TEST 2: Sorry About My Son (owner's pick, 12 Dec 2026)
-**Status:** SCRIPT, waiting for the owner's OK + the voice. Built from pitch 1 (`../town-test-2/pitches.md`) + the owner's Santa twist
+**Status:** SCRIPT APPROVED by the owner (12 Dec 2026: "ok"), waiting for the voice. Built from pitch 1 (`../town-test-2/pitches.md`) + the owner's Santa twist
 ("santa saves his dad and gives present to hex" / "make it more interesting and fun so that kids enjoy it").
 **Hand-over:** hook test 3/3 · 2-sec 8/8 (planned; the stills prove it) · 4 lines, 21 words · 10 bars = ~18.6 s · uniqueness: web search
 "in this town" + monster eats one dad a year / monster is Santa's son, 12 Dec 2026: no match (MISTAKES F5; the owner's YouTube check wins).
@@ -52,6 +52,8 @@ cut on the next downbeat. The Sonnet chat measures the exact cut points (`fit_vo
   eyes; round pink-red nose; white curled moustache; long white tiered beard down to the belt; open smile; red hat, white brim, the tip folded
   to his right with a white pom-pom; red coat, white sleeve cuffs + white hem band; black belt, square gold buckle; red trousers, white cuffs
   above the boots; dark grey mittens + boots. About Dad's height (a small Santa pulling down a 17-foot son = the joke). Opt-in look in blocky.js + a sheet.
+- `santa_reference.stl` (the owner, 12 Dec 2026, "SİGMAMCPESANTA", Blender export): 94,264 triangles, 1.12 x 0.82 x 1.90, NO colours, source + licence unknown.
+  Use it only as the shape/proportion reference (head:body:legs); the Santa in the video = our blocky build in the photo's colours (rigged like the cast). Never ship the STL itself unless the owner names a licence that allows it.
 - **Sleigh:** `sleigh.glb` = "Santa Claus's Sleigh" by unleasharun, CC BY 4.0 (sketchfab.com/3d-models/santa-clauss-sleigh-00dfee50afad4153880d3a04d9a040aa); 18 MB, 9 textures, no animation.
 - **Reindeer:** `reindeer.glb` = "Animated Deer | Blockbench" by 3DartSam, CC BY 4.0 (sketchfab.com/3d-models/animated-deer-blockbench-87f34d47561448429c5dbc5ce5e09cbe);
   anims idle, idle2, walk, jump, running (+ attack, warning, death: unused). No antler part found by name: add blocky antlers if it has none.
