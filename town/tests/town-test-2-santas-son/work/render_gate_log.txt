@@ -1,0 +1,6 @@
+2 frames 0-566:1: clips, look, owner's notes...
+4 changes since the owner's OK: re-rendering the approved frames small...
+  note: music short, 46 words (no pace rule)
+  note: voice fit 5.49 s -> 16.11 s (lines placed on bars, cuts in the take's own silences only, x1.0 (no stretch), x1.0)
+  note: mix -20.61 LUFS -> gain +6.61 dB; final -14.16 LUFS, true peak -1.20 dBTP, limiter max GR -3.37 dB, 5.7% of the time over 0.5 dB, largest gain step 0.009 dB
+[42;30m ✅ GATE GREEN (render, frames 0-566:1): every check passed. [0m
