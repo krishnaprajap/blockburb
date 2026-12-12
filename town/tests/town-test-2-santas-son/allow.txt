@@ -3,8 +3,8 @@
 ^f[0-9]+ lanky scaled up
 # 1-6a: he holds Dad in his fist (collar, then the ankle) until Santa makes him drop him (f0-306)
 ^f([0-9]|[1-9][0-9]|[12][0-9][0-9]|30[0-6]) dad into lanky
-# 3: Hex's snowball leaves his throwing hand (f112-129); the monster catches and juggles them in his hand (f126-167)
-^f1[12][0-9] ball[0-2] into hex
+# 3: Hex's snowball leaves his throwing hand (f112-139); the monster catches and juggles them in his hand (f126-167)
+^f1[1-3][0-9] ball[0-2] into hex
 ^f1[2-6][0-9] ball[0-2] into lanky
 # 6a: Santa rides IN his sleigh while it lands (f280-306): the checker sees the sleigh's hollow body as one solid box
 ^f(28[0-9]|29[0-9]|30[0-6]) sleigh into santa

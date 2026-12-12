@@ -11,6 +11,9 @@ A 17-foot monster grabs my dad to eat him. Santa crash-lands, pulls the monster 
 ## Voice (Hex, ElevenLabs Adam, speed 1.2, a grin in it; a short pause between lines, the fit places each on its bar)
 1. "In this town, a monster eats one dad a year." (bar 1, ends by 2.0 s: 11 syllables, no pause after "town")
 2. "This year, he picked mine." (bar 2, ~2.6 s)
+2b. "He juggles my snowballs and lifts Dad up like candy." (4.0 s, the juggling) — added 12 Dec 2026 (owner's 2nd take): the gate allows no voice gap over 1.5 s
+2c. "One lick." (7.6 s, on the lick)
+2d. "Then a sleigh crash-lands, and Santa grabs his ear." (9.45 s, the sleigh comes down)
 3. "He never ate them." (bar 8, ~13.0 s, soft)
 4. "He just missed his dad." (bar 9, ~14.9 s, soft, a little ache)
 
@@ -75,7 +78,7 @@ Santa holding the monster's hand (bar 9-10), the baby reindeer standing on Hex's
 ## Allowed contacts (allow.txt, each frame-scoped)
 - The monster is scaled x2.3 (16.5 tall; same as TEST 1).
 - f0-306: he holds Dad in his fist (collar, then by the ankle).
-- f112-129 Hex's snowball in his throwing hand; f126-167 the monster catches + juggles them.
+- f112-139 Hex's snowball in his throwing hand; f126-167 the monster catches + juggles them.
 - f280-306: Santa stands IN his sleigh while it lands (the checker sees the hollow sleigh as one solid box); f300-306 he stands on its floor (measured with a raycast), which the checker reads as "hovering".
 - f307-502: the monster squats (Santa pulled him down to his height) = "sitting"; Santa holds his ear (f307-334) and his hand (f447-502).
 - f335-362 the present in Santa's two hands; f363-390 in Hex's; the baby reindeer jumps out of it (f365-379) and stands on Hex's head (f365-566).

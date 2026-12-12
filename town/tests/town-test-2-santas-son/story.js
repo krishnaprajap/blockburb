@@ -332,7 +332,7 @@ export function shot(f, A) {
     // ---- 1 FRAME 0: the grab ON the kick. His hand lifts Dad by the hoodie; Hex in front, eyes huge, reaching up.
     const k = sm(f / 20), sw = Math.cos(Math.PI * b);
     monster(MX, MZ, 0, { ...legs(0.08 + 0.2 * cosb(b)), shRX: -0.6, elR: -0.4, wrR: 1.1, shLX: -0.42 * sw, shLZ: 0.04, elL: -0.3, neckX: 0.18, neckY: -0.15 },
-      { R: V(1.6, lerp(8.0, 10.6, k) + 0.25 * Math.sin(b * Math.PI), -13.6) });
+      { R: V(1.6, lerp(8.0, 10.6, k) + 0.25 * Math.sin(b * Math.PI) + (f > 28 && f < 40 ? 0.08 * Math.sin(Math.PI * (f - 28) / 12) : 0), -13.6) });
     heldDad(A, "collar", 0.45, { hipLX: -0.7 * Math.sin(b * TAU), hipRX: 0.7 * Math.sin(b * TAU), knL: 0.6, knR: 0.6, shLZ: -1.2, shRZ: 1.2, shLX: -0.7, shRX: -0.7, elL: -0.7, elR: -0.7, neckX: -0.15 }, "horror");
     H.move(0, BAR(1) - 1, [X + 8.5, 6.5, 1.5], [X - 0.2, 10.8, -15.5], 54, { push: 0.08, drift: 0.25, rise: 0.15 });
     H.hook([["HE EATS", "#ffffff"], ["ONE DAD A YEAR", "#ff3b30"]]);
@@ -393,13 +393,13 @@ export function shot(f, A) {
       H.move(BAR(5), HALF(5) - 1, [X - 1.0, 6.0, 3.0], [X - 0.5, 10.0, -35], 58, { push: 0.04, drift: -0.3 });
       H.night([X, 0, -36]);
     } else if (f < BAR(6)) {   // 6b Santa has him by the ear: the 17-foot son pulled down to his dad's height, pouting; he drops Dad
-      const u = sm((f - HALF(5)) / 9);
+      const u = sm((f - HALF(5)) / 4);
       monster(MX2, MZ2, 0, mix({ ...legs(0.1), shRX: -1.6, shRZ: 0.1, elR: -0.8, shLX: -0.3, elL: -0.4 }, { ...SQUAT, neckY: -0.45, neckZ: -0.1 }, u), { R: V(-5.0, 18.0, -22.0).lerp(V(3.6, 3.2, -23.0), u), L: V(-2.6, 2.8, -24.5) });
       const hb = B.headBox, ear = L.headG.localToWorld(new THREE.Vector3(hb.c.x - hb.s[0] / 2 - 0.12, hb.c.y - 0.15 * hb.s[1], hb.c.z));
       const sa = CH.santa; sa.root.visible = true; sa.root.rotation.set(0, 0, 0);
       reach(A, sa, [ear.x - 2.0, GROUND, ear.z + 0.6], HP - 0.3, { shRX: -2.6, shRZ: 0.1, neckX: -0.1 }, "angry", ["shRX", "shRZ", "shRY"], () => sa.R.wr.localToWorld(new THREE.Vector3(0, -0.3, 0)), ear);
       if (f < DROPF) heldDad(A, "ankle", 0.15, { shLZ: -1.0, shRZ: 1.0, elL: -0.6, elR: -0.6 }, "shock");
-      else { const v = cl((f - DROPF) / 8), D = put("dad", 0.6, -16.5, -0.2, v < 1 ? { shLZ: -1.2, shRZ: 1.2, knL: 0.4, knR: 0.4 } : { ...POSES.shock(), knL: 0.25, knR: 0.25, hipLX: -0.12, hipRX: -0.12, anL: -0.12, anR: -0.12 }, "shock");
+      else { const v = cl((f - DROPF) / 8), D = put("dad", 1.0, -18.5, -0.2, v < 1 ? { shLZ: -1.2, shRZ: 1.2, knL: 0.4, knR: 0.4 } : { ...POSES.shock(), knL: 0.25, knR: 0.25, hipLX: -0.12, hipRX: -0.12, anL: -0.12, anR: -0.12 }, "shock");
         if (v < 1) D.root.position.y += 7 * (1 - v) * (1 - v); }
       H.move(HALF(5), BAR(6) - 1, [X - 3.0, 9.0, -4.0], [X - 1.4, 5.5, -22], 56, { push: 0.05, drift: 0.3 });
     } else {

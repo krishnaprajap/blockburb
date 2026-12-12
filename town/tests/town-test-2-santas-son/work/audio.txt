@@ -1,3 +1,3 @@
 note: voice fit 5.49 s -> 16.11 s (lines placed on bars, cuts in the take's own silences only, x1.0 (no stretch), x1.0)
-note: mix -21.70 LUFS -> gain +7.70 dB; final -14.11 LUFS, true peak -1.20 dBTP, limiter max GR -1.44 dB, 3.2% of the time over 0.5 dB, largest gain step 0.003 dB
+note: mix -20.61 LUFS -> gain +6.61 dB; final -14.16 LUFS, true peak -1.20 dBTP, limiter max GR -3.37 dB, 5.7% of the time over 0.5 dB, largest gain step 0.009 dB
 0 problems
