@@ -148,6 +148,12 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
   secretly suffering for Hex, inside one house. The hits run a town-sized rule, a goal the town shares, a hero who acts and a twist that reframes
   the world. Fix: `hq/script-school/STORY.md` + the PROCESS "Story pass" box + the TOWN Twist score line.
 
+**🔴 F5. A "unique" script the owner found already on YouTube (TOWN Ep07 We Live in a Piñata, 12 Dec 2026).**
+- Why: I scored uniqueness 96 without searching YouTube for the exact premise ("in this town we live in a piñata"); the "we live inside a ___" frame is
+  crowded (a toilet, a volcano, a giant, a giant's hand, bunkers, a box).
+- Rule: **before a uniqueness score, search YouTube for "in this town" + the exact premise noun (and "we live in a ___"); any hit with the same premise = not unique, whatever the twist.
+  Say what was searched in the hand-over line. A web search that finds nothing is not proof: say so, and the owner's YouTube check wins.**
+
 ## 🔴 H. FOUND BY THE NEW CHECKS (4 Dec 2026, in the already-rendered v1.03)
 **🔴 H1. Captions over faces.** Stills never showed the captions, so nobody saw "THE ONE THAT BROKE" across the Boss's face, "HE WAS HOLDING
 MILK" across Patch's dad's face, the hook caption over dad1 and Patch. Captions sit at 0.645-0.70 of the height: **keep faces out of 0.6-0.72**.

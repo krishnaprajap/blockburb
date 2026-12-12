@@ -15,7 +15,7 @@ The owner (11 Dec 2026): "did you noticed that in this town we live inside a sha
 ## The four
 | # | Title | Hook text | Q | U | Words / est. | Music | Twist kind |
 |---|---|---|---|---|---|---|---|
-| 1 | [In This Town, We Live in a Piñata](w1-pinata.md) | WE LIVE IN A PIÑATA | 97 | 96 | 212 / 57.4 s | numbers | the town's miracle = a dad at the grill |
+| 1 | ~~In This Town, We Live in a Piñata~~ REJECTED 12 Dec 2026 (already on YouTube, owner): [`../rejected/pinata-script.md`](../rejected/pinata-script.md) | WE LIVE IN A PIÑATA | 97 | 96 | 212 / 57.4 s | numbers | the town's miracle = a dad at the grill |
 | 2 | [In This Town, We Live in a Mom's Purse](w2-moms-purse.md) | THE HAND IS COMING | 97 | 96 | 211 / 56.7 s | comfort_chain | the culprit (the hand grows: her kid) |
 | 3 | [In This Town, We Live in a Cereal Box](w3-cereal-box.md) | OUR BOX IS ALMOST EMPTY | 97 | 95 | 206 / 57.5 s | numbers | the misread (we're the free surprise) |
 | 4 | [In This Town, We Live in an Oyster](w4-oyster.md) | OUR OYSTER IS CLOSING | 96 | 95 | 207 / 57.6 s | 7_weeks_3_days | the danger is nature (the town is the pearl) |

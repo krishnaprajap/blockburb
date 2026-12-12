@@ -1,5 +1,5 @@
 # TOWN 14-day posting plan (Ep07-Ep20)
-**Status:** NEW (11 Dec 2026), waiting for the owner's OK. All 14 scripts are LOCKED (the 10 in `genre-test/`, the 4 in `world-stories/`).
+**Status:** NEW (11 Dec 2026), waiting for the owner's OK. **12 Dec 2026: day 1 OPEN, the piñata is rejected (not unique); the owner picks its replacement.** All 14 scripts are LOCKED (the 10 in `genre-test/`, the 4 in `world-stories/`).
 The owner (11 Dec 2026): "lock all 4 world stories / so total we will have 14 video ideas locked and now we just have to make it / before making give me
 a 14 day posting plan which to post when / then we start making accroding to the plan / and post one by one each day"
 
@@ -9,7 +9,7 @@ TOWN-TEST 1 (rendered, post pack ready) goes out while videos 1 + 2 are made.
 
 | Day | Date (IST) | Ep | Story (script file) | Kind | Song | Made on |
 |---|---|---|---|---|---|---|
-| 1 | Mon 14 Dec | Ep07 | We Live in a Piñata (`world-stories/w1-pinata.md`) | world | numbers | before day 1 |
+| 1 | Mon 14 Dec | Ep07 | **OPEN** (We Live in a Piñata REJECTED 12 Dec 2026: the owner found it already on YouTube; `rejected/pinata-script.md`) | ? | ? | before day 1 |
 | 2 | Tue 15 Dec | Ep08 | Two Notes From Mom (`genre-test/day01-...`) | rules horror, dark | 7_weeks_3_days | before day 1 |
 | 3 | Wed 16 Dec | Ep09 | If She Finds Out, I'm a Mailbox (`genre-test/day03-...`) | romance | comfort_chain | day 1 |
 | 4 | Thu 17 Dec | Ep10 | The Worst Dad Loses 'Dad' (`genre-test/day02-...`) | family (baseline) | numbers | day 2 |
