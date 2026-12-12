@@ -1,3 +1,3 @@
-note: voice fit 5.93 s -> 16.67 s (4 lines placed on their beats (x1.0, no stretch; only the comma pause after 'town,' cut to 0.06 s), x1.0)
-note: mix -20.25 LUFS -> gain +6.25 dB; final -14.42 LUFS, true peak -1.20 dBTP, limiter max GR -4.72 dB, 13.7% of the time over 0.5 dB, largest gain step 0.013 dB
+note: voice fit 5.93 s -> 5.03 s (3 lines placed on their beats (x1.0, no stretch; only the comma pause after 'town,' cut to 0.06 s), x1.0)
+note: mix -20.54 LUFS -> gain +6.54 dB; final -14.40 LUFS, true peak -1.20 dBTP, limiter max GR -2.74 dB, 13.4% of the time over 0.5 dB, largest gain step 0.007 dB
 0 problems

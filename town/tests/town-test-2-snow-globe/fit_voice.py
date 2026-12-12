@@ -5,7 +5,7 @@ The take (work/voice_owner_original.mp3, measured in script.md) is cut in the mi
                                                    (PROCESS box 6; TEST 1's comma_cut: the middle of the silence, 10 ms crossfade)
   2 "Every Christmas Eve, somebody shakes it."     starts on the drop (the first shake)
   3 "Even Santa goes flying."                       starts on bar 2's downbeat (the sleigh tumbles in)
-  4 "AGAIN!"                                        on bar 8, beat 3: the town shouts it up at him when he peeks in
+  4 "AGAIN!"                                        CUT (owner, 12 Dec 2026: "Cut AGAIN!", the gate's 1.5 s dead-air rule): not placed
 Every line keeps the owner's own speed (x1.0: no stretch at all, hq/MISTAKES.md I1) and its own inner pauses; only the silence
 between the lines changes. voicefit.fit() trims each line's lead/tail (a target far over its length = no pause cut, no tempo).
 Writes voice.wav (48 kHz, 24-bit) + work/voicefit.json (read by the gate's audio check). Then: python3 ../../../engine/voice.py work/voice_fit.wav --raw
@@ -50,7 +50,8 @@ def edges(y):   # first / last sample above the speech threshold (voicefit's own
 
 cuts = [0] + [int(s * SR) for s in SPLITS] + [len(x)]
 parts, reps = [], []
-for i in range(4):
+PLACED = 3                                         # lines 1-3 only ("AGAIN!" cut by the owner, 12 Dec 2026)
+for i in range(PLACED):
     seg = x[cuts[i]:cuts[i + 1]]
     if i == 0: seg = comma_cut(seg, COMMA)
     save(f"work/fit/l{i + 1}_in.wav", seg)
@@ -68,7 +69,7 @@ y = out[:end]
 save("work/voice_fit.wav", y)
 rep = {"source_s": round(len(x) / SR, 2), "trimmed_s": round(sum(r["trimmed_s"] for r in reps), 2), "after_pauses_s": round(sum(r["after_pauses_s"] for r in reps), 2),
        "final_s": round(len(y) / SR, 2), "pauses": sum(r["pauses"] for r in reps), "pause_alpha": 1.0, "pause_floor_s": COMMA,
-       "tempo": 1.0, "method": "4 lines placed on their beats (x1.0, no stretch; only the comma pause after 'town,' cut to 0.06 s)",
+       "tempo": 1.0, "method": "3 lines placed on their beats (x1.0, no stretch; only the comma pause after 'town,' cut to 0.06 s)",
        "warn": None, "parts": reps}
 json.dump(rep, open("work/voicefit.json", "w"), indent=1)
 print(f"work/voice_fit.wav {len(y) / SR:.2f} s, x1.0")

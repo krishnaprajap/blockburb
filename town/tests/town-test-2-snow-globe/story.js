@@ -2,7 +2,7 @@
 // A giant claw hand closes over the glass sky, lifts the globe, and the phonk drops: every shake lands on the beat. Santa, his sleigh and his
 // reindeer go flying, presents rain down the chimneys, Dad dives head-first into one, the town slides into a snowbank... until the shaking
 // IS the beat and everyone dances. Bar 8: the camera pulls out through the glass: TEST 1's monster, in big headphones, is the one shaking it.
-// He peeks in, the whole town shouts "AGAIN!", he shakes it again (the last hit), hard cut (it loops to frame 0).
+// He peeks in, the whole town waves up at him ("AGAIN!" cut from the voice by the owner, 12 Dec 2026), he shakes it again (the last hit), hard cut (it loops to frame 0).
 // THE WORLD (all episode-only, on empty land at x = -3000, nothing of the locked town is touched):
 //   the globe = a snowy disc (radius RG) under a glass dome (radius R, centre y CY) on a wooden base with a brass BLOCKBURB plate; inside: a
 //   little village (3 houses with chimneys, a lamp post, a tree, a snowbank, Nana's spot). Around it: a giant dark room (the ROOM group: a
@@ -23,7 +23,7 @@ const BAR = (i) => Math.ceil(DROP + 4 * i * BEAT);    // first frame of bar i+1 
 const HIT = DROP + 32 * BEAT;                         // 503.5: bar 9's downbeat = the last hit: he shakes it again
 const END = Math.ceil(HIT + BEAT);                    // 518
 const GRAB = 42;                                      // 1.4 s: the cut outside, the claw closes on the glass
-const AGAIN = 474;                                    // "AGAIN!" (work/words.json 15.80 s)
+const AGAIN = 474;                                    // bar 8, beat 3: he peeks in (the cut "AGAIN!" landed here)
 
 const GX = -3000, GZ = 0, R = 22, CY = 5, GROUND = 0.01, RG = Math.sqrt(R * R - CY * CY);   // the globe (ground disc radius RG = 21.4)
 const P = (x, y, z) => [GX + x, y, GZ + z];
@@ -390,8 +390,8 @@ export function shot(f, A) {
     if (f < BAR(2) + 6) { const t = (f - (BAR(2) - 10)) / 10; gift(0, [ch0.x, top0 + 14 * (1 - sm(Math.min(1, t))) - (t > 1 ? (t - 1) * 6 : 0), ch0.z], f * 0.2); if (B.gifts[0].position.y < top0 - 0.4) B.gifts[0].visible = false; }
     const c = stand("ginger", -4.5, 8.5, 0.25, f < BAR(2) + BEAT ? { shLX: -1.1, shRX: -1.1, shLZ: 0.25, shRZ: -0.25, elL: -0.35, elR: -0.35, neckX: -0.5 } : { shLX: -0.45, shRX: -0.45, shLZ: 0.2, shRZ: -0.2, elL: -0.5, elR: -0.5, neckX: 0.05 }, f < BAR(2) + BEAT ? "shock" : "laugh");
     const hp = hands(c), cf = BAR(2) + BEAT;
-    if (f >= cf - 2) { const g = gift(1, [hp.x, hp.y - 0.8, hp.z + 0.35], 0.25); g.userData.holder = "ginger"; }   // in her hands
-    else { const t = sm((f - (cf - 14)) / 12); gift(1, [hp.x, hp.y - 0.8 + 16 * (1 - t), hp.z + 0.35], 0.25 + 3 * (1 - t)); }
+    if (f >= cf - 2) { const g = gift(1, [hp.x, hp.y + lerp(0.15, -0.8, sm((f - (cf - 2)) / 6)), hp.z + 0.35], 0.25); g.userData.holder = "ginger"; }   // lands on her hands, she pulls it in
+    else { const t = sm((f - (cf - 14)) / 12); gift(1, [hp.x, hp.y + 0.15 + 16 * (1 - t), hp.z + 0.35], 0.25 + 3 * (1 - t)); }
     stand("hex", 1.5, 6, -0.25, SHOCK, "shock"); nana();
     H.move(BAR(2), 189, P(-1.5, 5.2, 18.5), P(-6.0, 7.5, -4), 52, { push: 0.06, drift: 0.7 }); shake(0.4);
     fill(P(-3, 6, 14), 35); H.mood("night"); S.look = "room";
@@ -451,7 +451,7 @@ export function shot(f, A) {
     H.move(BAR(7), AGAIN - 1, p0, lk, 50, { push: 0, drift: 0 }); const k = sm((f - BAR(7)) / (AGAIN - 1 - BAR(7)));
     S.cam = { pos: p0.map((v, i) => lerp(v, p1[i], k)), look: lk, fov: lerp(50, 46, k) };
     H.mood("amber"); S.look = "room";
-  } else {                 // 10b "AGAIN!": over his shoulder, he peeks in; the whole town waves up at him. 11: the last hit, he shakes it again
+  } else {                 // 10b bar 8 beat 3: over his shoulder, he peeks in; the whole town waves up at him. 11: the last hit, he shakes it again
     monster(yawOf(P(0, 1.5, 20.6), P(-1, 30, -30))); const C0 = new V(...P(0, 8, 0));
     const face = (x, z) => Math.atan2(headW.x - (GX + x), headW.z - (GZ + z));
     const kf = Math.min(1, Math.max(0, (f - HIT) / 15)), fly = f >= HIT ? Math.sin(Math.PI * kf) : 0;

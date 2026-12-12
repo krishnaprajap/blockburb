@@ -19,7 +19,7 @@ BEAT_S = 60.0 / 129.0; BEAT = 1800 / 129; DROP = 57
 BAR = lambda i: int(np.ceil(DROP + 4 * i * BEAT))
 DROP_V, DROP_T = DROP / 30.0, 6.044       # video time of the drop (frame 57, right after "globe.") <- the track's first kick
 HIT_T = 20.928                             # bar 9's downbeat in the track: the last hit (video 16.784 s = frame 503.5)
-POCKETS = [(1.96, 4.92), (15.74, 16.32)]   # lines 2-3 "Every Christmas Eve ... goes flying." 2.02-4.86 s, "AGAIN!" 15.80-16.24 s (work/words.json)
+POCKETS = [(1.96, 4.92)]   # lines 2-3 "Every Christmas Eve ... goes flying." 2.02-4.86 s (work/words.json; "AGAIN!" cut by the owner, 12 Dec 2026)
 
 # ---------------------------------------------------------------- music: the owner's track, cut to the drop + 8 bars + the hit
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(HERE, "jingle_bells_funk.mp3"), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],

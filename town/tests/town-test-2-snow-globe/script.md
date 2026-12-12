@@ -2,7 +2,8 @@
 **Status:** SCRIPT OK'd by the owner (12 Dec 2026: "ok script is good, use same song" = TEST 1's Jingle Bells Funk). Santa painted from
 the owner's photo (`santa.glb`). The owner's voice is in (`work/voice_owner_original.mp3`, measured below). BUILT in the script chat (owner, 12 Dec 2026:
 "stick to what we planned here dont mix them / now make the video"): story.js, audio_v001.py, episode.json, checks.txt, allow.txt. Stills gate:
-every picture check GREEN; one hookcheck line left ("dead air" between "flying." 4.86 s and "AGAIN!" 15.8 s, a music short) = the owner's call.
+every picture check GREEN; hookcheck flagged the 11 s between "flying." and "AGAIN!" as dead air -> **the owner cut "AGAIN!" (12 Dec 2026,
+"Cut AGAIN!")**: the voice is lines 1-3 only (0.02-4.96 s); at the end the town just waves up at him and he shakes it again.
 **What it tests:** TEST 1's format (a ~17 s phonk loop with the monster, 10K+ views) + a world like the shark's-mouth reel the owner
 loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch" in `hq/ANALYTICS.md` with the tag [test-dance].
 
@@ -29,7 +30,7 @@ loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch"
 
 ## Voice script (19 words; the owner records it like TEST 1)
 > In this town, we live inside a snow globe. *(the drop)* Every Christmas Eve, somebody shakes it. Even Santa goes flying.
-> *(at the end, when the monster peeks in)* AGAIN!
+> ~~*(at the end, when the monster peeks in)* AGAIN!~~ CUT by the owner, 12 Dec 2026 (not placed in voice.wav)
 
 - Line 1 is the owner's own line. It must end by 2.2 s (the gate): fast, no pause after "town".
 - "Every Christmas Eve, somebody shakes it.": a little spooky, lean on "somebody".
