@@ -64,3 +64,18 @@ cut on the next downbeat. The Sonnet chat measures the exact cut points (`fit_vo
 `"format": "music"`, `"style": 2`, `"opener": "In this town"`, `"hooktest": true`, `"star0": true`. checks.txt: `star hex 0`, `star monster 0`, `star dad 0`,
 TOWN cast only. allow.txt (also here): the monster's hand gripping Dad's hoodie (bar 1-5), Santa's hand on the monster's ear (bar 6),
 Santa holding the monster's hand (bar 9-10), the baby reindeer standing on Hex's head (bar 7-10), the lick (tongue touching Dad, bar 5).
+
+## Staging changes from the gate (12 Dec 2026, before the owner's stills review)
+- **8 dads, not 20** (the number is never spoken): shot 8 = 3 staggered rows 7 apart from a high camera, so every face and pair of feet shows; the finale keeps 2 of them (the rest would hide each other's feet).
+- The sleigh lands along the road facing the monster (x -4.4, z -54); its two reindeer are parked ahead of it, then **fly loops in the sky** in the finale.
+- The lick: Dad held out at the monster's right side, his head half-turned, the tongue goes out sideways (his face shows, Dad never covers it).
+- 7a = Hex's POV: Santa holds the present out to us in both hands, the tag reads; 7b Hex holds it and the baby reindeer lands on his head.
+- 3b + 7b hide whoever is off-camera (no half-cut extras at the frame edge).
+
+## Allowed contacts (allow.txt, each frame-scoped)
+- The monster is scaled x2.3 (16.5 tall; same as TEST 1).
+- f0-306: he holds Dad in his fist (collar, then by the ankle).
+- f112-129 Hex's snowball in his throwing hand; f126-167 the monster catches + juggles them.
+- f280-306: Santa stands IN his sleigh while it lands (the checker sees the hollow sleigh as one solid box); f300-306 he stands on its floor (measured with a raycast), which the checker reads as "hovering".
+- f307-502: the monster squats (Santa pulled him down to his height) = "sitting"; Santa holds his ear (f307-334) and his hand (f447-502).
+- f335-362 the present in Santa's two hands; f363-390 in Hex's; the baby reindeer jumps out of it (f365-379) and stands on Hex's head (f365-566).

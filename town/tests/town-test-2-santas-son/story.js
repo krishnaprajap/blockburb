@@ -42,7 +42,7 @@ const TOPS = [["cardigan", "#2f6b4a", "#f2ead8"], ["hoodie", "#8c2f2f"], ["jacke
   ["jacket", "#5a3a2a", "#d8d0c0"], ["cardigan", "#7a2430", "#efe6d6"], ["hoodie", "#4a5a3a"], ["jacket", "#9a3a2a", "#f0e8d8"], ["cardigan", "#3a4a6a", "#e8e0d0"]];
 const HAIRS = [["#2a2420", "neat"], ["#5a3a24", "short"], ["#9a9aa2", "short"], ["#1c1a22", "curly"], ["#7a5a3a", "neat"], ["#c9ccd2", "short"]];
 const DADS = [];
-for (let i = 0; i < 20; i++) {
+for (let i = 0; i < 8; i++) {
   const t = TOPS[i % TOPS.length], h = HAIRS[(i * 7) % HAIRS.length];
   DADS.push({ anime: { style: "man", iris: ["#5a3a24", "#3a6a9a", "#4a6a5a"][i % 3], brow: h[0] }, skin: SKINS[(i * 3) % SKINS.length], belly: i % 3 !== 1,
     shirt: t[0] === "jacket" ? { type: "jacket", base: t[1], tee: t[2] } : t[0] === "cardigan" ? { type: "cardigan", base: t[1], inner: t[2] } : { type: "hoodie", base: t[1] },
@@ -177,17 +177,21 @@ function build(A) {
   // ---------- the sleigh + reindeer (the owner's models): measured once, scaled to real size ----------
   const fit = (obj, along, len) => { const g = new THREE.Group(); g.add(obj); const b = new THREE.Box3().setFromObject(obj), s = b.getSize(new V3()), c = b.getCenter(new V3());
     const sc = len / s[along]; obj.scale.multiplyScalar(sc); obj.position.set(-c.x * sc, -b.min.y * sc, -c.z * sc); return { g, size: s.multiplyScalar(sc) }; };
-  const sl = fit(SLEIGH.scene, "x", 11.5); R.sleigh = world(sl.g); R.sleighSize = sl.size; R.sleigh.visible = false; scene.add(R.sleigh);
+  const sl = fit(SLEIGH.scene, "x", 11.5); R.sleigh = world(sl.g); R.sleighSize = sl.size; R.sleigh.visible = false; R.sleigh.userData.name = "sleigh"; scene.add(R.sleigh);
   R.deer = []; R.mixers = [];
   const deer = (len) => { const sc = DEER.scene.clone(true); sc.traverse((o) => { if (/hitbox/i.test(o.name)) o.visible = false; }); const hb = []; sc.traverse((o) => { if (/hitbox/i.test(o.name)) hb.push(o); }); hb.forEach((o) => o.parent.remove(o)); const d = fit(sc, "z", len); world(d.g); d.g.visible = false; scene.add(d.g);
     const mx = new THREE.AnimationMixer(sc), acts = {}; for (const a of DEER.animations) acts[a.name] = mx.clipAction(a); return { g: d.g, size: d.size, mx, acts }; };
-  for (let i = 0; i < 2; i++) R.deer.push(deer(5.4)); console.log("SIZES sleigh", R.sleighSize.toArray().map((v) => v.toFixed(2)).join(" "), "deer", R.deer[0].size.toArray().map((v) => v.toFixed(2)).join(" "));
-  R.baby = deer(1.7);
+  for (let i = 0; i < 2; i++) { R.deer.push(deer(5.4)); R.deer[i].g.userData.name = "deer" + i; } console.log("SIZES sleigh", R.sleighSize.toArray().map((v) => v.toFixed(2)).join(" "), "deer", R.deer[0].size.toArray().map((v) => v.toFixed(2)).join(" "));
+  R.baby = deer(1.7); R.baby.g.userData.name = "baby";
+  R.parked = (f, anim, H) => { R.sleigh.visible = true; R.sleigh.position.set(H.X + SLX, GROUND, SLZ); R.sleigh.rotation.set(0, SLRY, 0); H.actor(R.sleigh);
+    R.deer.forEach((d, i) => { d.g.visible = true; d.g.position.set(H.X + SLX, GROUND, SLZ + 10.0 + 5.6 * i); d.g.rotation.set(0, Math.PI, 0); R.anim(d, anim, f / 30 + i * 0.3); H.actor(d.g); }); };
+  const rcS = new THREE.Raycaster();   // the sleigh's floor under (x, z): measured, never by eye
+  R.floorAt = (x, z) => { R.sleigh.updateMatrixWorld(true); rcS.set(new V3(x, R.sleigh.position.y + 3.2, z), new V3(0, -1, 0)); rcS.far = 6; const h = rcS.intersectObject(R.sleigh, true)[0]; return h ? h.point.y : R.sleigh.position.y; };
   R.anim = (d, name, t) => { for (const [nm, a] of Object.entries(d.acts)) { a.enabled = nm === name; if (nm === name) { a.play(); a.time = t % a.getClip().duration; } } d.mx.update(0); };
 
   // ---------- props ----------
   const snowM = std("#f6f8fc", { roughness: 0.95 });
-  R.balls = [0, 1, 2].map(() => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 14), snowM); b.userData.nd = "world"; b.castShadow = true; b.visible = false; scene.add(b); return b; });
+  R.balls = [0, 1, 2].map(() => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 14), snowM); b.userData.nd = "world"; b.castShadow = true; b.visible = false; scene.add(b); return b; }); R.balls.forEach((b, i) => (b.userData.name = "ball" + i));
   // the present: a green box, red ribbon, a gold bow, the lid pops; the tag in big letters: SORRY ABOUT MY SON
   const P = new THREE.Group(), box = 1.5;
   const wrap = std("#1f7a46", { roughness: 0.55 }), rib = std("#d42a32", { roughness: 0.45 }), gold = std("#e8b83a", { roughness: 0.35, metalness: 0.2 });
@@ -202,7 +206,7 @@ function build(A) {
     g.font = "700 46px Anton, Impact, sans-serif"; g.fillStyle = "#1f7a46"; g.fillText("- SANTA", w / 2, 316); });
   const tag = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 0.96), new THREE.MeshStandardMaterial({ map: tagTex, roughness: 0.8 })); tag.position.set(0, box * 0.42, box / 2 + 0.03); tag.userData.nd = "skip"; P.add(tag);
   const grip = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), ghostMat(THREE)); grip.userData.grip = true; grip.userData.nd = "skip"; P.add(grip);
-  world(P); tag.userData.nd = "skip"; grip.userData.nd = "skip"; P.visible = false; scene.add(P); R.present = P;
+  world(P); tag.userData.nd = "skip"; grip.userData.nd = "skip"; P.visible = false; P.userData.name = "present"; scene.add(P); R.present = P;
 
   // slime drips (after the lick) + falling snow: Points (never checked as solids)
   const pts = (N, size, color) => { const pos = new Float32Array(N * 3), geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -258,6 +262,9 @@ function lineup(f, A, H) {
   B.deer.forEach((d, i) => { d.g.visible = true; d.g.position.set(X + 4 + 6 * i, GROUND, -26); B.anim(d, "idle", 0); });
   B.baby.g.visible = true; B.baby.g.position.set(X - 7, GROUND, -4); B.anim(B.baby, "idle", 0);
   B.present.visible = true; B.present.position.set(X - 4, GROUND, -4);
+  if (f === 9006) { B.sleigh.position.set(X, GROUND, -26); B.sleigh.rotation.set(0, SLRY, 0); B.sleigh.updateMatrixWorld(true); const rc = new A.THREE.Raycaster(), out = [];
+    for (let dz = -6; dz <= 6; dz += 1) { const row = []; for (const dx of [-2, -1, 0, 1, 2]) { rc.set(new A.THREE.Vector3(X + dx, 9, -26 + dz), new A.THREE.Vector3(0, -1, 0)); const hs = rc.intersectObject(B.sleigh, true).map((h) => h.point.y.toFixed(1)); row.push(hs.slice(0, 3).join("/") || "-"); } out.push(`dz ${dz}: ${row.join("  ")}`); }
+    console.log("SLEIGHPROFILE\n" + out.join("\n")); B.deer.forEach((d) => (d.g.visible = false)); B.baby.g.visible = false; B.present.visible = false; for (const k in CH) CH[k].root.visible = false; B.gm.visible = false; H.move(f, f + 1, [X + 16, 5, -26], [X, 3, -26], 40, { push: 0, blur: 0 }); H.mood("night"); return S; }
   if (f === 9004) H.move(f, f + 1, [X + 4, 6, -12], [X + 4, 2.5, -26], 40, { push: 0, blur: 0 });
   else if (f === 9005) H.move(f, f + 1, [X + 4.1, 30, -25.9], [X + 4, 0, -26], 40, { push: 0, blur: 0 });
   else if (f === 9003) H.move(f, f + 1, [X + 2.0, 5.0, 4], [X + 2, 4.2, -8], 36, { push: 0, blur: 0 });
@@ -270,9 +277,13 @@ function lineup(f, A, H) {
 // ---------- the story: positions (x from Main St's centre X, z), everyone on the road (y 0.01) ----------
 const MX = -1.5, MZ = -22;       // the monster at the grab (his right hand reaches to x ~ +2)
 const MX2 = 1, MZ2 = -28;        // after he dances off north (bars 3-10)
-const SLX = -1, SLZ = -42;       // the sleigh lands here (along x, its front to -x), the reindeer ahead of it on the west sidewalk
+const SLX = -4.4, SLZ = -54;     // the sleigh lands here, along the road, its front to +z (south, toward the monster); the reindeer ahead of it on the road
+const SLRY = -HP;                // the model's front (driver's seat) is +x: ry -90 deg turns it to +z (measured, side view f9006)
+const LICKY = -0.5, TONGUEZ = 0.9;   // the lick: Dad held out at his right side, his head half-turned to him, the tongue goes out sideways
 const DROPF = HALF(5) - 4;       // he drops Dad (Santa has his ear): f303
 const LIDF = HALF(6) + 2;        // the lid pops: f365
+const MARCH = [[-6, 0], [0, 0], [6, 0], [-2.6, 1], [2.6, 1], [-6, 2], [0, 2], [6, 2]];   // 8: [x, row] staggered so every face + pair of feet shows
+const PARTY = [[-4.6, -43], [4.6, -43]];   // 10: one column in the middle, two at the sides, rows 7 apart (every face + pair of feet shows from the high camera); the other dads are off
 const CHARS = ["hex", "mom", "dad", "lanky", "santa", ...DK];
 
 function heldDad(A, mode, ry, pose, face) {   // Dad hangs from the monster's right hand: by the collar (upright) or by the ankle (upside down)
@@ -330,109 +341,116 @@ export function shot(f, A) {
     const t = (f - BAR(1)) / (BAR(2) - BAR(1)), z = lerp(MZ, MZ2, t), x = lerp(MX, MX2, t);
     monster(x, z, Math.PI, { ...mPendulum(b), ...legs(0.1 + 0.25 * cosb(b)), shRX: -0.9, shRZ: -0.25, elR: -0.3 });
     heldDad(A, "ankle", Math.PI, pump(b), "laugh");
-    put("hex", -0.5, lerp(-8, -13, t), Math.PI, POSES_run(b), "angry"); put("mom", -4.6, lerp(-6, -11, t), Math.PI, POSES_run(b + 0.5), "worried");
-    H.move(BAR(1), BAR(2) - 1, [X - 1.5, 7.0, -52], [X - 1.0, 7.5, -24], 52, { push: 0.1, drift: -0.4 });
+    const M2 = BAR(1) + 28;   // 2a the monster + Dad dancing off (front); 2b Hex's face as he chases ("he picked mine")
+    if (f < M2) H.move(BAR(1), M2 - 1, [X + 3.0, 6.5, -50], [X - 0.5, 10.5, -26], 54, { push: 0.1, drift: -0.4 });
+    else { put("hex", -0.5, lerp(-8, -13, t), Math.PI, POSES_run(b), "angry"); put("mom", -4.6, lerp(-6, -11, t), Math.PI, POSES_run(b + 0.5), "worried");
+      H.move(M2, BAR(2) - 1, [X + 0.8, 5.6, -19.5], [X - 0.6, 4.4, -11], 44, { push: 0.08, drift: 0.3 }); }
   } else if (f < BAR(3)) {
     // ---- 3 Hex throws snowballs; the monster catches them in his free hand and juggles them on the beat without looking
-    const jug = V(-2.4, 12.5 + 0.4 * Math.sin(b * TAU), -21.5);
-    monster(MX2, MZ2, 0, { ...legs(0.08 + 0.2 * cosb(b)), shRX: -0.7, shRZ: 0.1, elR: -0.3, shLX: -1.2, elL: -0.6, neckX: -0.05, neckY: 0.3, waistY: 0.1 }, { R: V(5.0, 10.6, -22.5), L: jug });
+    const jug = V(2.6, 12.5 + 0.4 * Math.sin(b * TAU), -21.5);
+    monster(MX2, MZ2, 0, { ...legs(0.08 + 0.2 * cosb(b)), shRX: -0.7, shRZ: 0.1, elR: -0.3, shLX: -1.2, elL: -0.6, neckX: -0.05, neckY: 0.3, waistY: 0.1 }, { R: V(-4.4, 10.6, -22.5), L: jug });
     heldDad(A, "ankle", 0, pump(b), "shock");
-    const hx = put("hex", -0.6, -12.5, Math.PI + 0.2, throwPose(f - BAR(2)), "angry"); put("mom", -4.8, -11.0, Math.PI - 0.15, { ...POSES_idle(f), shLZ: -0.7, shRZ: 0.7, shLX: -0.4, shRX: -0.4 }, "worried");
+    const hx = put("hex", -0.6, -12.5, Math.PI + 0.2, throwPose(f - BAR(2)), "angry"); if (f >= HALF(2)) hx.root.visible = false;   // 3b: on the juggling put("mom", -5.2, -10.5, Math.PI - 0.15, { ...POSES_idle(f), shLZ: -0.7, shRZ: 0.7, shLX: -0.4, shRX: -0.4 }, "worried");
     const lg = gL().toArray(); lg[1] += 0.5;
     B.balls.forEach((bl, i) => {   // ball i leaves Hex's hand at t0, lands in the monster's hand 12 frames later, then juggles on the beat
       const t0 = BAR(2) + 3 + 9 * i, tl = t0 + 12; if (f < t0) return; bl.visible = true; H.actor(bl);
       const hand = hx.R.wr.localToWorld(new THREE.Vector3(0, -0.5, 0)).toArray();
       if (f < tl) bl.position.set(...arc(hand, lg, 4, (f - t0) / 12));
-      else { const u = fr((f - tl) / BEAT + i / 3); bl.position.set(lg[0] + 1.1 * Math.sin(TAU * u), lg[1] + 6.0 * u * (1 - u) * 4 / 4, lg[2] + 0.4); }
+      else { const u = fr((f - tl) / BEAT + i / 3); bl.position.set(lg[0] + 1.7 * Math.sin(TAU * u), lg[1] + 6.0 * u * (1 - u) * 4 / 4, lg[2] + 0.4); }
     });
     if (f < HALF(2)) H.move(BAR(2), HALF(2) - 1, [X - 8.5, 5.4, -17.0], [X - 0.8, 4.0, -12.2], 44, { push: 0.08, drift: 0.4 });
-    else H.move(HALF(2), BAR(3) - 1, [X - 6.5, 8.5, -4.5], [X + 1.0, 10.5, -22.5], 48, { push: 0.08, drift: -0.4 });
+    else { CH.mom.root.visible = false; H.move(HALF(2), BAR(3) - 1, [X - 0.75, 8.5, -4.0], [X - 0.75, 11.0, -22.5], 58, { push: 0.08, drift: -0.4 }); }
   } else if (f < BAR(5)) {
     // ---- 4 he lifts Dad up to his open mouth (Mom covers her eyes, Hex grabs his head) ... 5 SLURP: he licks Dad like a lollipop
-    const lift = sm((f - BAR(3)) / 26), src = V(5.0, 10.6, -22.5), dst = V(1.2, 18.2, -19.6);
-    monster(MX2, MZ2, 0, { ...legs(0.08 + 0.15 * cosb(b)), shRX: -1.6, shRZ: 0.1, elR: -0.8, shLX: -0.3, elL: -0.4, neckX: -0.1, waistX: -0.04 }, { R: src.lerp(dst, lift) });
+    const lift = sm((f - BAR(3)) / 26), src = V(-4.4, 10.6, -22.5), dst = V(-5.0, 18.0, -22.0);
+    monster(MX2, MZ2, 0, { ...legs(0.08 + 0.15 * cosb(b)), shRX: -1.6, shRZ: 0.1, elR: -0.8, shLX: -0.3, elL: -0.4, neckX: -0.1, neckY: LICKY * lift, neckX: 0.15, waistX: -0.04 }, { L: V(-3.4, 9.5, -25.0), R: src.lerp(dst, lift).add(V(-X, 0, 0).set(0.12 * Math.sin(f * 0.45), 0.15 * Math.sin(f * 0.6) + 0.1 * Math.sin(f * 1.1), 0)) });
     heldDad(A, "ankle", 0.15, { shLZ: -1.0, shRZ: 1.0, shLX: -0.5, shRX: -0.5, elL: -0.6, elR: -0.6, hipLX: -0.3 * Math.sin(b * TAU), hipRX: 0.3 * Math.sin(b * TAU) }, f >= LICKED ? "shock" : "horror");
     if (f >= BAR(4)) {   // the lick: the tongue grows out of his mouth and sweeps up Dad's whole body
       const u = (f - BAR(4)) / (BAR(5) - BAR(4)), hb = B.headBox, out = u < 0.12 ? sm(u / 0.12) : u > 0.72 ? 1 - sm((u - 0.72) / 0.2) : 1;
-      B.tongue.visible = out > 0.02; const len = 0.12 + 0.8 * out, ang = HP + lerp(0.7, -0.5, sm((u - 0.08) / 0.55));
-      B.tongue.scale.set(1.7, len, 0.45); B.tongue.rotation.x = ang;
-      B.tongue.position.set(hb.c.x, hb.c.y - 0.3 * hb.s[1] + Math.cos(ang) * (len + 0.34) * 0.5, hb.c.z + 0.42 * hb.s[2] + Math.sin(ang) * (len + 0.34) * 0.5);
+      B.tongue.visible = out > 0.02; const len = 0.12 + 1.0 * out, ang = HP + lerp(0.7, -0.5, sm((u - 0.08) / 0.55)), tz = TONGUEZ;   // out of his mouth and sideways to Dad
+      B.tongue.scale.set(1.7, len, 0.45); B.tongue.rotation.set(ang, 0, tz);
+      const td = new THREE.Vector3(0, 1, 0).applyEuler(B.tongue.rotation).multiplyScalar(1.34 * len * 0.5);
+      B.tongue.position.set(hb.c.x + td.x, hb.c.y - 0.3 * hb.s[1] + td.y, hb.c.z + 0.42 * hb.s[2] + td.z);
       B.dripAt(f, CH.dad, LICKED);
     }
     if (f < BAR(4)) {
-      if (f < HALF(3)) H.move(BAR(3), HALF(3) - 1, [X - 4.5, 6.0, -3], [X + 1.8, 12.5, -20.5], 44, { push: 0.06, rise: 0.5 });
-      else { put("mom", -3.6, -12.5, Math.PI - 0.25, { shLX: -1.95, shLZ: 0.48, elL: -1.75, shRX: -1.95, shRZ: -0.48, elR: -1.75, neckX: 0.15 }, "horror");
-        put("hex", 0.4, -11.5, Math.PI + 0.2, { shLX: -2.7, shLZ: 0.5, elL: -1.4, shRX: -2.7, shRZ: -0.5, elR: -1.4, neckX: -0.3 }, "horror");
-        H.move(HALF(3), BAR(4) - 1, [X - 2.0, 5.4, -23.5], [X - 1.6, 4.8, -11.8], 46, { push: 0.07, drift: 0.3 }); }
-    } else H.move(BAR(4), BAR(5) - 1, [X - 11.0, 13.5, -12.5], [X + 2.4, 14.2, -20.3], 44, { push: 0.07, drift: 0.35 });
+      if (f < HALF(3)) H.move(BAR(3), HALF(3) - 1, [X - 4.5, 6.0, -3], [X - 1.2, 11.5, -20.5], 50, { push: 0.06, rise: 0.5 });
+      else { put("mom", -3.4, -12.5, Math.PI - 0.25, { shLX: -1.95, shLZ: 0.48, elL: -1.75, shRX: -1.95, shRZ: -0.48, elR: -1.75, neckX: 0.15 }, "horror");
+        put("hex", 0.2, -11.5, Math.PI + 0.2, { shLX: -2.7, shLZ: 0.5, elL: -1.4, shRX: -2.7, shRZ: -0.5, elR: -1.4, neckX: -0.3 }, "horror");
+        H.move(HALF(3), BAR(4) - 1, [X - 1.6, 5.2, -24.0], [X - 1.6, 4.6, -11.8], 58, { push: 0.04, drift: 0.3 }); }
+    } else H.move(BAR(4), BAR(5) - 1, [X - 0.5, 11.0, -4.0], [X - 1.8, 14.6, -22.0], 60, { push: 0.06, drift: 0.3 });
   } else if (f < BAR(9)) {
     // ---- 6-9: Santa. The sleigh crash-lands, Santa pulls the monster down by the ear, gives Hex a present, the dads step out, the hand.
     if (f < HALF(5)) {   // 6a the sleigh comes down out of the sky and skids to a stop behind him; he freezes, Dad still at his mouth
       const u = (f - BAR(5)) / (HALF(5) - BAR(5)), land = sm(u / 0.7), skid = sm((u - 0.62) / 0.38);
-      const sx = lerp(X + 36, X + SLX + 3, land) - 3 * skid, sy = 24 * Math.pow(1 - land, 2) + GROUND + (u > 0.62 && u < 0.8 ? 0.6 * Math.sin((u - 0.62) / 0.18 * Math.PI) : 0);
-      B.sleigh.visible = true; B.sleigh.position.set(sx, sy, SLZ); B.sleigh.rotation.set(0, 0, -0.18 * (1 - land) + 0.05 * Math.sin(u * 20) * (1 - skid)); H.actor(B.sleigh);
-      B.deer.forEach((d, i) => { d.g.visible = true; d.g.position.set(sx - 9.2 - 5.6 * i, sy + (u < 0.66 ? 2.4 * (1 - land) : 0), SLZ); d.g.rotation.set(0, -HP, 0); B.anim(d, u < 0.8 ? "running" : "idle", f / 30); H.actor(d.g); });
-      const sa = put("santa", 0, SLZ, -HP + 0.4, { shRX: -2.9, shRZ: 0.2 }, "smile"); sa.root.position.set(sx + 0.6, sy + 1.25, SLZ + 0.3);
-      monster(MX2, MZ2, 0, { ...legs(0.1), shRX: -1.6, shRZ: 0.1, elR: -0.8, shLX: -0.3, shLZ: 0.2, elL: -0.4, neckX: -0.25, neckY: -0.5 }, { R: V(1.2, 18.2, -19.6) });
+      const sz = lerp(SLZ - 40, SLZ - 3, land) + 3 * skid, sy = 30 * (1 - land) + GROUND + (u > 0.62 && u < 0.8 ? 0.6 * Math.sin((u - 0.62) / 0.18 * Math.PI) : 0);
+      B.sleigh.visible = true; B.sleigh.position.set(X + SLX, sy, sz); B.sleigh.rotation.set(0, SLRY, 0.05 * Math.sin(u * 20) * (1 - land)); H.actor(B.sleigh);
+      B.deer.forEach((d, i) => { d.g.visible = true; d.g.position.set(X + SLX, sy + (u < 0.66 ? 2.4 * (1 - land) : 0), sz + 10.0 + 5.6 * i); d.g.rotation.set(0, Math.PI, 0); B.anim(d, u < 0.8 ? "running" : "idle", f / 30); H.actor(d.g); });
+      const sa = put("santa", SLX, 0, 0.5, { shRX: -2.9, shRZ: 0.2 }, "smile"); sa.root.position.set(X + SLX, 0, sz + 3.6); feetOn(A, sa, B.floorAt(X + SLX, sz + 3.6));   // he stands in the front footwell, waving
+      monster(MX2, MZ2, 0, { ...legs(0.1), shRX: -1.6, shRZ: 0.1, elR: -0.8, shLX: -0.3, shLZ: 0.2, elL: -0.4, neckX: -0.25, neckY: -0.5 }, { R: V(-5.0 + 0.12 * Math.sin(f * 0.45), 18.0 + 0.15 * Math.sin(f * 0.6) + 0.1 * Math.sin(f * 1.1), -22.0) });
       heldDad(A, "ankle", 0.15, { shLZ: -1.0, shRZ: 1.0, elL: -0.6, elR: -0.6 }, "shock");
-      put("hex", 0.6, -11.5, Math.PI + 0.3, POSES.shock(), "shock"); put("mom", -3.6, -12.5, Math.PI - 0.1, POSES.shock(), "shock");
-      H.move(BAR(5), HALF(5) - 1, [X + 14.0, 6.0, -17.0], [X + 0.0, 5.0, -42], 56, { push: 0.1, drift: -0.5 });
+      put("hex", 1.2, -11.5, Math.PI + 0.3, POSES.shock(), "shock"); put("mom", -3.0, -12.5, Math.PI - 0.1, POSES.shock(), "shock");
+      H.move(BAR(5), HALF(5) - 1, [X - 1.0, 6.0, 3.0], [X - 0.5, 10.0, -35], 58, { push: 0.04, drift: -0.3 });
       H.night([X, 0, -36]);
     } else if (f < BAR(6)) {   // 6b Santa has him by the ear: the 17-foot son pulled down to his dad's height, pouting; he drops Dad
       const u = sm((f - HALF(5)) / 9);
-      monster(MX2, MZ2, 0, mix({ ...legs(0.1), shRX: -1.6, shRZ: 0.1, elR: -0.8, shLX: -0.3, elL: -0.4 }, { ...SQUAT, neckY: -0.45, neckZ: -0.1 }, u), { R: V(1.2, 18.2, -19.6).lerp(V(5.2, 4.6, -19.5), u), L: V(-3.4, 4.6, -20.0) });
-      const hb = B.headBox, ear = L.headG.localToWorld(new THREE.Vector3(hb.c.x + hb.s[0] / 2 + 0.12, hb.c.y - 0.15 * hb.s[1], hb.c.z));
+      monster(MX2, MZ2, 0, mix({ ...legs(0.1), shRX: -1.6, shRZ: 0.1, elR: -0.8, shLX: -0.3, elL: -0.4 }, { ...SQUAT, neckY: -0.45, neckZ: -0.1 }, u), { R: V(-5.0, 18.0, -22.0).lerp(V(3.6, 3.2, -23.0), u), L: V(-2.6, 2.8, -24.5) });
+      const hb = B.headBox, ear = L.headG.localToWorld(new THREE.Vector3(hb.c.x - hb.s[0] / 2 - 0.12, hb.c.y - 0.15 * hb.s[1], hb.c.z));
       const sa = CH.santa; sa.root.visible = true; sa.root.rotation.set(0, 0, 0);
-      reach(A, sa, [ear.x + 1.6, GROUND, ear.z - 2.4], -0.45, { shLX: -2.6, shLZ: -0.1, neckX: -0.1 }, "smile", ["shLX", "shLZ", "shLY"], () => sa.L.wr.localToWorld(new THREE.Vector3(0, -0.3, 0)), ear);
+      reach(A, sa, [ear.x - 2.0, GROUND, ear.z + 0.6], HP - 0.3, { shRX: -2.6, shRZ: 0.1, neckX: -0.1 }, "angry", ["shRX", "shRZ", "shRY"], () => sa.R.wr.localToWorld(new THREE.Vector3(0, -0.3, 0)), ear);
       if (f < DROPF) heldDad(A, "ankle", 0.15, { shLZ: -1.0, shRZ: 1.0, elL: -0.6, elR: -0.6 }, "shock");
-      else { const v = cl((f - DROPF) / 8), D = put("dad", 7.6, -18.6, -0.5, v < 1 ? { shLZ: -1.2, shRZ: 1.2, knL: 0.4, knR: 0.4 } : { ...POSES.shock(), knL: 0.25, knR: 0.25, hipLX: -0.12, hipRX: -0.12, anL: -0.12, anR: -0.12 }, "shock");
+      else { const v = cl((f - DROPF) / 8), D = put("dad", 0.6, -16.5, -0.2, v < 1 ? { shLZ: -1.2, shRZ: 1.2, knL: 0.4, knR: 0.4 } : { ...POSES.shock(), knL: 0.25, knR: 0.25, hipLX: -0.12, hipRX: -0.12, anL: -0.12, anR: -0.12 }, "shock");
         if (v < 1) D.root.position.y += 7 * (1 - v) * (1 - v); }
-      H.move(HALF(5), BAR(6) - 1, [X + 6.5, 5.5, -11.0], [X + 2.0, 5.2, -22.5], 46, { push: 0.08, drift: 0.4 });
+      H.move(HALF(5), BAR(6) - 1, [X - 3.0, 9.0, -4.0], [X - 1.4, 5.5, -22], 56, { push: 0.05, drift: 0.3 });
     } else {
       // the monster stays down at his dad's height (bars 7-9); the sleigh + reindeer rest where they landed
       const sb = (f - BAR(6)) / BEAT;
-      B.sleigh.visible = true; B.sleigh.position.set(X + SLX, GROUND, SLZ); B.sleigh.rotation.set(0, 0, 0); H.actor(B.sleigh);
-      B.deer.forEach((d, i) => { d.g.visible = true; d.g.position.set(X + SLX - 9.2 - 5.6 * i, GROUND, SLZ); d.g.rotation.set(0, -HP, 0); B.anim(d, "idle", f / 30); H.actor(d.g); });
+      B.parked(f, "idle", H);
       if (f < BAR(7)) {   // 7 the present. a: Santa holds it out, the tag to Hex (and us, over Hex's shoulder). b: the lid pops, a baby reindeer jumps onto Hex's head
-        monster(MX2, MZ2, 0, { ...SQUAT, neckY: 0.3 + 0.05 * Math.sin(sb), neckZ: 0.2 }, { R: V(5.2, 4.6, -19.5), L: V(-3.4, 4.6, -20.0) });
-        const sa = put("santa", 2.4, -17.4, 0.3, f < HALF(6) ? { shRX: -1.35, shRZ: 0.05 } : { shRX: -0.15 }, "smile");
+        monster(MX2, MZ2, 0, { ...SQUAT, neckY: 0.3 + 0.05 * Math.sin(sb), neckZ: 0.2 }, { R: V(3.6, 3.2, -23.0), L: V(-2.6, 2.8, -24.5) });
+        const sa = put("santa", 4.8, -17.2, 0.1, { shRX: -0.15 }, "smile");
         const hx = put("hex", 1.0, -12.2, Math.PI + 0.3, f < HALF(6) ? { shRX: -0.6, shLX: -0.6, elL: -0.4, elR: -0.4, neckX: 0.15 } : { shRX: -1.25, shLX: -1.25, shLZ: 0.35, shRZ: -0.35, elL: -0.3, elR: -0.3, neckX: -0.3 }, f < LIDF ? "shock" : "laugh");
         B.present.visible = true; H.actor(B.present);
-        if (f < HALF(6)) { H.hold(B.present, sa, "present"); B.present.rotation.y = 0.3; }
-        else { H.hold(B.present, hx, "present"); B.present.rotation.y = 0.3; }
+        if (f < HALF(6)) { hx.root.visible = false;   // 7a Hex's POV: Santa holds the present out to us in both hands (hands reach its sides, measured)
+          const C = V(4.8, 2.6, -15.4), hL = () => sa.L.wr.localToWorld(new THREE.Vector3(0, -0.3, 0)), hR = () => sa.R.wr.localToWorld(new THREE.Vector3(0, -0.3, 0));
+          let q = reach(A, sa, [X + 4.8, GROUND, -17.2], 0.1, { shLX: -1.2, shRX: -1.2, neckX: 0.1 }, "smile", ["shLX", "shLZ", "elL"], hL, C.clone().add(new THREE.Vector3(0.82, 0, 0)));
+          q = reach(A, sa, [X + 4.8, GROUND, -17.2], 0.1, q, "smile", ["shRX", "shRZ", "elR"], hR, C.clone().add(new THREE.Vector3(-0.82, 0, 0)));
+          B.present.position.set(C.x, C.y - 0.6, C.z); B.present.rotation.set(0, 0.1, 0); H.actor(B.present); }
+        else { sa.root.visible = false; H.hold(B.present, hx, "present"); B.present.rotation.y = 0.3; }
         const lu = cl((f - LIDF) / 8); B.lid.position.y = B.lidY + 5 * lu - 3 * lu * lu; B.lid.rotation.z = 1.2 * lu;
         if (f >= LIDF + 2) {   // the baby reindeer: jumps up out of the box, lands on Hex's head (on his hair)
           const bb = B.baby, hd = hx.headG.getWorldPosition(new THREE.Vector3()), top = new THREE.Box3().setFromObject(hx.headG).max.y - 0.15, p0 = B.present.position.clone().add(new THREE.Vector3(0, 1.0, 0));
           const t = cl((f - LIDF - 2) / 12); bb.g.visible = true; bb.g.position.set(...arc(p0.toArray(), [hd.x, top, hd.z], 2.4, t)); bb.g.rotation.set(0, 0.3, 0);
           B.anim(bb, t < 1 ? "jump" : "idle2", (f - LIDF) / 30); H.actor(bb.g);
         }
-        if (f < HALF(6)) H.move(BAR(6), HALF(6) - 1, [X + 6.8, 6.0, -6.0], [X + 3.4, 4.4, -16.4], 36, { push: 0.07, drift: 0.2 });
-        else H.move(HALF(6), BAR(7) - 1, [X - 5.4, 5.8, -19.0], [X + 0.9, 4.9, -12.4], 40, { push: 0.07, drift: -0.3 });
+        if (f < HALF(6)) H.move(BAR(6), HALF(6) - 1, [X + 3.4, 5.6, -3.5], [X + 3.4, 4.9, -17.0], 56, { push: 0.06, drift: 0.2 });
+        else H.move(HALF(6), BAR(7) - 1, [X + 3.8, 6.4, -18.0], [X + 1.0, 5.8, -12.2], 46, { push: 0.05, drift: -0.2 });
       } else if (f < BAR(8)) {   // 8 out of the dark at the top of the street: 20 dads in Santa hats, alive, waving. "He never ate them."
         const t = f - BAR(7);
-        DK.forEach((k, i) => { const r = Math.floor(i / 5), c = i % 5, x = -7.2 + 3.6 * c + (r % 2 ? 1.0 : -0.4), z = -57 - 4.6 * r + 0.11 * t;
-          put(k, x, z, 0, { ...POSES.walk(0.32 * t + i, 0.9), ...(i % 2 ? POSES.wave(t + i * 3) : {}) }, ["smile", "laugh", "grin"][i % 3], H.blink(5 * i)); });
-        H.move(BAR(7), BAR(8) - 1, [X + 0.5, 14.5, -45.5], [X, 2.5, -66], 50, { push: 0.07, drift: 0.3 });
+        DK.forEach((k, i) => { const [x, r] = MARCH[i], z = -68 - 7.0 * r + 0.08 * t, x1 = x;
+          put(k, x1, z, 0, { ...POSES.walk(0.24 * t + i, 0.6), ...(r === 0 && i !== 1 ? POSES.wave(t + i * 3) : {}) }, ["smile", "laugh", "grin"][i % 3], H.blink(5 * i)); });
+        H.move(BAR(7), BAR(8) - 1, [X, 27, -40], [X, 3.5, -73], 56, { push: 0.03, drift: 0 });
         H.night([X, 0, -62]);
       } else {   // 9 his big wet eyes look at his dad; Santa takes his huge hand. "He just missed his dad."
-        monster(MX2, MZ2, 0, { ...SQUAT, neckY: -0.3, neckZ: -0.15, neckX: 0.1 }, { R: V(3.7, 3.3, -17.4), L: V(-3.4, 4.6, -20.0) });
+        monster(MX2, MZ2, 0, { ...SQUAT, neckY: -0.3, neckZ: -0.15, neckX: 0.1 }, { R: V(3.7, 3.3, -17.4), L: V(-2.6, 2.8, -24.5) });
         const hb = B.headBox; B.tears.forEach((tr, i) => { tr.visible = true; const sd = i % 2 ? 1 : -1, run = i > 1 ? fr((f - BAR(8)) / 40) : 0;
           tr.position.set(hb.c.x + sd * 0.27 * hb.s[0], hb.c.y + 0.12 * hb.s[1] - run * 0.35 * hb.s[1], hb.c.z + hb.s[2] / 2 + 0.03); tr.scale.setScalar(i > 1 ? 0.7 : 1.0); });
         const sa = CH.santa; sa.root.visible = true; sa.root.rotation.set(0, 0, 0); const tg = gR();
-        reach(A, sa, [tg.x + 1.4, GROUND, tg.z - 0.4], -0.35, { shLX: -0.5, shLZ: -0.2, neckX: -0.35, neckY: 0.5 }, "smile", ["shLX", "shLZ", "shLY"], () => sa.L.wr.localToWorld(new THREE.Vector3(0, -0.3, 0)), tg);
-        H.move(BAR(8), BAR(9) - 1, [X - 0.5, 4.8, -3.5], [X + 3.6, 4.6, -20.0], 50, { push: 0.07, drift: -0.3 });
+        reach(A, sa, [tg.x + 2.6, GROUND, tg.z - 0.4], -0.35, { shLX: -0.5, shLZ: -0.2, neckX: -0.35, neckY: 0.5 }, "smile", ["shLX", "shLZ", "shLY"], () => sa.L.wr.localToWorld(new THREE.Vector3(0, -0.3, 0)), tg.clone().add(new THREE.Vector3(1.3, 0.1, 0)));
+        H.move(BAR(8), BAR(9) - 1, [X + 2.8, 5.8, 3.5], [X + 2.6, 5.4, -20.0], 54, { push: 0.03, drift: -0.3 });
       }
     }
   } else {
     // ---- 10 DROP 2: everyone dances: Santa does his son's exact move, the 20 dads, Mom, Dad (hair still up), Hex with the baby reindeer on his head
     const c0 = b - 40;
-    monster(MX2, -44, 0, mPendulum(b));
-    put("santa", -3.2, -27, 0.1, sPendulum(b), "smile");
-    const hx = put("hex", 0.4, -21.5, 0, pump(b), "laugh", H.blink(3)); put("mom", -5.4, -24.5, 0.1, pump(b + 0.02), "laugh", H.blink(11)); put("dad", 5.6, -24.0, -0.1, pump(b + 0.04), "laugh", H.blink(19));
-    DK.forEach((k, i) => { const r = Math.floor(i / 5), c = i % 5; put(k, -7.0 + 3.5 * c + (r % 2 ? 1.75 : 0) - (r % 2 && c === 4 ? 14 : 0), -31.5 - 4.0 * r, 0, [pump, stepClap][r % 2](c0 + 0.01 * i), ["laugh", "grin", "smile"][i % 3], H.blink(7 * i)); });
+    monster(4.0, -70, 0, mPendulum(b));
+    put("santa", 0, -36, 0.1, sPendulum(b), "smile");
+    const hx = put("hex", 0, -22, 0, pump(b), "laugh", H.blink(3)); put("mom", -4.6, -29, 0.1, pump(b + 0.02), "laugh", H.blink(11)); put("dad", 4.6, -29, -0.1, pump(b + 0.04), "laugh", H.blink(19));
+    DK.forEach((k, i) => { if (!PARTY[i]) return; const [x, z] = PARTY[i]; put(k, x, z, 0, [pump, stepClap][i % 2](c0 + 0.01 * i), ["laugh", "grin", "smile"][i % 3], H.blink(7 * i)); });
     const bb = B.baby; bb.g.visible = true; const hd = hx.headG.getWorldPosition(new THREE.Vector3()); bb.g.position.set(hd.x, new THREE.Box3().setFromObject(hx.headG).max.y - 0.15, hd.z); bb.g.rotation.set(0, 0, 0); B.anim(bb, "jump", f / 30); H.actor(bb.g);
-    B.deer.forEach((d, i) => { d.g.visible = true; d.g.position.set(X - 12.5, 0.5, -34 - 7 * i); d.g.rotation.set(0, 0, 0); B.anim(d, "jump", f / 30 + i * 0.3); H.actor(d.g); });
-    H.move(BAR(9), END - 1, [X + 0.5, 17.5, 2], [X + 0.2, 3.5, -32], 50, { push: 0.08, drift: -0.5 });
+    B.parked(f, "idle", H);   // the sleigh stays parked; its two reindeer fly loops in the sky over the party
+    B.deer.forEach((d, i) => { const ph = (f - BAR(9)) / 30 * 2.2 + i * Math.PI; d.g.position.set(X + (i ? 11 : -9) + 1.5 * Math.sin(ph), 14 + 1.5 * Math.sin(2 * ph), -60 + 2 * Math.cos(ph)); d.g.rotation.set(0.15 * Math.sin(2 * ph), Math.PI + 0.4 * Math.sin(ph), 0); B.anim(d, "running", f / 30 + i * 0.3); });
+    H.move(BAR(9), END - 1, [X, 22, -4], [X, 5, -36], 56, { push: 0.04, drift: 0 });
   }
   if (DBGON) { const v = (o) => o ? o.toArray().map((q, i) => (q - (i === 0 ? X : 0)).toFixed(1)).join(",") : "-", vis = (k) => CH[k].root.visible;
     console.log(`DBG f${f} gripR ${vis("lanky") ? v(gR()) : "-"} gripL ${vis("lanky") ? v(gL()) : "-"} head ${vis("lanky") ? v(L.headG.getWorldPosition(new THREE.Vector3())) : "-"} dad ${vis("dad") ? v(CH.dad.headG.getWorldPosition(new THREE.Vector3())) : "-"} hex ${vis("hex") ? v(CH.hex.headG.getWorldPosition(new THREE.Vector3())) : "-"} santa ${vis("santa") ? v(CH.santa.headG.getWorldPosition(new THREE.Vector3())) : "-"}`); }
