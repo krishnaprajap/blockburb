@@ -1,6 +1,6 @@
 # TOWN-TEST 2: We Live Inside a Snow Globe (the owner's pick, 12 Dec 2026)
 **Status:** SCRIPT OK'd by the owner (12 Dec 2026: "ok script is good, use same song" = TEST 1's Jingle Bells Funk). Santa painted from
-the owner's photo (`santa.glb`). Waiting for the voice (4 lines, one take; the build chat splits it). Nothing built yet. Next: a new Sonnet chat builds it.
+the owner's photo (`santa.glb`). The owner's voice is in (`work/voice_owner_original.mp3`, measured below). Next: the build (a new Sonnet chat). Nothing built yet. Next: a new Sonnet chat builds it.
 **What it tests:** TEST 1's format (a ~17 s phonk loop with the monster, 10K+ views) + a world like the shark's-mouth reel the owner
 loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch" in `hq/ANALYTICS.md` with the tag [test-dance].
 
@@ -33,6 +33,14 @@ loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch"
 - "Every Christmas Eve, somebody shakes it.": a little spooky, lean on "somebody".
 - "Even Santa goes flying.": laughing.
 - "AGAIN!": shouted, thrilled, like a kid getting off a ride.
+
+## The owner's take (12 Dec 2026): `work/voice_owner_original.mp3`, untouched
+5.93 s, mono 44.1 kHz, peak -3.1 dBFS, clear. All 4 lines in one take (Whisper base.en + the energy gaps):
+- line 1 "In this town, we live inside a snow globe." 0.02-1.72 s: **"globe." ends ~1.65-1.72 s (the gate's limit 2.2 s: OK at x1.0, no speed-up)**;
+  a 0.22 s pause after "town," (0.42-0.64 s): cut it to ~0.06 s like TEST 1 (PROCESS box 6), in silence only.
+- line 2 "Every Christmas Eve, somebody shakes it." 2.04-3.57 s · line 3 "Even Santa goes flying." 3.85-4.95 s
+- line 4 "AGAIN!" 5.15-5.66 s (only 0.2 s after "flying": split it there and place it on bar 8).
+- Split points (mid-silence): 1.88 s, 3.71 s, 5.05 s. Never stretch past x1.08 (`hq/MISTAKES.md` I1); TEST 1's `fit_voice.py` is the model.
 
 ## The story in one breath
 Our town is inside a snow globe. A giant hand grabs it and the shake throws everyone around: the family, Santa, the reindeer, the
