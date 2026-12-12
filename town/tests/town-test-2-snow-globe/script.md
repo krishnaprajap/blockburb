@@ -1,5 +1,6 @@
 # TOWN-TEST 2: We Live Inside a Snow Globe (the owner's pick, 12 Dec 2026)
-**Status:** SCRIPT, waiting for the owner's OK + the voice + the Santa photo. Nothing built yet.
+**Status:** SCRIPT OK'd by the owner (12 Dec 2026: "ok script is good, use same song" = TEST 1's Jingle Bells Funk). Waiting for
+the voice (4 lines, one take) + the Santa photo and link. Nothing built yet. Next: a new Sonnet chat builds it.
 **What it tests:** TEST 1's format (a ~17 s phonk loop with the monster, 10K+ views) + a world like the shark's-mouth reel the owner
 loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch" in `hq/ANALYTICS.md` with the tag [test-dance].
 
