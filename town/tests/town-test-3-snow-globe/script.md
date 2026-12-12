@@ -1,5 +1,5 @@
 # TOWN-TEST 3: We Live Inside a Snow Globe (the owner's idea, 12 Dec 2026)
-**Status:** SCRIPT written (Opus chat, 12 Dec 2026), waiting for the owner's OK + the voice. Nothing built yet. Next: a new Sonnet chat builds it.
+**Status:** SCRIPT OK'd by the owner (12 Dec 2026: "ok script is good"). Voice = the owner's fish.audio "Roblox rant" voice (like Ep04; run voice.py with `--raw`, fit with voicefit, never stretch past x1.08). Waiting for the voice. Next: a new Sonnet chat builds it.
 **What it tests:** TEST 1's short music-loop format (17 s, 10K+ views, 66.7% stayed) with the leak fixed: music + motion from 0.00, the
 danger on screen at frame 0, the first shake by ~3 s. Log "stayed to watch" in `hq/ANALYTICS.md` with the tag [test-dance].
 
