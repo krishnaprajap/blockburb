@@ -1,6 +1,6 @@
 # TOWN-TEST 2: We Live Inside a Snow Globe (the owner's pick, 12 Dec 2026)
-**Status:** SCRIPT OK'd by the owner (12 Dec 2026: "ok script is good, use same song" = TEST 1's Jingle Bells Funk). Waiting for
-the voice (4 lines, one take) + the Santa photo and link. Nothing built yet. Next: a new Sonnet chat builds it.
+**Status:** SCRIPT OK'd by the owner (12 Dec 2026: "ok script is good, use same song" = TEST 1's Jingle Bells Funk). Santa painted from
+the owner's photo (`santa.glb`). Waiting for the voice (4 lines, one take; the build chat splits it). Nothing built yet. Next: a new Sonnet chat builds it.
 **What it tests:** TEST 1's format (a ~17 s phonk loop with the monster, 10K+ views) + a world like the shark's-mouth reel the owner
 loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch" in `hq/ANALYTICS.md` with the tag [test-dance].
 
@@ -12,10 +12,13 @@ loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch"
   to make the script more interesnting and engageng"
 
 ## The models (sent by the owner, 12 Dec 2026; in this folder)
-- `santa.stl`: a blocky Santa figure (Blender export, 94,264 triangles, 1.9 tall, Z up). One mesh with **no colours**: blocky body,
-  arms and legs, a Santa hat with a pom-pom, a big sculpted beard + moustache, a round nose, smiling closed eyes, a belt + buckle,
-  fur cuffs. Source + licence unknown (asked). Colours come from the owner's photo (asked); until then: red suit + hat, white fur +
-  beard, black belt + boots, gold buckle, skin face, rosy nose.
+- `santa.stl`: the owner's blocky Santa figure (Blender export, 94,264 triangles, 1.9 tall, Z up, one mesh, no colours; sculpted beard +
+  moustache, round nose, closed eyes). Source + licence unknown (the link was asked for).
+- **`santa.glb` = the one to use** (12 Dec 2026): `santa.stl` painted from the owner's photo `santa_reference.webp` by `paint_santa.py`
+  (red suit + hat, white fur + beard + eyebrows, skin face + ears, salmon nose, black belt, gold buckle with a dark centre, slate gloves +
+  boots, an open mouth; **open eyes added** as in the photo: brown irises, highlights, lid arcs, lashes). Split into 6 posable nodes:
+  `body` (origin at the feet) > `head` (neck), `armL`/`armR` (shoulders), `legL`/`legR` (hips); Y up, face toward +Z, 1.9 units tall:
+  scale to Santa's height in town units. Vertex colours, flat shading. Preview vs the photo: `santa_preview.jpg`.
 - `sleigh.glb`: "Santa Claus's Sleigh" by unleasharun (Sketchfab), **CC BY 4.0**: red sleigh, gold runners, a seat, a sack + presents,
   a lantern. Static. Its 9 textures shrunk 2048 -> 1024 px (`shrink_glb.py`: 18 MB -> 3.5 MB, looks the same).
 - `reindeer.glb`: "Animated Deer | Blockbench" by 3DartSam (Sketchfab), **CC BY 4.0**: a blocky deer with antlers, 8 animations
@@ -83,8 +86,7 @@ time, never scared (she's done this every year); (3) at 1.4 s the hand is the mo
 **For TEST 1's viewers:** it's him again, and this time he's the DJ of the whole town.
 
 ## What I need from the owner
-1. **The Santa photo** (the picture you saw when you downloaded him) so his colours match it exactly, and **where he's from** (the link),
-   to check he's free to use. If he isn't, we build our own blocky Santa that looks the same.
+1. ~~The Santa photo~~ received (12 Dec 2026) and Santa painted to match it (`santa.glb`). Still useful: the link where he came from (licence).
 2. **The voice:** the 4 lines in your own voice, like TEST 1.
 3. **Music:** TEST 1's Jingle Bells Funk again (we have it; it's the monster's song now). Send another Christmas phonk only if you want a different one.
 

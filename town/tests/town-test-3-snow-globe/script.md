@@ -19,9 +19,7 @@ danger on screen at frame 0, the first shake by ~3 s. Log "stayed to watch" in `
   10.4 s animation. **Make the glass clear** (the owner): near-colourless, low alpha, bright specular + rim highlights so it still reads as glass.
 - `jingle_bell_rock.mp3` = Bobby Helms, "Jingle Bell Rock" (the owner's file, 2:24.9, 48 kHz stereo). Copyrighted like the owner's 6 songs:
   keep the video **under 60 s**. On Instagram pick the same song from IG's own music library if the upload gets muted.
-- Santa = **TEST 2's Santa** (`../town-test-2-santas-son/script.md`: our blocky build in the colours of `santa_reference.webp`, rigged like the cast;
-  never ship the STL). Whichever test is built first builds him; the other reuses him. Reindeer = `../town-test-2-snow-globe/reindeer.glb`
-  (3DartSam, CC BY 4.0, 8 animations).
+- Santa = **TEST 2's painted Santa** (`../town-test-2-snow-globe/santa.glb`: built from the owner's photo, 6 posable parts, open eyes); reuse it, never rebuild. Reindeer = `../town-test-2-snow-globe/reindeer.glb` (3DartSam, CC BY 4.0, 8 animations).
 
 ## The song (measured 12 Dec 2026: Whisper word times + an onset grid, not guessed)
 - **~121 BPM** (beat 0.496 s, bar 1.985 s). Intro guitar riff 0.24-4.4 s (loud) · quiet tail 4.5-6.2 s · pickup 6.25 s ·
@@ -121,7 +119,7 @@ towns: he does this to everyone).
 - **The shake:** camera shake + tilt on the beat, people on keyed arcs, loose things with `S.physics`. Allowed in allow.txt + here:
   people in the air during the shakes, faces squished on the inside of the glass, the pile in the snowbank, Hex + Dad holding the
   present together, the high-five, Santa's mittens on the globe, Santa bouncing off his ceiling.
-- **Santa's face** must have open eyes at frame 0 (the `star` rule): TEST 2's build has them.
+- **Santa's face** must have open eyes at frame 0 (the `star` rule): the painted `santa.glb` has them.
 - **Music (music format, like TEST 1):** the track from 1.48 s, lines 1-3 over the intro, lines 4-5 in the song's gaps (17.5 s + 21.1 s,
   measured from the Whisper times above), a light duck under each line, the last hit at the 23.32 s downbeat. Gate: the first sentence
   ends by 2.2 s, no music hole over 0.8 s, the last hit 0.6 s or less from the end, the 6 shake SFX in key (`in_key()`).
