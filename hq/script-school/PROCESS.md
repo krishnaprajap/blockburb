@@ -119,6 +119,9 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 12 Dec 2026 | TOWN-TEST 2 | "nah bro something more good this is garbage" -> "Dad Wants a Rematch" rejected + deleted. Lesson (again): Dad's
+  sprinkler/robot/mic-drop vs the monster = a parent's habit made literal, a sitcom; the owner wants TEST 1's vibe with a threat, a world
+  twist or a spectacle. 3 pitches in `town/README.md` (TOWN-TEST 2): Dad Pressed Play, His Mom Is 40 Feet, We Live in His Snow Globe.
 - 12 Dec 2026 | TOWN-TEST 2 | "write a similar reel to this we want a reel again to go 10k ... keep aside the 14 video ideas / lets do this first"
   -> `town/tests/town-test-2-dad-rematch/` "Dad Wants a Rematch": TEST 1's format (one line + phonk + the monster, a ~17 s loop) with what it
   lacked: "my dad" in the first sentence, an anchor by ~4 s, and an ending that answers it ON the last hit (the gate's music rule: no silent tail).
