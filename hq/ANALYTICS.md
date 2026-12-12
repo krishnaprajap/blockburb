@@ -36,7 +36,7 @@ one spoken line; a seasonal song; a hard cut that loops) beat every 26-59 s stor
 once (115% viewed). One data point, helped by the date (11 Dec) and phonk being big: repeat the format once (a TOWN-TEST 2) before reading it
 as a rule. The monster is our first breakout character (+18 subs from one video): bring him back (rule 6, same cast back). Weak spot: likes =
 1.0% of views (earlier videos 1.3-1.7%; loops count as views, so the share drops). Still to log: its stayed-to-watch % (the video's Engagement tab).
-**12 Dec 2026 (owner): TOWN-TEST 1 passed 10K views.**
+**12 Dec 2026 (owner): TOWN-TEST 1 passed 10K views; 66.7% stayed to watch (33.3% swiped), 92 likes.** Likely leak: frame 0 + the first 2.1 s were frozen and silent (no beat until "phonk." ended) and the line had no danger (2-sec box 6 open). TOWN-TEST 2 starts on the drop at 0.00 with everyone moving.
 
 ## Retention curves (vidIQ -> YouTube Analytics, 10 Dec 2026; the channel is linked, Claude pulls these itself now)
 API numbers, 1-10 Dec 2026 ("views" count from the first frame since Aug 2026; "engaged" = views past the first seconds):
