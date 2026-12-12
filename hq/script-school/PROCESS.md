@@ -119,6 +119,7 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 12 Dec 2026 | TOWN-TEST 2 | picked pitch 1 + "santa saves his dad and gives present to hex" / "make it more interesting and fun so that kids enjoy it" -> `town/tests/town-test-2-santas-son/` Sorry About My Son (the monster = Santa's son; kid gags: upside-down Dad, juggling, the lick, pulled by the ear, a baby reindeer); "ok" = approved.
 - 12 Dec 2026 | TOWN-TEST 2 | "nah bro something more good this is garbage" -> "Dad Wants a Rematch" rejected + deleted. Lesson (again): Dad's
   sprinkler/robot/mic-drop vs the monster = a parent's habit made literal, a sitcom; the owner wants TEST 1's vibe with a threat, a world
   twist or a spectacle. 3 pitches in `town/README.md` (TOWN-TEST 2): Dad Pressed Play, His Mom Is 40 Feet, We Live in His Snow Globe.
