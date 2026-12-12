@@ -1,0 +1,16 @@
+# one regex per line = an INTENDED contact (also written in script.md "Allowed contacts"). Everything else must be 0.
+# the whole town sits/lies in the snowbank after the landing (f468+): the story says so
+sitting
+lying
+# the present is carried / held in fists, then ripped open; the mini globe is held (script.md)
+present into
+mini into
+into present
+into mini
+# the paper shreds fly off the wrapping the hands rip (script.md)
+into paper
+paper into
+# Mom swings round the lamp post at the street corner (f300-352, script.md): her hand holds the pole
+mom into prop@0.0,0.0,0.0
+# the high five at the very end (f633+): Hex and Dad slap hands upside down (script.md)
+hex into dad
