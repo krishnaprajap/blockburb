@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Anton,167,&H00FFFFFF&,&H00FFFFFF&,&H00261724&,&H80000000&,0,0,0,0,100,100,1,0,1,11,4,2,90,90,556,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.09,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}IN {\c&H00FFFFFF&}THIS {\c&H00FFFFFF&}TOWN
+Dialogue: 0,0:00:00.09,0:00:00.23,Cap,,0,0,556,,{\c&H00FFFFFF&}IN {\c&H004AD8FF&}THIS {\c&H00FFFFFF&}TOWN
+Dialogue: 0,0:00:00.23,0:00:00.61,Cap,,0,0,556,,{\c&H00FFFFFF&}IN {\c&H00FFFFFF&}THIS {\c&H004AD8FF&}TOWN
+Dialogue: 0,0:00:00.61,0:00:00.67,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}A {\c&H00FFFFFF&}MONSTER {\c&H00FFFFFF&}EATS {\c&H00FFFFFF&}ONE
+Dialogue: 0,0:00:00.67,0:00:00.87,Cap,,0,0,556,,{\c&H00FFFFFF&}A {\c&H004AD8FF&}MONSTER {\c&H00FFFFFF&}EATS {\c&H00FFFFFF&}ONE
+Dialogue: 0,0:00:00.87,0:00:01.11,Cap,,0,0,556,,{\c&H00FFFFFF&}A {\c&H00FFFFFF&}MONSTER {\c&H004AD8FF&}EATS {\c&H00FFFFFF&}ONE
+Dialogue: 0,0:00:01.11,0:00:01.35,Cap,,0,0,556,,{\c&H00FFFFFF&}A {\c&H00FFFFFF&}MONSTER {\c&H00FFFFFF&}EATS {\c&H004AD8FF&}ONE
+Dialogue: 0,0:00:01.35,0:00:01.57,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}DAD {\c&H00FFFFFF&}A {\c&H00FFFFFF&}YEAR
+Dialogue: 0,0:00:01.57,0:00:01.69,Cap,,0,0,556,,{\c&H00FFFFFF&}DAD {\c&H004AD8FF&}A {\c&H00FFFFFF&}YEAR
+Dialogue: 0,0:00:01.69,0:00:02.23,Cap,,0,0,556,,{\c&H00FFFFFF&}DAD {\c&H00FFFFFF&}A {\c&H004AD8FF&}YEAR
+Dialogue: 0,0:00:02.23,0:00:02.35,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}THIS {\c&H00FFFFFF&}YEAR
+Dialogue: 0,0:00:02.35,0:00:02.69,Cap,,0,0,556,,{\c&H00FFFFFF&}THIS {\c&H004AD8FF&}YEAR
+Dialogue: 0,0:00:02.69,0:00:02.85,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}HE {\c&H00FFFFFF&}PICKED {\c&H00FFFFFF&}MINE
+Dialogue: 0,0:00:02.85,0:00:02.99,Cap,,0,0,556,,{\c&H00FFFFFF&}HE {\c&H004AD8FF&}PICKED {\c&H00FFFFFF&}MINE
+Dialogue: 0,0:00:02.99,0:00:04.24,Cap,,0,0,556,,{\c&H00FFFFFF&}HE {\c&H00FFFFFF&}PICKED {\c&H004AD8FF&}MINE
+Dialogue: 0,0:00:13.04,0:00:13.14,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}HE {\c&H00FFFFFF&}NEVER {\c&H00FFFFFF&}ATE {\c&H00FFFFFF&}THEM
+Dialogue: 0,0:00:13.14,0:00:13.26,Cap,,0,0,556,,{\c&H00FFFFFF&}HE {\c&H004AD8FF&}NEVER {\c&H00FFFFFF&}ATE {\c&H00FFFFFF&}THEM
+Dialogue: 0,0:00:13.26,0:00:13.44,Cap,,0,0,556,,{\c&H00FFFFFF&}HE {\c&H00FFFFFF&}NEVER {\c&H004AD8FF&}ATE {\c&H00FFFFFF&}THEM
+Dialogue: 0,0:00:13.44,0:00:14.54,Cap,,0,0,556,,{\c&H00FFFFFF&}HE {\c&H00FFFFFF&}NEVER {\c&H00FFFFFF&}ATE {\c&H004AD8FF&}THEM
+Dialogue: 0,0:00:14.91,0:00:15.03,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}HE {\c&H00FFFFFF&}JUST {\c&H00FFFFFF&}MISSED
+Dialogue: 0,0:00:15.03,0:00:15.17,Cap,,0,0,556,,{\c&H00FFFFFF&}HE {\c&H004AD8FF&}JUST {\c&H00FFFFFF&}MISSED
+Dialogue: 0,0:00:15.17,0:00:15.37,Cap,,0,0,556,,{\c&H00FFFFFF&}HE {\c&H00FFFFFF&}JUST {\c&H004AD8FF&}MISSED
+Dialogue: 0,0:00:15.37,0:00:15.53,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}HIS {\c&H00FFFFFF&}DAD
+Dialogue: 0,0:00:15.53,0:00:16.37,Cap,,0,0,556,,{\c&H00FFFFFF&}HIS {\c&H004AD8FF&}DAD
