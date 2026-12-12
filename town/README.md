@@ -100,11 +100,12 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   Every check GREEN except ONE: the first sentence ("phonk.") ends at 2.38 s (max 2.2) even at the x1.08 fit cap: the owner re-records
   the line ~10% faster (ElevenLabs speed 1.2), then Claude refits it (`python3 fit_voice.py`) and moves DROP/EVEN/NF to the new take.
 - **TOWN-TEST 2, 3 more pitches** (12 Dec 2026, another chat): `tests/town-test-2/pitches.md` (He Eats One Dad a Year · Don't Let Mom See · Stop Dancing = Snowman; all start ON the drop at 0.00). The owner picks ONE of the 4.
-- **TOWN-TEST 2 "Dad Wants a Rematch"** (the owner's ask, 12 Dec 2026, after TEST 1 passed 10K: "write a similar reel ... keep aside the
-  14 video ideas, lets do this first"): TEST 1's format, now a dance battle. Hex: "In this town, a 17-foot monster out-danced my dad.
-  Tonight, Dad wants a rematch." Dad and the monster trade moves (the crowd ducks his sprinkler, then joins his crew, even Mom); Dad drops
-  his Santa hat like a mic, the monster drops his huge one on Dad on the last hit. Hook test 3/3, 2-sec 8/8. **SCRIPT, waiting for the
-  owner's OK + the track (my pick: a Carol of the Bells phonk; or TEST 1's song) + the voice:** `tests/town-test-2-dad-rematch/script.md`.
+- **TOWN-TEST 2** (the owner's ask, 12 Dec 2026, after TEST 1 passed 10K: "write a similar reel ... keep aside the 14 video ideas, lets do
+  this first"). "Dad Wants a Rematch" (a dad-vs-monster dance-off) was REJECTED ("garbage"). 3 new pitches, waiting for the owner's pick:
+  1 **Dad Pressed Play** (my pick): "In this town, phonk wakes a 17-foot monster. Dad just pressed play." Every beat he is closer (a roof,
+  a car, right behind Dad); on the last hit his finger reaches over Dad's shoulder and presses REPLAY (the loop). 2 **His Mom Is 40 Feet**:
+  the family dances in a wall to hide him from his giant mom, his head pops up on every beat; she grabs his ear and starts dancing too
+  (needs a Tripo mom model). 3 **We Live in His Snow Globe**: the ground shakes on every beat; the pull-back: he is shaking the globe to phonk.
 - **Reference study (10 Dec 2026, owner):** 37 downloaded videos of one viral "In this town" channel (~500K views each), on the PC in
   `~\Downloads\Mobile Devices` (`engine/research/videos.txt`; the first run found research-videos empty). The owner runs `.\research.cmd` (videos stay on the PC) -> `hq/script-school/viral/local/` (transcripts, frame 0,
   shot sheets: cuts, camera, light). Then Claude breaks down their hook, script and animation style (`analyze.py --dir local` + the sheets,
