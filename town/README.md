@@ -91,7 +91,7 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
 - **TOWN-TEST 1 "Jingle Bell Phonk"** (the owner's idea, 10 Dec 2026, before Ep07): a ~20-30 s dance loop. Hex: "In this town, everyone
   dances to jingle bell phonk. Even him.", then the owner's phonk track drops and everyone in Santa hats dances emotes on the beat, a giant
   creepy monster (new, `lanky`) too; at the end everyone freezes, he keeps going. Script OK'd: the owner sent the voice + the track
-  (11 Dec 2026: `Jingle Bells Funk`, 129 BPM, drop at 6.04 s; the line + 8 bars = ~17.5 s). Plan + measurements: `tests/town-test-1-jingle-phonk/script.md`.
+  (11 Dec 2026: `Jingle Bells Funk`, 129 BPM, drop at 6.04 s; the line + 8 bars = ~17.5 s). Plan + measurements: `tests/town-test-1-jingle-phonk/script.md`. **POSTED 11 Dec 2026: 8.5K views in its first 18 h = the channel's best start (2x v1.03), 115% viewed, +18 subs, 15 comments; numbers + lessons: `hq/ANALYTICS.md` "First 18 hours".**
   **BUILT (11 Dec 2026, 17.6 s):** 5 dancers (Hex, Mom, Dad, Nana, a ginger girl) + the monster, 10 shots cut on downbeats, the gate's new
   `"format": "music"` (hookcheck: the music must run from the first sentence to the end; mix.py: the music at the voice's own level).
   **v2 (11 Dec 2026, 17.4 s):** the owner's take 2 (x1.0, "phonk." 1.98 s) + **the owner's own monster model** (`monster.glb`, Tripo):

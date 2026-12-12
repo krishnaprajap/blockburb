@@ -9,7 +9,33 @@ TOWN rows: start Notes with the group [anime] / [movie-tv] / [original] (owner's
 | v1.03 It Rained 300 Dads Today | 4 Dec 2026 (18:58) | 58.9% | 41.1% | First 24 h, YouTube: **6,548 views** (Shorts feed 6.3K, search 179, other 44). Watch time 22.1 h = avg 12.2 s of 0:26, so the people who stay watch ~20 s (~77%). 29 likes (0.4%), +4 subs. Retention curve: not enough data yet. The leak is the first second, not the story. Few likes/subs: the twist (dad + milk) is a joke people know, and the 1 s end card sits between the punchline and the replay. |
 | v1.04 You Laughed? You Lost. (You Laugh, You Lose, Part 1) | 5 Dec 2026 | ? | ? | **1.4K views** (owner, 6 Dec; stayed % not sent yet). Flop: see "v1.04 flop" below + hq/MISTAKES.md F2. |
 | TOWN ep05 Mom's Battery | Dec 2026 (date not sent) | **65.6%** | 34.4% | [original] YouTube, since published (owner, 10 Dec 2026): **3.6K views**. Our best stayed-to-watch so far (v1.01: 60.7%). The owner: "this type is working, let's make more" -> the TOWN anchor rule (town/README.md). Frame 0 = ONE idea with a family stake: Mom asleep at the table, a big "1%" over her head, hook text "MY MOM IS ALMOST DEAD". Its first 5 s scored only 65 at the gate (the floor): hookscore again didn't predict the result. |
-| TOWN ep06 Dad's Snore | 10 Dec 2026 | (pending) | (pending) | [original] Posted 10 Dec 2026 (owner). Title "In This Town, Silence Kills You at 2:14 AM"; cover = frame 0 (Hex awake in bed, the monster's red eyes + claws at the window, "DAD STOPPED SNORING"). First episode built on the 2-SECOND TEST + `star` checks; hook 95. Log stayed-to-watch after ~24 h. |
+| TOWN ep06 Dad's Snore | 10 Dec 2026 | (pending) | (pending) | [original] Posted 10 Dec 2026 (owner). Title "In This Town, Silence Kills You at 2:14 AM"; cover = frame 0 (Hex awake in bed, the monster's red eyes + claws at the window, "DAD STOPPED SNORING"). First episode built on the 2-SECOND TEST + `star` checks; hook 95. Log stayed-to-watch after ~24 h. 12 Dec 2026 (owner's Studio): 1.3K views, 22 likes, 1 comment (1.2K in its first 18 h). |
+| TOWN-TEST 1 Jingle Bell Phonk (0:17) | 11 Dec 2026 (~19:00) | (pending) | (pending) | [test-dance] **8.5K views in its first 17 h 57 min: the channel's best start (1 of 9; v1.03 300 Dads had 4.7K in the same window) and already past v1.03's lifetime 8,330.** Average % viewed **115.2%** (it loops), 86 likes, **15 comments** (the others: 1 each), **+18 subs** (the channel: +21 in the 28 days before), 24.8 watch hours. Traffic (realtime, 48 h): Shorts feed 8,082, search 318, channel pages 29, other features 27, browse 15; still 222 views/hour at 18 h. Posted as "A 17-Foot Monster Out-Danced My Dad #cristmas #roblox #phonk" (the owner's hashtags; "#cristmas" is misspelled), cover = `thumbnail.jpg`. Stayed-to-watch % not sent yet. |
+
+## First 18 hours, every video (Studio "Top recent videos", owner, 12 Dec 2026)
+The fairest comparison we have: every video's views in its own first 17 h 57 min.
+
+| # | Video | Length | First 18 h |
+|---|---|---|---|
+| 1 | TOWN-TEST 1 A 17-Foot Monster Out-Danced My Dad | 0:17 | **8.5K** |
+| 2 | v1.03 It Rained 300 Dads Today | 0:26 | 4.7K |
+| 3 | TOWN ep05 Mom's Been on 1% Battery for 12 Years | 0:57 | 2.9K |
+| 4 | v1.02 Grandpa Didn't Say a Word for 7 Days | 0:29 | 1.7K |
+| 5 | TOWN ep03 My Twin Stopped Copying Me at 3:12 AM | 0:59 | 1.7K |
+| 6 | v1.04 Everyone Got Superpowers at 13 Except Me | 0:50 | 1.5K |
+| 7 | TOWN ep04 When Room 404 Knocks, You Get 5 Days | 0:57 | 1.4K |
+| 8 | v1.01 His Shadow Followed Him Home at 12:00 AM | 0:29 | 1.3K |
+| 9 | TOWN ep06 In This Town, Silence Kills You at 2:14 AM | 0:57 | 1.2K |
+
+Channel, 28 days to 10 Dec 2026 (before the test): 21.6K views, 11.3K engaged, **61.3% stayed to watch**, 199 likes, +21 subs (37 in all on 12 Dec),
+Shorts feed 96.1%, monthly audience 10.7K, new viewers 99.7% (casual 0.3%, regular 0.0%: nobody comes back yet). Videos growing the audience
+(new viewers who returned, 90 days): v1.03 High, v1.02 Moderate, v1.01 Low.
+
+**What TOWN-TEST 1 says (12 Dec 2026):** a 17 s music loop (ONE absurd picture: a 17-foot creepy monster in a Santa hat dancing with the family;
+one spoken line; a seasonal song; a hard cut that loops) beat every 26-59 s story by ~2x in its first 18 hours, and people watch it more than
+once (115% viewed). One data point, helped by the date (11 Dec) and phonk being big: repeat the format once (a TOWN-TEST 2) before reading it
+as a rule. The monster is our first breakout character (+18 subs from one video): bring him back (rule 6, same cast back). Weak spot: likes =
+1.0% of views (earlier videos 1.3-1.7%; loops count as views, so the share drops). Still to log: its stayed-to-watch % (the video's Engagement tab).
 
 ## Retention curves (vidIQ -> YouTube Analytics, 10 Dec 2026; the channel is linked, Claude pulls these itself now)
 API numbers, 1-10 Dec 2026 ("views" count from the first frame since Aug 2026; "engaged" = views past the first seconds):
