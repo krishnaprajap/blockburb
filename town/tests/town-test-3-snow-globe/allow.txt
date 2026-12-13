@@ -1,16 +1,15 @@
 # one regex per line = an INTENDED contact (also written in script.md "Allowed contacts"). Everything else must be 0.
-# the whole town sits/lies in the snowbank after the landing (f468+): the story says so
-sitting
-lying
-# the present is carried / held in fists, then ripped open; the mini globe is held (script.md)
-present into
-mini into
-into present
-into mini
-# the paper shreds fly off the wrapping the hands rip (script.md)
-into paper
-paper into
-# Mom swings round the lamp post at the street corner (f300-352, script.md): her hand holds the pole
-mom into prop@0.0,0.0,0.0
-# the high five at the very end (f633+): Hex and Dad slap hands upside down (script.md)
-hex into dad
+# after the landing (f468+) the whole town sits in the snowbank (the story says so)
+^f(4[6-9][0-9]|5[0-9][0-9]|6[0-2][0-9]|63[0-2]) (hex|dad|mom|nana|ginger) sitting
+# the present is held in the fists (shallow contact only), then ripped open; the mini globe is held (shallow)
+^f[0-9]+ present into (hex|dad|mom) depth 0\.[0-9]
+^f[0-9]+ (hex|dad) into present depth 0\.[0-9]
+^f(49[6-9]|5[0-4][0-9]) mini into (hex|dad) depth 0\.[0-9]
+^f(49[6-9]|5[0-4][0-9]) (hex|dad) into mini depth 0\.[0-9]
+# the paper shreds fly off the wrapping the hands rip
+^f(49[6-9]|5[0-4][0-9]) (hex|dad) into paper
+^f(49[6-9]|5[0-4][0-9]) paper into
+# Mom swings round the lamp post at the street corner (f296-356): her hand holds the pole
+^f(29[6-9]|3[0-4][0-9]|35[0-6]) mom into prop@0\.0,0\.0,0\.0
+# the high five at the very end: Hex and Dad slap hands upside down
+^f6[3-6][0-9] hex into dad

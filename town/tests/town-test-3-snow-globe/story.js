@@ -276,13 +276,13 @@ function bonk(f) {
 
 // Hex + Dad curl round the present, facing each other with the ball between their fists (f96-181); tilting like a tumbling football
 const pairC = (f) => orb(f, [1, 15, -3], [5, 6, 5], [2.0, 1.7, 1.8], [0, 1, 0]);
-const pairQ = (f) => { const t = f - 96; return Qz(0.06 * t).multiply(Qx(0.02 * t)); };
-function pairOf(f, side) { const C = pairC(f), q = pairQ(f), v = new AA.THREE.Vector3(side * 3.7, -2.95, 0).applyQuaternion(q);
+const pairQ = (f) => { const t = f - 96; return Qz(0.5 * Math.sin(0.07 * t)).multiply(Qx(0.25 * Math.sin(0.05 * t))); };
+function pairOf(f, side) { const C = pairC(f), q = pairQ(f), v = new AA.THREE.Vector3(side * 4.8, -2.95, 0).applyQuaternion(q);
   return { p: [C[0] + v.x, C[1] + v.y, C[2] + v.z], q: q.clone().multiply(Qy(side * -HP)), pose: "hold", face: side < 0 ? "horror" : "shock" }; }
 const TRK = {
   hex: [[0, () => ({ p: [0, 0, -3], e: [0, 0.3, 0], pose: "look", face: "shock" })],
         [96, (f) => pairOf(f, -1)],
-        [182, (f) => ({ p: orb(f, [-4, 17, 2], [6, 5, 2.5], [1.9, 1.6, 1.7], [1, 2, 0]), e: [0.4 + 0.05 * (f - 182), 0.3, 0.6 * Math.sin(f * 0.07)], pose: "hold", face: "horror" })],
+        [182, (f) => ({ p: orb(f, [-4, 17, 2], [6, 5, 2.5], [1.9, 1.6, 1.7], [1, 2, 0]), e: [0.4 * Math.sin(f * 0.06), 0.3, 0.6 * Math.sin(f * 0.07)], pose: "hold", face: "horror" })],
         [300, (f) => ({ p: orb(f, [-4, 17, 2], [6, 5, 2.5], [1.5, 1.2, 1.7], [1, 0, 2]), e: [0.5 * Math.sin(f * 0.08), 0.3, 0.7 * Math.sin(f * 0.06)], pose: "flail", face: "laugh" })],
         [426, (f) => { const k = sm((f - 426) / 40); return { p: [lerp(-4, ground[0], k), lerp(16, 0, k * k), lerp(2, ground[2], k)], e: [0.4 * (1 - k), 0.3, 0.3 * (1 - k)], pose: k > 0.97 ? "sit" : "flail", face: "shock" }; }],
         [481, (f) => ({ p: [ground[0], 0, ground[2]], e: [0, 0.35 + 0.2 * Math.min(1, (f - 481) / 20), 0], pose: f < 549 ? "unwrap" : "pump", face: "grin" })],
@@ -310,7 +310,7 @@ const TRK = {
          [481, () => ({ p: [4.4, 0, 2.5], e: [0, -0.6, 0], pose: "sit", face: "smile" })],
          [633, (f) => { const t = clamp(f, 633, HIT) - 633; return { p: [15 - 0.05 * t, 13 + 0.1 * t, -11], e: [Math.PI, Math.PI + 0.3, 0.1], pose: "float", face: "smile" }; }]],
   ginger: [[0, () => ({ p: [-8, 0, 1], e: [0, 0.4, 0], pose: "look", face: "worried" })],
-           [96, (f) => ({ p: orb(f, [8, 11, 9], [4, 4, 2.5], [2.0, 1.7, 1.9], [0, 2, 1]), e: [0.3 * f / 30, 0.4, 0.8 * Math.sin(f * 0.09)], pose: "flail", face: "laugh" })],
+           [96, (f) => ({ p: orb(f, [8, 11, 9], [4, 4, 2.5], [2.0, 1.7, 1.9], [0, 2, 1]), e: [0.4 * Math.sin(f * 0.05), 0.4, 0.8 * Math.sin(f * 0.09)], pose: "flail", face: "laugh" })],
            [426, (f) => { const k = sm((f - 426) / 40); return { p: [lerp(8, -9.5, k), lerp(14, 0, k * k), lerp(9, 3, k)], e: [0.3 * (1 - k), 0.6, 0], pose: k > 0.97 ? "sit" : "flail", face: "laugh" }; }],
            [481, () => ({ p: [-9.5, 0, 3], e: [0, 0.7, 0], pose: "cheer", face: "laugh" })],
            [633, (f) => { const t = clamp(f, 633, HIT) - 633; return { p: [-12 + 0.05 * t, 11 + 0.12 * t, 3], e: [0.2, 0.5, -0.4], pose: "flail", face: "laugh" }; }]],
@@ -357,11 +357,11 @@ export function shot(f, A) {
   // the round present: in Dad's arms (f0-96), then between Hex's and Dad's fists, until they rip it open (f496); then the mini globe (Santa's house) from f500
   const pr = B.present, wr = (c, s2) => c[s2].wr.getWorldPosition(new V()), hx = wr(CH.hex, "R"), hl = wr(CH.hex, "L"), dl = wr(CH.dad, "L"), dr = wr(CH.dad, "R");
   const quad = hx.clone().add(hl).add(dl).add(dr).multiplyScalar(0.25), camP = () => (S.cam ? new V(...S.cam.pos) : new V(0, 0, 200));
-  if (f < 496) { H.actor(pr); pr.position.copy(f < 96 ? dl.clone().add(dr).multiplyScalar(0.5) : (f < 182 || f >= 426 ? quad : hx.clone().add(hl).multiplyScalar(0.5))); pr.position.y = Math.max(pr.position.y, 3.1); pr.rotation.set(0, 0, 0); B.tag.position.set(0, -1.95, 0.2); B.tag.visible = f >= 108; }
+  if (f < 496) { H.actor(pr); { const pc = pairC(f), hug = dl.clone().add(dr).multiplyScalar(0.5).add(new V(0, 0.2, 1.15).applyQuaternion(CH.dad.root.quaternion)); pr.userData.hug = hug; pr.userData.pw = new V(X + pc[0], pc[1], pc[2]); }
+  if (f >= 96 && f < 102) pr.position.copy(pr.userData.hug).lerp(pr.userData.pw, sm((f - 96) / 6)); else pr.position.copy(f < 96 ? dl.clone().add(dr).multiplyScalar(0.5).add(new V(0, 0.2, 1.15).applyQuaternion(CH.dad.root.quaternion)) : (f < 182 || f >= 426 ? quad : hx.clone().add(hl).multiplyScalar(0.5).add(new V(0, 0.3, 1.45).applyQuaternion(CH.hex.root.quaternion)))); pr.position.y = Math.max(pr.position.y, 3.1); pr.rotation.set(0, 0, 0); B.tag.position.set(0, -1.95, 0.2); B.tag.visible = f >= 108; }
   else pr.visible = false;
-  console.log('DBG', f, pr.position.toArray().map((v) => v.toFixed(1)).join(','), 'dl', dl.toArray().map((v) => v.toFixed(1)).join(','), 'room', B.room.position.y.toFixed(1));
   const mini = B.mini; mini.visible = false;
-  if (f >= 496 && f < 549) { H.actor(mini); const k = sm((f - 496) / 8), c0 = f < 525 ? quad : hx.clone().add(hl).multiplyScalar(0.5); mini.scale.setScalar(0.2 + 0.8 * k); mini.position.copy(c0).add(new V(0, -0.9 * k, 0)); mini.rotation.set(0, 0.5 * Math.sin((f - 496) * 0.1), 0); }
+  if (f >= 496 && f < 549) { H.actor(mini); const k = sm((f - 496) / 8), c0 = f < 525 ? quad : hx.clone().add(hl).multiplyScalar(0.5); mini.scale.setScalar(0.15 + 0.6 * k); mini.position.copy(c0).add(new V(0, -1.3 * k, 0).add(new V(0, 0, 1.0 * k).applyQuaternion(CH.hex.root.quaternion))); mini.rotation.set(0, 0.5 * Math.sin((f - 496) * 0.1), 0); }
   B.shreds.forEach((m, i) => { const t = (f - 496) / 30; m.visible = t > 0 && t < 1.2; if (!m.visible) return; const a = i * 2.4, v = [Math.cos(a) * (3 + i % 3), 4 + (i % 4) * 1.2, Math.sin(a) * (3 + i % 2)];
     { const dn = new V(v[0], 0, v[2]).normalize().multiplyScalar(1.9); m.position.set(quad.x + dn.x + v[0] * t, Math.max(0.1, quad.y + v[1] * t - 9 * t * t), quad.z + dn.z + v[2] * t); } m.rotation.set(t * (3 + i), t * (2 + i * 0.5), t * 4); });
   B.snowAt(f, null, 0.28, 1.3 * Math.max(SH1(f), SH2(f)));
@@ -370,14 +370,14 @@ export function shot(f, A) {
   const P = (x, y, z) => [X + x, y, z], at = (k) => people[k].p, mid2 = (a, b2) => [(a[0] + b2[0]) / 2, (a[1] + b2[1]) / 2, (a[2] + b2[2]) / 2];
   const cc = [X, GY, 0], bi = bonkIdx(f), bu = BU[bi], bh = at("dad");
   if (f < 30) H.move(0, 29, [X, 250, 255], [X, 36, -45], 52, { push: 0.12, drift: 0.5 });                                  // A the owner's shot: Santa + the globe, the mittens close
-  else if (f < 60) { const h = at("hex"); H.move(30, 59, P(h[0], 2.2, h[2] + 9.5), P(h[0], 11, h[2] - 30), 52, { push: 0.06, drift: 0.15 }); }                                // B Hex looks up, Santa's giant face behind
+  else if (f < 60) { const h = at("hex"); H.move(30, 59, P(h[0], 1.6, h[2] + 9.5), P(h[0], 15.4, h[2] - 30), 66, { push: 0.05, drift: 0.15 }); }                                // B Hex looks up, Santa's giant face behind
   else if (f < 86) H.move(60, 85, [X + 70, 225, 235], [X, 22, -30], 50, { push: 0.08, drift: -0.6 });                            // C Santa lifts the globe
   else if (f < 108) H.move(86, 107, [X - 60, 200, 180], [X, 20, -10], 52, { push: 0.1, drift: 0.8 });                              // D SHAKE 1 on "shakes"
   else if (f < 140) { const m = mid2(at("hex"), at("dad")); H.move(108, 139, P(7, 4, 16), P(m[0], m[1] + 1, m[2]), 56, { push: 0.06, drift: 0.6 }); }   // E the street lurches
-  else if (f < 182) { const m = mid2(at("hex"), at("dad")); H.move(140, 181, P(m[0] + 3, m[1] + 1, m[2] + 21), P(m[0], m[1] + 0.3, m[2]), 40, { push: 0.04, drift: 0.4 }); }   // F Hex + Dad + the tag
+  else if (f < 182) { const m = mid2(at("hex"), at("dad")); H.move(140, 181, P(m[0] + 3, m[1] + 1, m[2] + 28), P(m[0], m[1] + 0.3, m[2]), 46, { push: 0.04, drift: 0.4 }); }   // F Hex + Dad + the tag
   else if (f < 269) { const T = [cc[0] + 49 * bu[0], cc[1] + 49 * bu[1], 49 * bu[2]]; H.move(BONK[bi] - 14, BONK[bi] + 15, [X + 64 * bu[0] + 3, GY + 64 * bu[1] + 1, 64 * bu[2]], [T[0], T[1] + 1, T[2]], 38, { push: 0.1, drift: 0.5 }); }   // G the bonks, from outside
   else if (f < 299) H.move(269, 298, [X, 70, 280], [X, 30, -30], 54, { push: 0.06, drift: 0.8 });                                // H the flurry, wide
-  else if (f < 353) H.move(299, 352, P(-2, 7, 6), P(12, 9, -10), 50, { push: 0.06, drift: 0.6 });                                // I Mom swings round the lamp post
+  else if (f < 353) H.move(299, 352, P(11, 9.5, 5), P(12, 9.3, -10), 44, { push: 0.04, drift: 0.3 });                                // I Mom swings round the lamp post
   else if (f < 406) { const n = at("nana"); H.move(353, 405, P(n[0] - 2, n[1] - 5, 13), P(n[0], n[1] - 4.5, n[2]), 46, { push: 0.02, drift: 0.3 }); }   // J Nana floats past upside down
   else if (f < 426) H.move(406, 425, [X - 80, 40, 230], [X, 25, -30], 52, { push: 0.06, drift: 0.8 });                          // K Santa puts the globe down
   else if (f < 481) H.move(426, 480, P(-3, 6, 30), P(-3, 4, -3), 68, { push: 0.02, drift: 0.1 });                                // L landing in the snowbank
@@ -388,7 +388,7 @@ export function shot(f, A) {
   else { const m = mid2(at("hex"), at("dad")); H.move(633, END, P(0, m[1] + 1, 17), P(m[0], m[1] - 3.5, m[2]), 46, { push: 0.05, drift: 0.5 }); }   // Q our town flies again: the high five
   if (pr.visible) { pr.updateMatrixWorld(true); B.tag.lookAt(new V(...S.cam.pos)); }
   H.mood("amber");
-  { const cp = new V(...S.cam.pos), inside = Math.hypot(cp.x - X, cp.y - GY, cp.z) < GR; if (inside) { S.grade = Object.assign({}, S.grade, { expo: ((S.grade && S.grade.expo) || 1) * 0.72 }); } }
+  { const cp = new V(...S.cam.pos), inside = Math.hypot(cp.x - X, cp.y - GY, cp.z) < GR; if (inside) { S.grade = Object.assign({}, S.grade, { expo: ((S.grade && S.grade.expo) || 1) * 0.72, sat: ((S.grade && S.grade.sat) || 1) * 1.25 }); } }
   if (f < 28) H.hook([["SANTA SHAKES", "#ffffff"], ["OUR TOWN", "#ff3b30"]]);
   return S;
 }
