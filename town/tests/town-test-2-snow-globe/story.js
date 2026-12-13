@@ -442,7 +442,7 @@ export function shot(f, A) {
     H.move(BAR(6), BAR(7) - 1, P(-0.5, 4.0, 29), P(-0.5, 5.6, 0), 62, { push: 0.1, drift: -0.6 });
     H.mood("night"); S.look = "room";
   } else if (f < AGAIN) {  // 10a bar 8: THE REVEAL: the camera pulls out through the glass: the monster, in headphones, the globe in his claws
-    [["mom", -6.0, 4.5, 0.2], ["hex", -2.4, 6.0, 0.08], ["ginger", 3.8, 6.0, -0.12]].forEach(([k, x, z, ry], i) => stand(k, x, z, ry, pump(b + 0.1 * i), "laugh"));
+    [["mom", -6.6, 4.5, 0.2], ["hex", -2.4, 6.0, 0.08], ["ginger", 3.8, 6.0, -0.12]].forEach(([k, x, z, ry], i) => stand(k, x, z, ry, pump(b + 0.1 * i), "laugh"));   // Mom 0.6 further out: their pumping hands met at f461
     santa(P(0.8, GROUND, 3.6), 0, SDANCE(b)); ground(B.santa);
     [[-14.0, -1.0], [10.5, -1.5]].forEach(([x, z], i) => ground(deer(i, P(x, 0, z), Math.PI + (x < 0 ? 0.35 : -0.35), "walk", f / 30 + i * 0.25, 1.05)));
     dadInChimney(true); nana();

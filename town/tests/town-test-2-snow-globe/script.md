@@ -3,33 +3,9 @@
 the owner's photo (`santa.glb`). The owner's voice is in (`work/voice_owner_original.mp3`, measured below). BUILT in the script chat (owner, 12 Dec 2026:
 "stick to what we planned here dont mix them / now make the video"): story.js, audio_v001.py, episode.json, checks.txt, allow.txt. Stills gate:
 every picture check GREEN; hookcheck flagged the 11 s between "flying." and "AGAIN!" as dead air -> **the owner cut "AGAIN!" (12 Dec 2026,
-"Cut AGAIN!")**: the voice is lines 1-3 only (0.02-4.96 s); at the end the town just waves up at him and he shakes it again.
-**13 Dec 2026: DESIGNED FOR 80-90% STAYED TO WATCH (next section): a new Sonnet chat builds the gate's frame-0 check, then restages it bright;
-the 12 Dec stills gate GREEN no longer counts. Waiting for the owner's 2-line re-record (section point 6).**
+"Cut AGAIN!")**: the voice is lines 1-3 only (0.02-4.96 s); at the end the town just waves up at him and he shakes it again. Stills OK'd by the owner (13 Dec 2026, "go on"); render gate GREEN (every frame). Render: `.\render.cmd town\tests\town-test-2-snow-globe`.
 **What it tests:** TEST 1's format (a ~17 s phonk loop with the monster, 10K+ views) + a world like the shark's-mouth reel the owner
 loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch" in `hq/ANALYTICS.md` with the tag [test-dance].
-
-## 🎯 DESIGNED FOR 80-90% STAYED TO WATCH (owner, 13 Dec 2026)
-The owner: "from the next video apply all this, i want to see an engagement of near 80 to 90 in the next video ... mention in that script that
-this is designed to go near 80 to 90%". **This is that video: designed for 80-90% stayed to watch.** Every video so far sat at 61-67% (Sorry About
-My Son 63.6%, its frame 0 49% near-black night sky). The swipe happens in ~1 s, so this build changes the first second (CLAUDE.md rule 15,
-`hq/MISTAKES.md` F6, `hq/ANALYTICS.md` "The 61-67% wall"). It replaces the 12 Dec night look everywhere below.
-1. **A bright snowy day, not night.** Inside the globe: Christmas Eve in full sun, a clear blue sky through the curved glass, white snow, the string
-   lights still on; `H.day()` + `H.mood("day")`, graded up until the stills measure. Outside: a bright, cosy room, daylight pouring through a big
-   window onto the shelf (not the dark fairy-light room); the monster lit by the window + a warm rim.
-2. **Frame 0 = Hex alone, close + centred:** chest up, face mid-frame (~0.25-0.5 of the height: under the app's top bar, above the captions),
-   eyes wide, mouth open, looking up. Behind him the sunny snowy street under the glass dome, and at the top the monster's long charcoal fingers
-   closing over the glass (fingers only, never his dark face: no big dark shape). Snow falling, a push-in, the glass creaking.
-3. **Hex dressed for the globe** (face, hair, plaster + chain stay; per-story clothes, `hq/STYLE-GUIDE.md` 4): a bright red puffer jacket with white
-   trim, a green scarf, light-blue jeans, white sneakers, his Santa hat. No black hoodie: in a close-up it is the biggest dark patch on screen.
-   Mom, Dad, Nana and the girl in bright winter colours too.
-4. **No hook-text box.** The burned-in caption of line 1 carries the words from frame 0; nothing covers the glass, the fingers or Hex's face.
-5. **Measured, not judged:** frames 0-59 (the first 2 s) at mean luma 130+, near-black (luma < 40) 8% or less, colourfulness 70+ (the 38 viral
-   frame 0s: 153 / 0% / 87). The gate check is built first and planted in the selftest (MISTAKES F6). `star hex 0` + `star lanky 0` stay.
-6. **The world + its danger in the first sentence** (the one open box of 12 Dec). The owner re-records the voice as 2 lines, one take, same voice:
-   > **In this town, something shakes our snow globe.** *(the drop)* **Every Christmas Eve, even Santa goes flying.**
-   Line 1 = 8 words, ~1.7 s at the 12 Dec take's pace (the gate's limit 2.2 s); "our" = personal from the first second; the anchor ("something":
-   what is it?) lands at once and the bar-8 reveal answers it. Then HOOK TEST 3/3 + 2-sec 9/9. Keeping the 12 Dec take = 2/3 + 8/9.
 
 ## The owner's choices (12 Dec 2026, word for word)
 - "write a similar reel to this we want a reel again to go 10k ... keep aside the 14 video ideas / lets do this first"
@@ -75,28 +51,29 @@ presents. It's chaos, until the shaking falls into the beat and everyone starts 
 monster, in headphones, dancing to phonk. He peeks in, the whole town shouts "AGAIN!", and he shakes it again (the loop).
 **The twist:** the scary shake is the town's favourite Christmas ride.
 
-## 2-SECOND PACKAGE (13 Dec 2026, the 80-90% design: 9 boxes)
-1. [x] **Frame 0 = the strange thing itself, big:** the snowy town under a glass dome in full sun, giant charcoal fingers closing over the glass.
-2. [x] **A face reacting at frame 0:** Hex alone, chest up, centred, eyes wide, mouth open, looking up.
-3. [x] **Moving at frame 0:** the fingers closing, snow falling, a push-in; at ~1.4 s the cut outside: the globe on a sunny shelf, lifted.
+## 2-SECOND PACKAGE
+1. [x] **Frame 0 = the strange thing itself, big:** inside the globe, the glass sky curving over the snowy street, and a giant dark
+       hand closing around it (long charcoal fingers filling the top half, the moon blotted out).
+2. [x] **A face reacting at frame 0:** Hex, medium close-up, looking up: eyes wide, mouth open.
+3. [x] **Moving at frame 0:** the fingers closing, snow falling, a push-in; at ~1.4 s the cut outside: the globe on a shelf, lifted.
 4. [x] **On-topic sound at 0.0 s:** the snow globe's music box (Jingle Bells, tinkly) + the glass creaking under the fingers.
-5. [x] **No hook-text box:** the line-1 caption carries the words from frame 0.
-6. [x] **Voice (with the re-record):** "In this town, something shakes our snow globe." = the world + its danger in ONE sentence by ~1.7 s,
-       personal ("our") from the first second, the anchor at once. (With the 12 Dec take: open, the danger comes at ~3.6 s.)
-7. [x] **Sound-off:** frame 0 + the caption = "these people live inside a snow globe, and a giant hand is grabbing it".
-8. [x] **The gate proves it:** `checks.txt` = `star hex 0` + `star lanky 0` (+ TEST 1's `nosay "update"`, `absent patch all`).
-9. [x] **BRIGHT FRAME 0:** frames 0-59 at luma 130+, near-black 8% or less, colourfulness 70+, measured by the gate (built first).
+5. [x] **Hook text, 6 words:** WE LIVE IN (white) / A SNOW GLOBE (red), under Hex's face.
+6. [ ] **Voice:** the world in one sentence by ~1.7 s and "we" (personal) from the first second; but its danger ("somebody shakes it")
+       is in sentence 2, done by ~3.6 s (the picture shows the hand from frame 0 and the shake from ~1.9 s). Honest: not one sentence.
+7. [x] **Sound-off:** frame 0 + the hook = "these people live inside a snow globe, and a giant hand just grabbed it".
+8. [x] **The gate proves it:** `checks.txt` = `star hex 0` + `star prop:<the globe's W.ov key> 0` (+ TEST 1's `nosay "update"`,
+       `absent patch all`).
 
-## HOOK TEST 3/3 with the re-record (2/3 with the 12 Dec take)
-1. [x] The first sentence = the world + its danger as plain facts, done by ~1.7 s.
-2. [x] A personal stake by ~5 s: "our" from the first word after "In this town", and an exact time: Christmas Eve (~2.5 s).
+## HOOK TEST 2/3 (honest)
+1. [ ] The first sentence is the world as a plain fact (done ~1.7 s); its consequence comes in sentence 2 (~3.6 s).
+2. [x] A personal stake by ~5 s: "we" from the start, and an exact time: Christmas Eve.
 3. [x] No question anywhere.
 
-Cold-viewer test: after 2 s a stranger knows "these people live inside a snow globe, and something giant is shaking it". Plain fact, no riddle.
+Cold-viewer test: after 2 s a stranger knows "these people live inside a snow globe, and something giant is grabbing it". Plain fact, no riddle.
 (The shark's-mouth reel the owner loved opens the same way: the world first.)
 
 ## The picture (TEST 1's track: 129 BPM, a bar = 1.86 s, the drop at ~1.9 s; 8 bars + the hit = ~17.3 s)
-Christmas Eve (13 Dec 2026: in bright daylight now, not at night: the 80-90% section wins over this table): the TEST 1 street under a glass dome, snow, string lights. The cast: Hex, Mom, Dad, Nana, the ginger girl
+Christmas Eve at night: the TEST 1 street under a glass dome, snow, string lights. The cast: Hex, Mom, Dad, Nana, the ginger girl
 (TEST 1's family) + Santa, his sleigh, 4 reindeer + the monster outside. Every shot moving (style 2); a new gag on every bar.
 
 | when | picture | sound |
@@ -144,7 +121,7 @@ time, never scared (she's done this every year); (3) at 1.4 s the hand is the mo
 - **The gate (music format):** the first sentence ends by 2.2 s, no music hole over 0.8 s after it, the last hit 0.6 s or less from the end.
 
 ## As built (12 Dec 2026)
-- **Frame 0 (12 Dec night version, replaced by the 80-90% design):** Hex (shocked, eyes open) in front; the monster's giant face + claws loom over the glass sky (`star hex 0`, `star lanky 0`).
+- **Frame 0:** Hex (shocked, eyes open) in front; the monster's giant face + claws loom over the glass sky (`star hex 0`, `star lanky 0`).
   He stands behind the camera in every inside shot and is first seen whole in the bar-8 pull-out (the room turns with the camera).
 - **Bar 2 "Even Santa goes flying":** Santa tumbles big through the middle, the sleigh flies the other way, ONE reindeer pinballs
   round the dome (a BONK + a ripple on the glass on every beat).
@@ -155,7 +132,7 @@ time, never scared (she's done this every year); (3) at 1.4 s the hand is the mo
   snowbank, Mom head-first with her legs kicking (f280-339).
 
 ## Scores (honest)
-- **HOOK TEST 3/3 · 2-sec 9/9 with the 2-line re-record** (2/3 · 8/9 with the 12 Dec take). **Designed for 80-90% stayed to watch** (the target it is built for; the Studio number decides).
+- **HOOK TEST 2/3 · 2-sec 7/8:** the danger is in the second sentence (~3.6 s); the picture shows it from frame 0.
 - **Quality / uniqueness: not scored.** The 100-point rubric is built for 55-59 s narrated stories (200-220 words, 3 clues listed
   back); a 19-word music loop can't be scored on it honestly (the same call as TEST 1).
 - **Closest videos:** (1) "a town inside a snow globe" Christmas animations (pretty, nobody inside lives through the shake);
