@@ -154,6 +154,15 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 - Rule: **before a uniqueness score, search YouTube for "in this town" + the exact premise noun (and "we live in a ___"); any hit with the same premise = not unique, whatever the twist.
   Say what was searched in the hand-over line. A web search that finds nothing is not proof: say so, and the owner's YouTube check wins.**
 
+**🔴 F6. Stuck at 61-67% stayed-to-watch on every video; TOWN-TEST 2 shipped a dark frame 0 (13 Dec 2026).**
+- Owner: "retention still near 65 bro, i said you have to make stories which are near 80 to 90%, dont you understand" (TEST 2: 63.6%, 2.7K at 17 h).
+- Why: I kept fixing the story and the words while every video shares the same first second: a dark frame 0 (TEST 2: luma 72, 49% near-black night sky;
+  the 38 viral frame 0s: median 153, 0% near-black), a small subject in a wide shot, a text box on top. The 11 Dec lesson (bright daylight, like goopie)
+  was written for Ep07 and I didn't apply it to the tests. Measured: `hq/ANALYTICS.md` "The 61-67% wall".
+- Rule: **frame 0 is measured, not judged by eye: bright + saturated (luma 130+, under 5% near-black, colourfulness 70+), ONE character close and centred
+  with open eyes, the premise filling the frame behind them, no empty sky. A lesson learned for one series applies to every video from that day.**
+- Fix (to build in the next Sonnet chat, before any stills reach the owner): a gate check on frame 0's luma / dark share / colourfulness, planted in the selftest.
+
 ## 🔴 H. FOUND BY THE NEW CHECKS (4 Dec 2026, in the already-rendered v1.03)
 **🔴 H1. Captions over faces.** Stills never showed the captions, so nobody saw "THE ONE THAT BROKE" across the Boss's face, "HE WAS HOLDING
 MILK" across Patch's dad's face, the hook caption over dad1 and Patch. Captions sit at 0.645-0.70 of the height: **keep faces out of 0.6-0.72**.
