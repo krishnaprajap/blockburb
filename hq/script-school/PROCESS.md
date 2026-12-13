@@ -43,7 +43,8 @@ The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md ru
 The swipe happens in about 1 s, before a viewer hears 4 words. So a script is more than words: it carries its first 2 s as ONE package
 (picture + sound + hook text + voice, all saying the same strange thing and its danger), written in script.md under **2-SECOND PACKAGE**
 and checked like the words. Ep05 lost 34.4% because frame 0 was Mom asleep (eyes shut, still) with her battery OFF screen, the voice spent
-2 s on the world rule, and "Mom's almost dead" came at 5 s (`hq/MISTAKES.md` F3). All 8 boxes, or it isn't handed over:
+2 s on the world rule, and "Mom's almost dead" came at 5 s (`hq/MISTAKES.md` F3). From 13 Dec 2026 (owner: "near 80 to 90"; every video sat at 61-67%,
+`hq/MISTAKES.md` F6) box 5 changed and box 9 is new; script.md opens with **DESIGNED FOR 80-90% STAYED TO WATCH**. All 9 boxes, or it isn't handed over:
 1. [ ] **Frame 0 = the strange thing itself, big:** the impossible object, number or event the title is about (not the setup, not the place),
        readable on a phone in half a second.
 2. [ ] **A face reacting to it at frame 0:** eyes open, a strong expression (shock, horror, cry, teary, angry, worried, laugh), medium close-up
@@ -51,19 +52,23 @@ and checked like the words. Ep05 lost 34.4% because frame 0 was Mom asleep (eyes
 3. [ ] **Already moving at frame 0** (falling, flashing, glowing, fading, a push-in), and **something visibly changes by ~1.5 s**
        (a cut, a punch-in, the thing reacting).
 4. [ ] **An on-topic sound at 0.0 s** that tells the story by itself (a flatline, a low-battery chirp, a school bell, sleigh bells), not a generic whoosh.
-5. [ ] **Hook text, 3-6 words = the danger or the impossible fact**, one idea, never covering the strange thing or the face.
+5. [ ] **No hook-text box over the picture** (13 Dec 2026, CLAUDE.md rule 15): the burned-in caption of line 1 (and/or an in-world sign, screen or label)
+       carries the words from frame 0. (Until 12 Dec: 3-6 words of hook text.)
 6. [ ] **Voice: "In this town," + the rule + its danger in ONE sentence, done by ~2 s** (no pause after "town"); **personal by ~3.5 s**
        (my mom, me); **the anchor by ~4 s**.
-7. [ ] **Sound-off test:** write what a stranger knows from frame 0 + the hook text alone. If it isn't the premise and the danger, redo frame 0.
+7. [ ] **Sound-off test:** write what a stranger knows from frame 0 + the line-1 caption alone. If it isn't the premise and the danger, redo frame 0.
 8. [ ] **The gate proves it:** `checks.txt` names frame 0's stars, `star prop:<thing> 0` + `star <who> 0` (in frame, big, not under the hook
        text or the app UI, eyes open; a UI panel's name = its `W.ov` key). Required from TOWN ep06; other series set `"star0": true` in episode.json.
-Hand-over line: `hook NN · quality NN · uniqueness NN · 2-sec 8/8`. After posting, the stayed-to-watch % goes next to the package in `hq/ANALYTICS.md`,
+9. [ ] **BRIGHT FRAME 0** (13 Dec 2026, CLAUDE.md rule 15): the first 2 s bright + saturated and measured by the gate (mean luma 130+, near-black 8% or less,
+       colourfulness 70+; the 38 viral frame 0s: 153 / 0% / 87); ONE character close + centred (face above the captions, under the top bar), dressed bright
+       for the story's world; the premise filling the frame behind them; no night or empty sky (a story that is itself dark, like a basement, says why).
+Hand-over line: `hook NN · quality NN · uniqueness NN · 2-sec 9/9`. After posting, the stayed-to-watch % goes next to the package in `hq/ANALYTICS.md`,
 so we learn which box moved it.
 
 ## Pre-flight (owner's playbook, 7 Dec 2026): every box, before the owner sees a script
 - [ ] The first sentence is a plain fact (no `?`, no "If..."), done by ~2 s, and it passes the cold-viewer test.
-- [ ] The 2-SECOND TEST passes 8/8 (above): frame 0 = the strange thing big + a face reacting (eyes open) + 3-6 words of hook text (`H.hook`, complementing
-      the spoken line, not repeating it) + an on-topic sound at 0.0 s; the package is written in script.md and its stars in checks.txt.
+- [ ] The 2-SECOND TEST passes 9/9 (above): frame 0 = the strange thing big + a face reacting (eyes open), bright and measured, no hook-text box
+      (13 Dec 2026) + an on-topic sound at 0.0 s; the package is written in script.md and its stars in checks.txt.
 - [ ] 200-220 words in flowing ~9-word sentences (55-59 s, strictly under 59.5 s; the gate needs 3.4+ words/s from TOWN ep07 / EU v1.05).
 - [ ] EU + LAB: exact numbers, 3+ proofs, a countdown or escalation, and 3 planted clues, all paid off (listed back) at the end. The last line echoes the first.
 - [ ] TOWN (anchor rule): the voice opens with exactly "In this town,"; the anchor is set by ~4 s and only the end answers it; a new beat every 5-8 s;

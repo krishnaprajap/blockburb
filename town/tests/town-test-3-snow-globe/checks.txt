@@ -1,0 +1,5 @@
+nosay "update"
+star hex 30
+star santa 0
+star prop:globe 0
+absent patch all

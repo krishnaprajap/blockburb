@@ -1,0 +1,12 @@
+646 problems
+f100 hex into dad depth 0.32 a=-30999.8,13.6,-0.7 b=-30999.4,14.2,-0.8
+f470 nana head cut by the frame edge (75% in frame)
+f472 nana head cut by the frame edge (75% in frame)
+f474 nana head cut by the frame edge (74% in frame)
+f476 nana head cut by the frame edge (74% in frame)
+f478 nana head cut by the frame edge (74% in frame)
+f480 nana head cut by the frame edge (74% in frame)
+f570 dad into prop@-30961.3,84.5,17.5 part c=-30957.0,-0.0,-7.5 h=550.00,3.00,500.00 charpart c=-30997.5,0.2,-5.5 depth 0.71
+f570 nana into prop@-30961.3,84.5,17.5 part c=-30957.0,-0.0,-7.5 h=550.00,3.00,500.00 charpart c=-30994.5,0.2,4.7 depth 0.27
+f636 hex into dad depth 0.55 a=-30998.5,6.2,-5.6 b=-30999.0,6.4,-5.6
+f638 hex into dad depth 0.75 a=-30998.0,10.6,-5.1 b=-30998.4,11.3,-5.5

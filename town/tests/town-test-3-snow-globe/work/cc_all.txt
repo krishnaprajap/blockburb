@@ -1,0 +1,569 @@
+f0 present into dad depth 0.49
+f2 present into dad depth 0.48
+f4 present into dad depth 0.48
+f6 present into dad depth 0.48
+f8 present into dad depth 0.48
+f10 present into dad depth 0.48
+f12 present into dad depth 0.47
+f14 present into dad depth 0.47
+f16 present into dad depth 0.47
+f18 present into dad depth 0.47
+f20 present into dad depth 0.47
+f22 present into dad depth 0.47
+f24 present into dad depth 0.48
+f26 present into dad depth 0.48
+f28 present into dad depth 0.48
+f30 present into dad depth 0.48
+f32 present into dad depth 0.48
+f34 present into dad depth 0.48
+f36 present into dad depth 0.49
+f38 present into dad depth 0.49
+f40 present into dad depth 0.49
+f42 present into dad depth 0.49
+f44 present into dad depth 0.49
+f46 present into dad depth 0.50
+f48 present into dad depth 0.50
+f50 present into dad depth 0.50
+f52 present into dad depth 0.50
+f54 present into dad depth 0.50
+f56 present into dad depth 0.50
+f58 present into dad depth 0.50
+f60 present into dad depth 0.49
+f62 present into dad depth 0.49
+f64 present into dad depth 0.49
+f66 present into dad depth 0.49
+f68 present into dad depth 0.49
+f70 present into dad depth 0.49
+f72 present into dad depth 0.48
+f74 present into dad depth 0.48
+f76 present into dad depth 0.48
+f78 present into dad depth 0.48
+f80 present into dad depth 0.48
+f82 present into dad depth 0.47
+f84 present into dad depth 0.47
+f86 present into dad depth 0.47
+f88 present into dad depth 0.47
+f90 present into dad depth 0.47
+f92 present into dad depth 0.47
+f94 present into dad depth 0.48
+f96 present into dad depth 0.48
+f100 present into dad depth 0.43
+f182 present into hex depth 0.39
+f184 present into hex depth 0.75
+f186 present into hex depth 0.62
+f188 present into hex depth 0.91
+f190 present into hex depth 0.90
+f192 present into hex depth 0.90
+f194 present into hex depth 0.91
+f196 present into hex depth 0.87
+f198 present into hex depth 0.82
+f200 present into hex depth 0.78
+f202 present into hex depth 0.74
+f204 present into hex depth 0.71
+f206 present into hex depth 0.68
+f208 present into hex depth 0.66
+f210 present into hex depth 0.64
+f212 present into hex depth 0.63
+f214 present into hex depth 0.63
+f216 present into hex depth 0.63
+f218 present into hex depth 0.64
+f220 present into hex depth 0.64
+f222 present into hex depth 0.65
+f224 present into hex depth 0.63
+f226 present into hex depth 0.62
+f228 present into hex depth 0.64
+f230 present into hex depth 0.68
+f232 present into hex depth 0.71
+f234 present into hex depth 0.71
+f236 present into hex depth 0.74
+f238 present into hex depth 0.76
+f240 present into hex depth 0.78
+f242 present into hex depth 0.79
+f244 present into hex depth 0.79
+f246 present into hex depth 0.78
+f248 present into hex depth 0.76
+f250 present into hex depth 0.73
+f252 present into hex depth 0.70
+f254 present into hex depth 0.66
+f256 present into hex depth 0.62
+f258 present into hex depth 0.62
+f260 present into hex depth 0.64
+f262 present into hex depth 0.66
+f264 present into hex depth 0.70
+f266 present into hex depth 0.74
+f268 present into hex depth 0.79
+f270 present into hex depth 0.84
+f272 present into hex depth 0.86
+f274 present into hex depth 0.89
+f276 present into hex depth 0.92
+f278 present into hex depth 0.94
+f280 present into hex depth 0.91
+f282 present into hex depth 0.86
+f284 present into hex depth 0.82
+f286 present into hex depth 0.79
+f288 present into hex depth 0.77
+f290 present into hex depth 0.77
+f292 present into hex depth 0.78
+f294 present into hex depth 0.80
+f296 present into hex depth 0.84
+f298 present into hex depth 0.88
+f300 present into hex depth 0.91
+f302 present into hex depth 0.74
+f304 present into hex depth 0.27
+f306 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.1,9.6,-9.9 depth 0.58
+f306 present into hex depth 0.37
+f308 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.1,9.4,-9.9 depth 0.58
+f308 present into hex depth 0.26
+f310 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.1,9.6,-10.0 depth 0.57
+f312 mom into prop@0.0,0.0,0.0 part c=-30988.0,12.0,-10.0 h=0.62,0.80,0.62 charpart c=-30987.6,11.6,-9.5 depth 0.72
+f314 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.0,10.0,-10.1 depth 0.55
+f316 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30987.9,9.6,-10.1 depth 0.59
+f318 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30987.9,9.1,-10.0 depth 0.56
+f320 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30987.9,9.0,-9.9 depth 0.58
+f320 present into hex depth 0.29
+f322 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.0,9.3,-9.9 depth 0.58
+f322 present into hex depth 0.25
+f324 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.0,9.4,-9.9 depth 0.57
+f326 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.1,9.1,-9.9 depth 0.59
+f326 present into hex depth 0.39
+f328 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.1,8.7,-10.0 depth 0.55
+f328 present into hex depth 0.34
+f330 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.1,8.7,-10.1 depth 0.59
+f330 present into hex depth 0.40
+f332 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.0,9.1,-10.1 depth 0.55
+f332 present into hex depth 0.37
+f334 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30987.9,9.5,-10.1 depth 0.59
+f334 present into hex depth 0.61
+f336 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30987.9,9.5,-10.0 depth 0.57
+f336 present into hex depth 0.45
+f338 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30987.9,9.3,-10.0 depth 0.57
+f338 present into hex depth 0.34
+f340 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30987.9,9.2,-9.9 depth 0.58
+f340 present into hex depth 0.46
+f342 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.0,9.6,-9.9 depth 0.56
+f342 present into hex depth 0.26
+f344 mom into prop@0.0,0.0,0.0 part c=-30988.0,12.0,-10.0 h=0.62,0.80,0.62 charpart c=-30987.6,11.7,-10.4 depth 0.72
+f346 mom into prop@0.0,0.0,0.0 part c=-30988.0,10.5,-10.0 h=0.30,0.13,0.30 charpart c=-30988.1,10.1,-10.0 depth 0.57
+f348 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.1,9.7,-10.1 depth 0.59
+f348 present into hex depth 0.30
+f350 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30988.0,9.4,-10.1 depth 0.57
+f352 mom into prop@0.0,0.0,0.0 part c=-30988.0,6.3,-10.0 h=0.20,4.50,0.20 charpart c=-30987.9,9.5,-10.1 depth 0.58
+f362 present into hex depth 0.35
+f364 present into hex depth 0.36
+f366 present into hex depth 0.39
+f368 present into hex depth 0.49
+f370 present into hex depth 0.42
+f372 present into hex depth 0.43
+f374 present into hex depth 0.40
+f376 present into hex depth 0.40
+f378 present into hex depth 0.38
+f380 present into hex depth 0.39
+f382 present into hex depth 0.45
+f384 present into hex depth 0.37
+f386 present into hex depth 0.32
+f388 present into hex depth 0.29
+f396 present into hex depth 0.25
+f402 present into hex depth 0.32
+f404 present into hex depth 0.31
+f406 present into hex depth 0.36
+f408 present into hex depth 0.37
+f410 present into hex depth 0.46
+f412 present into hex depth 0.41
+f414 present into hex depth 0.46
+f416 present into hex depth 0.47
+f418 present into hex depth 0.37
+f420 present into hex depth 0.32
+f424 present into hex depth 0.28
+f456 present into hex depth 0.40
+f458 present into dad depth 0.29
+f460 present into dad depth 0.56
+f462 present into hex depth 0.56
+f464 present into hex depth 0.60
+f466 present into hex depth 0.53
+f468 present into hex depth 0.53
+f468 hex sitting
+f468 dad sitting
+f468 mom sitting
+f468 ginger sitting
+f468 nana sitting
+f470 present into hex depth 0.53
+f470 hex sitting
+f470 dad sitting
+f470 mom sitting
+f470 ginger sitting
+f470 nana sitting
+f472 present into hex depth 0.53
+f472 hex sitting
+f472 dad sitting
+f472 mom sitting
+f472 ginger sitting
+f472 nana sitting
+f474 present into hex depth 0.53
+f474 hex sitting
+f474 dad sitting
+f474 mom sitting
+f474 ginger sitting
+f474 nana sitting
+f476 present into hex depth 0.53
+f476 hex sitting
+f476 dad sitting
+f476 mom sitting
+f476 ginger sitting
+f476 nana sitting
+f478 present into hex depth 0.53
+f478 hex sitting
+f478 dad sitting
+f478 mom sitting
+f478 ginger sitting
+f478 nana sitting
+f480 present into hex depth 0.53
+f480 hex sitting
+f480 dad sitting
+f480 mom sitting
+f480 ginger sitting
+f480 nana sitting
+f482 present into hex depth 0.53
+f482 hex sitting
+f482 dad sitting
+f482 mom sitting
+f482 ginger sitting
+f482 nana sitting
+f484 hex sitting
+f484 dad sitting
+f484 mom sitting
+f484 ginger sitting
+f484 nana sitting
+f486 hex sitting
+f486 dad sitting
+f486 mom sitting
+f486 ginger sitting
+f486 nana sitting
+f488 hex sitting
+f488 dad sitting
+f488 mom sitting
+f488 ginger sitting
+f488 nana sitting
+f490 hex sitting
+f490 dad sitting
+f490 mom sitting
+f490 ginger sitting
+f490 nana sitting
+f492 hex sitting
+f492 dad sitting
+f492 mom sitting
+f492 ginger sitting
+f492 nana sitting
+f494 hex sitting
+f494 dad sitting
+f494 mom sitting
+f494 ginger sitting
+f494 nana sitting
+f496 hex sitting
+f496 dad sitting
+f496 mom sitting
+f496 ginger sitting
+f496 nana sitting
+f498 hex sitting
+f498 dad sitting
+f498 mom sitting
+f498 ginger sitting
+f498 nana sitting
+f500 hex sitting
+f500 dad sitting
+f500 mom sitting
+f500 ginger sitting
+f500 nana sitting
+f502 hex sitting
+f502 dad sitting
+f502 mom sitting
+f502 ginger sitting
+f502 nana sitting
+f504 hex sitting
+f504 dad sitting
+f504 mom sitting
+f504 ginger sitting
+f504 nana sitting
+f506 hex sitting
+f506 dad sitting
+f506 mom sitting
+f506 ginger sitting
+f506 nana sitting
+f508 hex sitting
+f508 dad sitting
+f508 mom sitting
+f508 ginger sitting
+f508 nana sitting
+f510 hex sitting
+f510 dad sitting
+f510 mom sitting
+f510 ginger sitting
+f510 nana sitting
+f512 hex sitting
+f512 dad sitting
+f512 mom sitting
+f512 ginger sitting
+f512 nana sitting
+f514 hex sitting
+f514 dad sitting
+f514 mom sitting
+f514 ginger sitting
+f514 nana sitting
+f516 hex sitting
+f516 dad sitting
+f516 mom sitting
+f516 ginger sitting
+f516 nana sitting
+f518 hex sitting
+f518 dad sitting
+f518 mom sitting
+f518 ginger sitting
+f518 nana sitting
+f520 hex sitting
+f520 dad sitting
+f520 mom sitting
+f520 ginger sitting
+f520 nana sitting
+f522 hex sitting
+f522 dad sitting
+f522 mom sitting
+f522 ginger sitting
+f522 nana sitting
+f524 hex sitting
+f524 dad sitting
+f524 mom sitting
+f524 ginger sitting
+f524 nana sitting
+f526 mini into hex depth 0.18
+f526 hex sitting
+f526 dad sitting
+f526 mom sitting
+f526 ginger sitting
+f526 nana sitting
+f528 hex sitting
+f528 dad sitting
+f528 mom sitting
+f528 ginger sitting
+f528 nana sitting
+f530 hex sitting
+f530 dad sitting
+f530 mom sitting
+f530 ginger sitting
+f530 nana sitting
+f532 hex sitting
+f532 dad sitting
+f532 mom sitting
+f532 ginger sitting
+f532 nana sitting
+f534 hex sitting
+f534 dad sitting
+f534 mom sitting
+f534 ginger sitting
+f534 nana sitting
+f536 hex sitting
+f536 dad sitting
+f536 mom sitting
+f536 ginger sitting
+f536 nana sitting
+f538 hex sitting
+f538 dad sitting
+f538 mom sitting
+f538 ginger sitting
+f538 nana sitting
+f540 mini into hex depth 0.16
+f540 hex sitting
+f540 dad sitting
+f540 mom sitting
+f540 ginger sitting
+f540 nana sitting
+f542 mini into hex depth 0.17
+f542 hex sitting
+f542 dad sitting
+f542 mom sitting
+f542 ginger sitting
+f542 nana sitting
+f544 mini into hex depth 0.17
+f544 hex sitting
+f544 dad sitting
+f544 mom sitting
+f544 ginger sitting
+f544 nana sitting
+f546 mini into hex depth 0.16
+f546 hex sitting
+f546 dad sitting
+f546 mom sitting
+f546 ginger sitting
+f546 nana sitting
+f548 hex sitting
+f548 dad sitting
+f548 mom sitting
+f548 ginger sitting
+f548 nana sitting
+f550 dad sitting
+f550 mom sitting
+f550 ginger sitting
+f550 nana sitting
+f552 dad sitting
+f552 mom sitting
+f552 ginger sitting
+f552 nana sitting
+f554 dad sitting
+f554 mom sitting
+f554 ginger sitting
+f554 nana sitting
+f556 dad sitting
+f556 mom sitting
+f556 ginger sitting
+f556 nana sitting
+f558 dad sitting
+f558 mom sitting
+f558 ginger sitting
+f558 nana sitting
+f560 dad sitting
+f560 mom sitting
+f560 ginger sitting
+f560 nana sitting
+f562 dad sitting
+f562 mom sitting
+f562 ginger sitting
+f562 nana sitting
+f564 dad sitting
+f564 mom sitting
+f564 ginger sitting
+f564 nana sitting
+f566 dad sitting
+f566 mom sitting
+f566 ginger sitting
+f566 nana sitting
+f568 dad sitting
+f568 mom sitting
+f568 ginger sitting
+f568 nana sitting
+f570 dad sitting
+f570 mom sitting
+f570 ginger sitting
+f570 nana sitting
+f572 dad sitting
+f572 mom sitting
+f572 ginger sitting
+f572 nana sitting
+f574 dad sitting
+f574 mom sitting
+f574 ginger sitting
+f574 nana sitting
+f576 dad sitting
+f576 mom sitting
+f576 ginger sitting
+f576 nana sitting
+f578 dad sitting
+f578 mom sitting
+f578 ginger sitting
+f578 nana sitting
+f580 dad sitting
+f580 mom sitting
+f580 ginger sitting
+f580 nana sitting
+f582 dad sitting
+f582 mom sitting
+f582 ginger sitting
+f582 nana sitting
+f584 dad sitting
+f584 mom sitting
+f584 ginger sitting
+f584 nana sitting
+f586 dad sitting
+f586 mom sitting
+f586 ginger sitting
+f586 nana sitting
+f588 dad sitting
+f588 mom sitting
+f588 ginger sitting
+f588 nana sitting
+f590 dad sitting
+f590 mom sitting
+f590 ginger sitting
+f590 nana sitting
+f592 dad sitting
+f592 mom sitting
+f592 ginger sitting
+f592 nana sitting
+f594 dad sitting
+f594 mom sitting
+f594 ginger sitting
+f594 nana sitting
+f596 dad sitting
+f596 mom sitting
+f596 ginger sitting
+f596 nana sitting
+f598 dad sitting
+f598 mom sitting
+f598 ginger sitting
+f598 nana sitting
+f600 dad sitting
+f600 mom sitting
+f600 ginger sitting
+f600 nana sitting
+f602 dad sitting
+f602 mom sitting
+f602 ginger sitting
+f602 nana sitting
+f604 dad sitting
+f604 mom sitting
+f604 ginger sitting
+f604 nana sitting
+f606 dad sitting
+f606 mom sitting
+f606 ginger sitting
+f606 nana sitting
+f608 dad sitting
+f608 mom sitting
+f608 ginger sitting
+f608 nana sitting
+f610 dad sitting
+f610 mom sitting
+f610 ginger sitting
+f610 nana sitting
+f612 dad sitting
+f612 mom sitting
+f612 ginger sitting
+f612 nana sitting
+f614 dad sitting
+f614 mom sitting
+f614 ginger sitting
+f614 nana sitting
+f616 dad sitting
+f616 mom sitting
+f616 ginger sitting
+f616 nana sitting
+f618 dad sitting
+f618 mom sitting
+f618 ginger sitting
+f618 nana sitting
+f620 dad sitting
+f620 mom sitting
+f620 ginger sitting
+f620 nana sitting
+f622 dad sitting
+f622 mom sitting
+f622 ginger sitting
+f622 nana sitting
+f624 dad sitting
+f624 mom sitting
+f624 ginger sitting
+f624 nana sitting
+f626 dad sitting
+f626 mom sitting
+f626 ginger sitting
+f626 nana sitting
+f628 dad sitting
+f628 mom sitting
+f628 ginger sitting
+f628 nana sitting
+f630 dad sitting
+f630 mom sitting
+f630 ginger sitting
+f630 nana sitting
+f632 dad sitting
+f632 mom sitting
+f632 ginger sitting
+f632 nana sitting
+f636 hex into dad depth 0.81 a=-30999.6,7.5,-6.7 b=-30999.6,7.5,-7.1

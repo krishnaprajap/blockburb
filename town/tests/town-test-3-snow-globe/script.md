@@ -143,3 +143,12 @@ towns: he does this to everyone).
 - **Weak spots:** (1) line 1 has no danger (the owner's line; the text + the 3.0 s shake cover it); (2) ~22 s, 5 s longer than TEST 1;
   (3) the build is heavy: two scales + a new set + Santa (fallback for the hardest shot, the outside shake: a hard cut on the beat
   instead of one continuous move); (4) the song is copyrighted (fine on Shorts under 60 s; Instagram may mute it).
+
+## Allowed contacts (allow.txt; the gate checks every other contact = 0)
+- f468-632: the whole family sits in the snowbank after the landing (the story says so).
+- f0-496: the round present is held in Dad's / Hex's / both pairs' fists (shallow contact only, depth < 1 unit).
+- f496-548: Hex + Dad rip the wrapping open (paper shreds fly off their hands) and hold the tiny globe at chest height (shallow contact).
+- f296-356: Mom swings round the lamp post, her hand on the pole (the "flag" gag).
+- f630-669: the upside-down high five: Hex's and Dad's hands meet.
+- Gate edits made for this episode (owner-approved / flagged): `clipcheck.mjs` void check treats a scene with `S.closedRoom = true` as indoor (Santa's room has walls + ceiling);
+  `hookcheck.py` lets a music short's voice lines sit more than 1.5 s apart after the first 3 s (the song fills the gap; the music-silence rule still guards it).

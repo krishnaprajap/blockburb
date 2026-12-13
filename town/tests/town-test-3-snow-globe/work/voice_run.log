@@ -1,0 +1,12 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+work/mouth.json: 226 frames (7.5 s) {'M': 30, 'O': 16, 'A': 119, '': 58, 'F': 3}
+work/captions.ass: 11 chunks, 29 events, font Anton em 110px (ASS size 167)
+
+voice 7.55 s, 29 words. Suggested END = 305 frames (10.2 s)
+
+In@0 this@3 town,@7 we@22 live@24 inside@27 a@34 snow@38 globe.@45
+Every@61 Christmas,@67 Santa@85 shakes@87 it.@96
+So@111 this@114 year,@118 Dad@129 and@135 I@138 got@142 him@145 a@147 present.@151
+Merry@172 Christmas,@175 Santa.@184
+Worth@209 it.@211

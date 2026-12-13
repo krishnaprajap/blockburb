@@ -73,7 +73,8 @@ else:
             P.append(f'hook opener: the voice must open with "{opener}," (TOWN anchor rule, owner 10 Dec 2026), it opens with "{" ".join(said[:len(want) + 2])}"')
     for a, b in zip(W, W[1:]):
         g = b["s"] - a["e"]
-        if (a["e"] < 3 and g > 0.8) or g > 1.5: P.append(f"hook dead air {g:.2f} s after '{a['w']}' at {a['e']:.2f} s")
+        # music format (owner-approved TOWN-TEST 3 design: lines 4+5 sit in the song's own gaps): after the first 3 s the SONG fills the gap; the music-silence rule below guards it
+        if (a["e"] < 3 and g > 0.8) or (g > 1.5 and not (epj.get("format") == "music" and a["e"] >= 3)): P.append(f"hook dead air {g:.2f} s after '{a['w']}' at {a['e']:.2f} s")
     # 🔴 HOOK TEST (owner, 10 Dec 2026, hq/script-school/outliers.md "WHAT THE 42 HITS SAY"): the hits open with the rule + its consequence
     # as plain facts and ask no question in the first 5 s; they speak 3.8 words/s. hookscore rewarded "?" and riddles (median 39 for the hits).
     # From TOWN ep07 / EU v1.05 (episode.json "hooktest" overrides); episodes already in production keep the hookscore floor they were written to.
