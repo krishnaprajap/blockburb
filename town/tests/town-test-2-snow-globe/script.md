@@ -1,6 +1,9 @@
 # TOWN-TEST 2: We Live Inside a Snow Globe (the owner's pick, 12 Dec 2026)
 **Status:** SCRIPT OK'd by the owner (12 Dec 2026: "ok script is good, use same song" = TEST 1's Jingle Bells Funk). Santa painted from
-the owner's photo (`santa.glb`). The owner's voice is in (`work/voice_owner_original.mp3`, measured below). Next: the build (a new Sonnet chat). Nothing built yet. Next: a new Sonnet chat builds it.
+the owner's photo (`santa.glb`). The owner's voice is in (`work/voice_owner_original.mp3`, measured below). BUILT in the script chat (owner, 12 Dec 2026:
+"stick to what we planned here dont mix them / now make the video"): story.js, audio_v001.py, episode.json, checks.txt, allow.txt. Stills gate:
+every picture check GREEN; hookcheck flagged the 11 s between "flying." and "AGAIN!" as dead air -> **the owner cut "AGAIN!" (12 Dec 2026,
+"Cut AGAIN!")**: the voice is lines 1-3 only (0.02-4.96 s); at the end the town just waves up at him and he shakes it again. Stills OK'd by the owner (13 Dec 2026, "go on"); render gate GREEN (every frame). Render: `.\render.cmd town\tests\town-test-2-snow-globe`.
 **What it tests:** TEST 1's format (a ~17 s phonk loop with the monster, 10K+ views) + a world like the shark's-mouth reel the owner
 loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch" in `hq/ANALYTICS.md` with the tag [test-dance].
 
@@ -27,7 +30,7 @@ loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch"
 
 ## Voice script (19 words; the owner records it like TEST 1)
 > In this town, we live inside a snow globe. *(the drop)* Every Christmas Eve, somebody shakes it. Even Santa goes flying.
-> *(at the end, when the monster peeks in)* AGAIN!
+> ~~*(at the end, when the monster peeks in)* AGAIN!~~ CUT by the owner, 12 Dec 2026 (not placed in voice.wav)
 
 - Line 1 is the owner's own line. It must end by 2.2 s (the gate): fast, no pause after "town".
 - "Every Christmas Eve, somebody shakes it.": a little spooky, lean on "somebody".
@@ -116,6 +119,17 @@ time, never scared (she's done this every year); (3) at 1.4 s the hand is the mo
 - **Music:** the music box (our sound kit, `in_key()`) from 0.0 to the drop, then TEST 1's track from its drop: 8 bars + the hit
   (one full loop of its riff). Inside the globe the track is a little muffled (heard through glass); it opens up on the pull-out.
 - **The gate (music format):** the first sentence ends by 2.2 s, no music hole over 0.8 s after it, the last hit 0.6 s or less from the end.
+
+## As built (12 Dec 2026)
+- **Frame 0:** Hex (shocked, eyes open) in front; the monster's giant face + claws loom over the glass sky (`star hex 0`, `star lanky 0`).
+  He stands behind the camera in every inside shot and is first seen whole in the bar-8 pull-out (the room turns with the camera).
+- **Bar 2 "Even Santa goes flying":** Santa tumbles big through the middle, the sleigh flies the other way, ONE reindeer pinballs
+  round the dome (a BONK + a ripple on the glass on every beat).
+- **Music:** a music-box "Jingle bells, jingle bells" (D6, `in_key()`) + boom/glass knock at 0.0, then TEST 1's track from its drop
+  at frame 57; voice pockets -14 dB; tail 0.5 s. Mix: -14.4 LUFS, -1.2 dBTP.
+- **Intended contacts (allow.txt):** the monster is scaled up (one rule for every frame); the chain off the lamp post (Hex holds the lamp +
+  Mom's ankles, f50-112); Dad head-first in chimney B, legs up, for the rest of the video (f190-517); Mom, Hex, the girl and Santa in the
+  snowbank, Mom head-first with her legs kicking (f280-339).
 
 ## Scores (honest)
 - **HOOK TEST 2/3 · 2-sec 7/8:** the danger is in the second sentence (~3.6 s); the picture shows it from frame 0.

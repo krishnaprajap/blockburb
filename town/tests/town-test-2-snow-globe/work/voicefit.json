@@ -1,0 +1,50 @@
+{
+ "source_s": 5.93,
+ "trimmed_s": 4.74,
+ "after_pauses_s": 4.74,
+ "final_s": 5.03,
+ "pauses": 0,
+ "pause_alpha": 1.0,
+ "pause_floor_s": 0.06,
+ "tempo": 1.0,
+ "method": "3 lines placed on their beats (x1.0, no stretch; only the comma pause after 'town,' cut to 0.06 s)",
+ "warn": null,
+ "parts": [
+  {
+   "source_s": 1.8,
+   "trimmed_s": 1.8,
+   "after_pauses_s": 1.8,
+   "final_s": 1.8,
+   "pauses": 0,
+   "pause_alpha": 1.0,
+   "pause_floor_s": 0.14,
+   "tempo": 1.0,
+   "method": "pause-tighten only",
+   "warn": null
+  },
+  {
+   "source_s": 1.83,
+   "trimmed_s": 1.71,
+   "after_pauses_s": 1.71,
+   "final_s": 1.71,
+   "pauses": 0,
+   "pause_alpha": 1.0,
+   "pause_floor_s": 0.14,
+   "tempo": 1.0,
+   "method": "pause-tighten only",
+   "warn": null
+  },
+  {
+   "source_s": 1.34,
+   "trimmed_s": 1.23,
+   "after_pauses_s": 1.23,
+   "final_s": 1.23,
+   "pauses": 0,
+   "pause_alpha": 1.0,
+   "pause_floor_s": 0.14,
+   "tempo": 1.0,
+   "method": "pause-tighten only",
+   "warn": null
+  }
+ ]
+}

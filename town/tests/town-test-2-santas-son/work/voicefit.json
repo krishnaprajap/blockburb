@@ -1,0 +1,18 @@
+{
+ "source_s": 5.49,
+ "final_s": 16.11,
+ "tempo": 1.0,
+ "warn": false,
+ "pause_floor_s": 0.06,
+ "method": "lines placed on bars, cuts in the take's own silences only, x1.0 (no stretch)",
+ "lines_at_s": [
+  0.0,
+  2.24,
+  4.0,
+  7.6,
+  9.45,
+  13.123,
+  14.984
+ ],
+ "L1_end_s": 2.02
+}

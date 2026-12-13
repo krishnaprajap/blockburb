@@ -1,0 +1,20 @@
+# one regex per line = an INTENDED contact or pose (each also written in script.md "Allowed contacts"). Everything else must be 0.
+# the monster is 16.5 tall: his rig is scaled x2.3 (TEST 1 had the same line)
+^f[0-9]+ lanky scaled up
+# 1-6a: he holds Dad in his fist (collar, then the ankle) until Santa makes him drop him (f0-306)
+^f([0-9]|[1-9][0-9]|[12][0-9][0-9]|30[0-6]) dad into lanky
+# 3: Hex's snowball leaves his throwing hand (f112-139); the monster catches and juggles them in his hand (f126-167)
+^f1[1-3][0-9] ball[0-2] into hex
+^f1[2-6][0-9] ball[0-2] into lanky
+# 6a: Santa rides IN his sleigh while it lands (f280-306): the checker sees the sleigh's hollow body as one solid box
+^f(28[0-9]|29[0-9]|30[0-6]) sleigh into santa
+# 6a: the sleigh stops (f300-306): he stands on its floor (measured with a raycast, floorAt); the checker skips the sleigh as a support (its box top is above his feet)
+^f30[0-6] santa hovering
+# 6b-9: Santa pulls him down to his height: the monster squats (f307-502); Santa holds his ear (6b, f307-334) and his hand (9, f447-502)
+^f(30[7-9]|3[1-9][0-9]|4[0-9][0-9]|50[0-2]) lanky sitting
+^f(30[7-9]|3[12][0-9]|33[0-4]|44[7-9]|4[5-9][0-9]|50[0-2]) lanky into santa
+# 7: the present in Santa's two hands (7a, f335-362), then in Hex's (7b, f363-390); the baby reindeer jumps out of it onto Hex's head (f365-566)
+^f(33[5-9]|3[45][0-9]|36[0-2]) present into santa
+^f(36[3-9]|3[78][0-9]|390) present into hex
+^f(36[5-9]|37[0-9]) baby into present
+^f(36[5-9]|3[7-9][0-9]|[45][0-9][0-9]) baby into hex
