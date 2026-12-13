@@ -3,7 +3,7 @@
 the owner's photo (`santa.glb`). The owner's voice is in (`work/voice_owner_original.mp3`, measured below). BUILT in the script chat (owner, 12 Dec 2026:
 "stick to what we planned here dont mix them / now make the video"): story.js, audio_v001.py, episode.json, checks.txt, allow.txt. Stills gate:
 every picture check GREEN; hookcheck flagged the 11 s between "flying." and "AGAIN!" as dead air -> **the owner cut "AGAIN!" (12 Dec 2026,
-"Cut AGAIN!")**: the voice is lines 1-3 only (0.02-4.96 s); at the end the town just waves up at him and he shakes it again.
+"Cut AGAIN!")**: the voice is lines 1-3 only (0.02-4.96 s); at the end the town just waves up at him and he shakes it again. Stills OK'd by the owner (13 Dec 2026, "go on"); render gate GREEN (every frame). Render: `.\render.cmd town\tests\town-test-2-snow-globe`.
 **What it tests:** TEST 1's format (a ~17 s phonk loop with the monster, 10K+ views) + a world like the shark's-mouth reel the owner
 loved + Santa, his sleigh and his reindeer, made for kids. Log "stayed to watch" in `hq/ANALYTICS.md` with the tag [test-dance].
 
