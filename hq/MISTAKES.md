@@ -161,7 +161,9 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
   was written for Ep07 and I didn't apply it to the tests. Measured: `hq/ANALYTICS.md` "The 61-67% wall".
 - Rule: **frame 0 is measured, not judged by eye: bright + saturated (luma 130+, under 5% near-black, colourfulness 70+), ONE character close and centred
   with open eyes, the premise filling the frame behind them, no empty sky. A lesson learned for one series applies to every video from that day.**
-- Fix (to build in the next Sonnet chat, before any stills reach the owner): a gate check on frame 0's luma / dark share / colourfulness, planted in the selftest.
+- Fix (to build in the next Sonnet chat, before any stills reach the owner): a gate check on frames 0-59's luma / dark share / colourfulness, planted in the selftest;
+  and the frame-0 hook-text rule flipped for videos made from 13 Dec (CLAUDE.md rule 15): no hook-text box over the picture + the line-1 caption on screen at frame 0
+  (an episode.json flag, so posted/approved videos keep their old check).
 
 ## 🔴 H. FOUND BY THE NEW CHECKS (4 Dec 2026, in the already-rendered v1.03)
 **🔴 H1. Captions over faces.** Stills never showed the captions, so nobody saw "THE ONE THAT BROKE" across the Boss's face, "HE WAS HOLDING
