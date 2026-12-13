@@ -12,6 +12,7 @@
 //   monster.glb + rig + skin (TEST 1, the owner's model). Beat grid: the owner's track, 129.0 BPM; the drop (track 6.044 s) on frame DROP.
 import { begin, endEp } from "/eplib.js";
 import { GLTFLoader } from "/GLTFLoader.js";
+import { danceAt } from "/dances.js";                 // the shared dance pack (13 Dec 2026): twerk, worm, windmill, floss, moonwalk, robot, hopak, shuffle
 
 const LD = new GLTFLoader();
 const [MON, RIG, SKIN, SANTA, SLEIGH, DEER] = await Promise.all([LD.loadAsync("/ep/monster.glb"), fetch("/ep/monster_rig.json").then((r) => r.json()),
@@ -328,7 +329,8 @@ export function shot(f, A) {
     return Math.atan2(-(px + t * dx), -(pz + t * dz)); };
 
   // ---- helpers ----
-  const put = (k, pos, ry, pose, face, rz = 0, rx = 0) => { const c = CH[k]; placeChar(c, pos, ry, pose, face, 0); c.root.rotation.set(rx, ry, rz); c.root.visible = true; c.root.updateMatrixWorld(true); return c; };
+  const put = (k, pos, ry, pose, face, rz = 0, rx = 0) => { const c = CH[k]; placeChar(c, pos, ry, pose, face, 0); c.root.rotation.order = "XYZ"; c.root.rotation.set(rx, ry, rz); c.root.visible = true; c.root.updateMatrixWorld(true); return c; };
+  const dnc = (k, name, x, z, ry, b, face) => danceAt({ placeChar, THREE, H }, CH[k], name, b, P(x, GROUND, z), ry, face);
   const stand = (k, x, z, ry, pose, face) => { const c = put(k, P(x, GROUND, z), ry, pose, face); H.feet(c, GROUND); return c; };
   const wp = (o, off) => o.localToWorld(off ? new V(...off) : new V());
   const hands = (c) => wp(c.L.wr, [0, -0.3, 0]).add(wp(c.R.wr, [0, -0.3, 0])).multiplyScalar(0.5);
@@ -427,19 +429,19 @@ export function shot(f, A) {
     H.move(BAR(4), BAR(5) - 1, P(-3.5, 5.6, 28), P(-12.0, 4.5, 10), 46, { push: 0.08, drift: -0.6 }); shake(0.4);
     fill(P(-9, 7, 19), 45); H.mood("night"); S.look = "room";
   } else if (f < BAR(6)) { // 8 bar 6: the shaking goes left-right ON the beat: everyone slides in sync; Santa clocks it, starts dancing
-    const sx = 1.5 * Math.sin(Math.PI * (b - 0.25)), lean = -0.25 * Math.cos(Math.PI * (b - 0.25)), dq = sm((f - (BAR(5) + 2 * BEAT)) / 6);
-    [["mom", -6.0, 4.5, 0.2], ["hex", -2.4, 6.0, 0.08], ["ginger", 3.8, 6.0, -0.12]].forEach(([k, x, z, ry]) => stand(k, x + sx, z, ry, { shLZ: -0.9, shRZ: 0.9, elL: -0.3, elR: -0.3, sway: lean, ...legs(0.2) }, "grin"));
-    santa(P(0.8 + sx, GROUND, 3.6), 0, dq > 0 ? SDANCE(b) : { lz: -0.9, rz: 0.9 }, lean * 0.5); ground(B.santa);
+    const sx = 0.7 * Math.sin(Math.PI * (b - 0.25)), lean = -0.25 * Math.cos(Math.PI * (b - 0.25)), dq = sm((f - (BAR(5) + 2 * BEAT)) / 6);
+    [["mom", -5.2, 4.5, 0.2 + Math.PI, "twerk"], ["hex", -2.0, 6.0, 0.08, "floss"], ["ginger", 2.8, 6.0, -0.12, "shuffle"]].forEach(([k, x, z, ry, d]) => dnc(k, d, x + sx, z, ry, b, "grin"));   // each starts their own move
+    santa(P(4.4 + sx, GROUND, 1.2), 0, dq > 0 ? SDANCE(b) : { lz: -0.9, rz: 0.9 }, lean * 0.5); ground(B.santa);
     [[-14.0, -1.0], [10.5, -1.5]].forEach(([x, z], i) => ground(deer(i, P(x + sx, 0, z), Math.PI + (i ? -0.4 : 0.4), "idle", f / 30 + i, 0, lean * 0.4)));
     dadInChimney(true); nana(17, 0, -0.9);
-    H.move(BAR(5), BAR(6) - 1, P(-1.2, 7.0, 38), P(-1.2, 5.0, 2), 58, { push: 0.07, drift: 0.5 }); roll(0.06 * Math.sin(Math.PI * (b - 0.25)));
+    H.move(BAR(5), BAR(6) - 1, P(-0.8, 6.0, 30), P(-0.8, 5.0, 2), 56, { push: 0.07, drift: 0.5 }); roll(0.06 * Math.sin(Math.PI * (b - 0.25)));
     H.mood("night"); S.look = "room";
   } else if (f < BAR(7)) { // 9 bar 7: EVERYONE dances: the family, Santa, the reindeer up on their back legs, Dad's legs in the chimney; Nana sips
-    [["mom", -6.0, 4.5, 0.2], ["hex", -2.4, 6.0, 0.08], ["ginger", 3.8, 6.0, -0.12]].forEach(([k, x, z, ry], i) => stand(k, x, z, ry, i === 1 ? pump(b) : wavy(b - 24 + i * 0.1), ["laugh", "grin", "laugh"][i]));
-    santa(P(0.8, GROUND, 3.6), 0, SDANCE(b), 0.08 * Math.sin(Math.PI * b)); ground(B.santa);
+    dnc("mom", "worm", -6.2, 7.5, 0.0, b, "laugh"); dnc("hex", "windmill", 1.6, 9.0, 0.1, b, "grin"); dnc("ginger", "robot", 6.0, 3.5, -0.12, b, "laugh");   // the tornado breakdance in the middle
+    santa(P(3.4, GROUND, -3.0), 0, SDANCE(b), 0.08 * Math.sin(Math.PI * b)); ground(B.santa);
     [[-14.0, -1.0], [10.5, -1.5], [-8.5, -2.0], [8.0, -2.5]].forEach(([x, z], i) => ground(deer(i, P(x, 0, z), Math.PI + (x < 0 ? 0.35 : -0.35), "walk", f / 30 + i * 0.25, 1.05 + 0.08 * pk(b), 0.12 * Math.sin(Math.PI * b + i))));
     dadInChimney(true); nana(17, 0, -0.9);
-    H.move(BAR(6), BAR(7) - 1, P(-0.5, 4.0, 29), P(-0.5, 5.6, 0), 62, { push: 0.1, drift: -0.6 });
+    H.move(BAR(6), BAR(7) - 1, P(-0.3, 4.2, 33), P(-0.3, 5.0, 0), 62, { push: 0.1, drift: -0.6 });
     H.mood("night"); S.look = "room";
   } else if (f < AGAIN) {  // 10a bar 8: THE REVEAL: the camera pulls out through the glass: the monster, in headphones, the globe in his claws
     [["mom", -6.6, 4.5, 0.2], ["hex", -2.4, 6.0, 0.08], ["ginger", 3.8, 6.0, -0.12]].forEach(([k, x, z, ry], i) => stand(k, x, z, ry, pump(b + 0.1 * i), "laugh"));   // Mom 0.6 further out: their pumping hands met at f461
