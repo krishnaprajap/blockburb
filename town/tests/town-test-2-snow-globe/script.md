@@ -131,6 +131,12 @@ time, never scared (she's done this every year); (3) at 1.4 s the hand is the mo
   Mom's ankles, f50-112); Dad head-first in chimney B, legs up, for the rest of the video (f190-517); Mom, Hex, the girl and Santa in the
   snowbank, Mom head-first with her legs kicking (f280-339).
 
+## The dance pack (owner, 13 Dec 2026: "make the models twerk, the worm, the tornado breakdance move... and other crazy viral dance moves")
+`engine/web/dances.js` (shared, any episode): twerk, worm, windmill (= the tornado breakdance), floss, moonwalk, robot, hopak (Russian squat-kick),
+shuffle (running man), takaDentro (a STAND-IN until the owner sends the real clip), bounce. In this video: bar 6 Mom twerks (back to us), Hex
+flosses, the girl does the running man; bar 7 Mom does the worm (face down, on purpose: allow.txt), Hex spins the windmill on his back (on purpose),
+the girl is a robot, Santa dances behind; bar 8 pumps. Floor moves are allowed lying/hovering only in bar 7 (allow.txt).
+
 ## Scores (honest)
 - **HOOK TEST 2/3 · 2-sec 7/8:** the danger is in the second sentence (~3.6 s); the picture shows it from frame 0.
 - **Quality / uniqueness: not scored.** The 100-point rubric is built for 55-59 s narrated stories (200-220 words, 3 clues listed
