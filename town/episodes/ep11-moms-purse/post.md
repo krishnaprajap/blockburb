@@ -30,3 +30,15 @@ mom, moms purse, mom's purse, tiny town, tiny people, giant hand, mom and kid, a
 
 ## Instagram Reels
 Same video. Caption: `In this town, we live in a mom's purse. And the hand's coming. Would you live in a mom's purse? 👇` + the credit line.
+
+## Final pack (14 Dec 2026, after the render)
+**Cover text (on the picture, 3 words):** THE HAND'S COMING
+**Title:** In This Town, We Live in a Mom's Purse
+**Instagram caption:**
+```
+In this town, we live in a mom's purse. And the hand's coming. 👇
+Would you live in a mom's purse?
+
+Hand model: "Rigged hand" by Elena FF (CC BY-SA 4.0)
+#shorts #reels #animation #mom #funnystory #inthistown
+```
