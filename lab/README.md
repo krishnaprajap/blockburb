@@ -36,7 +36,14 @@ A LAB idea that does well gets promoted to a full series.
 
 - 14 Dec 2026 (owner): **"they all look the same"**. Checked side by side: true (`hq/MISTAKES.md` C3). Not fixed yet.
 
-**Next step:** the owner decides how to fix "they all look the same" (see Status). All 5 LAB tests are rendered on the owner's PC, videocheck GREEN (`lab/tests/*/out/`). The owner judges them, one at a time, only when the owner says.
+- 14 Dec 2026 (owner): "the still vs the video were totally different; the test video had 3D-like figures, not 2D line art. We want PROPER line art for the emotional / poetic / heartbreak / patch-up niche."
+  Cause: the concept stills were 2D drawings (`lab/styles/*.js`), but every test video was rebuilt on the shared 3D rig, so all 5 got the same peg-doll people.
+  Patching the 3D rig (flat fills + ink hulls) still read as 3D, so it was dropped. New: `lab/styles/line212.js` = LAB-TEST 3's frame 0 drawn as real 2D ink line art
+  (still `lab/styles/stills/line212.jpg`, the concept's technique). Not approved. If the owner OKs it, the Line Art video gets a 2D drawing pipeline (not the 3D engine).
+- 14 Dec 2026 (owner): Iso Miniature = "a mini world with a top-down view". Started (top-down camera, open sky, tilt-shift), paused when the owner asked for Line Art only;
+  work in progress saved as `lab/tests/lab-test-5-iso/topdown-wip.patch` (`git apply` it to continue).
+
+**Next step:** the owner judges the 2D Line Art still (`lab/styles/stills/line212.jpg`). OK -> build the 2D Line Art video pipeline and re-render LAB-TEST 3 with it. All 5 LAB tests are rendered on the owner's PC, videocheck GREEN (`lab/tests/*/out/`). The owner judges them, one at a time, only when the owner says.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June, Flat 2D = Roger (the owner's pick), Iso Miniature = Wren.
 
 ## Clean styles (8 Dec 2026, round 2, not picked; same score /10)

@@ -1,0 +1,52 @@
+diff --git a/lab/tests/lab-test-5-iso/story.js b/lab/tests/lab-test-5-iso/story.js
+index 0135c4f..eb99d74 100644
+--- a/lab/tests/lab-test-5-iso/story.js
++++ b/lab/tests/lab-test-5-iso/story.js
+@@ -29,13 +29,13 @@ const L = (x, y, z) => [IX + x, y, z];
+ const SHOTS = [
+   { id: "hook", f0: 0, f1: 70, mood: "night", st: 0,   // You lose 1 meter of town before 2.
+     stage: ({ f, G }) => { G.town(f, { clock: [1, 59], sink: f }); G.hook(f); },
+-    cam: (f, G) => ({ pos: L(18.0, ISY + 5.5, 51.9), look: L(11.1, ISY + 1.2 - 0.6 * G.drop(f), 27.9), fov: 40, o: { push: 0.1, drift: 0.8, keyA: 0.9, center: L(6, 0, 22), shadowR: 40, blur: 4 } }) },
++    cam: (f, G) => G.mini(f, L(-58, ISY - 20, 6), 0.0) },   // top-down mini world (owner, 14 Dec 2026)
+   { id: "hear", f0: 71, f1: 146, mood: "night", st: 0,   // But you never hear 1 land. Why?
+     stage: ({ f, G }) => G.town(f, { clock: [1, 59], sink: f }),
+     cam: (f, G) => ({ pos: L(21, ISY + 10, 50), look: L(11.1, Math.max(ISY - 3.5, ISY + 2.6 - G.drop(f)), 28), fov: 40, o: { push: 0.12, drift: -0.6, keyA: 0.9, center: L(10, 0, 26), shadowR: 40, blur: 4 } }) },
+   { id: "edge", f0: 147, f1: 196, mood: "day", st: 0,   // Nobody buys edge houses.
+     stage: ({ f, G }) => G.town(f, {}),
+-    cam: () => ({ pos: L(32, ISY + 4, -24), look: L(9.7, ISY + 5.2, -35.3), fov: 40, o: { push: 0.1, drift: 1.0, keyA: 0.7, center: L(6, 0, -36), shadowR: 40, blur: 3 } }) },
++    cam: (f, G) => G.mini(f, L(-50, ISY - 20, 4), 0.25) },   // top-down mini world (owner, 14 Dec 2026)
+   { id: "welive", f0: 197, f1: 230, mood: "day", st: 0,   // We live in one.
+     stage: ({ f, G }) => { G.town(f, {}); G.kidFront(f, "smile"); },
+     cam: (f, G) => G.aim("ikid", 1.05, 13, 40, 0.44, 2.4, { push: 0.1, drift: 0.6, keyA: 0.7, blur: 3 }) },
+@@ -147,6 +147,8 @@ function build(A) {
+   const V3 = THREE.Vector3;
+   // ---- the iso looks (added to the engine's table; nothing in the engine changes)
+   const LOOKS = window.CHK.LOOKS;
++  // the mini world (owner, 14 Dec 2026): sky all round, above and below the floating island
++  LOOKS.isomini = { top: "#6fb4e8", hor: "#bfe4f8", ground: "#8cc8ee", fog: [0xbfe4f8, 4000, 9000], env: LOOKS.day.env, hemi: [0xf3f7fb, 0xb9c9d6, 0.95], sun: [0xfff0d8, 3.0], expo: 1.0, sat: 1.0, tint: [1, 1, 1] };
+   LOOKS.isonight = { top: "#1c2547", hor: "#55638f", ground: "#2a3150", fog: [0x46527c, 220, 900], env: LOOKS.night.env, hemi: [0x9fb0e6, 0x2b2f48, 0.9], sun: [0xc9d6ff, 1.5], expo: 1.0, sat: 0.95, tint: [0.96, 0.99, 1.06] };
+   LOOKS.isoday = { top: "#8fbfe2", hor: "#eef2ee", ground: "#cfd8c4", fog: [0xe6edef, 300, 1400], env: LOOKS.day.env, hemi: [0xf3f7fb, 0xc9b9a6, 1.0], sun: [0xfff2e0, 2.7], expo: 1.0, sat: 1.0, tint: [1, 1, 1] };
+   LOOKS.isodusk = { top: "#7c82c0", hor: "#ffc89e", ground: "#b8a0a0", fog: [0xf2c2a6, 260, 1200], env: LOOKS.sunset.env, hemi: [0xffd9c0, 0x7a6a8a, 0.9], sun: [0xffb487, 2.3], expo: 1.0, sat: 1.0, tint: [1.04, 0.99, 0.95] };
+@@ -627,15 +629,21 @@ function build(A) {
+       const dist = Math.hypot(d, up), fh = 2 * dist * Math.tan((fov * Math.PI) / 360), r = GG.at(keys[0]), sx = dc + 0.03 * fh * ASP + (o.lookX || 0);
+       const h = [av[0] + rx * sx, av[1], av[2] + rz * sx];
+       return { pos: [h[0] + Math.sin(yaw) * d, h[1] + up, h[2] + Math.cos(yaw) * d], look: [h[0], h[1] - (0.5 - sy) * fh, h[2]], fov, o: { center: [h[0], r[1], h[2]], ...o } }; },
++    // the mini world (owner, 14 Dec 2026: "a mini world type with a top down view"): high above the island, steep (about 58 deg down),
++    // long lens, no fog, strong depth blur = tilt-shift (only a band through the look point is sharp)
++    mini(f, look, yaw = 0, d = 600, el = 0.86) { const a = 0.35 + yaw;
++      return { pos: [look[0] + Math.sin(a) * d * Math.cos(el), look[1] + d * Math.sin(el), look[2] + Math.cos(a) * d * Math.cos(el)], look, fov: 30,
++        o: { push: 0.05, drift: 0.25, keyA: 1.1, keyH: 50, center: [look[0], 0, look[2]], shadowR: 130, blur: 22, fog: [4000, 9000], sat: 1.55, mini: true } }; },
+     cam(f, H, S, sh) {
+       const c = sh.cam(f, GG), o = { blur: 2.0, ...(c.o || {}) };
+       S.center = o.center || [c.look[0], 0, c.look[2]]; S.shadowR = o.shadowR ?? 24;
+       H.move(sh.f0, sh.f1, c.pos, c.look, c.fov, o);
+       const MD = { night: ["night", "isonight", 0.34, 0.55], day: ["day", "isoday", 0.16, 0.12], dusk: ["sunset", "isodusk", 0.28, 0.35], dawn: ["day", "isodawn", 0.22, 0.28], room: ["amber", "isoroom", 0.36, 0.45], storm: ["night", "isostorm", 0.42, 0.5] }[sh.mood];
+       H.mood(MD[0]); S.look = MD[1]; S.motion = false;
+-      S.grade = { expo: o.expo ?? 1.0, sat: 1.0, vig: MD[2], tint: [1, 1, 1] };
++      S.grade = { expo: o.expo ?? 1.0, sat: o.sat ?? 1.0, vig: MD[2], tint: [1, 1, 1] };
+       S.bloom = MD[3]; S.bloomT = 0.8; S.rim = o.rim ?? (sh.mood === "night" ? 1.1 : 0.8); S.fill = o.fill ?? 0.3;
+       if (o.fog) S.fog = o.fog;
++      if (o.mini) { GROUND.visible = false; CUSH.visible = false; } else GROUND.visible = true; if (o.mini && sh.mood === "day") S.look = "isomini";   // the mini world floats in open sky
+       const [px, , pz] = S.cam.pos, [lx, , lz] = S.cam.look, dx = px - lx, dzz = pz - lz, n = Math.hypot(dx, dzz) || 1, a = o.keyA ?? 0.75, kh = o.keyH ?? 58;
+       const kx = (dx / n) * Math.cos(a) - (dzz / n) * Math.sin(a), kz = (dx / n) * Math.sin(a) + (dzz / n) * Math.cos(a);
+       S.sunFrom = [kx * 46, kh, kz * 46];
