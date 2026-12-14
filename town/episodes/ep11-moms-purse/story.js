@@ -117,9 +117,12 @@ function build(A) {
   W.sign = new THREE.Group(); const sb = box(10, 7.5, 0.5, new THREE.MeshBasicMaterial({ map: W.sgT[2] })); sb.position.y = 9; sb.userData.nd = "skip"; W.sign.add(sb); W.signB = sb;
   const spost = cyl(0.3, 0.3, 9, std("#6a6a74")); spost.position.y = 4.5; W.sign.add(spost); W.sign.position.set(100, 0, 10); room.add(tag(W.sign, "sign"));
   const chartT = (mom) => tex(512, 256, (g, w, h) => { g.fillStyle = "#fffdf5"; g.fillRect(0, 0, w, h); g.strokeStyle = "#cfc8b8"; g.lineWidth = 4; g.strokeRect(6, 6, w - 12, h - 12);
-    const print = (cx, cy, s, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(cx, cy + s * 0.15, s * 0.42, s * 0.5, 0, 0, TAU); g.fill(); for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(cx + (i - 1.5) * s * 0.22, cy - s * 0.52 - (i === 1 || i === 2 ? s * 0.08 : 0), s * 0.1, s * 0.2, (i - 1.5) * 0.12, 0, TAU); g.fill(); } g.beginPath(); g.ellipse(cx - s * 0.5, cy + s * 0.05, s * 0.1, s * 0.22, 0.9, 0, TAU); g.fill(); };
-    if (!mom) { txt(g, "THE HAND", w / 2, 28, 34, "#e0243f"); [["3 YEARS AGO", 0.45], ["LAST YEAR", 0.65], ["NOW", 0.95]].forEach(([l, k], i) => { const cx = 90 + i * 168; print(cx, 150, 72 * k + 20, "#ff9a3c"); txt(g, l, cx, 236, 22, "#444"); }); }
-    else { txt(g, "MOM'S HAND", w / 2, 24, 28, "#2f6fd6"); [0, 1, 2].forEach((i) => print(90 + i * 168, 82, 52, "#2f6fd6")); txt(g, "KID'S HAND", w / 2, 150, 28, "#e0243f"); [0.45, 0.7, 1].forEach((k, i) => print(90 + i * 168, 205, 72 * k + 4, "#ff9a3c")); } });
+    const print = (cx, cy, s, c) => { g.fillStyle = c; const pw = s * 0.62, ph = s * 0.5;   // a hand: a squarish palm, four long fingers, a spread thumb
+      g.beginPath(); g.roundRect(cx - pw / 2, cy - ph * 0.1, pw, ph, s * 0.08); g.fill();
+      [-0.36, -0.12, 0.12, 0.36].forEach((u, i) => { const fl = s * (0.52 - 0.07 * Math.abs(i - 1.5) + (i === 1 || i === 2 ? 0.05 : 0)); g.beginPath(); g.roundRect(cx + u * pw - s * 0.075, cy - ph * 0.1 - fl, s * 0.15, fl + 2, s * 0.07); g.fill(); });
+      g.save(); g.translate(cx - pw * 0.5, cy + ph * 0.3); g.rotate(-0.9); g.beginPath(); g.roundRect(-s * 0.07, -s * 0.3, s * 0.15, s * 0.34, s * 0.07); g.fill(); g.restore(); };
+    if (!mom) { txt(g, "THE HAND", w / 2, 28, 34, "#e0243f"); [["3 YEARS AGO", 0.45], ["LAST YEAR", 0.65], ["NOW", 0.95]].forEach(([l, k], i) => { const cx = 90 + i * 168; print(cx, 168, 96 * k + 34, "#ff9a3c"); txt(g, l, cx, 236, 22, "#444"); }); }
+    else { txt(g, "MOM'S HAND", w / 2, 24, 28, "#2f6fd6"); [0, 1, 2].forEach((i) => print(90 + i * 168, 104, 70, "#2f6fd6")); txt(g, "KID'S HAND", w / 2, 150, 28, "#e0243f"); [0.45, 0.7, 1].forEach((k, i) => print(90 + i * 168, 228, 96 * k + 6, "#ff9a3c")); } });
   W.chart = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshBasicMaterial({ map: chartT(false) })); W.chart.position.set(-4, 36, -78.8); W.chart.userData.nd = "skip"; room.add(W.chart); W.chA = W.chart.material.map; W.chB = chartT(true);
   // ---- steam, drops, mint breath ----
   const puffT = tex(128, 128, (g, w, h) => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, "rgba(255,255,255,0.9)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, w, h); });
@@ -152,11 +155,11 @@ function build(A) {
   const arm = new THREE.Group(); const sl = cyl(0.4, 0.34, 4.2, std("#ff9a3c", { roughness: 0.9 }), 28); sl.position.set(0.03, -1.95, 0.09); arm.add(sl);
   const cuff = cyl(0.34, 0.34, 0.22, std("#ffffff", { roughness: 0.9 }), 28); cuff.position.set(0.03, 0.0, 0.09); arm.add(cuff);
   tag(arm, "sleeve"); arm.traverse((m) => { if (m.isMesh) { m.userData.nd = "hide"; m.userData.ndDraw = true; } }); hg.add(arm); W.arm = arm;
-  // gum on the fingertips (the evidence), shown by the last shots
-  W.gumBits = []; const gpink = std("#ff8fb8", { roughness: 0.35 });
-  for (const [bn, r, len] of [["index_03R_end_053", 0.075, 0.5], ["middle_03R_end_056", 0.08, 0.7], ["thumb_03R_end_051", 0.07, 0.4], ["ring_03R_end_059", 0.07, 0.55]]) {
-    const bb = bone(bn), blob = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), gpink), str = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, len, 6), gpink);
-    attach(bb, blob, new V3(0, 0, 0), null, [1, 1, 1]); blob.userData.nd = "hide"; blob.userData.ndDraw = true; blob.visible = false; str.position.set(0, -len / 2, 0); str.userData.nd = "hide"; str.userData.ndDraw = true; blob.add(str); W.gumBits.push(blob); }
+  // gum on the fingertips (the evidence): pink blobs + strings placed at the tip bones' world positions each frame (shot 28)
+  W.gumBits = []; const gpink = std("#ff8fb8", { roughness: 0.35, depthTest: false });
+  W.gumTips = ["index_03R_end_053", "middle_03R_end_056", "thumb_03R_end_051", "ring_03R_end_059", "pinky_03R_end_062"];
+  for (const nm of W.gumTips) { const blob = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 10), gpink), str = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.12, 3.2, 8), gpink);
+    blob.scale.set(1.15, 0.75, 1); str.position.y = -2.2; blob.add(str); blob.visible = false; for (const m of [blob, str]) { m.renderOrder = 20; m.userData.nd = "hide"; m.userData.ndDraw = true; m.castShadow = true; } room.add(blob); W.gumBits.push(blob); }
   // proxy boxes the gate checks (the model is never checked): one box per finger segment + the palm, following the bones
   const ghost = new THREE.MeshBasicMaterial({ visible: false }), Y = new V3(0, 1, 0);
   const proxy = (bn, a, bpt, w, h) => { const bb = bone(bn); bb.updateMatrixWorld(true); const dir = bpt.clone().sub(a), len = dir.length(), mid = a.clone().add(bpt).multiplyScalar(0.5), inv = bb.matrixWorld.clone().invert();
@@ -208,7 +211,7 @@ export function shot(f, A) {
   // ===== 1 (0-92): FRAME 0: Hex big and centred, shocked; two giant fingers reach down at him, the dinosaur bandage on one (the clue). "And the hand's coming." =====
   if (f < 93) { const k = k01(0, 92);
     put("hexp", 0, 8, 0.25 + 0.2 * k, idle({ neckX: -0.32 + 0.2 * k, shLZ: -0.55, shRZ: 0.55 }), f < 75 ? "shock" : "horror");
-    hg.visible = true; hg.rotation.order = "YXZ"; hg.rotation.set(0, 1.5, Math.PI - 0.3); hg.position.set(-8 + 4 * sm(k01(55, 92)), 63 - 7 * sm(k01(30, 92)), -2); B.pose(0.35 + 0.5 * sm(k01(55, 92))); hg.updateMatrixWorld(true);
+    hg.visible = true; hg.rotation.order = "YXZ"; hg.rotation.set(0, 1.5, Math.PI - 0.3); hg.position.set(-9 + 4 * sm(k01(55, 92)), 56 - 2 * sm(k), -2); B.pose(0.35 + 0.5 * sm(k01(55, 92))); hg.updateMatrixWorld(true);
     cam(0, 92, [PX - 2, 2.6, 22.5], [PX + 1.5, 4.8, 4], 60, { push: 0.1, shake: f > 66 ? 0.22 : 0 });
     return S; }
   // ===== 2 (93-150): "Every morning at 7:40, it digs through Main Street": a wide, the hand drags through the street, the town runs =====
@@ -221,13 +224,13 @@ export function shot(f, A) {
   // ===== 3 (151-194): "...and takes our money.": the hand lifts one mint, Hex shakes his fist =====
   if (f < 195) {
     handAt([10, lerp(2.6, 18, sm(k01(170, 194))), 7], -1.5, Math.PI, lerp(0.5, 1.3, sm(k01(151, 175)))); if (f > 172) heldAt();
-    put("hexp", -16, 22, 0.9, idle({ shRZ: 2.3, shRX: -0.3 }), "angry");
-    C(151, 194, -16, 22, 0.55, 22, 6, 56, 3, { push: 0.015, ly: 5 });
+    put("hexp", -1, 24, 0.8, idle({ shRZ: 2.3, shRX: -0.3 }), "angry");
+    cam(151, 194, [PX + 2, 6, 46], [PX + 3, 12, 10], 58, { push: 0.04 });
     return S; }
   // ===== 4 (195-228): "Our money is mints.": Hex beside the mint tower, smug =====
   if (f < 229) {
-    put("hexp", -13.5, 8, 0.5, idle({ shRZ: 1.0 + 0.1 * Math.sin(f * 0.3), shRX: -0.2, elR: -0.5 }), "smug");
-    C(195, 228, -13.5, 8, 0.45, 15, 3.6, 54, 2.2, { push: 0.06, ly: 4.4 });
+    put("hexp", -29, 22, 0.2, idle({ shRZ: -1.0 - 0.1 * Math.sin(f * 0.3), shRX: -0.2, elL: -0.5 }), "smug");
+    C(195, 228, -30, 18, 0.0, 19, 4.2, 56, 0, { push: 0.05, ly: 4.6 });
     return S; }
   // ===== 5 (229-261): "See that guy?": Hex points across the street at the guy by his lipstick tower =====
   if (f < 262) {
@@ -235,13 +238,15 @@ export function shot(f, A) {
     put("guy", 60, 8, 0.69, idle({ shRZ: 2.4, elR: -0.3 + 0.3 * Math.sin(f * 0.5) }), "grin");
     C(229, 261, 57, 10.5, 0.69, 21, 4.2, 56, 0, { push: 0.05, ly: 4.4 });
     return S; }
-  // ===== 6 (262-324): "He lived in a lipstick. Then she needed lipstick.": the tower is lifted away, the guy is left with nothing =====
-  if (f < 325) { const up = 120 * sm(k01(286, 314));
+  // ===== 6 (262-324): "He lived in a lipstick. Then she needed lipstick.": the guy by his tower, then the tower is plucked up by two giant fingers =====
+  if (f < 325) { const up = 46 * sm(k01(286, 318));
     B.tw[60].position.y = up;
-    if (f >= 284) handAt([60, 24 + up, -9], 1.5, Math.PI - 0.1, lerp(0.4, 1.4, sm(k01(284, 292))), "index_03R_end_053");
-    put("guy", 60, 8, 0.69, f < 290 ? idle({ shRZ: 2.4, elR: -0.3 + 0.3 * Math.sin(f * 0.5) }) : idle({ shLZ: -1.0, shRZ: 1.0, elL: -1.6, elR: -1.6 }), f < 290 ? "grin" : "shock");
-    put("hexp", 54, 13, 2.26, idle({ shLZ: -0.4, shRZ: 0.4 }), f < 290 ? "smug" : "worried");
-    C(262, 324, 57, 10.5, 0.69, 21, 4.2, 56, 0, { push: 0.04, ly: 4.4 });
+    if (f < 290) {
+      put("guy", 60, 8, 0.69, idle({ shRZ: 2.4, elR: -0.3 + 0.3 * Math.sin(f * 0.5) }), "grin");
+      put("hexp", 54, 13, 2.26, idle({ shLZ: -0.4, shRZ: 0.4 }), "smug");
+      C(262, 289, 57, 10.5, 0.69, 21, 4.2, 56, 0, { push: 0.05, ly: 4.4 }); return S; }
+    handAt([60, 21 + up, -9], 1.5, Math.PI - 0.1, lerp(0.35, 1.4, sm(k01(286, 298))), "index_03R_end_053");
+    cam(290, 324, [PX + 57, 4, 46], [PX + 60, 24, -9], 58, { push: 0.03 });
     return S; }
   // ===== 7 (325-349): "My name is Hex.": the HEX print is his identity =====
   if (f < 350) {
@@ -279,8 +284,8 @@ export function shot(f, A) {
   // ===== 13 (616-683): "But it never takes keys, only mints.": the hand reaches past the key ring to the mints =====
   if (f < 684) { const k = k01(616, 683), kk = sm(k01(630, 660));
     handAt([lerp(10, 12, kk), lerp(14, 2.6, kk) + (k > 0.75 ? 14 * sm(k01(665, 683)) : 0), 6], -1.5, Math.PI, lerp(0.45, 1.3, kk)); if (k > 0.55) heldAt();
-    put("hexp", -22, 22, 0.7, idle({ shRZ: 0.6, shLZ: -0.6, elL: -0.6, elR: -0.6 }), k < 0.5 ? "suspicious" : "smug");
-    C(616, 683, -22, 22, 0.5, 24, 5, 56, 5, { push: 0.05, ly: 5 });
+    put("hexp", -18, 24, 0.8, idle({ shRZ: 0.6, shLZ: -0.6, elL: -0.6, elR: -0.6 }), k < 0.5 ? "suspicious" : "smug");
+    cam(616, 683, [PX + 4, 6, 52], [PX + 4, 9, 12], 58, { push: 0.04 });
     return S; }
   // ===== 14 (684-728): "It only comes when the shower's running.": Hex listens, steam and drops fall through the gap =====
   if (f < 729) {
@@ -358,11 +363,12 @@ export function shot(f, A) {
     put("hexp", OPEN + 9, 6, -0.4, idle({ shLZ: -0.5, shRZ: 0.5 }), "worried", HT + 1.9);
     cam(1488, 1520, [PX + OPEN + 8, HT + 16, 108], [PX + 2, HT + 38, 18], 58, { push: 0.1 });
     return S; }
-  // ===== 28 (1521-1600): "His mom looked at the gum on his fingers. 'Are those my mints?'": Mom's face in the gap, gum on the fingers =====
-  if (f < 1601) { const k = k01(1521, 1600);
-    handAt([14, 3, 18], 1.5, HP + 0.3, 0.9); for (const g of B.gumBits) g.visible = true;
-    giant("mom", P(0, HT + 8, -68), k < 0.5 ? "suspicious" : "angry");
-    cam(1521, 1600, [PX + OPEN + 8, HT + 16, 108], [PX + 2, HT + 38, 18], 58, { push: 0.08 });
+  // ===== 28 (1521-1600): "His mom looked at the gum on his fingers." (the real hand, gum on its fingertips) -> "Are those my mints?" (Mom's face in the gap) =====
+  if (f < 1601) {
+    if (f < 1572) { handAt([4, 14, 10], 1.5, Math.PI + 0.1, 0.5); B.gumTips.forEach((nm, i) => { const p = B.tipPos(nm), g = B.gumBits[i]; g.position.set(p.x - PX, p.y - 4.8, p.z - PZ + 5.0); g.visible = true; });
+      cam(1521, 1571, [PX + 4, 2.5, 38], [PX + 4, 15, 10], 52, { push: 0.05 }); return S; }
+    giant("mom", P(0, HT + 8, -68), f < 1586 ? "suspicious" : "angry");
+    cam(1572, 1600, [PX + OPEN + 8, HT + 16, 108], [PX + 2, HT + 38, 18], 58, { push: 0.08 });
     return S; }
   // ===== 29 (1601-1639): "He's grounded for a month.": the kid, sad; Hex smug =====
   if (f < 1640) {

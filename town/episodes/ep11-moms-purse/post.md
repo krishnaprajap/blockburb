@@ -11,7 +11,7 @@ The twist (it's the kid's hand, not Mom's) stays in the video: never in the titl
 ```
 In this town, we live in a mom's purse. And the hand's coming.
 
-Whose hand is it really? 👇
+Would you live in a mom's purse? 👇
 
 In This Town: blocky animated stories from Blockburb, where every town has one strange rule.
 Hand model: "Rigged hand" by Elena FF (Sketchfab), CC BY-SA 4.0.
@@ -19,7 +19,7 @@ Hand model: "Rigged hand" by Elena FF (Sketchfab), CC BY-SA 4.0.
 #shorts #animation #mom
 ```
 
-**Pinned comment (the ONE ask):** Whose hand did you think it was?
+**Pinned comment (the ONE ask):** Would you live in a mom's purse?
 
 **Tags:**
 ```
@@ -29,4 +29,4 @@ mom, moms purse, mom's purse, tiny town, tiny people, giant hand, mom and kid, a
 **Settings:** Not made for kids · Altered content: No (clearly animated) · Film & Animation · English · Comments On, sort by Top · Remix allowed.
 
 ## Instagram Reels
-Same video. Caption: `In this town, we live in a mom's purse. And the hand's coming. Whose hand is it? 👇` + the credit line.
+Same video. Caption: `In this town, we live in a mom's purse. And the hand's coming. Would you live in a mom's purse? 👇` + the credit line.
