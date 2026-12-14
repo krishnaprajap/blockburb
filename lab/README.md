@@ -34,7 +34,9 @@ A LAB idea that does well gets promoted to a full series.
   Voice = "Wren" (new Voice Design voice, crisp dry young British woman, designed as 19; the owner made it: Eleven v4, stability 40, similarity 75).
   10 Dec 2026: video built: `story.js` (the floating island set at x 40000) + `audio_v001.py` (fallen_down), render gate GREEN on every frame. Hook measured on Wren's timings = 95. Not approved.
 
-**Next step:** all 5 LAB tests are rendered on the owner's PC, videocheck GREEN (`lab/tests/*/out/`). The owner judges them, one at a time, only when the owner says.
+- 14 Dec 2026 (owner): **"they all look the same"**. Checked side by side: true (`hq/MISTAKES.md` C3). Not fixed yet.
+
+**Next step:** the owner decides how to fix "they all look the same" (see Status). All 5 LAB tests are rendered on the owner's PC, videocheck GREEN (`lab/tests/*/out/`). The owner judges them, one at a time, only when the owner says.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June, Flat 2D = Roger (the owner's pick), Iso Miniature = Wren.
 
 ## Clean styles (8 Dec 2026, round 2, not picked; same score /10)

@@ -89,6 +89,10 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 - "Hi Hungry, I'm Dad" read as calling Ava "Hungry". It became "Put my shoes on?" / "They won't fit me."
 - Rule: **a joke must read instantly with no name confusion. When in doubt, use the plain joke.**
 
+**🔴 C3. "They all look the same" (LAB, 5 clean-style tests) was never written down, so it was never fixed.**
+- Saw (14 Dec 2026, frames side by side): White World, Soft Matte and Line Art are the same pale grey 3D town with the same peg-doll people and anime faces; Flat 2D and Iso swap the colours but keep the same bodies, faces, captions and hook text. Soft Matte isn't soft family-film 3D, Line Art isn't ink on paper.
+- Rule: **write every note from the owner into the repo the moment it is given (README Status + checks.txt), and put a new style side by side with the others before calling it done: if a stranger can't tell them apart at a glance, it isn't a new style.**
+
 ## 🔴 D. FRAMING
 **🔴 D1. Characters cut by the frame edge (v1.03).**
 - Patch was half out of frame 0; both characters were cut in the last two-shot.
