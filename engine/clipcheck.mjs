@@ -31,6 +31,7 @@ const RULES = (rd("checks.txt") || "").split("\n").map((l) => { const i = l.inde
   if (t.length < 2 || !["absent", "present", "face", "notext", "noexpr", "star"].includes(t[0])) return null; const ex = t[0] === "noexpr" ? t.splice(2, 1)[0] : null; if (t[0] === "noexpr" && !ex) return null; const fr = t[2] || "all";
   const [a, b] = fr === "all" ? [0, 1e9] : fr.includes("-") ? fr.split("-").map(Number) : [Number(fr), Number(fr)]; return { kind: t[0], who: t[1], a, b, note, ex, min: t[0] === "star" ? Number(t[3]) || 0 : 0 }; }).filter(Boolean);
 // 🔴 2-second test (owner, 10 Dec 2026): from TOWN ep06 (Ep01-05 came before it) or with episode.json "star0": true, frame 0 must name its star in checks.txt
+let BRIGHT0 = false; try { BRIGHT0 = JSON.parse(rd("episode.json")).bright0 === true; } catch { /* no episode.json */ }   // 🔴 RULE 15 (13 Dec 2026): no hook-text box over the picture; frame0check.py measures the bright frame 0
 const tmS = ep.match(/[/\\]town[/\\]episodes[/\\]ep(\d+)/); let STAR0 = !!(tmS && +tmS[1] >= 6); try { if (JSON.parse(rd("episode.json")).star0 === true) STAR0 = true; } catch { /* no episode.json */ }
 const ts = (s) => { const [h, m, x] = s.trim().split(":"); return +h * 3600 + +m * 60 + +x; };
 const ass = rd("work/captions.ass") || "", sty = (ass.split("\n").find((l) => l.startsWith("Style:")) || "").split(",");
@@ -57,7 +58,7 @@ await pg.addInitScript(TEXT_SPY);
 pg.on("pageerror", (e) => console.log("PAGEERROR", e.message));
 await pg.goto(`http://127.0.0.1:${server.address().port}/index.html`); await pg.waitForFunction("window.ready === true", null, { timeout: 180000 });
 
-const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE, STAR0]) => {
+const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE, STAR0, BRIGHT0]) => {
   const { THREE, camera: cam, uiScene, W } = window.CHK, CH = window.CH, sc = window.CHK.scene, V = THREE.Vector3, B3 = THREE.Box3, out = [];
   // remember each character's expression (for the noexpr owner notes): wrap setFace once
   const wrapFaces = () => { let n = 0; for (const c of Object.values(CH)) if (c && c.setFace && !c.__exprWrap) { const sf = c.setFace; c.setFace = (e, ...r) => { c.__expr = e; return sf.call(c, e, ...r); }; c.__exprWrap = true; n++; } return n > 0; };
@@ -279,7 +280,8 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE, STAR0]) =>
     prevF = f; }
   // 🔴 frame 0 hook text (3-6 words) + end card 1 s max
   if (LOOK && fs.includes(0)) { const wds = (hookSeen || "").split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
-    if (!hookSeen) out.push("f0 hook text missing at frame 0"); else if (wds < 3 || wds > 6) out.push(`f0 hook text has ${wds} words (3-6: "${hookSeen}")`); }
+    if (BRIGHT0) { if (hookSeen) out.push(`f0 hook-text box over the picture ("${hookSeen}"): rule 15 (13 Dec 2026) has none; the burned-in line-1 caption carries the words`); }
+    else if (!hookSeen) out.push("f0 hook text missing at frame 0"); else if (wds < 3 || wds > 6) out.push(`f0 hook text has ${wds} words (3-6: "${hookSeen}")`); }
   if (LOOK && fs.includes(0) && STAR0 && !RULES.some((R) => R.kind === "star" && R.a === 0)) out.push("f0 no star at frame 0: checks.txt needs  star <who> 0  for the strange thing + the reacting face (2-second test, owner 10 Dec 2026)");
   // 🔴 motion in the first 0.4 s (camera, characters, H.actor props) + captions clear of the Like/Share buttons, max 2 lines
   if (LOOK && fs.includes(0)) { const sig = (f) => { window.stageFrame(f); sc.updateMatrixWorld(true); const v = new THREE.Vector3(), m = new Map([["cam", cam.position.clone()], ["camq", cam.quaternion.clone()]]);
@@ -300,7 +302,7 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE, STAR0]) =>
       if (still) { if (s0 === null) s0 = camLog[i - 1][0]; } else { flush(camLog[i - 1][0]); s0 = null; } }
     flush(camLog.length ? camLog[camLog.length - 1][0] : 0); }
   return out.length + " problems\n" + out.join("\n"); };
-const args = [frames, Number(process.env.MIN || 0.25), process.env.DETAIL === "1", process.env.LOOK !== "0", NF, RULES, CAPS, process.env.FACES === "1", STYLE, STAR0];
+const args = [frames, Number(process.env.MIN || 0.25), process.env.DETAIL === "1", process.env.LOOK !== "0", NF, RULES, CAPS, process.env.FACES === "1", STYLE, STAR0, BRIGHT0];
 await pg.evaluate(async (font) => { if (!document.fonts.check(`20px ${font}`)) { try { const ff = new FontFace(font, `url(/${font}.ttf)`); await ff.load(); document.fonts.add(ff); } catch (e) { console.log(e); } } }, CAPS.font);
 console.log(await pg.evaluate(check, args));
 await b.close(); server.close();

@@ -128,6 +128,11 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   Santa holding it; Jingle Bell Rock (the owner's file); the owner's globe model (CC BY, reindeer removed). Hex + Dad give Santa a snow globe of his own
   house and shake back. **SCRIPT OK'd (12 Dec 2026), voice IN (fish.audio rant voice, line 1 ends 1.60 s); a new Sonnet chat builds it; never mixed with TEST 2:** `tests/town-test-3-snow-globe/script.md`.
   **TOWN-TEST 3 (snow globe v3, `tests/town-test-3-snow-globe/`): BUILT + render gate GREEN (13 Dec 2026, the OLD look: hook-text box at frame 0, Santa not bright-framed), pushed to main so the owner's PC can render it: `.\render.cmd town\tests\town-test-3-snow-globe`; rule 15 not applied to it.**
+- **Ep11 We Live in a Mom's Purse (14 Dec 2026): BUILT, gate GREEN every frame, waiting for the owner's render.** `town/episodes/ep11-moms-purse/`: render with
+  `.\render.cmd town\episodes\ep11-moms-purse`. Owner's rigged hand model (Elena FF, CC BY-SA 4.0, credited in `post.md`) = the kid's giant hand, gate-checked through invisible
+  bone proxies; the kid + Mom are x21 giants (allow.txt). **Hex now wears HEX printed on his chest = his identity (owner, 14 Dec 2026; the `zip` shirt with `tag: "HEX"`, data only).**
+  New engine check for rule 15: `engine/frame0check.py` (episode.json `"bright0": true`: luma 130+, near-black 8% or less, colourfulness 70+ over frames 0-59, no hook-text box).
+  First sentence reads "In this town, we live in a mom's purse. And the hand's coming." (the locked text had a comma: the gate needs the first sentence by 2.2 s).
 - **Next step (13 Dec 2026):** **every video from now is DESIGNED FOR 80-90% STAYED TO WATCH (CLAUDE.md rule 15: a bright, measured frame 0, ONE character close,
   no hook-text box). The snow globe (`tests/town-test-2-snow-globe/`) was OK'd + render gate GREEN on 13 Dec in the OLD night look, before rule 15:
   asked the owner (13 Dec) whether to render it as is or restage it bright first (the bright redesign is drafted in commit 393b992). The next NEW script

@@ -1,0 +1,6 @@
+# one regex per line = an INTENDED pose (also in script.md "Allowed contacts").
+# The kid and Mom are giants (x21) leaning over the zipper gap to look into the purse: scaled up + above the purse floor on purpose.
+kid scaled up
+kid hovering
+mom scaled up
+mom hovering

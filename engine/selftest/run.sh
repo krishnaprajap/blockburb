@@ -4,6 +4,7 @@
 E="$(cd "$(dirname "$0")/.." && pwd)"; cd "$E/selftest"; mkdir -p out
 node "$E/clipcheck.mjs" . > out/out.txt 2>&1; python3 "$E/hookcheck.py" . --final >> out/out.txt 2>&1
 bash "$E/selftest/videotest.sh" > out/video.txt 2>&1
+python3 "$E/frame0check.py" --selftest > out/frame0.txt 2>&1   # rule 15: a night sky / grey / dim frame 0 must be flagged, a bright colourful one must not
 # music short (episode.json "format": "music", 11 Dec 2026): a track with a 1.5 s hole and a 2 s silent tail, the first sentence ends late.
 # The music rules must catch both; the hook rules must still apply; the story-length rules (length, pace, end tail) must stay quiet.
 python3 - "$E" <<'PY'
@@ -25,6 +26,7 @@ for l in open("expect.txt"):
     elif l.startswith("absent "): fa += [o for o in out if re.search(l[7:], o)]
     elif not any(re.search(l, o) for o in out): miss.append(l)
 vid = [l for l in open("out/video.txt").read().splitlines() if l.startswith("MISSED")]
+vid += [l for l in open("out/frame0.txt").read().splitlines() if "MISSED" in l or "FAIL" in l]
 mus = open("out/music.txt").read().splitlines()
 for l in [r"^music stops 2\.0 s before the end", r"^music silent for 1\.5 s after the first sentence", r"^hook first sentence ends at 2\.60 s"]:
     if not any(re.search(l, o) for o in mus): miss.append("music short: " + l)

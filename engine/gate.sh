@@ -34,6 +34,10 @@ fi
 python3 "$E/hookcheck.py" . $([ "$MODE" = render ] && echo --final) > work/hook.txt 2>&1
 while IFS= read -r l; do case "$l" in note:*) OK_NOTE+=("$l");; *" problems") ;; "") ;; *) RED+=("$l");; esac; done < work/hook.txt
 
+# 1b frame 0 (RULE 15, 13 Dec 2026: episode.json "bright0": true): bright + colourful first 2 s, measured; the line-1 caption at 0.0 s
+python3 "$E/frame0check.py" . > work/frame0.txt 2>&1
+while IFS= read -r l; do case "$l" in note:*) OK_NOTE+=("$l");; "") ;; *) RED+=("$l");; esac; done < work/frame0.txt
+
 # 2 frames (+ owner's notes)
 if [ "$MODE" = render ]; then FR="0-$((NF - 1)):1"; else FR="0-$((NF - 1)):2"; fi
 echo "2 frames $FR: clips, look, owner's notes..."

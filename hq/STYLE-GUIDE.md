@@ -44,7 +44,7 @@ Every noun gets its own picture. About 1 in 4 shots is an insert of something wi
   without burning tokens excessively"). Theirs (all 37 frame 0s checked): the same blocky body, but every story gets its own looks: the hero (called Eli in
   22 reels) in new hair, clothes and colours each time, new families and crowds; only the two reels at one town hall share a look. Their worlds come from
   low-poly kits (one city kit in reels 31-37), so a new world costs them little.
-- Ours, from TOWN Ep07: Hex keeps his locked face + hair (the channel's face) in clothes made for the story (owner: "keep his face and hair, just change clothes"); Mom, Dad and the side cast get a new look per
+- Ours, from TOWN Ep07: Hex keeps his locked face + hair (the channel's face) in clothes made for the story (owner: "keep his face and hair, just change clothes"); Mom, Dad and the side cast get a new look per **HEX printed on his chest in every story = his identity (owner, 14 Dec 2026): `shirt: { type: "zip", ..., print: "#e0243f", tag: "HEX" }`.**
   story; extras take the story's palette (varied hair/colour). The best looks plant the twist (cereal: the town looks like shiny plastic toys, because it is
   the prize). The world's big object: simple shapes = a kit piece we build (pile, printed box, bag, door; cheaper than fixing a download); what we can't
   build well (an animal, a creature, a real shell, a vehicle) = a model the owner downloads. After the script's OK the script chat asks for it (owner,
