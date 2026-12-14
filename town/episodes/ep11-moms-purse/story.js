@@ -6,7 +6,7 @@ import { begin, endEp } from "/eplib.js";
 import { GLTFLoader } from "/GLTFLoader.js";
 
 const HAND = await new GLTFLoader().loadAsync("/ep/models/rigged_hand.glb");
-const END = 1690;                                // the last word ends at 55.96 s: a hard cut 0.4 s later (it loops)
+const END = 1700;                                // the last word ends at 55.96 s: a hard cut 0.4 s later (it loops)
 const PX = -21000, PZ = 0;                       // the purse interior on empty land
 const TAU = Math.PI * 2, HP = Math.PI / 2;
 const cl = (x) => Math.max(0, Math.min(1, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
@@ -380,6 +380,6 @@ export function shot(f, A) {
   B.signB.material.map = f >= 1660 ? B.sgT[1] : B.sgT[9];
   put("hexp", 98, 24, 0.5, f >= 1660 ? POSES.cheer(f) : idle({ shRX: -1.2, shRZ: 0.4 }), f >= 1660 ? "laugh" : "worried");
   if (f >= 1660) { put("guy", 104, 22, -0.3, POSES.cheer(f + 3), "laugh"); }
-  C(1640, 1689, 101, 24, 0.0, 26, 5, 58, 2.5, { push: 0.015, ly: 5 });
+  C(1640, 1699, 101, 24, 0.0, 26, 5, 58, 2.5, { push: 0.015, ly: 5 });
   return S;
 }

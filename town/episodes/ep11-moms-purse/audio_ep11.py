@@ -10,7 +10,7 @@ import numpy as np
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, colored, fades, phase, modal, pan, place, make_ir, convolve_st, write_wav
 from music import bed, in_key, gated_db, downbeats, PRE   # the channel's music library
 
-NF = 1690; DUR = NF / 30.0; N = ns(DUR); F = lambda f: f / 30.0; R = rng(13)   # NF = episode.json "frames"
+NF = 1700; DUR = NF / 30.0; N = ns(DUR); F = lambda f: f / 30.0; R = rng(13)   # NF = episode.json "frames"
 mid = lambda m: 440.0 * 2 ** ((m - 69) / 12)
 mus = np.zeros((2, N)); sfx = np.zeros((2, N))
 def M(x, t, g=1.0, p=0.0):   # a synth sting into the music stem at t seconds
