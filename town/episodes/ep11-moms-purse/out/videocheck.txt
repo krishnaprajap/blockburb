@@ -1,0 +1,5 @@
+RED
+note: voice lined up (+0 ms, match 0.90)
+note: 1690 frames, 56.33 s, -14.3 LUFS, true peak -1.0 dBTP
+captions run past the end (56.56 s > 56.33 s)
+1 problems
