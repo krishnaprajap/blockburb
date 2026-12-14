@@ -45,6 +45,8 @@ A LAB idea that does well gets promoted to a full series.
 
 - 14 Dec 2026 (owner): new Line Art script "Track Four" (`lab/scripts/track-four.md`); frame 0 still drawn in 2D: `lab/styles/stills/line_track4.jpg` (`lab/styles/line_track4.js`). Not approved.
 
+- 14 Dec 2026 (owner): Track Four frame 0 in the other 3 clean styles, each its own build (own Walter, own world, own light): White World `white_track4.js`, Soft Matte 3D `matte_track4.js`, Flat 2D `flat_track4.js` (stills in `lab/styles/stills/`, side by side: `sheet_track4.jpg` with Line Art). Not approved.
+
 **Next step:** the owner judges the Track Four frame 0 still (`lab/styles/stills/line_track4.jpg`) and the 2D Line Art still (`lab/styles/stills/line212.jpg`). OK -> build the 2D Line Art video pipeline and re-render LAB-TEST 3 with it. All 5 LAB tests are rendered on the owner's PC, videocheck GREEN (`lab/tests/*/out/`). The owner judges them, one at a time, only when the owner says.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June, Flat 2D = Roger (the owner's pick), Iso Miniature = Wren.
 
