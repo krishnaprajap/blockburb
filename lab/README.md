@@ -43,7 +43,9 @@ A LAB idea that does well gets promoted to a full series.
 - 14 Dec 2026 (owner): Iso Miniature = "a mini world with a top-down view". Started (top-down camera, open sky, tilt-shift), paused when the owner asked for Line Art only;
   work in progress saved as `lab/tests/lab-test-5-iso/topdown-wip.patch` (`git apply` it to continue).
 
-**Next step:** the owner judges the 2D Line Art still (`lab/styles/stills/line212.jpg`). OK -> build the 2D Line Art video pipeline and re-render LAB-TEST 3 with it. All 5 LAB tests are rendered on the owner's PC, videocheck GREEN (`lab/tests/*/out/`). The owner judges them, one at a time, only when the owner says.
+- 14 Dec 2026 (owner): new Line Art script "Track Four" (`lab/scripts/track-four.md`); frame 0 still drawn in 2D: `lab/styles/stills/line_track4.jpg` (`lab/styles/line_track4.js`). Not approved.
+
+**Next step:** the owner judges the Track Four frame 0 still (`lab/styles/stills/line_track4.jpg`) and the 2D Line Art still (`lab/styles/stills/line212.jpg`). OK -> build the 2D Line Art video pipeline and re-render LAB-TEST 3 with it. All 5 LAB tests are rendered on the owner's PC, videocheck GREEN (`lab/tests/*/out/`). The owner judges them, one at a time, only when the owner says.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June, Flat 2D = Roger (the owner's pick), Iso Miniature = Wren.
 
 ## Clean styles (8 Dec 2026, round 2, not picked; same score /10)
