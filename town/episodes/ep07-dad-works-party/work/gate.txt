@@ -1,0 +1,4 @@
+note: pace 3.7 words/s (214 words)
+note: frame 0 measured (frames 0-59): luma 173 / near-black 1.3% / colourfulness 120
+note: voice fit 60.12 s -> 58.3 s (pause-tighten + atempo, x1.031)
+note: mix -17.81 LUFS -> gain +3.81 dB; final -14.09 LUFS, true peak -1.20 dBTP, limiter max GR -2.23 dB, 3.1% of the time over 0.5 dB, largest gain step 0.004 dB
