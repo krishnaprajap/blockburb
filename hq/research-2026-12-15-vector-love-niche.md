@@ -58,3 +58,26 @@ A NEW channel (YouTube + Instagram) for the vector love stories; Blockburb keeps
   `line.js`) stands out and is safer under YouTube's mass-produced / inauthentic content rules.
 - Optional zero-risk test: 2-3 of them as Instagram Trial Reels from @blockburb.tv (shown to non-followers only, not on the grid).
 - Next: measure Instagram/TikTok (vidIQ, 5 credits), then names + 5 story pitches in the stickpsy101 / MindForge / Solace mould.
+
+## 4. Which art style (owner's follow-up, same day)
+Typical (median) views by look, median across the channels in each group (recent 48 Shorts each):
+| Look | Channels | Typical views | Channels with typical 50K+ |
+|---|---|---|---|
+| Flat 2D TV cartoon, relatable (ToonTaxi, Brio, ItsMinidoodle, Kalaa Bliss ...) | 10 | 327K | 9/10 (older channels, mostly comedy) |
+| Hand-drawn couple comics: line / crayon / cute pair (puuung, pinkouple, puddleartstudio, Milk & Mocha ...) | 7 | 122K | 4/7 |
+| Anime/manhwa edits | 8 | 52K | 4/8 |
+| Minimal vector, emotional (the 6) | 6 | 32K | 2/6 (4 of 6 are under 7 weeks old) |
+| AI painterly: Ghibli / Disney / semi-real | 21 | 1.6K | 3/21 (a few giants, the rest dead) |
+| AI 3D Pixar-like | 6 | 0.4K | 0/6 |
+Two more checked: Kanshi Khunte (1.33M subs in a year, typical 405K) and Flying Bird (216K, typical 350K) are repost/clip channels
+(mixed AI 3D, real clips, cartoon edits), not a style to learn from; their format is: one plain sentence on a black band on top + the clip.
+
+Frame 0 measured (mean luma / colourfulness / edge busyness): owner's Track Four flat still 128 / 49 / 5.8%. Romance winners are bright
+and low-colour (pinkouple 248/0, stickpsy101 179/14, Milk & Mocha 170/18, puuung 168/49); heartbreak winners are dark and near-grey
+(Sadaxe 75/2, Solace 90/7, MindForge 28/22). Busyness of every winner 3-10%, so the still's cleanliness is right.
+
+Verdict on the Track Four flat still: right family (hand-made flat vector, clean, calm palette, red tickets = one accent, in-world sign).
+To beat the field: (1) frame 0 states the premise in one plain line (the script's own first line: "Every June 3, he buys two tickets.
+He never gets on."); (2) the face reads one emotion at thumbnail size (now it reads sleepy/grumpy); (3) closer or emptier framing: the
+coat is a flat brown column filling half the frame, the face is small, the train reads as a toy; (4) muted world + ONE red for the love
+object, every story (tickets, umbrella, scarf); (5) the light carries the mood: bright + warm for romance, dark + grey for heartbreak.

@@ -13,7 +13,8 @@
 - Posting plan: `POSTING.md` (approved 2 Dec 2026). HQ setup is done.
 - Analytics log: `ANALYTICS.md` (target stayed-to-watch 75-80%).
 - Fan casting (APPROVED 2 Dec 2026): `CASTING.md`. Fans follow + comment a story (or DM a Roblox avatar look); one fan episode a week; ask only in pinned comment + caption/description, never in the video. **Live from 2 Dec 2026** (pin on v1.01 now).
-- **Next step (HQ):** none. The real work is EU: make the other 5 of the 7 launch episodes (2 of 7 posted; v1.03 being rewritten) (codeword EU).
+- **15 Dec 2026:** a new emotional/romantic love-story channel is planned (research `hq/research-2026-12-15-vector-love-niche.md`); its look = **Flat Animation, LOCKED** (`lab/styles/FLAT-ANIMATION.md`). **Next step (HQ): wait for the owner's script, then make it in Flat Animation.**
+- Older note: The real work is EU: make the other 5 of the 7 launch episodes (2 of 7 posted; v1.03 being rewritten) (codeword EU).
 - Future work and the owner's decisions on suggestions: `ROADMAP.md`.
 
 ## Cast plan (decided 2 Dec 2026)
