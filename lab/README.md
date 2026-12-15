@@ -47,6 +47,8 @@ A LAB idea that does well gets promoted to a full series.
 
 - 14 Dec 2026 (owner): Track Four frame 0 in the other 3 clean styles, each its own build (own Walter, own world, own light): White World `white_track4.js`, Soft Matte 3D `matte_track4.js`, Flat 2D `flat_track4.js` (stills in `lab/styles/stills/`, side by side: `sheet_track4.jpg` with Line Art). Not approved.
 
+- 15 Dec 2026 (owner, HQ chat): the owner picked Flat 2D Vector for a NEW love-story channel (research: `hq/research-2026-12-15-vector-love-niche.md`). Track Four frame 0 redrawn with the 5 style fixes (premise line on frame 0, hope + wet eyes, chest-up, ONE red = the tickets, bright golden light): `lab/styles/flat_track4_v2.js` -> `stills/flat_track4_v2.jpg`, before/after `stills/sheet_track4_v2.jpg`. Owner OK -> lock the characters' look, then stories in it. Not approved yet.
+
 **Next step:** the owner judges the Track Four frame 0 still (`lab/styles/stills/line_track4.jpg`) and the 2D Line Art still (`lab/styles/stills/line212.jpg`). OK -> build the 2D Line Art video pipeline and re-render LAB-TEST 3 with it. All 5 LAB tests are rendered on the owner's PC, videocheck GREEN (`lab/tests/*/out/`). The owner judges them, one at a time, only when the owner says.
 Each style's voice = its identity in every video of that style (owner, 8 Dec 2026): White World = Noah, Soft Matte = Lily, Line Art = June, Flat 2D = Roger (the owner's pick), Iso Miniature = Wren.
 
