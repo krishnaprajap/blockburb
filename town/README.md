@@ -128,7 +128,7 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   Santa holding it; Jingle Bell Rock (the owner's file); the owner's globe model (CC BY, reindeer removed). Hex + Dad give Santa a snow globe of his own
   house and shake back. **SCRIPT OK'd (12 Dec 2026), voice IN (fish.audio rant voice, line 1 ends 1.60 s); a new Sonnet chat builds it; never mixed with TEST 2:** `tests/town-test-3-snow-globe/script.md`.
   **TOWN-TEST 3 (snow globe v3, `tests/town-test-3-snow-globe/`): BUILT + render gate GREEN (13 Dec 2026, the OLD look: hook-text box at frame 0, Santa not bright-framed), pushed to main so the owner's PC can render it: `.\render.cmd town\tests\town-test-3-snow-globe`; rule 15 not applied to it.**
-- **Ep11 We Live in a Mom's Purse (14 Dec 2026): BUILT, gate GREEN every frame, waiting for the owner's render.** `town/episodes/ep11-moms-purse/`: render with
+- **Ep11 We Live in a Mom's Purse (14 Dec 2026): RENDERED + POSTED: Instagram 7.3K views (our best on Instagram), YouTube 1.5K (owner, 15 Dec 2026; `hq/ANALYTICS.md` "Ep11 lesson").** Built: gate GREEN every frame. `town/episodes/ep11-moms-purse/`: render with
   `.\render.cmd town\episodes\ep11-moms-purse`. Owner's rigged hand model (Elena FF, CC BY-SA 4.0, credited in `post.md`) = the kid's giant hand, gate-checked through invisible
   bone proxies; the kid + Mom are x21 giants (allow.txt). **Hex now wears HEX printed on his chest = his identity (owner, 14 Dec 2026; the `zip` shirt with `tag: "HEX"`, data only).**
   New engine check for rule 15: `engine/frame0check.py` (episode.json `"bright0": true`: luma 130+, near-black 8% or less, colourfulness 70+ over frames 0-59, no hook-text box).

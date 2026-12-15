@@ -12,6 +12,7 @@ TOWN rows: start Notes with the group [anime] / [movie-tv] / [original] (owner's
 | TOWN ep06 Dad's Snore | 10 Dec 2026 | (pending) | (pending) | [original] Posted 10 Dec 2026 (owner). Title "In This Town, Silence Kills You at 2:14 AM"; cover = frame 0 (Hex awake in bed, the monster's red eyes + claws at the window, "DAD STOPPED SNORING"). First episode built on the 2-SECOND TEST + `star` checks; hook 95. Log stayed-to-watch after ~24 h. 12 Dec 2026 (owner's Studio): 1.3K views, 22 likes, 1 comment (1.2K in its first 18 h). |
 | TOWN-TEST 1 Jingle Bell Phonk (0:17) | 11 Dec 2026 (~19:00) | **66.7%** | 33.3% | [test-dance] **8.5K views in its first 17 h 57 min: the channel's best start (1 of 9; v1.03 300 Dads had 4.7K in the same window) and already past v1.03's lifetime 8,330.** Average % viewed **115.2%** (it loops), 86 likes, **15 comments** (the others: 1 each), **+18 subs** (the channel: +21 in the 28 days before), 24.8 watch hours. Traffic (realtime, 48 h): Shorts feed 8,082, search 318, channel pages 29, other features 27, browse 15; still 222 views/hour at 18 h. Posted as "A 17-Foot Monster Out-Danced My Dad #cristmas #roblox #phonk" (the owner's hashtags; "#cristmas" is misspelled), cover = `thumbnail.jpg`. Stayed-to-watch % not sent yet. |
 | TOWN-TEST 2 Sorry About My Son (0:19) | 12 Dec 2026 (~19:30) | **63.6%** | 36.4% | [test-dance] Posted as "A 17-Foot Monster Eats One Dad ...". Owner's Studio at ~17 h (13 Dec 12:13): **2.7K views** (TEST 1: 8.5K in the same window), 6.7 watch hours, +5 subs, 23 likes; last 60 min: Shorts feed 50, other features 3, other 1; retention curve "not enough data". Started on the drop at 0.00 with everyone moving (TEST 1's suspected leak fixed) and still landed in the same 61-67% band as every other video. Frame 0 measured: luma 72, 49% near-black (night sky), colourfulness 52 (goopie's 38 frame 0s: median 153 / 0% / 87). Owner (13 Dec): "retention still near 65 bro, i said you have to make stories which are near 80 to 90%". See "The 61-67% wall" below. |
+| TOWN Ep11 We Live in a Mom's Purse | 14-15 Dec 2026 | (not sent yet) | (not sent yet) | [original/world] **Instagram 7.3K views = our best Instagram video so far; YouTube 1.5K** (owner, 15 Dec 2026, first read). First video built to rule 15 (bright measured frame 0, one character close, no hook-text box) + a world story (a town inside Mom's purse) + a mom at the heart + the owner's giant-hand model. Same video, ~5x more views on Instagram than YouTube: see "Ep11 lesson" below. Log stayed-to-watch % (YouTube Engagement tab + Instagram Insights retention/avg watch time) when the owner sends it. |
 
 ## The 61-67% wall (13 Dec 2026, after TOWN-TEST 2)
 Every video we measured lands in one band whatever the story: v1.01 60.7%, channel 61.3% (28 days), TEST 2 63.6%, Ep05 65.6%, TEST 1 66.7%
@@ -23,6 +24,16 @@ Ep03 104 / 22% / 38 · v1.03 145 / 5% / 74 (our most-viewed story). Theirs: ONE 
 behind (beans, hay, search bubbles), no empty sky, hook text over the picture rare (3 of 16 sheets, all in-world). Ours: dark night skies, a small
 subject in a wide shot, a 6-word text box on top. A hypothesis, not proof (we don't know goopie's stayed %): the next video changes the first second
 only along these lines and we compare. Lesson: `hq/MISTAKES.md` F6.
+
+## Ep11 lesson (15 Dec 2026): Mom's Purse = 7.3K on Instagram, 1.5K on YouTube
+What we know: Instagram 7.3K (our highest Instagram ever) vs YouTube 1.5K (an ordinary YouTube number: Ep03-06 sat at 1.2-3.6K). Same cut, same day.
+What it suggests (one data point; don't over-read): (1) the world premise ("we live inside Mom's purse", a thing every kid has seen) + a mom + a giant hand
+is a picture that travels on Instagram's discovery feed; (2) the rule 15 bright frame 0 may be doing its job there, but YouTube didn't care: YouTube Shorts
+pushes by its own retention and our YouTube channel has little returning audience (99.7% new viewers), so one video can't lift it; (3) Instagram has no
+"swiped away" penalty like YouTube's stayed-to-watch, so a loop and a strong picture count for more there.
+Do next: read Instagram's own retention (Insights > Reel > average watch time + skip rate at 3 s) and the YouTube Engagement tab for Ep11 and put both here;
+keep the formula that is working (world story + a parent + bright frame 0 + a giant thing); the next world story (cereal box, oyster) is the fair repeat.
+Compare per platform from now on: log an Instagram column (views, avg watch time) for every post, not YouTube alone.
 
 ## First 18 hours, every video (Studio "Top recent videos", owner, 12 Dec 2026)
 The fairest comparison we have: every video's views in its own first 17 h 57 min.
