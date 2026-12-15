@@ -186,7 +186,7 @@ export const shots = [
       // three small flowers in her hand, the closed red umbrella in his
       x.save(); x.strokeStyle = '#7a9a6a'; x.lineWidth = 9; x.lineCap = 'round'; for (const [dx, dy] of [[-26, -60], [0, -84], [28, -58]]) { x.beginPath(); x.moveTo(470, 1130); x.lineTo(470 + dx, 1130 + dy); x.stroke(); circ(x, 470 + dx, 1130 + dy - 8, 17, '#fffaf0'); circ(x, 470 + dx, 1130 + dy - 8, 7, '#e8c36a'); } x.restore();
       ell(x, 470, 1146, 40, 30, CAST.roseY.skin);
-      S.closedUmbrella(x, 905, 1190, 0.32, 430); ell(x, 900, 1174, 36, 28, CAST.henryY.skin);
+      S.closedUmbrella(x, 900, 1120, Math.PI + 0.22, 430); ell(x, 900, 1118, 36, 28, CAST.henryY.skin);
       for (let i = 0; i < 16; i++) { const t = (f * 1.0 + i * 13) % 70, px = 140 + rnd(i) * 800 + Math.sin(t / 9 + i) * 30, py = 300 + t * 12; circ(x, px, py, 7, rnd(i + 3) < 0.5 ? '#fffaf0' : '#f6dfd3'); }
     } },
   // 10 · one small room, one bed, one umbrella: a pan across the room
@@ -232,11 +232,11 @@ export const shots = [
     cam: (u) => ({ cx: lerp(540, 520, u), cy: lerp(940, 930, u), z: lerp(1.0, 1.08, ease(u)) }),
     draw(x, u, f) {
       street(x, f, { kind: 'gold', sx: 860, sy: 1010, veil: 0.34, lampX: 150, seed: 14 });
-      const g = { gx: 880, gy: 960, len: 320, r: 520, tilt: -0.12 };
+      const g = { gx: 1090, gy: 2100, len: 1500, r: 520, tilt: -0.1, hook: false };
       rainBack(x, f, dryUnder(g.gx, g.gy, g.len, g.r, g.tilt));
       const talk = f <= 1194, L = talk ? 0.35 : 0.55 + 0.45 * Math.sin(f * 0.8);
       rose(x, f, { x: 520, y: 880, s: 1.12, yaw: -0.1, look: [0.5, 0], smile: 0.95, happy: 0.7, brow: 0.35, tear: 0.35, laugh: talk ? 0 : L, mouth: talk ? mouthAt(f, 1144, 1194) : 'A', tilt: 0.03 * Math.sin(f * 0.5) });
-      umbrella(x, { x: g.gx, y: g.gy, len: g.len, r: g.r, h: 150, tilt: g.tilt });
+      umbrella(x, { x: g.gx, y: g.gy, len: g.len, r: g.r, h: 150, tilt: g.tilt, hook: false });
       rainFront(x, f, dryUnder(g.gx, g.gy, g.len, g.r, g.tilt));
     } },
   // 14 · "I don't mind."
@@ -280,11 +280,12 @@ export const shots = [
       S.office(x, f, { shelf: true });
       veil(x, 0.1, '240,238,232');
       const pr = 0.012 * Math.sin(f / 29);
+      for (const [cx0, cw] of [[90, 500], [500, 520]]) { rr(x, cx0, 950, cw, 1000, 46); fill(x, '#b99d82'); rr(x, cx0, 950, cw, 44, 22); fill(x, '#d0b79c'); }
       rose(x, f, { cast: 'roseO', x: 330, y: 840, s: 0.8, yaw: 0.2, look: [0.3, 0], smile: 0.05, brow: 0.7, tear: 0.4 });
       henry(x, f, { cast: 'henryO', x: 750, y: 840, s: 0.8, yaw: -0.2, look: [-0.3, 0], smile: 0.3, brow: 0.3 });
       // the joined hands (his over hers) low between them, the red umbrella against his chair
       ell(x, 540, 1150, 74, 44, CAST.roseO.sh); ell(x, 528, 1136, 66, 38, CAST.roseO.skin); ell(x, 566, 1128, 54, 32, CAST.henryO.skin); ell(x, 580, 1140, 40, 18, CAST.henryO.sh);
-      S.closedUmbrella(x, 1010, 1500, -0.12, 640);
+      S.closedUmbrella(x, 972, 962, Math.PI + 0.06, 600);
       rain(x, f / 30, { n: 0 });
     } },
   // 17-20 · the doctor

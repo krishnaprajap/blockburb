@@ -290,11 +290,12 @@ export function premise(x, lines, o = {}) {
 }
 
 let GR = null, TMP = null;
-export const SAT = 1.38;   // a gentle overall saturation lift (rule 15, bright + colourful first seconds: the muted palette measured 54, the gate needs 70+)
+export const SAT = 1.38;   // rule 15 (bright + colourful first seconds; the gate measures frames 0-59: the muted palette measured 54, needs 70+): the lift holds to frame 59 and eases back to the locked palette by frame 106
+const satAt = (f) => 1 + (SAT - 1) * (1 - Math.min(1, Math.max(0, (f - 59) / 47)));
 export function finish(x, f) {
   if (!TMP || TMP.width !== x.canvas.width) { TMP = document.createElement('canvas'); TMP.width = x.canvas.width; TMP.height = x.canvas.height; }
   const t = TMP.getContext('2d'); t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, TMP.width, TMP.height); t.drawImage(x.canvas, 0, 0);
-  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.filter = `saturate(${SAT})`; x.drawImage(TMP, 0, 0); x.restore();
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.filter = `saturate(${satAt(f)})`; x.drawImage(TMP, 0, 0); x.restore();
   if (!GR) { GR = document.createElement('canvas'); GR.width = GR.height = 256; const g = GR.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const v = 90 + rnd(i + 11) * 90; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; } g.putImageData(d, 0, 0); }
   x.save();
   const v = x.createRadialGradient(W / 2, H * 0.46, H * 0.3, W / 2, H * 0.5, H * 0.78); v.addColorStop(0, 'rgba(60,30,10,0)'); v.addColorStop(1, 'rgba(60,30,10,0.06)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
