@@ -32,3 +32,4 @@ import re
 t = open("work/captions.ass").read()
 t = re.sub(r"(Dialogue: \d+,[\d:.]+,)0:00:(5[89]\.\d\d),", lambda m: m.group(1) + ("0:00:58.38," if float(m.group(2)) > 58.38 else "0:00:" + m.group(2) + ","), t)
 open("work/captions.ass", "w").write(t)
+json.dump({"duration": 58.38}, open("work/phrases.json", "w"))   # captions.py (also run by finish.sh on the PC) never ends a chunk past the 58.40 s video
