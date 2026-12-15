@@ -9,7 +9,7 @@ const HP = Math.PI / 2, TAU = Math.PI * 2;
 const cl = (x) => Math.max(0, Math.min(1, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, lerp = (a, b, k) => a + (b - a) * k;
 const FW = 75, FD = 45;                            // the floor: half width, half depth
 const PIV = [128, 3.4, -62];                         // the pump's pivot (local): the long handle runs +x from here
-const STROKES = [88, 94, 100, 845, 851, 857, 1344, 1352, 1360, 1368, 1376, 1384];   // the owner's HUSS hits (frames) = one pump stroke each
+const STROKES = [88, 94, 100, 843, 849, 855, 1344, 1352, 1360, 1368, 1376, 1384];   // the owner's HUSS hits (frames) = one pump stroke each
 let B = null;
 
 const DAD = [   // the dad crowd (data): 8 looks x 10 shirt colours

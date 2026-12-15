@@ -33,7 +33,7 @@ print(f"voice level {voice_lvl:.3f}, sfx gain x{GAIN:.2f}")
 # (take, [(prev word end, huss first word start, huss last word end, next word start, sfx)])
 EDITS = {
     0: [(2.82, 3.02, 3.70, 3.96, GRP_A)],
-    1: [(8.66, 9.10, 10.08, 10.26, GRP_A), (None, 13.045, 13.45, None, HIT1)],
+    1: [(8.66, 9.10, 10.08, 10.26, GRP_A)],
     2: [(3.56, 3.94, 4.88, 5.18, GRP_AB)],
 }
 parts, log = [], []

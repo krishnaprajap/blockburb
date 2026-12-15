@@ -147,7 +147,7 @@ S(ding(0.3, 1568), 585)                                                         
 S(creak(0.7, 0.4), 700)                                                                    # behind the tent
 S(thunk(0.5, 60, 0.3), 733); S(ding(0.2, 1320), 757); S(clank(0.4), 780)                   # a hole, a hose, a pump
 S(creak(0.6, 0.5), 806); S(thump(0.4), 826)                                                # one man, one handle
-for f in (845, 851, 857): S(pump(0.55), f)                                                 # three strokes, one per meme hit
+for f in (843, 849, 855): S(pump(0.55), f)                                                 # three strokes, one per meme hit
 S(whoosh(0.6, 200, 1200, 0.5, True), 862); S(cheer(1.2, 0.5), 868); S(boing(0.5, 190), 874)   # and the whole floor goes up
 S(ding(0.25, 1760), 947); S(ding(0.3, 1320), 962)                                          # one coin per hundred huss / our dinner
 S(thump(0.5), 995); S(thump(0.5), 1000)                                                    # his knees give out
