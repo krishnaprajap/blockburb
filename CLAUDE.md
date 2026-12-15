@@ -105,6 +105,7 @@ Each folder's `README.md` has format, rules, status and the next step. Tests: EU
 ## Locked (details in hq/RULES.md)
 Town, props (real scale: 1 m = 3.1 units, Patch 5.3 tall), characters (Patch v3, the Developer, Grandpa + shadow, Ava, Sam, the Boss, Hex; the cast's anime faces + clump hair, LOCKED by the owner 6 Dec 2026: `hq/cast/sheet_cast.jpg`), motion pack,
 physics add-on, indoor sets, v1.01. Don't move/remove anything in the town without the owner's OK; new places go on empty land.
+**Flat Animation style LOCKED (owner OK 15 Dec 2026): `lab/styles/FLAT-ANIMATION.md`** = the look for the emotional/romantic love-story stories (the style only; every story gets its own new characters).
 Physics auto-use: anything that falls/bounces/tumbles or a character slipping -> `S.physics` for that shot only.
 
 ## Must-check every episode
