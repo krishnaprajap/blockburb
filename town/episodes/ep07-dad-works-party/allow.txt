@@ -1,0 +1,7 @@
+# one regex per line = an INTENDED pose (also in script.md "Allowed contacts").
+# The dads bounce on the inflatable floor: airborne on purpose (dN = the dad characters, doyle, dadh = Hex's dad).
+d[0-9]+ hovering
+doyle hovering
+dadh hovering
+dadh sitting
+k[0-9]+ hovering

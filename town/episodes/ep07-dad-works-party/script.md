@@ -18,7 +18,7 @@
 - **Sound off:** a kid pointing at a sky full of bouncing dads + the caption "IN THIS TOWN, EVERY DAD PARTIES EXCEPT MINE".
 - **Stars (checks.txt):** `star hex 0`. `bright0: true`.
 
-## Voice (Hex, ElevenLabs Adam, speed 1.15, then `python3 engine/voice.py`)
+## Voice script
 In this town, every dad parties except mine.
 He works hard. Huss, huss, huss, so he can feed us.
 Eleven years, and he's never gone in.
@@ -41,7 +41,9 @@ At sunrise, Dad was still holding the handle.
 So we pumped, and Dad bounced, once, thirty feet, laughing.
 In this town, every dad parties. Even mine.
 
-(ElevenLabs tip: if Adam reads "huss" as "hus" or "hush", write it "huhss". Say it like a pump: short, breathy, on a steady beat.)
+
+## Voice notes
+The owner's 3 takes (fish.audio rant voice, 15 Dec 2026), joined by `fit_voice.py`, used as they are (`--raw`). Every spoken "huss" is replaced by the owner's HUSS meme sound (`work/huss_sfx.mp3`: 3 hits at 0:03 and 0:28, 1 hit in "per hundred huss", 6 hits for the kids' chant at 0:45); the captions still show the word. Cuts only in silence, pauses tightened, tempo x1.03.
 
 ## Outline (TOWN anchor rule, 4 beats)
 - **HOOK 0-6 s:** the rule + "mine" + the owner's huss line + the anchor: eleven years, he has never gone in. (Answered at the very end: he bounces.)
@@ -67,8 +69,11 @@ In this town, every dad parties. Even mine.
 ## Music
 **numbers** (warm, everyday, light comedy: a normal party before the turn). Drops out on "Then his knees gave out."; the sinking is the pssssh + 200 dads' voices fading; back in on a downbeat at "So I ran and got every kid in town." The kids' huss chant sits on the beat. Under 60 s.
 
-## Build notes (a new Sonnet chat; per-story models, `hq/STYLE-GUIDE.md` 4)
-New place on empty land: the party floor (hot-pink inflatable slab, soft sag animation), a striped tent, the pump hole + a 3 m handle + a hose, Mr. Doyle's car + lawn. Cast: Hex (bright party outfit), Dad (the TOWN dad, work shirt + the "handle" hands = big gloves), Mr. Doyle, the mayor, 200 dad extras (instanced, party hats, different heights, far from the lens), 212 kids (extras in party colours). allow.txt: Dad + kids gripping the handle, dads airborne on the floor (bounce poses). Crowd + bounce = physics only for that shot.
+## Build notes (final, 15 Dec 2026)
+Built on empty land at x=-23000: the party floor (hot-pink inflatable slab, flat sag/pop/sink animation: it drops from 7 to 1.4 after the pssssh and rises to 7.5 when the kids pump), striped tent, the pump column + hole + yellow hose, the long lever handle (pivots at the pump, kids line up along it), Mr. Doyle's car, a clock tower, the mayor's ticket booth + MAGIC FLOOR sign, a "100 HUSS = 1 COIN" tally sign, bunting, trees, backdrop houses. Cast: Hex (yellow HEX tee, his face + hair), Dad (white tee, orange cap, big yellow gloves), Mr. Doyle (hawaii shirt), the mayor (suit), 70 real dad characters (8 looks x 10 shirt colours) and 30 kid characters, placed only where the camera sees them (the voice says 200 dads / 212 kids; real characters, never instanced, never marked as decor). Dads bounce on their own phases; frame 0 is Hex centred with 11 dads in the sky behind him (luma 173, near-black 1.3%, colourfulness 120, no hook-text box).
+**Voice:** three ElevenLabs takes, joined by `fit_voice.py` (cuts only in silence), with the owner's HUSS meme sound replacing every spoken "huss" (chant 1 at 2.91 s, chant 2 at 28.12 s, the single huss at 31.55 s, the kids' chant at 44.68 s); fitted 60.12 s -> 58.3 s (x1.031, 48 pauses tightened). Whisper cannot hear the meme, so `fix_words.py` re-inserts the Huss/pssh captions: **run it after every `voice.py` run.** The pump SFX and Dad's strokes sit on the meme hits (f88/96/103, f845/851/857, the kids' chant f1344-1384).
+**Allowed contacts (allow.txt):** `d[0-9]+ hovering` = the dads bouncing in the air on the floor (the story); `doyle hovering` = Doyle's two arcs into the clock tower and his jump on "Best floor ever"; `dadh hovering` = Dad's one 28-unit bounce; `dadh sitting` = Dad slumps/sits at the handle after his knees give out (f1019-1340, f1341-1570, the story); `k[0-9]+ hovering` = the kids hop at the handle. No prop is placed by eye: the floor top height is the one formula `top(z)` (flat), the lever angle drives the kids' grip, feet go through `H.feet`.
+**Look:** bright day (H.day + H.mood day) for the whole party; the sunrise ending (f1500+) warms to `dawn` + the sunset mood for Dad's bounce.
 
 ## Scores (honest, PROCESS.md rubric)
 - **Quality 95:** cold open 19/20 · build 14/15 · setup 14/15 (clues 3 and 4 are light) · twist 18/20 (clever, but "one person secretly holds it up" is a known shape: the world makes it fresh) · ending 10/10 · tight 10/10 · feeling + sends 10/10.
