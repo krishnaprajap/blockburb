@@ -25,3 +25,8 @@ for a, b in zip(W, W[1:]):
     if a["e"] > b["s"]: a["e"] = b["s"]
 json.dump(W, open("work/words.json", "w"), indent=1)
 subprocess.run([sys.executable, "../../../engine/captions.py", "work/words.json", "work/captions.ass"], check=True)
+# the video is 58.40 s: no caption may run past it (videocheck)
+import re
+t = open("work/captions.ass").read()
+t = re.sub(r"(Dialogue: \d+,[\d:.]+,)0:00:(5[89]\.\d\d),", lambda m: m.group(1) + ("0:00:58.38," if float(m.group(2)) > 58.38 else "0:00:" + m.group(2) + ","), t)
+open("work/captions.ass", "w").write(t)
