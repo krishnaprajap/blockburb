@@ -124,6 +124,7 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 9. When the owner rewrites lines before recording, note roughly how much of my draft they kept (Luke: 40% -> 70%). It should go up.
 
 ## Owner script notes log (newest first: date | episode | note)
+- 15 Dec 2026 | TOWN Ep07 (new) | the owner's own seed: "in this town every dad goes out parting except mine / he work hard huss huss huss, huss huss huss / so he can feed us / make a script/story from this" -> `town/episodes/ep07-dad-works-party/script.md`: the huss = the pump that keeps the dads' party floor up; the owner's line kept word for word; the kids pump for him. Lesson: the owner wants his own lines kept verbatim and built into a world.
 - 12 Dec 2026 | TOWN-TEST 2 | picked pitch 3 + "make in this town we live inside a snow globe more interesting and fun so that kids enjoy
   it seeing" + sent Santa (STL), a sleigh and a reindeer: "use that to make the script more interesting and engaging" -> `town/tests/
   town-test-2-snow-globe/`: a gag on every bar (the family flag, 4 reindeer bonking the glass, Dad in a chimney, the tip + the pile on the
