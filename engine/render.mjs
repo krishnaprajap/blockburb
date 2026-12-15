@@ -13,7 +13,9 @@ const { chromium } = require("playwright");
 
 const outDir = process.argv[2] || "frames";
 const spec = process.argv[3] || "0";
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "web");
+// episode.json "renderer": "flat2d" = the Flat Animation canvas renderer (engine/flat/, same renderFrame contract); default = the 3D engine (engine/web/)
+let flat = false; try { flat = JSON.parse(fs.readFileSync("episode.json", "utf8")).renderer === "flat2d"; } catch {}
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), flat ? "flat" : "web");
 fs.mkdirSync(outDir, { recursive: true });
 
 const frames = [];
@@ -22,7 +24,7 @@ for (const part of spec.split(",")) {
   if (rng.includes("-")) { const [a, b] = rng.split("-").map(Number); for (let f = a; f <= b; f += Number(step || 1)) frames.push(f); }
   else frames.push(Number(rng));
 }
-const MIME = { ".ttf": "font/ttf", ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
+const MIME = { ".ttf": "font/ttf", ".otf": "font/otf", ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split("?")[0]);
   const p = u.startsWith("/ep/") ? path.join(process.cwd(), u.slice(4)) : path.join(root, u);   // /ep/ = the episode folder you run from

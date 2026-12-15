@@ -10,6 +10,9 @@ const files = [
   ...(engineOnly ? ls(path.join(E, "selftest"), /\.(js|txt|sh|json)$/).concat(ls(path.join(E, "selftest/work"), /./))
     : ["story.js", "episode.json", "allow.txt", "checks.txt", "voice.wav", "work/words.json", "work/mouth.json", "work/captions.ass", "work/voicefit.json"].map((f) => path.join(ep, f)).concat(ls(ep, /^audio_v.*\.py$/))),
 ];
+// Flat Animation episodes (episode.json "renderer": "flat2d"): the 2D renderer + its check + the episode's own scene files are part of what the owner sees
+let flat = false; try { flat = JSON.parse(fs.readFileSync(path.join(ep, "episode.json"), "utf8")).renderer === "flat2d"; } catch {}
+if (flat && !engineOnly) files.push(...ls(path.join(E, "flat"), /\.(js|mjs|html)$/), ...ls(path.join(E, "flat", "fonts"), /\.otf$/), ...ls(ep, /\.js$/).filter((f) => !/story\.js$/.test(f)));
 const h = crypto.createHash("sha256");
 for (const f of files) {
   let b; try { b = fs.readFileSync(f); } catch { b = Buffer.from("-missing-"); }
