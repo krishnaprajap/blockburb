@@ -1,0 +1,1 @@
+star rose 0   # the 2-second test: Rose, big, eyes open, at frame 0

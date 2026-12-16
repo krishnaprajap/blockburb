@@ -19,12 +19,16 @@ E="$(cd "$(dirname "$0")" && pwd)"; MODE="${1:-stills}"; [ -f story.js ] || { ec
 mkdir -p work; : > work/gate.txt; RED=(); OK_NOTE=()
 NF=$(python3 -c "import json; print(json.load(open('episode.json'))['frames'])" 2>/dev/null || echo 0)
 [ "$NF" -gt 0 ] || { echo "episode.json needs \"frames\""; exit 2; }
+FLAT=$(python3 -c "import json; print(1 if json.load(open('episode.json')).get('renderer') == 'flat2d' else 0)" 2>/dev/null || echo 0)   # Flat Animation episode: the 2D renderer + its own frame check (engine/flat/)
 HASH=$(node "$E/gatehash.mjs" .)
 rm -f gate.ok
 
 # 0 selftest (cached by the engine hash)
 EH=$(node "$E/gatehash.mjs" . --engine); C="$E/selftest/out/pass.txt"; mkdir -p "$E/selftest/out"
-if [ "$(cat "$C" 2>/dev/null)" != "$EH" ]; then
+if [ "$FLAT" = 1 ]; then
+  node "$E/flat/flatcheck.mjs" --selftest > work/flatself.txt 2>&1 || RED+=("SELFTEST the flat frame check is broken: $(head -3 work/flatself.txt | tr '\n' ';')")
+  tail -1 work/flatself.txt
+elif [ "$(cat "$C" 2>/dev/null)" != "$EH" ]; then
   echo "0 selftest: the engine changed, proving the checks still catch every planted mistake (~40 s)..."
   if bash "$E/selftest/run.sh" > "$E/selftest/out/run.txt" 2>&1; then echo "$EH" > "$C"; else RED+=("SELFTEST the checks themselves are broken: $(grep -vE '^SELFTEST' "$E/selftest/out/run.txt" | head -3 | tr '\n' ';')"); fi
   tail -1 "$E/selftest/out/run.txt"
@@ -41,7 +45,7 @@ while IFS= read -r l; do case "$l" in note:*) OK_NOTE+=("$l");; "") ;; *) RED+=(
 # 2 frames (+ owner's notes)
 if [ "$MODE" = render ]; then FR="0-$((NF - 1)):1"; else FR="0-$((NF - 1)):2"; fi
 echo "2 frames $FR: clips, look, owner's notes..."
-FRAMES="$FR" node "$E/clipcheck.mjs" . > work/clips.txt 2>&1 || true
+if [ "$FLAT" = 1 ]; then FRAMES="$FR" node "$E/flat/flatcheck.mjs" . > work/clips.txt 2>&1 || true; else FRAMES="$FR" node "$E/clipcheck.mjs" . > work/clips.txt 2>&1 || true; fi
 grep -qE "^[0-9]+ problems" work/clips.txt || RED+=("CHECKER CRASHED: $(grep -iE 'error' work/clips.txt | head -2 | tr '\n' ' ')")
 
 # 3 allow.txt

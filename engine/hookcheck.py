@@ -95,7 +95,8 @@ else:
         if secs:
             wps = len(W) / secs
             if MUSIC: N.append(f"note: music short, {len(W)} words (no pace rule)")
-            elif wps < 3.4: P.append(f"pace {wps:.1f} words/s ({len(W)} words in {secs:.1f} s): write 200-220 words for 55-59 s (the short viral hits speak 3.8 words/s)")
+            # episode.json "pace" = a per-episode minimum the owner OK'd in chat (FLAT-01, 16 Dec 2026: a slow love story); default 3.4
+            elif wps < float(epj.get("pace", 3.4)): P.append(f"pace {wps:.1f} words/s ({len(W)} words in {secs:.1f} s): write 200-220 words for 55-59 s (the short viral hits speak 3.8 words/s)")
             else: N.append(f"note: pace {wps:.1f} words/s ({len(W)} words)")
     else:
         hs = os.path.join(root, ".claude/skills/yt-script/hookscore.py")

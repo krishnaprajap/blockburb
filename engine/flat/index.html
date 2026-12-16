@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Inter Display";font-weight:900;src:url(/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:Inter;font-weight:700;src:url(/fonts/Inter-Bold.otf)}
+@font-face{font-family:Inter;font-weight:800;src:url(/fonts/Inter-ExtraBold.otf)}
+html,body{margin:0;background:#000}
+</style></head><body>
+<!-- Flat Animation renderer (lab/styles/FLAT-ANIMATION.md): same contract as engine/web/index.html:
+     window.ready === true, window.renderFrame(f, q) -> JPEG data URL. Every frame is a pure function of f (no state, no Math.random). -->
+<script type="module">
+import { W, H, begin, finish, setK } from '/lib.js';
+const K = Number(new URLSearchParams(location.search).get('scale') || 1);
+setK(K);
+const story = (await import('/ep/story.js?' + Date.now())).default;
+await Promise.all(['900 60px "Inter Display"', '700 40px Inter', '800 40px Inter'].map((f) => document.fonts.load(f)));
+const cv = document.createElement('canvas'); cv.width = Math.round(W * K); cv.height = Math.round(H * K);
+const x = cv.getContext('2d');
+window.META = null;
+window.drawFrame = (f) => { window.META = begin(); x.setTransform(K, 0, 0, K, 0, 0); x.clearRect(0, 0, W, H); story.draw(x, f); finish(x, f); return window.META; };
+window.renderFrame = async (f, q = 0.95) => { window.drawFrame(f); return cv.toDataURL('image/jpeg', q); };
+// a 54x96 grey thumbnail of the last drawn frame (the gate's motion + brightness measures)
+window.thumb = () => { const t = document.createElement('canvas'); t.width = 54; t.height = 96; const g = t.getContext('2d'); g.drawImage(cv, 0, 0, 54, 96); const d = g.getImageData(0, 0, 54, 96).data, o = []; for (let i = 0; i < d.length; i += 4) o.push(d[i], d[i + 1], d[i + 2]); return o; };
+window.STORY = { frames: story.frames, shots: story.shots.map((s) => ({ from: s.from, to: s.to, name: s.name })) };
+window.ready = true;
+</script></body></html>
