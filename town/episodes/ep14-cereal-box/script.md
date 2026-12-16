@@ -3,7 +3,7 @@ Locked script: `town/world-stories/w3-cereal-box.md` (tests, scores, uniqueness 
 **Hand-over:** hook test 3/3 · quality 97 · uniqueness 95 · 2-sec 9/9 (planned; the stills prove it) · 206 words.
 Song: **numbers** (stops for "Free surprise inside.", back in for the lift into the light).
 
-## DESIGNED FOR 80-90% STAYED TO WATCH (rule 15) - PLAN, not yet measured
+## DESIGNED FOR 80-90% STAYED TO WATCH (rule 15) - MEASURED by the gate: frame 0 luma 170 / near-black 0.5% / colourfulness 104
 - Bright frame 0: golden flakes + warm kitchen light pouring from the open top; everything in toy primary colours. Gate target: luma 130+, near-black 8% or less, colourfulness 70+ (`"bright0": true`, `frame0check.py`).
 - ONE character close + centred: Hex (face + hair as always, new bright clothes: primary-yellow hoodie over a white tee printed HEX), eyes wide, looking up at the digging hand.
 - The premise fills the pixels behind him: flake dunes, the giant hand pushing down through them, the backward words (EDISNI ESIRPRUS EERF) printed on the wall in the open but off-centre (the clue).

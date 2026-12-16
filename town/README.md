@@ -134,6 +134,7 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
   bone proxies; the kid + Mom are x21 giants (allow.txt). **Hex now wears HEX printed on his chest = his identity (owner, 14 Dec 2026; the `zip` shirt with `tag: "HEX"`, data only).**
   New engine check for rule 15: `engine/frame0check.py` (episode.json `"bright0": true`: luma 130+, near-black 8% or less, colourfulness 70+ over frames 0-59, no hook-text box).
   First sentence reads "In this town, we live in a mom's purse. And the hand's coming." (the locked text had a comma: the gate needs the first sentence by 2.2 s).
+- **Ep14 We Live in a Cereal Box (16 Dec 2026): BUILT + RENDER GATE GREEN every frame** (the owner picked it from the 14; voice = the owner's 3 takes joined, 54.86 s, no stretch; blocky toy-style giant hand instead of Ep11's photo-real one; music `numbers`; `town/episodes/ep14-cereal-box/`, post pack `post.md`). Render: `.\render.cmd town\episodes\ep14-cereal-box`. Stills not yet OK'd by the owner (no approve.sh yet).
 - **Next step (13 Dec 2026):** **every video from now is DESIGNED FOR 80-90% STAYED TO WATCH (CLAUDE.md rule 15: a bright, measured frame 0, ONE character close,
   no hook-text box). The snow globe (`tests/town-test-2-snow-globe/`) was OK'd + render gate GREEN on 13 Dec in the OLD night look, before rule 15:
   asked the owner (13 Dec) whether to render it as is or restage it bright first (the bright redesign is drafted in commit 393b992). The next NEW script
