@@ -12,8 +12,6 @@ Music: `numbers` (the owner's song; the video is under 60 s).
 ```
 In this town, we live in a cereal box. It's almost empty.
 
-Would you live in a cereal box? 👇
-
 In This Town: blocky animated stories from Blockburb, where every town has one strange rule.
 
 #shorts #animation #cereal
@@ -29,4 +27,4 @@ cereal box, cereal, free surprise inside, tiny town, tiny people, giant hand, br
 **Settings:** Not made for kids · Altered content: No (clearly animated) · Film & Animation · English · Comments On, sort by Top · Remix allowed.
 
 ## Instagram Reels
-Same video. Caption: `In this town, we live in a cereal box. It's almost empty. Would you live in a cereal box? 👇`
+Same video. Caption: `In this town, we live in a cereal box. It's almost empty.`
