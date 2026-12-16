@@ -1,0 +1,1 @@
+# one regex per line = an INTENDED pose (also in script.md "Allowed contacts").
