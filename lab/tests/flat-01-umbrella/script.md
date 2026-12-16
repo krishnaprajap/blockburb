@@ -2,7 +2,7 @@
 Hook line (frame 0, burned in, the style's premise line): He held the *umbrella* over me for 50 years.   (the red = the love object, the ONE red)
 Voice: the owner's ElevenLabs take (Rose, Henry, Doctor in one file), 56.1 s, 140 words, used as it is (voicefit: pauses only, x1.00).
 Ending text: PART 2 (a drawn pointing hand, no emoji font needed) for 0.7 s.
-Music: `fallen_down` (F# minor 3/4, sad + tender + "a kind gesture"): quiet melody alone for the memories, the full band on "Fifty years went by", cut dead before "I'm so sorry" (only rain left).
+Music: the owner's own track "White Fantasy / Golden Brown (slowed)" (`lab/styles/music/`, the Flat Animation channel music, owner 16 Dec 2026): its instrumental intro looped one phrase back (19.2 s) with a crossfade, quiet under the voice, cut dead before "I'm so sorry" (only rain left). It is a copyrighted song: keep the video under 60 s.
 
 ## DESIGNED FOR 80-90% STAYED TO WATCH (rules 13 + 15, adapted to the locked Flat Animation look)
 - Frame 0 = the whole premise as ONE picture: a girl dry under a red umbrella, the boy holding it has a soaked shoulder at the edge of the frame. Her face big, centred, eyes open, wet-eyed wonder.

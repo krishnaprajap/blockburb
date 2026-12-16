@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """FLAT-01 "The Umbrella" PART 1: music + SFX stems (engine/template/audio.py). Writes work/music.wav and work/sfx.wav
 (render.ps1 step 3 runs it; mix.py then puts both 6 dB under the voice).
-Music = fallen_down (F# minor, 3/4, 110.05 BPM, bar 1.636 s: sad, tender, nostalgic: "a kind gesture"). The melody alone, quiet, under the memories; the full
-band (bars 16+) enters on its own downbeat at 27.8 s (frame 835), "One small room, one bed, and one umbrella."; the melody starts at 1.64 s after the umbrella snap + rain; it is cut dead (0.35 s fade)
+Music = the OWNER'S OWN track "White Fantasy / Golden Brown (slowed)" (see the music section below), quiet under the voice; it is cut dead (0.35 s fade)
 after "...and took a long breath." (frame 1612) so "I'm so sorry." lands on rain and nothing else. Synth only as soft SFX (pitched ones through in_key()).
 The rain is a constant bed, so it rides in the MUSIC stem (mix.py sets each stem to -6 dB under the voice; a constant bed in the sparse SFX stem would be pushed up and
 cover the words): bright outside, muffled behind the glass in the room and the doctor's office. Cue times are video frames (30 fps)."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engine"))   # shared dsp.py + music.py
 import numpy as np
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, colored, fades, curve, phase, modal, pan, place, write_wav
-from music import bed, in_key, gated_db
+from music import in_key, gated_db
 
 NF = 1684; DUR = NF / 30.0; N = ns(DUR); F = lambda f: f / 30.0; R = rng(52)   # NF = episode.json "frames"
 mus = np.zeros((2, N)); sfx = np.zeros((2, N))
@@ -18,10 +17,24 @@ def S(x, f, g=1.0, p=0.0):   # an SFX into the sfx stem at video frame f
 def env(pts): return curve(N, [(F(f), v) for f, v in pts])   # an automation line over the whole video, (frame, value)
 
 # ---------------------------------------------------------------- music
-TRACK = "fallen_down"
+# The owner's own track for the Flat Animation channel (15-16 Dec 2026): lab/styles/music/white_fantasy_golden_brown_slowed.mp3, slowed, 50 BPM, beat 1.196 s,
+# the loop phrase 16 beats = 19.156 s. Only its instrumental intro (0-36 s) is used: it plays from 0.5 s and, at 36 s, jumps back one phrase (19.156 s) with a
+# 1.5 s equal-power crossfade, so the bed runs the whole video without the later part (sung / fuller). Cut dead (0.35 s fade) after "...took a long breath." (frame 1612).
+import subprocess
+from music import pocket
+TRK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "styles", "music", "white_fantasy_golden_brown_slowed.mp3")
+raw = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", TRK, "-t", "40", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).T.astype(np.float64)
+PH, XF, S0, S1 = 19.156, 1.5, 0.5, 36.0
+def cf(a, b, k): w = np.sin(np.linspace(0, np.pi / 2, k)) ; return a[:, -k:] * w[::-1] + b[:, :k] * w   # equal-power crossfade
+loop = raw[:, int(S0 * SR):int(S1 * SR)]; k = int(XF * SR); beds = loop
+while beds.shape[1] < N + k:
+    nxt = raw[:, int((S1 - PH) * SR):int(S1 * SR)]
+    beds = np.concatenate([beds[:, :-k], cf(beds, nxt, k), nxt[:, k:]], axis=1)
 CUT = 1612 / 30.0
-music_bed = bed(DUR, [(1.64, CUT, 0)], TRACK, fout=0.35)   # the melody enters at 1.64 s (bar 0); the full band (bar 16) lands at 27.8 s = frame 835 "One small room"
-# quiet and close under the memories; a little more when the band comes in; softer for the doctor's office
+music_bed = beds[:, :N].copy(); music_bed[:, int(CUT * SR):] = 0
+kf = int(0.35 * SR); music_bed[:, int(CUT * SR) - kf:int(CUT * SR)] *= np.linspace(1, 0, kf); music_bed[:, :int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
+music_bed = pocket(music_bed, -8.0)   # the voice pocket (dip at 2 kHz) like every bed
+# quiet and close under the memories; a touch fuller for "One small room" and "Fifty years", softer for the doctor's office
 music_bed *= env([(0, 0.85), (826, 0.85), (842, 1.0), (1270, 1.0), (1300, 1.05), (1366, 1.05), (1380, 0.8), (1590, 0.7), (1612, 0.7)])
 mus += music_bed
 
