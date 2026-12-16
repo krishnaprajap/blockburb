@@ -3,9 +3,9 @@ Locked script: `town/world-stories/w3-cereal-box.md` (tests, scores, uniqueness 
 **Hand-over:** hook test 3/3 · quality 97 · uniqueness 95 · 2-sec 9/9 (planned; the stills prove it) · 206 words.
 Song: **numbers** (stops for "Free surprise inside.", back in for the lift into the light).
 
-## DESIGNED FOR 80-90% STAYED TO WATCH (rule 15) - MEASURED by the gate: frame 0 luma 170 / near-black 0.5% / colourfulness 104
+## DESIGNED FOR 80-90% STAYED TO WATCH (rule 15) - MEASURED by the gate: frame 0 luma 177 / near-black 0.8% / colourfulness 106
 - Bright frame 0: golden flakes + warm kitchen light pouring from the open top; everything in toy primary colours. Gate target: luma 130+, near-black 8% or less, colourfulness 70+ (`"bright0": true`, `frame0check.py`).
-- ONE character close + centred: Hex (face + hair as always, new bright clothes: primary-yellow hoodie over a white tee printed HEX), eyes wide, looking up at the digging hand.
+- ONE character close + centred: Hex (face + hair as always, new bright clothes: primary-yellow hoodie over a white tee printed HEX), eyes wide, looking up at the giant (light-blue-sleeved) hand pushing down through the flakes behind his shoulder, big in the upper middle (below the top UI bar).
 - The premise fills the pixels behind him: flake dunes, the giant hand pushing down through them, the backward words (EDISNI ESIRPRUS EERF) printed on the wall in the open but off-centre (the clue).
 - No hook-text box: the burned-in line-1 caption ("In this town, we live in a cereal box. It's almost empty.") carries the words.
 - Sound at 0.0 s: cereal rattle + crunchy pour + low rumble. The camera moves from frame 0 (push toward the hand); by 1.5 s the box tips and a flake avalanche pours past.

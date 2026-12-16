@@ -112,11 +112,11 @@ Dialogue: 0,0:00:26.21,0:00:26.81,Cap,,0,0,556,,{\c&H00FFFFFF&}A {\c&H00FFFFFF&}
 Dialogue: 0,0:00:26.81,0:00:26.93,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}LOOKING
 Dialogue: 0,0:00:26.93,0:00:27.13,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}FOR {\c&H00FFFFFF&}SOMETHING
 Dialogue: 0,0:00:27.13,0:00:27.91,Cap,,0,0,556,,{\c&H00FFFFFF&}FOR {\c&H004AD8FF&}SOMETHING
-Dialogue: 0,0:00:27.91,0:00:28.07,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}7 {\c&H00FFFFFF&}BOWLS {\c&H00FFFFFF&}LEFT
-Dialogue: 0,0:00:28.07,0:00:28.29,Cap,,0,0,556,,{\c&H00FFFFFF&}7 {\c&H004AD8FF&}BOWLS {\c&H00FFFFFF&}LEFT
-Dialogue: 0,0:00:28.29,0:00:28.59,Cap,,0,0,556,,{\c&H00FFFFFF&}7 {\c&H00FFFFFF&}BOWLS {\c&H004AD8FF&}LEFT
-Dialogue: 0,0:00:28.59,0:00:28.67,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}THEN {\c&H00FFFFFF&}3
-Dialogue: 0,0:00:28.67,0:00:29.71,Cap,,0,0,556,,{\c&H00FFFFFF&}THEN {\c&H004AD8FF&}3
+Dialogue: 0,0:00:27.91,0:00:28.07,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}SEVEN {\c&H00FFFFFF&}BOWLS {\c&H00FFFFFF&}LEFT
+Dialogue: 0,0:00:28.07,0:00:28.29,Cap,,0,0,556,,{\c&H00FFFFFF&}SEVEN {\c&H004AD8FF&}BOWLS {\c&H00FFFFFF&}LEFT
+Dialogue: 0,0:00:28.29,0:00:28.59,Cap,,0,0,556,,{\c&H00FFFFFF&}SEVEN {\c&H00FFFFFF&}BOWLS {\c&H004AD8FF&}LEFT
+Dialogue: 0,0:00:28.59,0:00:28.67,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}THEN {\c&H00FFFFFF&}THREE
+Dialogue: 0,0:00:28.67,0:00:29.71,Cap,,0,0,556,,{\c&H00FFFFFF&}THEN {\c&H004AD8FF&}THREE
 Dialogue: 0,0:00:29.71,0:00:29.83,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}THEN {\c&H00FFFFFF&}ONE
 Dialogue: 0,0:00:29.83,0:00:30.55,Cap,,0,0,556,,{\c&H00FFFFFF&}THEN {\c&H004AD8FF&}ONE
 Dialogue: 0,0:00:30.55,0:00:30.63,Cap,,0,0,556,,{\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\c&H004AD8FF&}THE {\c&H00FFFFFF&}MAYOR'S {\c&H00FFFFFF&}PLAN

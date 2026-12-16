@@ -103,7 +103,7 @@ function build(A) {
   W.hole = new THREE.Mesh(new THREE.CircleGeometry(5, 24), new THREE.MeshBasicMaterial({ color: 0x3a2412 })); W.hole.userData.nd = "hide"; W.hole.userData.ndDraw = true; W.hole.visible = false; room.add(W.hole);
 
   // ---- THE HAND: a blocky giant hand (kid's skin, an orange hoodie sleeve, a dinosaur bandage). Fingers hang along -y, the palm faces +z. ----
-  const skin = std("#ecc19b", { roughness: 0.5 }), nail = std("#fff0e4", { roughness: 0.3 }), orange = std("#ff9a3c", { roughness: 0.7 });
+  const skin = std("#ecc19b", { roughness: 0.5 }), nail = std("#fff0e4", { roughness: 0.3 }), orange = std("#8ec9ff", { roughness: 0.7 });
   const hand = new THREE.Group(); W.fing = [];
   const palm = box(22, 20, 7, skin); palm.position.y = -10; hand.add(palm);
   const sleeve = cyl(9.2, 9.2, 70, orange, 28); sleeve.position.y = 35; hand.add(sleeve); const cuff = cyl(9.6, 9.6, 3.2, std("#ffffff", { roughness: 0.8 }), 28); cuff.position.y = 1.4; hand.add(cuff);
@@ -159,9 +159,9 @@ export function shot(f, A) {
   // ===== 1 (0-84): FRAME 0: Hex big and centred, eyes wide; behind him golden flake dunes and a giant hand pushing down through them. "In this town, we live in a cereal box. It's almost empty." =====
   if (f < 85) { const k = k01(0, 84);
     put("hexc", 0, 8, 0.2 + 0.12 * k, idle({ neckX: -0.3 + 0.12 * k, shLZ: -0.5, shRZ: 0.5 }), f < 60 ? "shock" : "worried");
-    handAt([12 - 6 * sm(k), lerp(26, 14, sm(k)), -6], [0.3, -0.5, 0.15], 0.25 + 0.3 * sm(k));
+    handAt([lerp(9, 5, sm(k)), lerp(13, 6, sm(k)), -3], [0.3, -0.5, 0.15], 0.25 + 0.3 * sm(k));
     fall(14, 6, -26, 16, 10, 40, 40, 4);
-    cam(0, 84, [PX - 2, 2.6, 22.5], [PX + 1.5, 4.8, 4], 60, { push: 0.1, shake: f > 14 ? 0.12 : 0 });
+    cam(0, 84, [PX - 2, 3.2, 19.5], [PX + 1.5, 8.2, 0], 62, { push: 0.06, shake: f > 14 ? 0.12 : 0 });
     return S; }
   // ===== 2 (85-130): "My house is at the very bottom.": Hex at his yellow house, pointing =====
   if (f < 131) {
