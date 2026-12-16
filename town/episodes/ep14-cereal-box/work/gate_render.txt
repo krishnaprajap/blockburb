@@ -1,5 +1,0 @@
-2 frames 0-1661:1: clips, look, owner's notes...
-  note: pace 3.7 words/s (203 words)
-  note: frame 0 measured (frames 0-59): luma 170 / near-black 0.5% / colourfulness 104
-  note: mix -18.73 LUFS -> gain +4.73 dB; final -14.27 LUFS, true peak -1.20 dBTP, limiter max GR -2.84 dB, 8.5% of the time over 0.5 dB, largest gain step 0.005 dB
-[42;30m ✅ GATE GREEN (render, frames 0-1661:1): every check passed. [0m
