@@ -68,37 +68,49 @@ cr2 = loop(np.roll(cr, ns(4.1)), DUR) * envS   # a second, offset copy: a wide s
 sfx += np.stack([crack * 0.9 + cr2 * 0.35, cr2 * 0.9 + crack * 0.35])
 
 # ---------------------------------------------------------------- cues (frame numbers; the words are in work/words.json)
+# The library files are real CC0 recordings (the owner's PC session, 17 Dec 2026): several BUILD to their peak (the big whoosh peaks at 0.76 s,
+# the hiss at 1.61 s, the slurp at 1.58 s). cut() crops each one around its hit and caps its length, and hit() places it so the PEAK lands on the cue frame.
+def cut(x, a, b=None, fin=0.01, fout=0.2):   # seconds a..b of a sound, short fade in, fade out
+    y = x[ns(a): ns(b) if b else len(x)].copy(); return fades(y, fin, min(fout, len(y) / SR / 2))
+def hit(x, f, g=1.0, p=0.0):                 # place x so its loudest sample lands exactly on frame f
+    pk = int(np.argmax(np.abs(x))); t = F(f) - pk / SR
+    if t < 0: x, t = x[-ns(t):], 0.0
+    if t < DUR: place(sfx, pan(x, p), t, g)
 WB, WS, HISS = lib("fire/whoosh_big"), lib("fire/whoosh_small"), lib("fire/extinguish_hiss")
-GULP, BOOM, CRICK, RIM = lib("people/gulp"), lib("meme/deep_boom"), lib("meme/crickets"), lib("meme/rimshot")
-S(WB, 0, 0.75); S(sizzle(0.5, 0.25), 0); S(GULP, 8, 0.6)                                  # FRAME 0: the kitchen WHOOSHes up, Dad sips
-S(GULP, 88, 0.55)                                                                         # "My dad hasn't panicked": another sip
-S(lib("home/page_flip"), 123, 0.6); S(ding(0.3, in_key(1320, F(150), music_bed)), 152)  # On Friday / Mom has the baby
-S(WS, 169, 0.6); S(scream(0.45), 172, 1.0, -0.2); S(lib("cartoon/slide_whistle_up"), 180, 0.3)   # every dad panics: hair on fire
-S(lib("whoosh/swish_fast"), 209, 0.6)                                                     # "See that guy?"
-S(WS, 231, 0.5); S(lib("home/page_flip"), 262, 0.45)                                      # Doyle on fire, turning a page
-S(lib("cartoon/pop"), 336, 0.5); S(lib("cartoon/pop"), 344, 0.4, 0.3)                    # marshmallows
-S(lib("magic/rewind"), 361, 0.4)                                                          # 1979
-S(BOOM, 446, 0.85)                                                                        # "no eyebrows"
-S(WS, 472, 0.4)                                                                           # so nobody panics
-S(RIM, 538, 0.35)                                                                         # "This is fine."
-for f in (573, 578, 584, 590): S(tick(0.45, 2600), f)                                     # forty times a day: the tally
-S(sizzle(0.6, 0.3), 604); S(GULP, 616, 0.6)                                               # always hot (the flame in his palm)
-S(clank(0.35), 640)                                                                       # the kettle, never used
-S(WB, 684, 0.6); S(WS, 714, 0.6); S(WB, 730, 0.8)                                         # Mondays / tax day / report-card day
-S(chime(0.3, in_key(880, F(806), music_bed)), 806)                                        # "on fire since he was nine"
-tk = lib("home/clock_tick"); S(tk[:ns(2.3)] * np.linspace(1, 0.3, ns(2.3)), 834, 0.35)   # four days
-S(breath(1.4, 0.5), 908); S(breath(1.4, 0.45), 932)                                       # Monday: breathing
-S(lib("home/page_flip"), 966, 0.6); S(HISS[:ns(1.0)], 998, 0.35)                          # Tuesday: the bills hidden, the fire shrinks
-si = lib("town/siren"); S(si[:ns(1.2)] * np.linspace(1, 0, ns(1.2)), 1033, 0.25)          # Friday, the hospital
-mb = lib("hospital/monitor_beep"); S(loop(mb, F(1184 - 1064)), 1064, 0.22)               # the monitor, until the baby cries
-S(lib("people/baby_cry"), 1187, 0.7)                                                      # THEN THE BABY CRIED (the music stops)
-S(WB, 1221, 0.95)                                                                         # Dad's sleeve went up
-S(CRICK, 1250, 0.45)                                                                      # the nurses stopped saying it
-hb = lib("spooky/heartbeat"); S(loop(hb, F(1358 - 1290)), 1290, 0.5); S(WB, 1332, 0.9)  # Dad panicked
-S(lib("whoosh/swish_fast"), 1366, 0.5)                                                    # I took my sister
-S(HISS, 1424, 0.95); S(lib("cartoon/sparkle"), 1428, 0.5)                                # AND THE FIRE WENT OUT
-S(chime(0.3, in_key(1320, F(1477), music_bed)), 1477)                                     # "Out."
-S(GULP, 1700, 0.65)                                                                       # his coffee's cold
+WBH = cut(WB, 0.55, 1.95, 0.02, 0.5)               # the big whoosh from just before its peak (peak 0.21 s in), 1.4 s
+SLURP = cut(lib("home/coffee_slurp"), 1.0, 2.3, 0.03, 0.2)
+BOOM, CRICK, RIM = cut(lib("meme/deep_boom"), 0, 1.5, 0.003, 0.6), cut(lib("meme/crickets"), 0, 1.4, 0.01, 0.4), cut(lib("meme/rimshot"), 0, 1.2, 0.003, 0.4)
+FLIP = cut(lib("home/page_flip"), 0.6, 1.4, 0.01, 0.2)
+S(WS, 0, 0.7); S(WBH, 0, 0.8); S(sizzle(0.5, 0.25), 0); S(SLURP, 10, 0.55)                  # FRAME 0: a hit at 0.0 s, the kitchen WHOOSHes up (peak 0.21 s), Dad sips
+S(SLURP, 84, 0.5)                                                                           # "My dad hasn't panicked": another sip
+hit(FLIP, 126, 0.6); S(ding(0.3, in_key(1320, F(152), music_bed)), 152)                    # On Friday / Mom has the baby
+S(WS, 169, 0.6); S(lib("meme/cartoon_scream"), 172, 0.55, -0.2); S(lib("cartoon/slide_whistle_up"), 178, 0.3)   # every dad panics: hair on fire
+S(lib("whoosh/swish_fast"), 209, 0.6)                                                       # "See that guy?"
+S(WS, 231, 0.5); hit(FLIP, 266, 0.45)                                                       # Doyle on fire, turning a page
+POP = cut(lib("cartoon/pop"), 0.55, 1.05, 0.005, 0.15); hit(POP, 336, 0.5); hit(POP, 344, 0.4, 0.3)   # marshmallows
+S(cut(lib("magic/rewind"), 0, 1.2, 0.01, 0.4), 361, 0.4)                                    # 1979
+S(BOOM, 446, 0.85)                                                                          # "no eyebrows"
+S(WS, 472, 0.4)                                                                             # so nobody panics
+S(RIM, 538, 0.35)                                                                           # "This is fine."
+for f in (573, 578, 584, 590): S(tick(0.45, 2600), f)                                       # forty times a day: the tally
+S(sizzle(0.6, 0.3), 604); S(SLURP, 612, 0.55)                                               # always hot (the flame in his palm)
+S(clank(0.35), 640)                                                                         # the kettle, never used
+hit(WBH, 686, 0.6); S(WS, 716, 0.6); hit(WBH, 732, 0.8)                                     # Mondays / tax day / report-card day
+S(chime(0.3, in_key(880, F(806), music_bed)), 806)                                          # "on fire since he was nine"
+tk = lib("home/clock_tick"); S(cut(tk, 0, 2.3, 0.005, 0.8), 834, 0.35)                     # four days
+S(breath(1.4, 0.5), 908); S(breath(1.4, 0.45), 932)                                         # Monday: breathing
+hit(FLIP, 968, 0.6); hit(cut(HISS, 1.2, 2.0, 0.05, 0.3), 1004, 0.35)                        # Tuesday: the bills hidden, the fire shrinks
+S(cut(lib("town/siren"), 1.2, 2.6, 0.08, 0.6), 1033, 0.25)                                  # Friday, the hospital
+mb = lib("hospital/monitor_beep"); S(loop(mb, F(1184 - 1064)), 1064, 0.22)                 # the monitor, until the baby cries
+hit(lib("people/baby_cry"), 1204, 0.7)                                                     # THEN THE BABY CRIED (the music stops; the cry peaks on "cried")
+hit(WBH, 1224, 0.95)                                                                        # Dad's sleeve went up
+S(CRICK, 1250, 0.45)                                                                        # the nurses stopped saying it
+hb = lib("spooky/heartbeat"); S(loop(hb, F(1358 - 1290)), 1290, 0.5); hit(WBH, 1334, 0.9)  # Dad panicked
+S(lib("whoosh/swish_fast"), 1366, 0.5)                                                      # I took my sister
+hit(cut(HISS, 1.25, 2.2, 0.05, 0.35), 1426, 0.95); S(lib("cartoon/sparkle"), 1430, 0.5)    # AND THE FIRE WENT OUT (the hiss peaks as the flames vanish)
+hit(cut(lib("people/baby_coo"), 0.6, 1.6, 0.02, 0.3), 1450, 0.3)                            # she coos
+S(chime(0.3, in_key(1320, F(1477), music_bed)), 1477)                                       # "Out."
+S(SLURP, 1692, 0.6)                                                                         # his coffee's cold
 
 mus = mus[:, :N]; sfx = sfx[:, :N]
 write_wav("work/music.wav", mus / (np.abs(mus).max() + 1e-9) * 0.8)

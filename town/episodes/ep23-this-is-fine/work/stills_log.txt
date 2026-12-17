@@ -4,5 +4,5 @@ sheet: work/sheet.jpg (39 stills, captions burned in, UI zones in red)
   note: pace 3.7 words/s (216 words)
   note: frame 0 measured (frames 0-59): luma 183 / near-black 0.1% / colourfulness 133
   note: voice fit 59.41 s -> 57.5 s (pause-tighten + atempo, x1.0332)
-  note: mix -18.51 LUFS -> gain +4.51 dB; final -14.26 LUFS, true peak -1.20 dBTP, limiter max GR -3.10 dB, 8.4% of the time over 0.5 dB, largest gain step 0.006 dB
+  note: mix -18.72 LUFS -> gain +4.72 dB; final -14.29 LUFS, true peak -1.20 dBTP, limiter max GR -3.24 dB, 9.2% of the time over 0.5 dB, largest gain step 0.006 dB
 [42;30m ✅ GATE GREEN (stills, frames 0-1733:2): every check passed. [0m
