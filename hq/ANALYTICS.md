@@ -35,6 +35,16 @@ Do next: read Instagram's own retention (Insights > Reel > average watch time + 
 keep the formula that is working (world story + a parent + bright frame 0 + a giant thing); the next world story (cereal box, oyster) is the fair repeat.
 Compare per platform from now on: log an Instagram column (views, avg watch time) for every post, not YouTube alone.
 
+## Ep07 + Ep14 (owner's Studio screenshots, 17 Dec 2026 15:47): the rule-15 videos hit the same wall
+| Video | Length | Views | Stayed / swiped | Watch time | Avg viewed* | Likes | Subs |
+|---|---|---|---|---|---|---|---|
+| Ep07 Every Dad Goes Out (Dad Parties Except Mine), posted 15 Dec 19:00 | 0:59 | 2.2K (48 h) | **60.9%** / 39.1% | 9.9 h | ~16 s (27%) | 16 | +5 |
+| Ep14 We Live in a Cereal Box, posted 16 Dec 19:33 | 0:56 | 1.2K (~20 h) | **61.9%** / 38.1% | 6.0 h | ~18 s (32%) | 6 | 0 |
+*watch time / views, my arithmetic. Ep07's retention curve: ~110% at 0:00, ~50% by ~0:10, then a flat ~35-40% to the end. Ep14 "below typical performance" in Studio; its views flat after ~3 h.
+Ep07 got ~960 views/h at the peak (first 2 h), then died: Shorts feed 95%, search 3%. Both were built to rule 15 (bright frame 0, no hook-text box, ONE character close).
+**Reading:** the bright-frame-0 hypothesis did NOT move stayed-to-watch (60.9 / 61.9 vs the 61-67% wall), so frame 0's brightness is not what caps us. The leak runs to ~10 s, not 1 s.
+Both are 56-59 s voice stories; the only things that beat the wall in views are short (TEST 1: 17 s, v1.03: 26 s). Open question for the owner: test a 20-30 s story.
+
 ## First 18 hours, every video (Studio "Top recent videos", owner, 12 Dec 2026)
 The fairest comparison we have: every video's views in its own first 17 h 57 min.
 
