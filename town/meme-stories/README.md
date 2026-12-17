@@ -129,6 +129,7 @@ M1 is the funniest for kids and has the best twist ("he banned summer"), but the
 ---
 
 ## M4 (OG meme, the ONE pick) · "In This Town, Fire Only Burns You If You Panic"
+**PICKED to make (owner, 17 Dec 2026: "lets make this") -> `town/episodes/ep23-this-is-fine/script.md`.**
 **Owner, 17 Dec 2026:** "give more og meme script ideas select only one strongest and not yet copied or made".
 **Classic memes weighed (web-checked 17 Dec 2026, no "in this town" version found for any):** "this is fine" (PICKED) · coffin dance (death as the punchline: risky for a family channel) · bottle flip (fun, but its best twist is a hidden skill, done before) ·
 Keyboard Cat (a trademarked real cat: out) · Rickroll (needs the copyrighted song: out) · mannequin challenge (freezing is a used rule) · double rainbow (thin).
