@@ -195,6 +195,11 @@ Patch's pointing arm; a lower camera hid the landing behind a plant. After every
   Gate step 5 (`audiocheck.py`) checks all of it before the render command.
 - Rule: **the voice in the video must sound like the owner's file. Never stretch a whole take, never a limiter that jumps, never skip gate step 5.**
 
+**🔴 I2. A caption past the end of the video (TOWN Ep23, 17 Dec 2026).**
+- What happened: fix_words.py clamped the captions to 57.98 s, a guess made before END was set (1734 frames = 57.80 s); the last caption ran to 57.92 s. The gate never compared caption ends with the length; the PC's video check did: RED, one re-render.
+- Fix: hookcheck.py (gate step 1) now fails "captions run past the end", the same test as videocheck.py.
+- Rule: **set the caption clamp from episode.json's final length, after END is fixed.**
+
 ## 🔴 G. THE OWNER'S PC AND TIME
 **🔴 G1. Setup errors handed over one at a time (v1.03 render).**
 - What happened, in order: git pull blocked by untracked files; Playwright browser missing; numpy missing; "Python was not found".

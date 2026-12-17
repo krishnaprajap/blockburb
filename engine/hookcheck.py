@@ -48,6 +48,9 @@ W = json.loads(rd("work/words.json") or "[]")
 # 🔴 length (owner, 6 Dec 2026): under 60 s, the 6 songs are copyrighted (claimed Shorts over 1 min are blocked). style 2 episodes: 55-59.5 s, one story.
 if secs and secs > 59.5: P.append(f"length {secs:.1f} s: max 59.5 s (the songs are copyrighted; claimed Shorts over 1 min get blocked)")
 MUSIC = epj.get("format") == "music"   # a music short (see the top): the story-length rules don't apply, the music rule below does
+_caps = rd("work/captions.ass") or ""   # 🔴 (Ep23, 17 Dec 2026: the PC's video check went RED on a caption 0.12 s past the end; the gate never looked)
+_ends = [int(h) * 3600 + int(m) * 60 + float(x) for h, m, x in re.findall(r"^Dialogue: [^,]*,[^,]*,(\d+):(\d+):([\d.]+),", _caps, re.M)]
+if secs and _ends and max(_ends) > secs + 0.05: P.append(f"captions run past the end ({max(_ends):.2f} s > {secs:.2f} s): clamp the last caption (fix_words.py / phrases.json duration) to the video length")
 if secs and epj.get("style", 1) >= 2 and secs < 50 and not MUSIC: P.append(f"length {secs:.1f} s: style 2 episodes run 55-59.5 s (owner, 6 Dec 2026: one full story)")
 
 if not W: P.append("hook no work/words.json (run voice.py on the voice first)")
