@@ -4,7 +4,7 @@ The memes are used as ideas only: no real person's name, no meme audio (all musi
 Memes picked from a fresh search (17 Dec 2026): **6-7** (still the #1 kids' chant), the **nihilist penguin** (Google's #4 meme of 2026: one penguin walking off to the mountains;
 "many men identify with it"), the **unbothered capybara with an orange on its head**. Dropped: rage bait (its best twist repeats Ep21's), Punch the Monkey (sad, not funny),
 anything tied to a real streamer or a branded character.
-All three: a dad at the heart, bright daylight frame 0, Hex narrates and acts, 210-220 words, `slopcheck.py` clean. **Not picked yet: the owner picks; the picked one gets its own episode folder.**
+All three: a dad at the heart, bright daylight frame 0, Hex narrates and acts, 210-220 words, `slopcheck.py` clean. **PICKED (owner, 17 Dec 2026): M1 -> `town/episodes/ep22-dad-six-seven/script.md`.** M2 + M3 stay here, not picked.
 
 | # | Story | Meme | Hook test | Quality | Uniqueness | Song |
 |---|---|---|---|---|---|---|
