@@ -1,7 +1,7 @@
 # In This Town · Ep23 Fire Only Burns You If You Panic · post pack (YouTube + Instagram)
 
 Video: the .mp4 that `.\render.cmd town\episodes\ep23-this-is-fine` writes to `out/` (57.8 s, under 60 s so the music claim can't block it).
-Post only after the PC says **VIDEO CHECK GREEN**. Cover: frame 0 (Dad in his yellow tee, a strained grin and his mug, the whole kitchen on fire behind him).
+Post only after the PC says **VIDEO CHECK GREEN**. Cover: `cover.jpg` = frame 0 (Dad in his yellow tee, a strained grin and his mug, the whole kitchen on fire behind him).
 The twist (the fire was never the weather, it was worry: Dad was never calm, he was just saying it) stays in the video: never in the title, description or tags.
 Music: `comfort_chain` (the owner's song; the video is under 60 s).
 
