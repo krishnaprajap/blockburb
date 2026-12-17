@@ -1,0 +1,4 @@
+# one regex per line = an INTENDED pose (also in script.md "Allowed contacts").
+# Mom sits up in the hospital bed (legs out on the mattress, under the blanket): the story.
+momh sitting
+momh hovering
