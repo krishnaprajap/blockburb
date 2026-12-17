@@ -17,44 +17,44 @@ Files: `engine/sfx/<folder>/<name>.wav` · credits: `engine/sfx/LICENSES.csv` ·
 ## Wanted
 | Status | File | What | First used in |
 |---|---|---|---|
-| TODO | fire/crackle_loop.wav | soft cosy fireplace crackle, loopable 15-30 s, stereo | Ep23 |
-| TODO | fire/whoosh_big.wav | big fire ignition WHOOSH (flames bursting up) | Ep23 |
-| TODO | fire/whoosh_small.wav | small flame flare / lighter whoosh | Ep23 |
-| TODO | fire/extinguish_hiss.wav | fire going out: extinguisher spray or water-on-fire hiss, 1-2 s | Ep23 |
+| OK | fire/crackle_loop.wav | soft cosy fireplace crackle, loopable 15-30 s, stereo | Ep23 |
+| OK | fire/whoosh_big.wav | big fire ignition WHOOSH (flames bursting up) | Ep23 |
+| OK | fire/whoosh_small.wav | small flame flare / lighter whoosh | Ep23 |
+| OK | fire/extinguish_hiss.wav | fire going out: extinguisher spray or water-on-fire hiss, 1-2 s | Ep23 |
 | TODO | home/coffee_slurp.wav | one loud sip/slurp from a mug | Ep23 |
-| TODO | home/toaster_pop.wav | toaster popping up | Ep23 |
-| TODO | hospital/monitor_beep.wav | heart monitor, 3-4 steady beeps | Ep23 |
+| OK | home/toaster_pop.wav | toaster popping up | Ep23 |
+| OK | hospital/monitor_beep.wav | heart monitor, 3-4 steady beeps | Ep23 |
 | TODO | people/baby_cry.wav | newborn cry, 1-3 s, no words | Ep23 |
 | TODO | people/baby_coo.wav | baby coo or tiny giggle | Ep23 |
-| TODO | meme/deep_boom.wav | the "vine boom" style hit: one deep bass boom, ~1 s (a CC0 sound-alike) | Ep23 |
-| TODO | meme/crickets.wav | crickets chirping, awkward-silence gag, 2-3 s | Ep23 |
+| OK | meme/deep_boom.wav | the "vine boom" style hit: one deep bass boom, ~1 s (a CC0 sound-alike) | Ep23 |
+| OK | meme/crickets.wav | crickets chirping, awkward-silence gag, 2-3 s | Ep23 |
 | TODO | meme/cartoon_scream.wav | short comedic male panic scream "AAAH", under 1.5 s | Ep23 |
-| TODO | meme/rimshot.wav | drum rimshot "ba-dum-tss" | Ep21 |
-| TODO | christmas/sleigh_bells.wav | sleigh bells shaking, 2-3 s, no melody | Ep21 |
+| OK | meme/rimshot.wav | drum rimshot "ba-dum-tss" | Ep21 |
+| OK | christmas/sleigh_bells.wav | sleigh bells shaking, 2-3 s, no melody | Ep21 |
 | TODO | crowd/groan.wav | a crowd groaning "uuugh" at a bad joke | Ep21 |
 | TODO | crowd/laugh_big.wav | a crowd laughing hard, 2-3 s | Ep21 |
-| TODO | impact/wood_crash.wav | something big crashing through a wooden wall | Ep21 |
+| OK | impact/wood_crash.wav | something big crashing through a wooden wall | Ep21 |
 | TODO | crowd/kids_cheer.wav | a crowd of kids cheering/shouting, wordless, 2-3 s | Ep22 |
 | TODO | crowd/chant_big.wav | a big crowd chanting/stomping in rhythm, wordless | Ep22 |
-| TODO | home/page_flip.wav | one paper page / calendar flip | Ep22 |
-| TODO | home/clock_tick.wav | a wall clock ticking, loopable ~5 s | Ep22 |
-| TODO | people/party_horn.wav | a party noisemaker blow | Ep22 |
-| TODO | impact/thud.wav | soft body/object thud | library |
-| TODO | impact/bonk.wav | cartoon head bonk | library |
-| TODO | impact/glass_break.wav | glass breaking | library |
-| TODO | impact/metal_clang.wav | metal pipe/pan clang | library |
-| TODO | whoosh/swish_fast.wav | fast air swish (a punch, a throw) | library |
-| TODO | whoosh/swoosh_transition.wav | a smooth transition whoosh, ~0.8 s | library |
-| TODO | cartoon/boing.wav | spring boing | library |
-| TODO | cartoon/slide_whistle_down.wav | slide whistle falling | library |
-| TODO | cartoon/slide_whistle_up.wav | slide whistle rising | library |
-| TODO | cartoon/pop.wav | bubble/cork pop | library |
-| TODO | cartoon/sparkle.wav | magic sparkle/twinkle | library |
-| TODO | cartoon/record_scratch.wav | vinyl record scratch | library |
-| TODO | cartoon/sad_trombone.wav | "wah wah wah" sad trombone (CC0 performance only) | library |
-| TODO | cartoon/ding_correct.wav | correct-answer ding | library |
-| TODO | cartoon/buzzer_wrong.wav | wrong-answer buzzer | library |
-| TODO | cartoon/clown_horn.wav | bicycle/clown horn honk | library |
+| OK | home/page_flip.wav | one paper page / calendar flip | Ep22 |
+| OK | home/clock_tick.wav | a wall clock ticking, loopable ~5 s | Ep22 |
+| OK | people/party_horn.wav | a party noisemaker blow | Ep22 |
+| OK | impact/thud.wav | soft body/object thud | library |
+| OK | impact/bonk.wav | cartoon head bonk | library |
+| OK | impact/glass_break.wav | glass breaking | library |
+| OK | impact/metal_clang.wav | metal pipe/pan clang | library |
+| OK | whoosh/swish_fast.wav | fast air swish (a punch, a throw) | library |
+| OK | whoosh/swoosh_transition.wav | a smooth transition whoosh, ~0.8 s | library |
+| OK | cartoon/boing.wav | spring boing | library |
+| OK | cartoon/slide_whistle_down.wav | slide whistle falling | library |
+| OK | cartoon/slide_whistle_up.wav | slide whistle rising | library |
+| OK | cartoon/pop.wav | bubble/cork pop | library |
+| OK | cartoon/sparkle.wav | magic sparkle/twinkle | library |
+| OK | cartoon/record_scratch.wav | vinyl record scratch | library |
+| OK | cartoon/sad_trombone.wav | "wah wah wah" sad trombone (CC0 performance only) | library |
+| OK | cartoon/ding_correct.wav | correct-answer ding | library |
+| OK | cartoon/buzzer_wrong.wav | wrong-answer buzzer | library |
+| OK | cartoon/clown_horn.wav | bicycle/clown horn honk | library |
 | TODO | crowd/gasp.wav | a crowd gasping | library |
 | TODO | crowd/aww.wav | a crowd going "awww" (wordless) | library |
 | TODO | crowd/applause.wav | applause, 3-5 s | library |
@@ -70,44 +70,44 @@ Files: `engine/sfx/<folder>/<name>.wav` · credits: `engine/sfx/LICENSES.csv` ·
 | TODO | people/gulp.wav | a nervous gulp/swallow | library |
 | TODO | people/kid_laugh.wav | a child laughing | library |
 | TODO | people/scream_female.wav | short scream, wordless | library |
-| TODO | people/whistle.wav | a person whistling for attention (two notes) | library |
+| OK | people/whistle.wav | a person whistling for attention (two notes) | library |
 | TODO | home/door_open.wav | a door opening | library |
 | TODO | home/door_slam.wav | a door slamming | library |
-| TODO | home/door_knock.wav | three knocks on a door | library |
-| TODO | home/doorbell.wav | a doorbell (ding-dong) | library |
-| TODO | home/phone_buzz.wav | a phone vibrating | library |
-| TODO | home/notification.wav | a short phone notification pop | library |
-| TODO | home/typing.wav | keyboard typing, ~3 s | library |
-| TODO | home/kettle_whistle.wav | kettle whistling | library |
-| TODO | home/microwave_ding.wav | microwave finished beep/ding | library |
-| TODO | home/dishes_clatter.wav | plates/cutlery clatter | library |
-| TODO | home/fork_clink.wav | a fork on a plate | library |
-| TODO | home/chair_creak.wav | a chair creaking | library |
-| TODO | home/light_switch.wav | a light switch click | library |
-| TODO | home/tv_static.wav | TV static, ~2 s | library |
-| TODO | home/camera_shutter.wav | a camera shutter click | library |
-| TODO | town/car_horn.wav | a car horn honk | library |
+| OK | home/door_knock.wav | three knocks on a door | library |
+| OK | home/doorbell.wav | a doorbell (ding-dong) | library |
+| OK | home/phone_buzz.wav | a phone vibrating | library |
+| OK | home/notification.wav | a short phone notification pop | library |
+| OK | home/typing.wav | keyboard typing, ~3 s | library |
+| OK | home/kettle_whistle.wav | kettle whistling | library |
+| OK | home/microwave_ding.wav | microwave finished beep/ding | library |
+| OK | home/dishes_clatter.wav | plates/cutlery clatter | library |
+| OK | home/fork_clink.wav | a fork on a plate | library |
+| OK | home/chair_creak.wav | a chair creaking | library |
+| OK | home/light_switch.wav | a light switch click | library |
+| OK | home/tv_static.wav | TV static, ~2 s | library |
+| OK | home/camera_shutter.wav | a camera shutter click | library |
+| OK | town/car_horn.wav | a car horn honk | library |
 | TODO | town/car_start.wav | a car engine starting | library |
-| TODO | town/bike_bell.wav | a bicycle bell | library |
-| TODO | town/school_bell.wav | a school bell ringing | library |
-| TODO | town/church_bell.wav | one church bell toll | library |
-| TODO | town/siren.wav | a siren passing (no melody) | library |
-| TODO | nature/birds_loop.wav | morning birds, loopable | library |
-| TODO | nature/wind_loop.wav | wind, loopable | library |
-| TODO | nature/rain_loop.wav | rain, loopable | library |
-| TODO | nature/thunder.wav | one thunder crack + rumble | library |
-| TODO | nature/splash.wav | a splash into water | library |
-| TODO | nature/bubbles.wav | water bubbling | library |
+| OK | town/bike_bell.wav | a bicycle bell | library |
+| OK | town/school_bell.wav | a school bell ringing | library |
+| OK | town/church_bell.wav | one church bell toll | library |
+| OK | town/siren.wav | a siren passing (no melody) | library |
+| OK | nature/birds_loop.wav | morning birds, loopable | library |
+| OK | nature/wind_loop.wav | wind, loopable | library |
+| OK | nature/rain_loop.wav | rain, loopable | library |
+| OK | nature/thunder.wav | one thunder crack + rumble | library |
+| OK | nature/splash.wav | a splash into water | library |
+| OK | nature/bubbles.wav | water bubbling | library |
 | TODO | animal/dog_bark.wav | a dog barking twice | library |
 | TODO | animal/cat_meow.wav | a cat meow | library |
 | TODO | animal/rooster.wav | a rooster crow | library |
 | TODO | animal/penguin.wav | penguin calls/squawk | library |
 | TODO | animal/goat_scream.wav | a goat bleat/scream | library |
-| TODO | spooky/heartbeat.wav | a heartbeat, 4-6 beats | library |
-| TODO | spooky/door_creak.wav | a slow door creak | library |
-| TODO | spooky/drone_hit.wav | a low cinematic hit/boom | library |
-| TODO | magic/glitch.wav | a digital glitch | library |
-| TODO | magic/zap.wav | an electric zap | library |
-| TODO | magic/power_up.wav | a rising power-up sweep (no melody) | library |
-| TODO | magic/rewind.wav | a tape rewind | library |
-| TODO | ui/swipe.wav | a soft swipe | library |
+| OK | spooky/heartbeat.wav | a heartbeat, 4-6 beats | library |
+| OK | spooky/door_creak.wav | a slow door creak | library |
+| OK | spooky/drone_hit.wav | a low cinematic hit/boom | library |
+| OK | magic/glitch.wav | a digital glitch | library |
+| OK | magic/zap.wav | an electric zap | library |
+| OK | magic/power_up.wav | a rising power-up sweep (no melody) | library |
+| OK | magic/rewind.wav | a tape rewind | library |
+| OK | ui/swipe.wav | a soft swipe | library |
