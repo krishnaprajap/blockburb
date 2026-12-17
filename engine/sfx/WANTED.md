@@ -19,9 +19,9 @@ Files: `engine/sfx/<folder>/<name>.wav` · credits: `engine/sfx/LICENSES.csv` ·
 | Status | File | What | First used in |
 |---|---|---|---|
 | OK | fire/crackle_loop.wav | soft cosy fireplace crackle, loopable 15-30 s, stereo | Ep23 |
-| SYNTH | fire/whoosh_big.wav | big fire ignition WHOOSH (flames bursting up) | Ep23 |
+| OK | fire/whoosh_big.wav | big fire ignition WHOOSH (flames bursting up) | Ep23 |
 | OK | fire/whoosh_small.wav | small flame flare / lighter whoosh | Ep23 |
-| SYNTH | fire/extinguish_hiss.wav | fire going out: extinguisher spray or water-on-fire hiss, 1-2 s | Ep23 |
+| OK | fire/extinguish_hiss.wav | fire going out: extinguisher spray or water-on-fire hiss, 1-2 s | Ep23 |
 | OK | home/coffee_slurp.wav | one loud sip/slurp from a mug | Ep23 |
 | OK | home/toaster_pop.wav | toaster popping up | Ep23 |
 | OK | hospital/monitor_beep.wav | heart monitor, 3-4 steady beeps | Ep23 |
@@ -29,17 +29,17 @@ Files: `engine/sfx/<folder>/<name>.wav` · credits: `engine/sfx/LICENSES.csv` ·
 | OK | people/baby_coo.wav | baby coo or tiny giggle | Ep23 |
 | OK | meme/deep_boom.wav | the "vine boom" style hit: one deep bass boom, ~1 s (a CC0 sound-alike) | Ep23 |
 | OK | meme/crickets.wav | crickets chirping, awkward-silence gag, 2-3 s | Ep23 |
-| NOT FOUND (no CC0 match) | meme/cartoon_scream.wav | short comedic male panic scream "AAAH", under 1.5 s | Ep23 |
-| SYNTH | meme/rimshot.wav | drum rimshot "ba-dum-tss" | Ep21 |
+| OK | meme/cartoon_scream.wav | short comedic male panic scream "AAAH", under 1.5 s | Ep23 |
+| OK | meme/rimshot.wav | drum rimshot "ba-dum-tss" | Ep21 |
 | OK | christmas/sleigh_bells.wav | sleigh bells shaking, 2-3 s, no melody | Ep21 |
 | OK | crowd/groan.wav | a crowd groaning "uuugh" at a bad joke | Ep21 |
 | OK | crowd/laugh_big.wav | a crowd laughing hard, 2-3 s | Ep21 |
-| SYNTH | impact/wood_crash.wav | something big crashing through a wooden wall | Ep21 |
+| OK | impact/wood_crash.wav | something big crashing through a wooden wall | Ep21 |
 | OK | crowd/kids_cheer.wav | a crowd of kids cheering/shouting, wordless, 2-3 s | Ep22 |
 | OK | crowd/chant_big.wav | a big crowd chanting/stomping in rhythm, wordless | Ep22 |
 | OK | home/page_flip.wav | one paper page / calendar flip | Ep22 |
 | OK | home/clock_tick.wav | a wall clock ticking, loopable ~5 s | Ep22 |
-| SYNTH | people/party_horn.wav | a party noisemaker blow | Ep22 |
+| OK | people/party_horn.wav | a party noisemaker blow | Ep22 |
 | OK | impact/thud.wav | soft body/object thud | library |
 | OK | impact/bonk.wav | cartoon head bonk | library |
 | OK | impact/glass_break.wav | glass breaking | library |
@@ -50,7 +50,7 @@ Files: `engine/sfx/<folder>/<name>.wav` · credits: `engine/sfx/LICENSES.csv` ·
 | OK | cartoon/slide_whistle_down.wav | slide whistle falling | library |
 | OK | cartoon/slide_whistle_up.wav | slide whistle rising | library |
 | OK | cartoon/pop.wav | bubble/cork pop | library |
-| SYNTH | cartoon/sparkle.wav | magic sparkle/twinkle | library |
+| OK | cartoon/sparkle.wav | magic sparkle/twinkle | library |
 | OK | cartoon/record_scratch.wav | vinyl record scratch | library |
 | OK | cartoon/sad_trombone.wav | "wah wah wah" sad trombone (CC0 performance only) | library |
 | OK | cartoon/ding_correct.wav | correct-answer ding | library |
@@ -76,25 +76,25 @@ Files: `engine/sfx/<folder>/<name>.wav` · credits: `engine/sfx/LICENSES.csv` ·
 | OK | home/door_slam.wav | a door slamming | library |
 | OK | home/door_knock.wav | three knocks on a door | library |
 | OK | home/doorbell.wav | a doorbell (ding-dong) | library |
-| SYNTH | home/phone_buzz.wav | a phone vibrating | library |
+| OK | home/phone_buzz.wav | a phone vibrating | library |
 | OK | home/notification.wav | a short phone notification pop | library |
-| SYNTH | home/typing.wav | keyboard typing, ~3 s | library |
+| OK | home/typing.wav | keyboard typing, ~3 s | library |
 | OK | home/kettle_whistle.wav | kettle whistling | library |
 | OK | home/microwave_ding.wav | microwave finished beep/ding | library |
 | OK | home/dishes_clatter.wav | plates/cutlery clatter | library |
 | OK | home/fork_clink.wav | a fork on a plate | library |
 | OK | home/chair_creak.wav | a chair creaking | library |
 | OK | home/light_switch.wav | a light switch click | library |
-| SYNTH | home/tv_static.wav | TV static, ~2 s | library |
+| OK | home/tv_static.wav | TV static, ~2 s | library |
 | OK | home/camera_shutter.wav | a camera shutter click | library |
 | OK | town/car_horn.wav | a car horn honk | library |
 | OK | town/car_start.wav | a car engine starting | library |
 | OK | town/bike_bell.wav | a bicycle bell | library |
 | OK | town/school_bell.wav | a school bell ringing | library |
-| SYNTH | town/church_bell.wav | one church bell toll | library |
+| OK | town/church_bell.wav | one church bell toll | library |
 | OK | town/siren.wav | a siren passing (no melody) | library |
 | OK | nature/birds_loop.wav | morning birds, loopable | library |
-| SYNTH | nature/wind_loop.wav | wind, loopable | library |
+| OK | nature/wind_loop.wav | wind, loopable | library |
 | OK | nature/rain_loop.wav | rain, loopable | library |
 | OK | nature/thunder.wav | one thunder crack + rumble | library |
 | OK | nature/splash.wav | a splash into water | library |
@@ -104,9 +104,9 @@ Files: `engine/sfx/<folder>/<name>.wav` · credits: `engine/sfx/LICENSES.csv` ·
 | OK | animal/rooster.wav | a rooster crow | library |
 | OK | animal/penguin.wav | penguin calls/squawk | library |
 | OK | animal/goat_scream.wav | a goat bleat/scream | library |
-| SYNTH | spooky/heartbeat.wav | a heartbeat, 4-6 beats | library |
+| OK | spooky/heartbeat.wav | a heartbeat, 4-6 beats | library |
 | OK | spooky/door_creak.wav | a slow door creak | library |
-| SYNTH | spooky/drone_hit.wav | a low cinematic hit/boom | library |
+| OK | spooky/drone_hit.wav | a low cinematic hit/boom | library |
 | OK | magic/glitch.wav | a digital glitch | library |
 | OK | magic/zap.wav | an electric zap | library |
 | OK | magic/power_up.wav | a rising power-up sweep (no melody) | library |
