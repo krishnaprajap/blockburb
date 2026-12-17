@@ -1,0 +1,190 @@
+189 problems
+f732 dadf feet hidden behind hexp
+f734 dadf feet hidden behind hexp
+f736 dadf feet hidden behind hexp
+f738 dadf feet hidden behind hexp
+f740 dadf feet hidden behind hexp
+f742 dadf feet hidden behind hexp
+f744 dadf feet hidden behind hexp
+f746 dadf feet hidden behind hexp
+f748 dadf feet hidden behind hexp
+f750 dadf feet hidden behind hexp
+f752 dadf feet hidden behind hexp
+f754 dadf feet hidden behind hexp
+f756 dadf feet hidden behind hexp
+f758 dadf feet hidden behind hexp
+f760 dadf feet hidden behind hexp
+f762 dadf feet hidden behind hexp
+f764 dadf feet hidden behind hexp
+f1066 momh sitting
+f1068 momh sitting
+f1070 momh sitting
+f1072 momh sitting
+f1074 momh sitting
+f1076 momh sitting
+f1078 momh sitting
+f1080 momh sitting
+f1082 momh sitting
+f1084 momh sitting
+f1086 momh sitting
+f1088 momh sitting
+f1090 momh sitting
+f1092 momh sitting
+f1094 momh sitting
+f1096 momh sitting
+f1098 momh sitting
+f1100 momh sitting
+f1102 momh sitting
+f1104 momh sitting
+f1106 momh sitting
+f1108 momh sitting
+f1110 momh sitting
+f1112 momh sitting
+f1114 momh sitting
+f1116 momh sitting
+f1118 momh sitting
+f1120 momh sitting
+f1122 momh sitting
+f1124 momh sitting
+f1126 momh sitting
+f1128 momh sitting
+f1130 momh sitting
+f1132 momh sitting
+f1134 momh sitting
+f1136 momh sitting
+f1138 momh sitting
+f1140 momh sitting
+f1142 momh sitting
+f1144 momh sitting
+f1146 momh sitting
+f1148 momh sitting
+f1150 momh sitting
+f1152 momh sitting
+f1154 momh sitting
+f1156 momh sitting
+f1158 momh sitting
+f1160 momh sitting
+f1162 momh sitting
+f1164 momh sitting
+f1166 momh sitting
+f1168 momh sitting
+f1170 momh sitting
+f1172 momh sitting
+f1174 momh sitting
+f1176 momh sitting
+f1178 momh sitting
+f1180 momh sitting
+f1182 momh sitting
+f1364 hexp head cut by the frame edge (96% in frame)
+f1498 dadf into hexp depth 0.44
+f1500 dadf into hexp depth 0.44
+f1500 momh sitting
+f1502 dadf into hexp depth 0.43
+f1502 momh sitting
+f1504 dadf into hexp depth 0.43
+f1504 momh sitting
+f1506 dadf into hexp depth 0.42
+f1506 momh sitting
+f1508 dadf into hexp depth 0.41
+f1508 momh sitting
+f1510 dadf into hexp depth 0.41
+f1510 hexp head cut by the frame edge (94% in frame)
+f1510 momh sitting
+f1512 dadf into hexp depth 0.40
+f1512 hexp head cut by the frame edge (93% in frame)
+f1512 momh sitting
+f1514 dadf into hexp depth 0.40
+f1514 hexp head cut by the frame edge (91% in frame)
+f1514 momh sitting
+f1516 dadf into hexp depth 0.40
+f1516 hexp head cut by the frame edge (90% in frame)
+f1516 momh sitting
+f1518 dadf into hexp depth 0.40
+f1518 hexp head cut by the frame edge (88% in frame)
+f1518 momh sitting
+f1520 dadf into hexp depth 0.40
+f1520 hexp head cut by the frame edge (87% in frame)
+f1520 momh sitting
+f1522 dadf into hexp depth 0.40
+f1522 hexp head cut by the frame edge (85% in frame)
+f1522 momh sitting
+f1524 dadf into hexp depth 0.40
+f1524 hexp head cut by the frame edge (83% in frame)
+f1524 momh sitting
+f1526 dadf into hexp depth 0.41
+f1526 hexp head cut by the frame edge (82% in frame)
+f1526 momh sitting
+f1528 dadf into hexp depth 0.41
+f1528 hexp head cut by the frame edge (80% in frame)
+f1528 momh sitting
+f1530 dadf into hexp depth 0.42
+f1530 hexp head cut by the frame edge (79% in frame)
+f1530 momh sitting
+f1532 dadf into hexp depth 0.42
+f1532 hexp head cut by the frame edge (77% in frame)
+f1532 hexp body cut at the side of the frame (26% outside)
+f1532 momh sitting
+f1534 dadf into hexp depth 0.43
+f1534 hexp head cut by the frame edge (76% in frame)
+f1534 hexp body cut at the side of the frame (28% outside)
+f1534 momh sitting
+f1536 dadf into hexp depth 0.44
+f1536 hexp head cut by the frame edge (74% in frame)
+f1536 hexp body cut at the side of the frame (29% outside)
+f1536 momh sitting
+f1538 dadf into hexp depth 0.44
+f1538 hexp head cut by the frame edge (73% in frame)
+f1538 hexp body cut at the side of the frame (30% outside)
+f1538 momh sitting
+f1540 dadf into hexp depth 0.45
+f1540 hexp head cut by the frame edge (71% in frame)
+f1540 hexp body cut at the side of the frame (32% outside)
+f1540 momh sitting
+f1542 dadf into hexp depth 0.45
+f1542 hexp head cut by the frame edge (70% in frame)
+f1542 hexp body cut at the side of the frame (33% outside)
+f1542 momh sitting
+f1544 dadf into hexp depth 0.46
+f1544 hexp head cut by the frame edge (69% in frame)
+f1544 hexp body cut at the side of the frame (35% outside)
+f1544 momh sitting
+f1546 dadf into hexp depth 0.46
+f1546 hexp head cut by the frame edge (67% in frame)
+f1546 hexp body cut at the side of the frame (36% outside)
+f1546 momh sitting
+f1548 dadf into hexp depth 0.47
+f1548 hexp head cut by the frame edge (66% in frame)
+f1548 hexp body cut at the side of the frame (37% outside)
+f1548 momh sitting
+f1550 dadf into hexp depth 0.47
+f1550 hexp head cut by the frame edge (65% in frame)
+f1550 hexp body cut at the side of the frame (38% outside)
+f1550 momh sitting
+f1552 dadf into hexp depth 0.47
+f1552 hexp head cut by the frame edge (64% in frame)
+f1552 hexp body cut at the side of the frame (39% outside)
+f1552 momh sitting
+f1554 dadf into hexp depth 0.47
+f1554 hexp head cut by the frame edge (63% in frame)
+f1554 hexp body cut at the side of the frame (40% outside)
+f1554 momh sitting
+f1556 dadf into hexp depth 0.47
+f1556 hexp head cut by the frame edge (62% in frame)
+f1556 hexp body cut at the side of the frame (40% outside)
+f1556 momh sitting
+f1558 dadf into hexp depth 0.47
+f1558 hexp head cut by the frame edge (61% in frame)
+f1558 hexp body cut at the side of the frame (41% outside)
+f1558 momh sitting
+f1560 dadf into hexp depth 0.46
+f1560 hexp head cut by the frame edge (61% in frame)
+f1560 hexp body cut at the side of the frame (42% outside)
+f1560 momh sitting
+f1562 dadf into hexp depth 0.46
+f1562 hexp head cut by the frame edge (60% in frame)
+f1562 hexp body cut at the side of the frame (42% outside)
+f1562 momh sitting
+f1564 dadf into hexp depth 0.46
+f1564 hexp head cut by the frame edge (60% in frame)
+f1564 hexp body cut at the side of the frame (42% outside)
+f1564 momh sitting

@@ -119,7 +119,7 @@ function build(A) {
   const held = (build) => { const g = new THREE.Group(); build(g); g.visible = false; g.traverse((o) => { if (o.isMesh) { o.castShadow = true; } }); room.parent.add(g); return g; };
   W.mug = held((g) => { const b = cyl(0.3, 0.27, 0.62, std("#ffffff", { roughness: 0.3 })); b.position.y = 0.31; b.userData.grip = true; g.add(b);
     const band = cyl(0.31, 0.31, 0.16, std("#e0243f")); band.position.y = 0.36; band.userData.nd = "skip"; g.add(band);
-    const top = cyl(0.25, 0.25, 0.02, std("#5a3420")); top.position.y = 0.6; top.userData.nd = "skip"; g.add(top); W.coffee = top; });
+    const top = cyl(0.25, 0.25, 0.02, std("#5a3420")); top.position.y = 0.6; top.userData.nd = "skip"; g.add(top); W.coffee = top; g.traverse((o) => { if (o.isMesh) o.userData.grip = true; }); });
   W.paper = held((g) => { const gr = box(0.25, 0.6, 0.25, std("#f4f2ee")); gr.position.y = 0.3; gr.userData.grip = true; g.add(gr);
     const pT = tex(256, 192, (c, w, h) => { c.fillStyle = "#f4f2ee"; c.fillRect(0, 0, w, h); txt(c, "DAILY", w / 2, 34, 40, "#2a2a30"); c.fillStyle = "#2a2a30"; c.fillRect(16, 60, w - 32, 4); txt(c, "STILL FINE", w / 2, 104, 50, "#e0243f"); c.fillStyle = "#b8bcc6"; for (let i = 0; i < 4; i++) c.fillRect(20, 140 + i * 12, w - 40, 6); });
     const sh = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.1, 0.04), [std("#f4f2ee"), std("#f4f2ee"), std("#f4f2ee"), std("#f4f2ee"), new THREE.MeshBasicMaterial({ map: pT }), std("#f4f2ee")]); sh.position.set(-1.35, -0.55, 0.25); g.add(sh); });
@@ -132,7 +132,7 @@ function build(A) {
   W.card = sheet((g, w, h) => { g.fillStyle = "#fff8e0"; g.fillRect(0, 0, w, h); txt(g, "REPORT", w / 2, 44, 50, "#2f6fd6"); txt(g, "CARD", w / 2, 92, 50, "#2f6fd6"); txt(g, "MATH", 80, 160, 34, "#2a2a30"); txt(g, "D-", 190, 160, 46, "#e0243f"); txt(g, "ART", 80, 222, 34, "#2a2a30"); txt(g, "F", 190, 222, 46, "#e0243f"); });
   W.bills = held((g) => { const gr = box(0.22, 0.5, 0.2, std("#ffffff")); gr.position.y = 0.25; gr.userData.grip = true; g.add(gr);
     const bT = tex(256, 128, (c, w, h) => { c.fillStyle = "#ffffff"; c.fillRect(0, 0, w, h); c.fillStyle = "#e0243f"; c.fillRect(0, 0, w, 44); txt(c, "BILLS", w / 2, 24, 36); c.fillStyle = "#c9ccd2"; c.fillRect(20, 70, w - 40, 10); c.fillRect(20, 96, w - 80, 10); });
-    for (let i = 0; i < 4; i++) { const e = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.12, 1.1), [std("#ffffff"), std("#ffffff"), new THREE.MeshBasicMaterial({ map: bT }), std("#ffffff"), std("#ffffff"), std("#ffffff")]); e.position.set(-0.55, 0.12 + i * 0.13, 0.15); e.rotation.y = (i - 1.5) * 0.12; g.add(e); } });
+    for (let i = 0; i < 4; i++) { const e = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.12, 1.1), [std("#ffffff"), std("#ffffff"), new THREE.MeshBasicMaterial({ map: bT }), std("#ffffff"), std("#ffffff"), std("#ffffff")]); e.position.set(0.55, 0.12 + i * 0.13, 0.55); e.rotation.y = (i - 1.5) * 0.12; g.add(e); } });
   // the baby: a pink bundle, the head + face toward +z (calm or crying face)
   const faceT = (cry) => tex(128, 128, (g, w, h) => { g.fillStyle = "#f6d2b6"; g.fillRect(0, 0, w, h); g.strokeStyle = "#3a2a2a"; g.lineWidth = 7;
     if (cry) { g.beginPath(); g.moveTo(30, 48); g.lineTo(50, 56); g.moveTo(98, 48); g.lineTo(78, 56); g.stroke(); g.fillStyle = "#7a2a3a"; g.beginPath(); g.ellipse(64, 92, 20, 18, 0, 0, TAU); g.fill(); g.fillStyle = "#7fd0ff"; g.fillRect(34, 60, 8, 26); g.fillRect(86, 60, 8, 26); }
@@ -141,7 +141,7 @@ function build(A) {
   W.baby = held((g) => { const gr = box(0.3, 0.4, 0.3, std("#ffb0c8")); gr.position.y = 0.2; gr.userData.grip = true; g.add(gr);
     const body = box(1.1, 0.6, 0.66, std("#ffb0c8", { roughness: 0.9 })); body.position.set(-0.6, 0.32, 0.05); g.add(body);
     const hood = box(0.72, 0.72, 0.74, std("#ff8fb8", { roughness: 0.9 })); hood.position.set(-1.4, 0.42, 0.05); g.add(hood);
-    const fm = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.56), new THREE.MeshBasicMaterial({ map: W.babyCalm })); fm.position.set(-1.4, 0.42, 0.43); fm.userData.nd = "skip"; g.add(fm); W.babyFace = fm; });
+    const fm = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.56), new THREE.MeshBasicMaterial({ map: W.babyCalm })); fm.position.set(-1.4, 0.42, 0.43); fm.userData.nd = "skip"; g.add(fm); W.babyFace = fm; g.traverse((o) => { if (o.isMesh) o.userData.grip = true; }); });
 
   // ======== STREET (x around SX): road, sidewalks, five houses with porches facing +z, a fire truck ========
   add(box(700, 0.02, 14, std("#6a6f7a", { roughness: 0.95 })), SX, 0, 0, "road").userData.ground = true;
@@ -302,7 +302,7 @@ export function shot(f, A) {
     cam(66, 121, [5.5, 4.6, 1.5], [-1.4, 4.4, -9.2], 46, { push: 0.1, drift: -1, blur: 2.5 }); return S; }
   // 3 (122-141) "On Friday,": the fridge calendar, FRI circled: BABY!
   if (f < 142) { set(9, -10, 30); kitchen();
-    cam(122, 141, [10.4, 4.5, -4.6], [10, 4.3, KB + 3], 40, { push: 0.25 }); return S; }
+    cam(122, 141, [10.3, 4.1, -3.5], [10, 3.9, KB + 3], 46, { push: 0.12 }); return S; }
   // 4 (142-168) "Mom has the baby.": Mom, very pregnant, beaming, hands on her belly
   if (f < 169) { set(0, -4, 40); kitchen();
     put("mom", 4, KY, 0, -0.25, idle({ shLX: -0.5, shRX: -0.5, elL: -0.9, elR: -0.9, shLZ: 0.25, shRZ: -0.25 }), "grin");
@@ -325,8 +325,8 @@ export function shot(f, A) {
     cam(231, 310, [SX + 3, 6.0, B.porchZ + 12], [SX + 1.5, 5.4, B.porchZ - 0.6], 48, { push: 0.14, blur: 2.5 }); return S; }
   // 8 (311-360) "Firefighters here just bring marshmallows.": two firefighters toast marshmallows on the burning hedge, the truck behind
   if (f < 361) { set(SX - 50, -14, 50); street();
-    put("ff1", SX - 52.6, 0, -14.4, 0.35, idle({ shRX: -1.0, shRZ: 0.2, elR: -0.5 }), "smile"); hold("stick", "ff1", "R", 0); B.stick.rotation.set(-0.6, 0, -0.25);
-    put("ff2", SX - 47.4, 0, -14.4, -0.35, idle({ shLX: -1.0, shLZ: -0.2, elL: -0.5 }), "grin"); H.hold(B.stick2, CH.ff2, "ff2", "L"); B.stick2.visible = true; B.stick2.rotation.set(-0.6, 0, 0.25);
+    put("ff1", SX - 53.0, 0, -14.4, 0.35, idle({ shRX: -1.0, shRZ: 0.2, elR: -0.5 }), "smile"); hold("stick", "ff1", "R", 0); B.stick.rotation.set(-0.6, 0, -0.25);
+    put("ff2", SX - 47.0, 0, -14.4, -0.35, idle({ shLX: -1.0, shLZ: -0.2, elL: -0.5 }), "grin"); H.hold(B.stick2, CH.ff2, "ff2", "L"); B.stick2.visible = true; B.stick2.rotation.set(-0.6, 0, 0.25);
     for (const [st, sd] of [[B.stick, 0], [B.stick2, 1]]) { st.updateMatrixWorld(true); flameAt(st.localToWorld(new V3(0, 5.5, 0)), 0.9, sd); }
     cam(311, 360, [SX - 50, 5.4, 2.5], [SX - 50, 4.9, -15], 54, { push: 0.08, blur: 1.5 }); return S; }
 
@@ -343,11 +343,11 @@ export function shot(f, A) {
   // 11 (466-500) "So nobody panics.": wide down the burning street, neighbours calm on the sidewalk
   if (f < 501) { set(SX, -20, 110); street();
     [["n1", SX - 4.2, -1.0, 0.25], ["n2", SX + 0.6, 0.6, -0.1], ["n3", SX + 5.0, -1.4, -0.25]].forEach(([k, x, z, ry], i) => { const c = put(k, x, 0.3, -9.5 + z, ry, idle({ shRZ: i === 1 ? 2.3 : 0.25, elR: i === 1 ? -0.3 : 0 }), "smile"); onChar(c, ["head", "shR"], 1.7); });
-    cam(466, 500, [SX + 0.4, 6.2, 9.5], [SX + 0.4, 5.6, -20], 54, { push: 0.05, drift: 1.5 }); return S; }
+    cam(466, 500, [SX + 0.4, 6.4, 14], [SX + 0.4, 5.6, -20], 54, { push: 0.04, drift: 0.6 }); return S; }
   // 12 (501-550) "Everybody just says, 'This is fine.'": three neighbours in a row, all on fire, all smiling
   if (f < 551) { set(SX + 10, -10, 50); street();
-    [["n1", SX + 7.4, -10.8, 0.25], ["n2", SX + 10, -8.2, 0.0], ["n3", SX + 12.6, -11.0, -0.25]].forEach(([k, x, z, ry], i) => { const c = put(k, x, 0.3, z, ry, idle({ shRX: -1.3 - 0.4 * (i === 1), elR: -1.0, shLZ: -0.15 }), i === 1 ? "grin" : "smile"); onChar(c, ["head", "shL", "shR"], 1.5); });
-    cam(501, 550, [SX + 10, 6.0, 5.0], [SX + 10, 5.5, -9.5], 54, { push: 0.08, blur: 1.5 }); return S; }
+    [["n1", SX + 6.6, -11.0, 0.25], ["n2", SX + 10, -8.2, 0.0], ["n3", SX + 13.4, -11.2, -0.25]].forEach(([k, x, z, ry], i) => { const c = put(k, x, 0.3, z, ry, idle({ shRX: -1.0, elR: -1.0, shLZ: -0.15 }), i === 1 ? "grin" : "smile"); onChar(c, ["head", "shL", "shR"], 1.5); });
+    cam(501, 550, [SX + 10, 6.2, 6.5], [SX + 10, 5.5, -9.5], 58, { push: 0.06, blur: 1.5 }); return S; }
 
   // ===== KITCHEN: 40 times a day, the coffee, the bad days =====
   // 13 (551-600) "My dad says it forty times a day.": Dad by the fridge tally board, thumbs up
@@ -356,9 +356,9 @@ export function shot(f, A) {
     cam(551, 600, [7.6, 4.4, 2.5], [7.0, 3.6, -9.5], 46, { push: 0.1, blur: 2 }); return S; }
   // 14 (601-636) "His coffee's always hot.": close on the mug, steaming, a tiny flame licking it from his palm (the clue)
   if (f < 637) { set(0, 0, 30); kitchen(0.9);
-    const c = dadK(1.0, -5.5, 0, MUG, "smile"); hold("mug", "dadf"); steam(1.3); c.root.updateMatrixWorld(true);
-    flameAt(B.mug.position.clone().add(new V3(0.32, 0.05, 0.25)), 0.55, 2);
-    const m = B.mug.position; cam(601, 636, [m.x - PX + 1.7, m.y + 0.9, m.z - PZ + 3.6], [m.x - PX + 0.25, m.y + 0.4, m.z - PZ], 38, { push: 0.15 }); return S; }
+    const c = dadK(1.0, -5.5, 0, { shRX: -1.0, shRZ: -0.25, elR: -1.7 }, "smile"); hold("mug", "dadf"); steam(1.3); c.root.updateMatrixWorld(true);
+    flameAt(B.mug.position.clone().add(new V3(0.3, 0.02, 0.3)), 0.6, 2);
+    cam(601, 636, [1.5, 5.4, 1.2], [1.3, 5.0, -5.5], 42, { push: 0.12 }); return S; }
   // 15 (637-665) "He's never heated it.": the kettle, unplugged, the price tag still on
   if (f < 666) { set(3, -12, 30); kitchen();
     cam(637, 665, [4.4, 4.4, KB + 7.0], [5.9, 3.6, KB + 1.6], 40, { push: 0.2, drift: 0.6 }); return S; }
@@ -372,9 +372,9 @@ export function shot(f, A) {
     cam(698, 725, [1.6, 5.6, 13.5], [1.4, 5.2, 2], 50, { push: 0.1, blur: 2 }); return S; }
   // 18 (726-765) "and report-card day.": Hex holds out his report card (D-, F), the whole kitchen roaring behind Dad
   if (f < 766) { set(0, -4, 40); kitchen();
-    dadK(4.4, -2.6, -0.3, MUG, "worried"); hold("mug", "dadf"); steam();
-    put("hexp", -1.2, KY, 5.0, 0.25, idle({ shRX: -1.0, shRZ: 0.35, elR: -0.5 }), "worried"); hold("card", "hexp", "R", 0.25);
-    cam(726, 765, [0.6, 5.6, 18.5], [0.6, 5.0, 2], 56, { push: 0.08, blur: 1.5 }); return S; }
+    dadK(-4.4, -2.6, 0.3, MUG, "worried"); hold("mug", "dadf"); steam();
+    put("hexp", 0.4, KY, 5.0, 0.25, idle({ shRX: -1.0, shRZ: 0.35, elR: -0.5 }), "worried"); hold("card", "hexp", "R", 0.25);
+    cam(726, 765, [-0.8, 5.6, 18.5], [-0.8, 5.0, 2], 56, { push: 0.08, blur: 1.5 }); return S; }
   // 19 (766-800) "Grandma says, 'Your father's been on fire...'": Grandma close, leaning in, telling Hex
   if (f < 801) { set(-10, 0, 40); kitchen();
     put("gran", -11, KY, 4, 0.8, idle({ shRX: -0.6, elR: -0.8, neckZ: -0.08 }), "smug");
@@ -386,20 +386,20 @@ export function shot(f, A) {
   // 21 (834-905) "So I had four days to keep Dad calm.": Hex close by the fridge calendar, determined
   if (f < 906) { set(8, -8, 40); kitchen();
     put("hexp", 6.2, KY, -6.6, 0.35, idle({ shLZ: -0.2, shRX: -0.3, elR: -0.9 }), f < 860 ? "worried" : "angry");
-    cam(834, 905, [4.6, 5.4, 3.6], [7.6, 5.3, -7.6], 44, { push: 0.12, drift: 0.5, blur: 2 }); return S; }
+    cam(834, 905, [4.4, 5.4, 4.2], [6.9, 5.3, -7.6], 44, { push: 0.06, blur: 2 }); return S; }
   // 22 (906-950) "Monday, we practiced breathing.": Hex + Dad, arms up, breathe in, breathe out
   if (f < 951) { set(0, -2, 40); kitchen(); const br = 0.5 + 0.5 * Math.sin((f - 906) * 0.14);
-    dadK(-2.0, 1, 0.2, { shLZ: -0.6 - 1.4 * br, shRZ: 0.6 + 1.4 * br, elL: -0.2, elR: -0.2 }, "smile");
-    put("hexp", 2.4, KY, 1.6, -0.2, idle({ shLZ: -0.6 - 1.4 * br, shRZ: 0.6 + 1.4 * br, elL: -0.2, elR: -0.2 }), "grin");
-    cam(906, 950, [0.3, 5.8, 19], [0.3, 5.2, 1.3], 56, { push: 0.08 }); return S; }
+    dadK(-2.8, 1, 0.2, { shLZ: -0.6 - 1.2 * br, shRZ: 0.6 + 1.2 * br, elL: -0.2, elR: -0.2 }, "smile");
+    put("hexp", 3.2, KY, 1.6, -0.2, idle({ shLZ: -0.6 - 1.2 * br, shRZ: 0.6 + 1.2 * br, elL: -0.2, elR: -0.2 }), "grin");
+    cam(906, 950, [0.2, 5.8, 21], [0.2, 5.2, 1.3], 60, { push: 0.06 }); return S; }
   // 23 (951-988) "Tuesday, I hid the bills,": Hex sneaks the BILLS stack, Dad behind at the table
   if (f < 989) { set(-6, -6, 40); kitchen();
     put("hexp", -5.5, KY, -8.6, -0.35, idle({ shRX: -0.55, shRZ: 0.25, elR: -0.45, neckY: -0.4 }), "suspicious"); hold("bills", "hexp", "R", -0.35);
     cam(951, 988, [-1.8, 5.8, 3.0], [-5.5, 5.1, -8.6], 44, { push: 0.12, blur: 2 }); return S; }
   // 24 (989-1032) "and the kitchen fire shrank.": wide, every flame shrinks, Dad relaxes
   if (f < 1033) { set(0, -4, 40); kitchen();
-    dadK(-3, -1, 0.3, MUG, f < 1004 ? "grin" : "smile"); hold("mug", "dadf"); steam();
-    cam(989, 1032, [1.5, 6.4, 16], [0, 5, -4], 50, { push: 0.06, drift: 1 }); return S; }
+    dadK(-1.6, -1, 0.3, MUG, f < 1004 ? "grin" : "smile"); hold("mug", "dadf"); steam();
+    cam(989, 1032, [0.4, 6.4, 16], [-0.4, 5, -4], 50, { push: 0.06, drift: 0.4 }); return S; }
 
   // ===== HOSPITAL =====
   // 25 (1033-1063) "Friday, the hospital.": low wide on the hospital, its roof on fire, the sign blazing
@@ -408,23 +408,23 @@ export function shot(f, A) {
   const roomSet = () => set(HX - 2, HZ - 8, 34);
   // 26 (1064-1112) "Even the hospital's on fire here.": inside, the curtain + monitor burning, a nurse calmly checking a chart
   if (f < 1113) { roomSet(); roomF();
-    put("nu1", HX + 1.8, HY, HZ - 6.5, -0.6, idle({ shRX: -0.9, elR: -0.9, neckX: 0.15 }), "smile");
+    put("nu1", HX + 0.6, HY, HZ - 5.5, -0.4, idle({ shRX: -0.9, elR: -0.9, neckX: 0.15 }), "smile");
     put("momh", HX - 4, B.bedTop - 1.65, HZ - 12.2, 0, addPose(A.bedSit, { neckX: 0.05 }), "smile", false);
-    cam(1064, 1112, [HX + 1.0, 6.2, HZ + 8], [HX - 1.6, 5.0, HZ - 8.5], 54, { push: 0.07, drift: -1 }); return S; }
+    cam(1064, 1112, [HX + 1.0, 6.2, HZ + 8], [HX - 1.6, 5.0, HZ - 8.5], 54, { push: 0.07, drift: 0 }); return S; }
   // 27 (1113-1182) "Dad held Mom's hand and said, 'This is fine.'": Dad beside the bed, holding her hand, grinning hard
   if (f < 1183) { roomSet(); roomF();
     put("momh", HX - 4, B.bedTop - 1.65, HZ - 12.2, 0, addPose(A.bedSit, { shRZ: 0.55, shRX: -0.5, elR: -0.3, neckY: 0.35 }), "smile", false);
     dadK(HX - 0.4, HZ - 10.6, -HP + 0.35, { shRX: -0.8, shRZ: 0.1, elR: -0.3 }, "grin");
-    cam(1113, 1182, [HX - 8.5, 6.2, HZ - 1.5], [HX - 2.4, 5.0, HZ - 11.0], 48, { push: 0.1, blur: 2 }); return S; }
+    cam(1113, 1182, [HX - 10.5, 6.8, HZ + 2.5], [HX - 2.2, 5.0, HZ - 11.0], 52, { push: 0.06, blur: 2 }); return S; }
   // 28 (1183-1220) "Then the baby cried,": the nurse holds the crying baby, close
   if (f < 1221) { roomSet(); roomF(); B.babyFace.material.map = B.babyCry;
     put("nu1", HX + 4, HY, HZ - 4, -0.2, idle(CRADLE), "worried"); hold("baby", "nu1", "R", -0.2);
     cam(1183, 1220, [HX + 5, 4.4, HZ + 5.6], [HX + 3.6, 3.9, HZ - 4], 42, { push: 0.12, blur: 2 }); return S; }
   // 29 (1221-1248) "and Dad's sleeve went up.": WHOOSH, his sleeve catches; he stares at it
   if (f < 1249) { roomSet(); roomF();
-    const c = dadK(HX - 0.4, HZ - 8.6, 0.25, { shRX: -1.1, shRZ: 0.2, elR: -0.6, neckY: -0.3, neckX: 0.2 }, f < 1229 ? "shock" : "horror");
+    const c = dadK(HX + 0.8, HZ - 8.6, 0.25, { shRX: -1.1, shRZ: 0.2, elR: -0.6, neckY: -0.3, neckX: 0.2 }, f < 1229 ? "shock" : "horror");
     onChar(c, ["elR", "wrR"], 2.2 * sm(k01(1222, 1232)));
-    cam(1221, 1248, [HX + 0.4, 5.6, HZ + 2.8], [HX - 0.1, 5.1, HZ - 8.6], 50, { push: 0.12, shake: 0.12 }); return S; }
+    cam(1221, 1248, [HX + 1.6, 5.6, HZ + 2.8], [HX + 1.1, 5.1, HZ - 8.6], 50, { push: 0.12, shake: 0.12 }); return S; }
   // 30 (1249-1288) "The nurses stopped saying it.": both nurses step back, worried
   if (f < 1289) { roomSet(); roomF(); const k = sm(k01(1252, 1280));
     put("nu1", HX + 6, HY, HZ - 3.5 + 1.4 * k, -0.25, idle({ shLZ: -0.5, shRZ: 0.5, shLX: -0.6, shRX: -0.6 }), "worried");
@@ -432,28 +432,28 @@ export function shot(f, A) {
     cam(1249, 1288, [HX + 7.8, 5.8, HZ + 10], [HX + 7.8, 5.2, HZ - 4], 50, { push: 0.1, blur: 2 }); return S; }
   // 31 (1289-1358) "For the first time in forty years, Dad panicked.": Dad close, flames up both arms, shoulders, head; the room roars
   if (f < 1359) { roomSet(); roomF();
-    const c = dadK(HX - 0.4, HZ - 8.6, 0.15, { shLZ: -1.0 - 0.3 * Math.sin(f * 0.5), shRZ: 1.0 + 0.3 * Math.sin(f * 0.5 + 1), elL: -0.6, elR: -0.6 }, f < 1333 ? "shock" : "horror");
+    const c = dadK(HX + 0.8, HZ - 8.6, 0.15, { shLZ: -1.0 - 0.3 * Math.sin(f * 0.5), shRZ: 1.0 + 0.3 * Math.sin(f * 0.5 + 1), elL: -0.6, elR: -0.6 }, f < 1333 ? "shock" : "horror");
     onChar(c, ["elR", "wrR", "elL", "wrL", "shL", "shR", "head"], 1.2 * heat);
-    cam(1289, 1358, [HX + 0.6, 5.4, HZ + 2.4], [HX - 0.4, 5.1, HZ - 8.6], 50, { push: 0.1, shake: 0.18 }); return S; }
+    cam(1289, 1358, [HX + 1.8, 5.4, HZ + 2.4], [HX + 0.8, 5.1, HZ - 8.6], 50, { push: 0.1, shake: 0.18 }); return S; }
   // 32 (1359-1385) "So I took my sister": Hex carries the baby across to Dad
-  if (f < 1386) { roomSet(); roomF(); const k = k01(1359, 1385), x = lerp(HX + 6, HX + 2.6, k);
+  if (f < 1386) { roomSet(); roomF(); const k = k01(1359, 1385), x = lerp(HX + 6.2, HX + 3.8, k);
     put("hexp", x, HY, HZ - 6.4, -HP + 0.2, addPose(walk(f * 0.5), CRADLE), "angry"); hold("baby", "hexp", "R", -HP + 0.2);
-    const c = dadK(HX - 1.6, HZ - 8.6, 0.6, { shLZ: -1.2, shRZ: 1.2, elL: -0.6, elR: -0.6 }, "horror"); onChar(c, ["elR", "wrR", "elL", "wrL", "shL", "shR", "head"], 1.2 * heat);
-    cam(1359, 1385, [HX + 2.2, 5.8, HZ + 9.5], [HX + 2.0, 5.0, HZ - 7.2], 52, { push: 0.08, shake: 0.1 }); return S; }
+    const c = dadK(HX + 0.2, HZ - 8.6, 0.6, { shLZ: -1.2, shRZ: 1.2, elL: -0.6, elR: -0.6 }, "horror"); onChar(c, ["elR", "wrR", "elL", "wrL", "shL", "shR", "head"], 1.2 * heat);
+    cam(1359, 1385, [HX + 2.8, 5.8, HZ + 9.5], [HX + 2.8, 5.0, HZ - 7.2], 52, { push: 0.08, shake: 0.1 }); return S; }
   // 33 (1386-1416) "and put her in his arms.": the baby in Dad's arms, he is still burning
   if (f < 1417) { roomSet(); roomF();
-    const c = dadK(HX - 0.4, HZ - 8.6, 0, CRADLE, "shock"); hold("baby", "dadf", "R", 0); onChar(c, ["elR", "elL", "shL", "shR", "head"], 1.2 * heat);
-    put("hexp", HX + 4.4, HY, HZ - 7.4, -1.1, idle({ shLZ: -0.3, shRZ: 0.3 }), "worried");
-    cam(1386, 1416, [HX + 0.2, 5.4, HZ + 2.4], [HX - 0.4, 4.9, HZ - 8.6], 48, { push: 0.1 }); return S; }
+    const c = dadK(HX + 0.8, HZ - 8.6, 0, CRADLE, "shock"); hold("baby", "dadf", "R", 0); onChar(c, ["shL", "shR", "head"], 1.2 * heat * (1 - 0.7 * sm(k01(1388, 1400))));   // she is never near a flame
+    put("hexp", HX + 5.4, HY, HZ - 7.4, -1.1, idle({ shLZ: -0.3, shRZ: 0.3 }), "worried");
+    cam(1386, 1416, [HX + 1.4, 5.4, HZ + 2.4], [HX + 0.8, 4.9, HZ - 8.6], 48, { push: 0.1 }); return S; }
   // 34 (1417-1451) "And the fire went out.": the flames vanish in 0.3 s (f1424-1433), a burst of light, then quiet
   if (f < 1452) { roomSet(); roomF();
-    const c = dadK(HX - 0.4, HZ - 8.6, 0, CRADLE, f < 1430 ? "shock" : "teary"); hold("baby", "dadf", "R", 0); onChar(c, ["elR", "elL", "shL", "shR", "head"], 1.2 * heat);
+    const c = dadK(HX + 0.8, HZ - 8.6, 0, CRADLE, f < 1430 ? "shock" : "teary"); hold("baby", "dadf", "R", 0); onChar(c, ["shL", "shR", "head"], 0.36 * heat);
     if (f >= 1424 && f < 1438) { const q = k01(1424, 1438); B.burst.visible = true; c.root.updateMatrixWorld(true); const v = c.waist.localToWorld(new V3(0, 1.0, 1.0)); B.burst.position.set(v.x - PX, v.y, v.z - PZ); B.burst.scale.setScalar(4 + 18 * q); B.burst.material.opacity = 0.9 * (1 - q); }
-    cam(1417, 1451, [HX + 0.2, 5.5, HZ + 3.2], [HX - 0.4, 5.0, HZ - 8.6], 48, { push: 0.08 }); return S; }
+    cam(1417, 1451, [HX + 1.4, 5.5, HZ + 3.2], [HX + 0.8, 5.0, HZ - 8.6], 48, { push: 0.08 }); return S; }
   // 35 (1452-1476) "Not smaller.": the street, every fire gone, the neighbours staring at their hands
   if (f < 1477) { set(SX, -20, 110);
     [["n1", SX - 4.2, -1.0, 0.25], ["n2", SX + 0.6, 0.6, -0.1], ["n3", SX + 5.0, -1.4, -0.25]].forEach(([k, x, z, ry]) => put(k, x, 0.3, -9.5 + z, ry, idle({ shLX: -1.0, shRX: -1.0, elL: -1.0, elR: -1.0, neckX: 0.3 }), "shock"));
-    cam(1452, 1476, [SX + 0.4, 6.2, 9.5], [SX + 0.4, 5.6, -20], 54, { push: 0.06, drift: -1.5 }); return S; }
+    cam(1452, 1476, [SX + 0.4, 6.4, 14], [SX + 0.4, 5.6, -20], 54, { push: 0.05, drift: -0.6 }); return S; }
   // 36 (1477-1496) "Out.": Mr. Doyle, no fire, paper down, stunned
   if (f < 1497) { set(SX, -30, 50);
     put("doyle", SX + 1.5, B.porchY, B.porchZ - 0.6, 0, idle({ shRX: -0.5, elR: -0.4, neckX: -0.05 }), "shock"); hold("paper", "doyle");
@@ -461,16 +461,17 @@ export function shot(f, A) {
   // 37 (1497-1565) "The fire was never the weather. It was worry.": the room, calm and bright, Dad holding his daughter, Mom smiling, Hex beside them
   if (f < 1566) { roomSet();
     put("momh", HX - 4, B.bedTop - 1.65, HZ - 12.2, 0, addPose(A.bedSit, { neckY: 0.3 }), "smile", false);
-    dadK(HX - 0.4, HZ - 8.6, -0.3, CRADLE, "teary"); hold("baby", "dadf", "R", -0.3);
-    put("hexp", HX + 3.0, HY, HZ - 7.0, -0.9, idle({ shLZ: -0.2, shRZ: 0.2 }), "smile");
-    cam(1497, 1565, [HX + 1.2, 6.2, HZ + 5.5], [HX - 0.8, 5.0, HZ - 9.0], 54, { push: 0.08, drift: -1 }); return S; }
+    dadK(HX + 0.2, HZ - 8.6, -0.3, CRADLE, "teary"); hold("baby", "dadf", "R", -0.3);
+    put("hexp", HX + 3.7, HY, HZ - 6.2, -0.6, idle({ shLZ: -0.2, shRZ: 0.2 }), "smile");
+    cam(1497, 1565, [HX + 1.0, 5.8, HZ + 11.5], [HX + 0.5, 4.7, HZ - 9.0], 54, { push: 0.05, drift: 0.6 }); return S; }
   // 38 (1566-1650) "Dad wasn't calm for forty years. He was just saying it.": Dad close, teary, smiling down at her
   if (f < 1651) { roomSet();
     dadK(HX - 0.4, HZ - 8.6, 0, addPose(CRADLE, { neckX: 0.25 }), f < 1610 ? "teary" : "cry"); hold("baby", "dadf", "R", 0);
-    cam(1566, 1650, [HX + 0.5, 5.6, HZ - 1.2], [HX - 0.4, 5.2, HZ - 8.6], 42, { push: 0.12, blur: 2 }); return S; }
+    cam(1566, 1650, [HX + 0.5, 5.3, HZ - 1.2], [HX - 0.4, 4.75, HZ - 8.6], 42, { push: 0.12, blur: 2 }); return S; }
   // 39 (1651-1734) "Now he says 'this is fine,' and his coffee's cold.": the kitchen, no fire anywhere; Dad, baby in one arm, sips, cold coffee, a real grin. Hard cut.
   { set(0, -4, 40);
     const sip = f > 1690 && f < 1712;
-    dadK(1.0, -5.5, 0, { shLX: -0.75, shLZ: 0.2, elL: -1.25, ...(sip ? SIP : MUG) }, f < 1712 ? "smile" : "grin"); hold("mug", "dadf"); hold("baby", "dadf", "L", 0); B.baby.scale.x = -1;
-    cam(1651, 1734, [1.8, 5.6, 4.6], [1.6, 5.0, -5.5], 48, { push: 0.12, blur: 2 }); return S; }
+    dadK(1.0, -5.5, 0, { shRX: -0.45, shRZ: -0.22, elR: -0.95, shLX: -0.7 - 0.25 * (sip ? 1 : 0), shLZ: 0.2, elL: -1.6 - 0.3 * (sip ? 1 : 0) }, f < 1712 ? "smile" : "grin");
+    hold("mug", "dadf", "L"); hold("baby", "dadf", "R", 0);
+    cam(1651, 1734, [1.2, 5.0, 3.6], [0.9, 4.4, -5.5], 50, { push: 0.12, blur: 2 }); return S; }
 }
