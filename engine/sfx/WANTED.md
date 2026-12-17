@@ -24,7 +24,7 @@ Files: `engine/sfx/<folder>/<name>.wav` · credits: `engine/sfx/LICENSES.csv` ·
 | TODO | home/coffee_slurp.wav | one loud sip/slurp from a mug | Ep23 |
 | OK | home/toaster_pop.wav | toaster popping up | Ep23 |
 | OK | hospital/monitor_beep.wav | heart monitor, 3-4 steady beeps | Ep23 |
-| TODO | people/baby_cry.wav | newborn cry, 1-3 s, no words | Ep23 |
+| OK | people/baby_cry.wav | newborn cry, 1-3 s, no words | Ep23 |
 | TODO | people/baby_coo.wav | baby coo or tiny giggle | Ep23 |
 | OK | meme/deep_boom.wav | the "vine boom" style hit: one deep bass boom, ~1 s (a CC0 sound-alike) | Ep23 |
 | OK | meme/crickets.wav | crickets chirping, awkward-silence gag, 2-3 s | Ep23 |
@@ -57,17 +57,17 @@ Files: `engine/sfx/<folder>/<name>.wav` · credits: `engine/sfx/LICENSES.csv` ·
 | OK | cartoon/clown_horn.wav | bicycle/clown horn honk | library |
 | TODO | crowd/gasp.wav | a crowd gasping | library |
 | TODO | crowd/aww.wav | a crowd going "awww" (wordless) | library |
-| TODO | crowd/applause.wav | applause, 3-5 s | library |
+| OK | crowd/applause.wav | applause, 3-5 s | library |
 | TODO | crowd/murmur_loop.wav | crowd murmur/walla, loopable | library |
 | TODO | crowd/playground_loop.wav | kids playing in a playground, loopable | library |
 | TODO | people/footsteps_run.wav | running footsteps on pavement | library |
 | TODO | people/footsteps_walk.wav | walking footsteps on pavement | library |
 | TODO | people/snow_steps.wav | footsteps crunching in snow | library |
-| TODO | people/yawn.wav | a big yawn | library |
-| TODO | people/snore.wav | a snore (2-3 breaths) | library |
-| TODO | people/sneeze.wav | one sneeze | library |
+| OK | people/yawn.wav | a big yawn | library |
+| OK | people/snore.wav | a snore (2-3 breaths) | library |
+| OK | people/sneeze.wav | one sneeze | library |
 | TODO | people/hiccup.wav | one hiccup | library |
-| TODO | people/gulp.wav | a nervous gulp/swallow | library |
+| OK | people/gulp.wav | a nervous gulp/swallow | library |
 | TODO | people/kid_laugh.wav | a child laughing | library |
 | TODO | people/scream_female.wav | short scream, wordless | library |
 | OK | people/whistle.wav | a person whistling for attention (two notes) | library |
