@@ -125,3 +125,50 @@ The meme's own song (an organ cover of a 1999 dance hit) is copyrighted: never u
 ## My pick
 **M3 first, then M2.** M3 has the strongest picture and the biggest "oh" (every penguin in town is a dad), rides the year's biggest dad meme, and puts a dad at the premise and the payoff.
 M1 is the funniest for kids and has the best twist ("he banned summer"), but the 6-7 frame is the most crowded (uniqueness 90).
+
+---
+
+## M4 (OG meme, the ONE pick) · "In This Town, Fire Only Burns You If You Panic"
+**Owner, 17 Dec 2026:** "give more og meme script ideas select only one strongest and not yet copied or made".
+**Classic memes weighed (web-checked 17 Dec 2026, no "in this town" version found for any):** "this is fine" (PICKED) · coffin dance (death as the punchline: risky for a family channel) · bottle flip (fun, but its best twist is a hidden skill, done before) ·
+Keyboard Cat (a trademarked real cat: out) · Rickroll (needs the copyrighted song: out) · mannequin challenge (freezing is a used rule) · double rainbow (thin).
+**Angle:** the most famous calm-in-a-fire meme made a town law: fire only burns you if you panic, so everybody sits in burning rooms saying "this is fine". Dad has said it for forty years
+and never panicked. On Friday Mom has the baby, the one thing every dad panics at. The twist reframes the town AND the meme: the fire was never the weather, it was worry;
+Dad wasn't calm for forty years, he was just saying it. Holding his baby, he means it for the first time, and his fire goes out. Funny first, an "aww" on top.
+Never the meme's dog, its hat or its comic panel: our Dad, our kitchen.
+**2 seconds:** frame 0 = Dad close + centred at the breakfast table, mug raised, eyes wide open, a big strained grin, the sunny kitchen on fire all around him (curtains, toaster, walls),
+blue sky through the window. Sound at 0.0 s: a fire WHOOSH + a coffee slurp. Moving: flames flicker, a push-in; by 1.5 s the toaster pops a flaming slice. `star dad 0`. Bright: fire + daylight (luma 130+).
+**Twist kind:** reframes the world's rule (the fire = everyone's hidden worry). Clues: fires are bigger on Mondays, tax day and report-card day; hiding the bills shrinks the kitchen fire;
+Dad's coffee is always hot and he never heats it; Grandma: "Your father's been on fire since he was nine."
+
+### Voice script
+In this town, fire only burns you if you panic.
+My dad hasn't panicked in forty years.
+On Friday, Mom has the baby. Every dad panics at that.
+See that guy? Mr. Doyle's been on fire since breakfast, reading the paper.
+Firefighters here just bring marshmallows.
+Grandma panicked once, in 1979. She still has no eyebrows.
+So nobody panics. Everybody just says, "This is fine."
+My dad says it forty times a day.
+His coffee's always hot. He's never heated it.
+The fires get bigger on Mondays, tax day, and report-card day.
+Grandma says, "Your father's been on fire since he was nine."
+So I had four days to keep Dad calm.
+Monday, we practiced breathing. Tuesday, I hid the bills, and the kitchen fire shrank.
+Friday, the hospital. Even the hospital's on fire here.
+Dad held Mom's hand and said, "This is fine."
+Then the baby cried, and Dad's sleeve went up.
+The nurses stopped saying it.
+For the first time in forty years, Dad panicked.
+So I took my sister and put her in his arms.
+And the fire went out. Not smaller. Out.
+The fire was never the weather. It was worry.
+Dad wasn't calm for forty years. He was just saying it.
+Now he says "this is fine," and his coffee's cold.
+
+**Hook test 3/3:** (1) sentence 1 = the rule + its consequence (the cleanest of all our openers), ~2.1 s; (2) "my dad" ~2.3 s + the threat ("Every dad panics at that.") by ~5 s; (3) no "?" in the first 5 s ("See that guy?" at ~5.5 s, a pointer).
+**Scores (honest):** quality 96 = cold open 20/20 · build 14/15 · setup 15/15 (4 clues, all paid) · twist 18/20 (reframes the town's fire + the meme's meaning; a parent's hidden strain rides on it, the shape of our Ep05) · ending 10/10 (the meme line, meant at last + the cold coffee) · tight 10/10 · sends 9/10 (every dad who says "it's fine"; new parents).
+Uniqueness **95** = premise 39/40 (no "in this town" "this is fine" story found; the meme is a picture, not a story) · twist 26/30 (fire = worry is new; "a parent hid his strain" is close to our Ep05/Ep06) · details 20/20 · ours 10/10.
+**Song:** comfort_chain ("everything is fine, before it isn't": the song's own mood). It stops on "Then the baby cried"; silence; back in, soft, on "And the fire went out."
+**Build:** no downloads: flames = the engine's glow + flame sprites on every surface (bright orange/yellow, never black smoke); the family kitchen; Mr. Doyle's porch; a firefighter with marshmallows; Grandma (no eyebrows);
+a bright hospital room (also gently on fire) with Mom, two nurses, the baby (a small blocky bundle); Dad's sleeve flare (allowed contact: flames on characters = sprites, not geometry).
