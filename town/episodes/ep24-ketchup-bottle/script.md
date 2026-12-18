@@ -1,12 +1,12 @@
 # TOWN Ep24 · "In This Town, Nobody Has Ever Tasted Ketchup" · working title "The Ketchup Bottle"
-**STATUS: v2 for the owner's OK (18 Dec 2026; v1 -> owner: "make it more interesting and engaging and entertaining" -> v2 adds the chase, Steve's sacrifice, the plate reveal and 5 callbacks).** The owner sent a goopie.yt reel (the haystack + golden needle, 1:56) and asked:
+**STATUS: v3 for the owner's OK (18 Dec 2026).** v1 -> "make it more interesting" -> v2 (chase, Steve's sacrifice, the plate reveal, callbacks) -> the owner's A/B (both measured against all 37 goopie.yt transcripts: v1 8/21 measures inside goopie's middle 50%, v2 12/21 but 2:31 with a 41 s tail) -> "Make v3" = v2's story on goopie's clock: **16/21**, 2:12, climax at 70 s (haystack 70), reveal at 106 s (haystack 100), tail 25 s (v2 41). The owner sent a goopie.yt reel (the haystack + golden needle, 1:56) and asked:
 "write a script like this for our town but with tomatoes / we have to make ketchup" + "I want this exact style script. Skip all the rules for this one and break every rule."
-So: goopie's house style on purpose (a ~2:30 town quest, "See that guy?", "My name is Hex, and in our town...", a gag every 2-4 s, the underdog,
+So: goopie's house style on purpose (a ~2:12 town quest, "See that guy?", "My name is Hex, and in our town...", a gag every 2-4 s, the underdog,
 the whole town at once, the twist in frame 0, the callbacks). Our own story, gags and twist; none of their lines.
-**Rules skipped by the owner's order:** 55-59 s (this runs ~2:30), first sentence by 2.2 s, the 6 songs (they get blocked over 1 min: use free/unclaimed music),
+**Rules skipped by the owner's order:** 55-59 s (this runs ~2:12), first sentence by 2.2 s, the 6 songs (they get blocked over 1 min: use free/unclaimed music),
 hook test / scores / 2-sec boxes. Still no CTA in the video.
 
-## Voice script (Hex, 560 words, ~2:25-2:35 at ElevenLabs Adam speed 1.15; goopie median 414 words, 2:08)
+## Voice script (Hex, 488 words, ~2:10-2:15 at ElevenLabs Adam speed 1.15; goopie median 414 words, 2:08)
 In this town, there's a ketchup bottle as tall as a mountain. We've been filling it for three hundred years.
 The day it's full, the sky gives us a prize.
 Nobody knows what the prize is.
@@ -29,28 +29,23 @@ Last week, the bottle was almost full, and the mayor said, "Nobody sleeps until 
 The whole town squashed at once. Steamrollers, elephants, Mom.
 For three days, the fields went red, then brown, then dirt.
 And the bottle stopped one drop from the top.
-There wasn't a tomato left in town. The mayor said, "Anybody? Anybody at all?"
-Then everybody looked at my pocket.
-I ran. The whole town ran after me. The steamroller. The elephant. Mom.
-I ran up nine hundred stairs, and then I ran out of stairs.
+There wasn't a tomato left in town. Then everybody looked at my pocket.
+I ran. The whole town ran after me. The steamroller, the elephant, Mom.
+Up nine hundred stairs, until I ran out of stairs.
 Steve looked at me. I looked at Steve. Steve nodded.
-I closed my eyes and sat down. For the first time in my life, I was heavy enough.
-Plip. One drop. The bottle was full.
+I sat down. For the first time in my life, I was heavy enough.
+Plip. The bottle was full.
 Then a hand as big as the town came out of the sky and pulled the Golden Tower out of the ground.
 It wasn't a tower. It was a french fry.
-The hand dipped it in our bottle, and the whole sky went crunch.
-Then the clouds moved, and we saw it. Our town is on a plate.
+The hand dipped it in our bottle. Crunch.
+Then the clouds moved. Our town is on a plate.
 We're not a town. We're a side dish.
 It was right behind me in the very first shot.
-Grandma just shrugged. "I said it tasted like the beach."
-The mayor was still inside. He's fine. He's just a little salty.
-Then the hand came back and gave us one fry, as big as a bus.
-Three hundred years, and we finally had fries with ketchup.
-The guy from 1996 stopped squashing. He's eating.
-Steve's fine. He's flat now, and he's not talking to me.
-And the giant? He sent a note. "Thanks. Loved the soup. Got any mayo?"
-Mr. Lopez is out of jail.
-And now there's a mayo jar as tall as a mountain. And it's empty.
+The mayor was still inside. He's a little salty.
+Our prize? One fry, as big as a bus. We finally tasted ketchup.
+Steve's flat now. He's not talking to me.
+And the giant sent a note: "Thanks. Got any mayo?"
+So now there's a mayo jar as tall as a mountain. It's empty.
 
 ## The picture (key shots only)
 - **Frame 0:** Hex close, centred, eyes wide, holding a dripping bucket of ketchup; behind him the giant ketchup bottle with a stair path up its side,
@@ -63,8 +58,8 @@ And now there's a mayo jar as tall as a mountain. And it's empty.
   Steve nods; Hex sits; the drop falls in slow motion, plip.
 - **The reveal:** the giant hand pulls the tower out of the ground, salt falls like snow, the fry dips, CRUNCH across the sky; the clouds part, a huge pull-back:
   our round town sits on a white plate next to a giant burger.
-- **The end:** Grandma shrugs; the mayor climbs out of the fry, grumpy; the bus-sized fry lands in the square, the whole town dipping; the 1996 guy eating;
-  Steve flat as a coin, arms crossed, turned away from Hex; the giant's note floats down ("THANKS. LOVED THE SOUP. GOT ANY MAYO?"); Mr. Lopez walking out of jail;
+- **The end:** the mayor climbs out of the fry, grumpy, salt on his hat; the bus-sized fry lands in the square, the whole town dipping it;
+  Steve flat as a coin, arms crossed, turned away from Hex; a note floats down ("THANKS. GOT ANY MAYO?");
   last shot: an empty mayo jar as tall as a mountain next to the bottle. Hard cut.
 
 ## Planted clues (rewatch)
@@ -73,7 +68,7 @@ And now there's a mayo jar as tall as a mountain. And it's empty.
 3. Grandma licks it: "it tastes like the beach" (salty).
 4. "The sky gives us a prize": the hand comes out of the sky.
 5. In every wide, the town's edge is a smooth white rim (the plate).
-6. Callbacks: the 1996 guy, Mom/Dad, Lopez's soup, Steve "Nobody's squashing you", the first line (bottle -> jar).
+6. Callbacks: "Nobody's ever tasted ketchup" -> "We finally tasted ketchup"; Steve "Nobody's squashing you" -> flat; the first line (bottle -> mayo jar).
 
 ## Characters + models
 Hex (his face + hair, a tomato-red tee with HEX, an apron), Mom, Dad, Grandma, the mayor (sash, top hat), the 1996 guy (long grey beard), the bride, Mr. Lopez,
