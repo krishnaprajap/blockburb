@@ -1,0 +1,2 @@
+note: mix -17.83 LUFS -> gain +3.83 dB; final -14.10 LUFS, true peak -1.20 dBTP, limiter max GR -2.42 dB, 2.4% of the time over 0.5 dB, largest gain step 0.004 dB
+0 problems

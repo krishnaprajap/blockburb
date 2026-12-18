@@ -1,0 +1,32 @@
+# one regex per line = an INTENDED pose (also in script.md "Allowed contacts").
+# Dad drives his steamroller (sits on its seat): the story.
+dad sitting
+dad hovering
+dad.*steamroller
+# Grandma sits on her bench, then licks the Golden Tower (tongue on the fry): the story.
+gran sitting
+gran hovering
+gran.*tower
+# The neighbour lives in the doghouse (sits inside it): the story.
+neigh sitting
+neigh hovering
+neigh.*doghouse
+# Hex: stands on the giant tomato (too light), is bounced head-first into the bush, sits on the bottle's lip to fill it: the story.
+hex.*bigtomato
+hex.*bush
+hex sitting
+hex hovering
+hex.*lip
+hex.*deck
+# The mayor clings to his balcony while the fry is in the sky; he sits in the salt: the story.
+mayor.*office
+mayor hovering
+# The 1996 guy stomps tomatoes inside his tub: the story.
+beard hovering
+# contacts the story needs (the gate names the thing touched by its kind):
+gran into bench
+gran into tower
+hex into lip
+bigtomato into hex
+hex into bush
+hex lying

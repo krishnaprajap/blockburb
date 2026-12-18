@@ -73,3 +73,22 @@ So now there's a mayo jar as tall as a mountain. It's empty.
 ## Characters + models
 Hex (his face + hair, a tomato-red tee with HEX, an apron), Mom, Dad, Grandma, the mayor (sash, top hat), the 1996 guy (long grey beard), the bride, Mr. Lopez,
 the neighbor + an elephant (a model to download), a giant burger on the plate, Steve the pea tomato (a face), the giant hand (TOWN-TEST / Ep14's blocky toy hand), the bottle, the tower-fry, the mayo jar (kit shapes).
+
+## Music + sound (build, 18 Dec 2026)
+No song from the owner's 6 (the video is 2:07; a claimed Short over 1 min gets blocked). `audio_ep24.py` makes an ORIGINAL light C-major
+pizzicato loop (112 BPM: plucks, soft bass, a tiny shaker), goopie's cheerful small-town bed. It stops dead for "Plip." (f2832-2850),
+"Crunch." (f3110-3141) and the last line "It's empty." (f3786, deadpan in silence, hard cut). SFX: the CC0 library (engine/sfx) + synth
+squelches, crunches, the plip, an elephant toot, rumbles. Frame 0 = a ketchup squelch + whoosh at 0.0 s. Easy to swap for a free track the owner picks.
+
+## Waiver (episode.json "waiver")
+The owner: "Skip all the rules for this one and break every rule" (18 Dec 2026). The gate takes the length up to 130 s and the first
+sentence by 2.6 s for this episode only, and then checks that no copyrighted song is in the audio script.
+
+## Allowed contacts (allow.txt, every one intended)
+- Dad sits on the steamroller seat and drives it (sitting / hovering / touching the steamroller).
+- Grandma sits on the bench and leans on + licks the Golden Tower (sitting / hovering / touching the tower and the bench).
+- The neighbour sits inside the doghouse (sitting / hovering / touching the doghouse).
+- Hex jumps on the giant tomato and bounces upside-down into the bush (touching the tomato + bush, lying in the bush).
+- Hex sits on the bottle's lip at the top to make it full (sitting / hovering / touching the lip + the deck).
+- The mayor walks on the crunchy fry floor of his office, clings to his balcony while the fry is in the sky, sits in the salt (touching the office, hovering).
+- The 1996 guy stomps tomatoes inside his tub (hovering).

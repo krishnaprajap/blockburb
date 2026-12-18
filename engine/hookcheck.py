@@ -46,7 +46,18 @@ epj = json.loads(rd("episode.json") or "{}")
 secs = epj.get("seconds") or (epj.get("frames", 0) / 30) or None
 W = json.loads(rd("work/words.json") or "[]")
 # 🔴 length (owner, 6 Dec 2026): under 60 s, the 6 songs are copyrighted (claimed Shorts over 1 min are blocked). style 2 episodes: 55-59.5 s, one story.
-if secs and secs > 59.5: P.append(f"length {secs:.1f} s: max 59.5 s (the songs are copyrighted; claimed Shorts over 1 min get blocked)")
+# An OWNER WAIVER for one episode (episode.json "waiver": {"by": "owner", "date", "note" = the owner's words, "maxlen", "first_by"}; TOWN ep24, 18 Dec 2026:
+# "I want this exact style script. Skip all the rules for this one and break every rule" = a goopie-style 2:07 video) lifts only the numbers it names.
+# Over 59.5 s the copyright guard gets STRICTER: none of the owner's 6 songs may be in the audio script at all.
+WV = epj.get("waiver") if isinstance(epj.get("waiver"), dict) and epj["waiver"].get("by") == "owner" and epj["waiver"].get("note") else {}
+MAXLEN = float(WV.get("maxlen", 59.5))
+if secs and secs > MAXLEN: P.append(f"length {secs:.1f} s: max {MAXLEN:g} s (the songs are copyrighted; claimed Shorts over 1 min get blocked)")
+if secs and secs > 59.5 and secs <= MAXLEN:
+    N.append(f"note: owner waiver ({WV.get('date', '?')}): {secs:.1f} s allowed, no copyrighted song may play")
+    _aud = rd(epj.get("audio", "")) or ""
+    _songs = [t for t in ("numbers", "fallen_down", "7_weeks_3_days", "hey_kids", "comfort_chain", "school_rooftop") if re.search(r"\b" + t + r"\b", _aud)]
+    if not _aud: P.append(f"length {secs:.1f} s: the audio script {epj.get('audio')} is missing (over 59.5 s it must be checked for the copyrighted songs)")
+    elif _songs or re.search(r"\bbed\(|music\.py|engine/music", _aud): P.append(f"length {secs:.1f} s with the owner's copyrighted music ({', '.join(_songs) or 'bed()'}): over 59.5 s no song may play")
 MUSIC = epj.get("format") == "music"   # a music short (see the top): the story-length rules don't apply, the music rule below does
 _caps = rd("work/captions.ass") or ""   # 🔴 (Ep23, 17 Dec 2026: the PC's video check went RED on a caption 0.12 s past the end; the gate never looked)
 _ends = [int(h) * 3600 + int(m) * 60 + float(x) for h, m, x in re.findall(r"^Dialogue: [^,]*,[^,]*,(\d+):(\d+):([\d.]+),", _caps, re.M)]
@@ -57,7 +68,8 @@ if not W: P.append("hook no work/words.json (run voice.py on the voice first)")
 else:
     if W[0]["s"] > 0.15: P.append(f"hook voice starts late: first word '{W[0]['w']}' at {W[0]['s']:.2f} s (must be frame 0, < 0.15 s)")
     end1 = next((w["e"] for w in W if re.search(r"[.!?…]+[\"')]*$", w["w"])), W[-1]["e"])
-    if end1 > 2.2: P.append(f"hook first sentence ends at {end1:.2f} s (must be done by ~2 s)")
+    if end1 > float(WV.get("first_by", 2.2)): P.append(f"hook first sentence ends at {end1:.2f} s (must be done by ~2 s)")
+    elif end1 > 2.2: N.append(f"note: owner waiver ({WV.get('date', '?')}): first sentence ends at {end1:.2f} s")
     # v1.04 "You laughed?" (1.4K views) and v1.02 "If your Grandpa..." (21.7%) flopped; v1.01 / v1.03 opened with a plain fact (hq/MISTAKES.md F2)
     first = []
     for w in W:
