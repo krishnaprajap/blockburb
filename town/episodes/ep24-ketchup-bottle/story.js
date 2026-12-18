@@ -426,7 +426,7 @@ export function shot(f, A) {
   // ======================= 0-247: THE BOTTLE =======================
   // 1 (0-35) FRAME 0: Hex close + centred, eyes wide, a dripping bucket of ketchup; behind him the bottle (left) and the GOLDEN TOWER (right) = the twist, in the very first shot.
   if (f < 36) { set(50, -120, 30); const c = put("hex", 50, 0, -116, 0, idle(CARRY), "shock"); bk(0, "hex");
-    cam(0, 35, [50, 4.4, -108.4], [50, 4.0, -116], 52, { push: 0.1, blur: 0.5 }); return S; }
+    cam(0, 35, [50, 1.7, -108.9], [50, 5.0, -116], 52, { push: 0.1, blur: 0.15 }); return S; }
   // 2 (36-81) "...bottle as tall as a mountain.": a fast pull-back + rise: the whole bottle over a tiny town
   if (f < 82) { set(0, -200, 380); put("hex", 50, 0, -116, 0, idle(CARRY), "shock"); bk(0, "hex");
     path(36, 81, [49, 6, -104], [160, 120, 260], [50, 20, -150], [10, 150, -280], 50, 54, { ease: (x) => 1 - (1 - x) ** 3, blur: 0.6 }); return S; }
@@ -493,7 +493,7 @@ export function shot(f, A) {
   // 18 (802-851) "My dad sold our car for a steamroller.": Dad proud on his steamroller, the car with a SOLD sign
   if (f < 825) { set(hdx, hdz, 40); B.car.visible = true; B.car.position.set(hdx, 0, hdz); B.car.rotation.y = hdry + 0.6; H.actor(B.car);
     const [cx, cz] = front2(hdx, hdz, hdry + 0.6, 3.0, 6.0); put("dad", cx, 0, cz, hdry + 0.6 - 0.25, idle({ shRX: -1.6, elR: -1.3, shLZ: -0.2 }), "laugh");
-    camAt(802, 824, hdx, hdz, hdry + 0.6, 21, 3.6, 6.0, 3.4, 46, { push: 0.08 }); return S; }
+    { const [mx, mz] = front2(hdx, hdz, hdry + 0.6, 1.8, 2.7); camAt(802, 824, mx, mz, hdry + 0.6, 27, 0, 6.4, 3.6, 46, { push: 0.06 }); }; return S; }
   if (f < 852) { set(hdx, hdz, 40); const r = rollerAt(hdx, hdz, hdry + 0.5); driver(r, "laugh", { shRX: -2.6, elR: -0.3 });
     const cp = rl(r, 6.5, 9.2, 13.5), lk = rl(r, 0, 8.0, 0.6); cam(825, 851, cp, lk, 46, { push: 0.1, drift: 1.2 }); return S; }
   // 19 (852-872) "He drives it to work.": the steamroller rolling down the road past the office, Dad with his briefcase face
@@ -508,8 +508,8 @@ export function shot(f, A) {
     cam(918, 988, [-158, 5.2, 71], [-160, 4.6, 60], 44, { push: 0.12, shake: 0.06 }); return S; }
   // 22 (989-1019) "It's Dad.": Mom glares over her shoulder; Dad on the steamroller in the back waves, tiny
   if (f < 1020) { set(-160, 60, 60); put("mom", -160, 0.05, 60, 0.3, idle({ shLX: -1.0, shRX: -1.0, elL: -0.8, elR: -0.8, neckY: -0.35 }), "angry");
-    const [rx, rz] = front2(-160, 60, 0.3, -30, 3.4); const r = rollerAt(rx, rz, 0.3); driver(r, "worried");
-    camAt(989, 1019, -160, 60, 0.3, 9.5, -1.6, 5.4, 4.4, 46, { push: 0.1 }); return S; }
+    const [rx, rz] = front2(-160, 60, 0.3, -22, 6.5); const r = rollerAt(rx, rz, 0.3 + 0.25); driver(r, "worried", { shRX: -2.6, elR: -0.3 });
+    camAt(989, 1019, -160, 60, 0.3, 10.5, -2.6, 5.6, 4.6, 46, { push: 0.08 }); return S; }
 
   // ======================= 1020-1305: THE NEIGHBOUR, LOPEZ =======================
   // 23 (1020-1081) "My neighbor bought an elephant to sit on his tomatoes.": the elephant sits, SPLAT, the neighbour cheers
@@ -571,11 +571,11 @@ export function shot(f, A) {
     const mx = (hx + bx2) / 2, mz = (hz + bz2) / 2, dl = Math.hypot(bx2 - hx, bz2 - hz) || 1; let px = -(bz2 - hz) / dl, pz = (bx2 - hx) / dl; if (px * (mx - B.hexHouse.x) + pz * (mz - B.hexHouse.z) < 0) { px = -px; pz = -pz; }
     cam(1597, 1670, [mx + px * 33, 7.0, mz + pz * 33], [mx, 6.4, mz], 50, { push: 0.06 }); return S; }
   // 37 (1671-1718) "But I do have one tomato.": Hex sits up out of the bush, opens his hand
-  if (f < 1719) { set(hx, hz, 30); put("hex", hx, 0, hz, hry, idle(PALM), "smile"); steveOn("hex"); steveBlink(3);
-    camAt(1671, 1718, hx, hz, hry, 8.4, 0.8, 5.2, 4.0, 46, { push: 0.15 }); return S; }
+  if (f < 1719) { set(hx, hz, 30); put("hex", hx, 0, hz, hry, idle(PALM), "smile"); const w = steveOn("hex"); steveBlink(3);
+    { const tx = hx + 0.38 * (w.x - PX - hx), tz = hz + 0.38 * (w.z - PZ - hz); camAt(1671, 1718, tx, tz, hry, 9.0, 0, 5.2, 4.1, 46, { push: 0.12 }); } return S; }
   // 38 (1719-1800) "He's the size of a pea, and his name is Steve.": a macro on Steve: big cartoon eyes, a little leaf hat; he blinks, looks up at us
   if (f < 1801) { set(hx, hz, 20); put("hex", hx, 0, hz, hry, idle(PALM), "smile"); const w = steveOn("hex"); steveBlink(11); steveLook(0, f > 1760 ? 1 : 0);
-    const fwd = [Math.sin(hry), Math.cos(hry)]; camAt(1719, 1800, hx, hz, hry, 8.0, 0.7, 5.1, 4.75, 40, { push: 0.07, blur: 2 }); return S; }
+    { const tx = hx + 0.25 * (w.x - PX - hx), tz = hz + 0.25 * (w.z - PZ - hz); camAt(1719, 1800, tx, tz, hry, 9.2, 0, w.y + 1.15, w.y + 0.4, 40, { push: 0.06, blur: 2 }); } return S; }
   // 39 (1801-1842) "Steve sleeps in my sock drawer.": the open drawer, socks, Steve asleep under a sock blanket, the night lamp
   if (f < 1843) { set(OX + 200, OZ, 20); const [dx, dz] = B.drawerP; steveAt(dx + PX, B.drawerTop + 0.25, dz + PZ); B.steveEyes.visible = false; B.steveShut.visible = true;
     cam(1801, 1842, [dx + 0.6, B.drawerTop + 2.6, dz + 3.4], [dx, B.drawerTop + 0.4, dz], 38, { push: 0.12, blur: 4 }); return S; }
@@ -725,7 +725,7 @@ export function shot(f, A) {
 
   // ======================= 3420-3820: THE PRIZE + THE MAYO =======================
   // 78 (3420-3432) "Our prize?": Hex looks up
-  if (f < 3433) { set(0, 0, 30); put("hex", -6, 0, 18, 0.2, idle(LOOKUP), "shock"); cam(3420, 3432, [-4.8, 3.2, 25.2], [-6, 3.4, 18], 44, { push: 0.1 }); return S; }
+  if (f < 3433) { set(0, 0, 30); put("hex", -6, 0, 18, 0.2, idle(LOOKUP), "shock"); cam(3420, 3432, [-4.9, 7.4, 24.2], [-6, 4.4, 18], 44, { push: 0.1 }); return S; }
   // 79 (3433-3519) "One fry, as big as a bus.": a fry drops into the plaza, THUD, next to the school bus
   if (f < 3520) { set(0, 0, 60); B.bus.visible = true; B.bus.position.set(-14, 0, -6); B.bus.rotation.y = HP; H.actor(B.bus); const k = k01(3433, 3452); B.prize.visible = true;
     B.prize.position.set(0, lerp(300, 0.03, k * k), 12); B.prize.rotation.y = HP; H.actor(B.prize);
@@ -737,14 +737,14 @@ export function shot(f, A) {
     cam(3520, 3567, [2, 6.0, 43], [2, 3.8, 18.5], 48, { push: 0.12, drift: 1.0 }); return S; }
   // 81 (3568-3627) "Steve's flat now. He's not talking to me.": a flat Steve on Hex's palm, turned away, arms crossed brows; Hex sheepish
   if (f < 3628) { set(-6, 18, 20); put("hex", -6, 0, 18, 0.2, idle(PALM), f < 3595 ? "worried" : "smug"); const w = steveOn("hex", 0.16); B.steve.scale.set(1.7, 0.32, 1.7); B.steve.rotation.y = 0.2 + Math.PI * 0.85 * sm(k01(3596, 3606)); B.steveBrows.visible = true;
-    if (f < 3595) { const fw = [Math.sin(0.2), Math.cos(0.2)]; camAt(3568, 3594, -6, 18, 0.2, 7.6, 0.7, 5.0, 4.55, 40, { push: 0.1, blur: 2 }); }
+    if (f < 3595) { const tx = -6 + 0.25 * (w.x - PX + 6), tz = 18 + 0.25 * (w.z - PZ - 18); camAt(3568, 3594, tx, tz, 0.2, 9.2, 0, w.y + 1.15, w.y + 0.4, 40, { push: 0.08, blur: 2 }); }
     else cam(3595, 3627, [-5.2, 5.2, 25.4], [-6, 3.8, 18], 44, { push: 0.1 }); return S; }
   // 82 (3628-3668) "And the giant sent a note:": a giant sheet of paper sways down out of the sky over the plaza
   if (f < 3669) { set(0, 0, 60); const k = k01(3628, 3668); B.note.visible = true; const ny = lerp(110, 22, k); B.note.position.set(6 + 7 * Math.sin(k * 6), ny, 20 + 4 * Math.cos(k * 5)); B.note.rotation.set(0.8 + 0.4 * Math.sin(k * 9), 0.3 + k, 0.35 * Math.cos(k * 8)); H.actor(B.note);
     cam(3628, 3668, [0, 3, 62], [6, ny - 4, 20], 54, { push: 0.04 }); return S; }
   // 83 (3669-3715) ""Thanks. Got any mayo?"": the note on the ground, readable
   if (f < 3716) { set(6, 26, 30); B.note.visible = true; B.note.position.set(6, 0.2, 26); B.note.rotation.set(0, 0, 0); H.actor(B.note);
-    cam(3669, 3715, [6, 46, 33], [6, 0, 25.9], 46, { push: 0.1 }); return S; }
+    cam(3669, 3715, [6, 46, 36.6], [6, 0, 31.2], 46, { push: 0.04 }); return S; }
   // 84 (3716-3787) "So now there's a mayo jar as tall as a mountain.": a wide: the empty mayo jar beside the bottle, a queue already at its foot
   if (f < 3788) { set(150, -280, 400); B.jar.visible = true; B.hole.visible = true; B.fry.visible = false;
     ["e1", "e2", "e3", "e4"].forEach((k, i) => { put(k, 200 + i * 6, 0, -250, Math.PI, idle(CARRY), "worried"); bk(i, k); });
