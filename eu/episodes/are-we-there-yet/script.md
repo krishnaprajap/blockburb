@@ -1,6 +1,6 @@
 # EU · "In This World, 'Are We There Yet' Adds an Hour" · working title "Welcome Home"
 **STATUS: script for the owner's OK** (19 Dec 2026, Opus chat). An "In this world" video = EU. Hex narrates (Adam), Patch on screen.
-**Hand-over:** hook test 3/3 · quality 95 · uniqueness 95 (web only, see Scores) · 2-sec 9/9 (planned) · 217 words · est. ~58 s
+**Hand-over:** hook test 3/3 · quality 95 · uniqueness 95 (web only, see Scores) · 2-sec 9/9 (planned) · 218 words · est. ~58 s
 **Angle:** the sentence every kid says on every trip, made a law of the world: each "are we there yet" adds an hour. Grandma turns 90 at six, the flight is two
 hours, and Patch asks every eleven seconds. The ETA climbs to Thursday; the plane circles the same volcano. Then Grandma calls: "Hurry home, sweetheart." Home.
 They weren't going there. They were going home, and nobody's ever late coming home (said early, as a throwaway). That's why the way home always feels shorter. Parents, kids and every grandma send it.
@@ -42,7 +42,7 @@ The screen jumped from Thursday to five fifty-eight.
 Patch asked two hundred more times. Nothing.
 That's why the way home always feels shorter.
 Grandma opened the door. "Welcome home."
-Now Patch calls the dentist home, so he can ask if we're there yet the whole way.
+Now Patch calls the water park home, so he can ask if we're there yet the whole way.
 
 ## Voice notes (Adam, speed 1.15)
 - No pause after "In this world,". Say "are we there yet" flat, like a name, not as a question. The countdown times ("Landing: seven." "Nine." "Midnight.") land as quick hits.
@@ -54,7 +54,7 @@ Now Patch calls the dentist home, so he can ask if we're there yet the whole way
 - **PROOFS 6-16 s:** the 2015 Hawaii flight (the kid in row 9 asked 100,000 times; he's flying it now) / Grandpa drove Dad to the beach in '91, arrived in '94.
 - **CLUES 16-20 s:** Dad grew up at Grandma's and still calls it home / nobody's ever late coming home.
 - **COUNTDOWN 20-40 s:** 4:00 takeoff, landing 7 / snacks every 10 s, he asks with his mouth full: 9 / a hand over his mouth, he writes it on a napkin (it counts): midnight / 200 passengers stare / "Folks, we'll be landing Thursday," the same volcano 4 times.
-- **FLIP 40-58 s:** Grandma calls, "Hurry home, sweetheart." / "Home. We weren't going there. We were going home." / the screen jumps from Thursday to 5:58 / Patch asks 200 more times, nothing / that's why the way home always feels shorter / Grandma at the door: "Welcome home." / callback: now Patch calls the dentist home, so he can ask the whole way. Hard cut.
+- **FLIP 40-58 s:** Grandma calls, "Hurry home, sweetheart." / "Home. We weren't going there. We were going home." / the screen jumps from Thursday to 5:58 / Patch asks 200 more times, nothing / that's why the way home always feels shorter / Grandma at the door: "Welcome home." / callback: now Patch calls the water park home, so he can ask the whole way. Hard cut.
 
 ## Planted clues, listed back
 1. "Dad grew up at Grandma's, and he still calls it home." -> "We were going home."
@@ -65,10 +65,10 @@ Now Patch calls the dentist home, so he can ask if we're there yet the whole way
 - **Cold viewer at 2 s:** in this world, every "are we there yet" makes the trip an hour longer (the picture: the arrival time jumping as a kid asks).
 - **HOOK TEST 3/3:** (1) rule + consequence in 13 syllables, ~2.1 s (no "?" in the caption: the quote is a phrase, not a question); (2) Grandma's 90th at six + Patch next to me by ~6 s; (3) no "?" in the first 5 s ("See that plane?" at ~6.5 s is a pointer).
 - **EU pre-flight:** exact numbers (90, six, two hours, eleven seconds, 2015, 100,000, '91/'94, 4:00, 7, 9, midnight, 200, Thursday, 4 times, 5:58), 2 proofs + a 4-step countdown, 3 clues listed back, the last line calls back the first ("are we there yet", now free: a callback, not a word-for-word echo).
-- **Entertainment:** 8 laughs (the kid-turned-pilot, the 3-year beach drive, the mouth full, the napkin "counts", 200 stares, "landing Thursday", the same volcano, the dentist is home); Patch is the whole comedy engine (literal, unstoppable, big-hearted).
+- **Entertainment:** 8 laughs (the kid-turned-pilot, the 3-year beach drive, the mouth full, the napkin "counts", 200 stares, "landing Thursday", the same volcano, the water park is home); Patch is the whole comedy engine (literal, unstoppable, big-hearted).
 - **Parents win views (rule 14):** Dad's "home" is a clue on the way; Grandma's 90th is the stake; "Welcome home" is the heart.
 - **Sends:** every parent who has done a road trip, grandparents, kids who ask.
-- No CTA, no feeling words, `slopcheck.py` clean, 214 words (~3.7 words/s, est. ~58 s).
+- No CTA, no feeling words, `slopcheck.py` clean, 218 words (~3.7 words/s, est. ~58 s).
 
 ## Music
 **7_weeks_3_days** (driving, bittersweet: a race against the clock with a warm landing). The quiet intro under the hook + proofs; the full section from "Four o'clock, takeoff."; it cuts to silence on "Home." (the cabin hum only); back in, soft, on "Grandma opened the door." Under 60 s.
@@ -81,7 +81,7 @@ Now Patch calls the dentist home, so he can ask if we're there yet the whole way
 - **Allowed (allow.txt + here):** everyone seated in the plane (the story uses the seats), Hex's hand over Patch's mouth (intended contact).
 
 ## Scores (honest, PROCESS.md rubric)
-- **Quality 96:** cold open 20/20 · proofs 14/15 (2 proofs + the countdown carries the rest) · clues 15/15 (3 plants, listed back) · twist 18/20 (a trip home never runs late: explains a real feeling, why the way home feels shorter; "oh, clever" + an "aww") · ending 9/10 (a callback + a laugh, not a word-for-word echo) · tight 9/10 · feeling + sends 10/10.
+- **Quality 95:** cold open 20/20 · proofs 14/15 (2 proofs + the countdown carries the rest) · clues 15/15 (3 plants, listed back) · twist 18/20 (a trip home never runs late: explains a real feeling, why the way home feels shorter; "oh, clever" + an "aww") · ending 9/10 (a callback + a laugh, not a word-for-word echo) · tight 9/10 · feeling + sends 10/10.
 - **Uniqueness 95:** premise 38/40 · twist 28/30 · details 19/20 · ours 10/10.
   Searched (19 Dec 2026, web, standard + extended): "are we there yet" + adds an hour + "in this town"/"in this world": nothing. **Check YouTube Shorts before the OK.**
   Closest: (1) the 2005 road-trip film titled after the phrase (no rule, a different story); (2) "whoever finds a lost coin is rich for exactly one hour" (an idea list: the hour pattern, nothing else); (3) dad-shortcut jokes ("Dad's shortcut adds 15 minutes", a news parody: no kid, no loophole).

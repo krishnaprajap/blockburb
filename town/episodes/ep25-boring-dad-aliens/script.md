@@ -8,7 +8,7 @@ wrong: it's not a kidnapping, it's the most popular talk show in space, and the 
 
 ## DESIGNED FOR 80-90% STAYED TO WATCH (rule 15)
 - **Bright frame 0:** Friday noon, full sun, a silver saucer with coloured lights over the town square; no night anywhere in the video. Target luma 130+, near-black 8% or less, colourfulness 70+. `"bright0": true`.
-- **ONE character close + centred:** Dad, eyes wide (`shock`), holding one ironed sock, in a beige cardigan buttoned to the top + a pocket protector (the most boring outfit in town). The saucer fills the sky right above him, its beam just touching his hair; behind him neighbours hold casseroles.
+- **ONE character close + centred:** Dad, eyes wide (`shock`), holding one ironed sock, in a beige cardigan buttoned to the top + a pocket protector (the most boring outfit in town). The saucer fills the sky right above him, its beam just touching his hair; behind him neighbours wave goodbye with handkerchiefs.
 - **No hook-text box:** the burned-in line-1 caption carries the words; one in-world sign on the square: MOST BORING DAD · FRIDAY NOON (above 0.6 height, under the top 8%).
 - **The first 10 s pay every ~3 s** (Ep07 lost half its viewers by 10 s): the beam at 0.0, "it's mine + Friday" at ~2.5 s, the empty lawn chair at ~4 s, Mr. Doyle zapped mid-sentence at ~8 s (the visible event), the saucer's lights flashing over a dad at ~10 s.
 - **The clue in frame 0:** the saucer's lights are flashing in rhythm, like a crowd clapping (paid at 0:50: "the flashing lights were applause").
@@ -52,7 +52,7 @@ And the mayor still wears the cape. Nobody's told him.
 
 ## Outline (TOWN anchor rule, 4 beats)
 - **HOOK 0-4 s:** the law (aliens take the most boring dad) + this year it's mine + Friday (the anchor: will Dad be taken, and what happens up there?).
-- **BUILD 4-38 s (a beat every ~4-6 s):** the empty lawn chair: Mr. Doyle zapped mid-gutter talk / the lights flash at every boring thing a dad says, so the mayor wears a cape / Dad irons his socks, has a screw named Gary / 40 flashes over our house this month: the whole town brings casseroles / Grandma: Grandpa went up in '91 and still sends money / 5 days to make Dad cool: he reads the skateboard manual; day 5 a real kickflip, the street cheers, then he explains it for 40 minutes; nobody cheers.
+- **BUILD 4-38 s (a beat every ~4-6 s):** the empty lawn chair: Mr. Doyle zapped mid-gutter talk / the lights flash at every boring thing a dad says, so the mayor wears a cape / Dad irons his socks, has a screw named Gary / 40 flashes over our house this month: the whole street comes to say goodbye / Grandma: Grandpa went up in '91 and still sends money / 5 days to make Dad cool: he reads the skateboard manual; day 5 a real kickflip, the street cheers, then he explains it for 40 minutes; nobody cheers.
 - **TURN 38-46 s:** Friday noon, the saucer comes down; Dad talks about Gary; the beam takes him; Hex grabs his leg and goes up too.
 - **PAYOFF 46-58 s:** 10,000 aliens screaming, Mr. Doyle on stage talking gutters, Grandpa on a poster (season 35): "It's not a kidnapping. It's a talk show." + the lights were applause; Gary gets a standing ovation; Dad's on every Friday, Mom never misses it; the mayor still wears the cape. Hard cut (loops onto frame 0's beam).
 
@@ -78,6 +78,7 @@ And the mayor still wears the cape. Nobody's told him.
 ## Build notes (for the Sonnet chat)
 - **Models (ask the owner after the OK):** a flying saucer (CC0 .glb, or a kit piece: a flattened disc + glass dome + 12 rim lights that blink on a clap rhythm), aliens for the studio crowd (new blocky extras: green skin, 3 eyes = the `anime` face with a third eye decal; data, not new rig code). Everything else exists or is a simple prop.
 - **Looks (data only):** Dad = beige cardigan buttoned to the top, pocket protector, tucked shirt, socks with creases; Hex = his face + hair, a bright orange tee with HEX on the chest; the mayor = suit + a red cape; Mr. Doyle = gutter-cleaning overalls; Grandma = cardigan, arms crossed; Mom = one shot on the couch with popcorn at the end.
+- **Grandpa (poster only):** a NEW TOWN grandpa look (Dad's dad: the same beige cardigan, older, a sash), never v1.01's Grandpa / `OUTFITS.grandpa` (EU cast, banned in TOWN).
 - **Places:** the town square in noon sun (the sign); our street, neighbours in a line waving handkerchiefs at Dad on the porch; Mr. Doyle's front lawn with the empty lawn chair + a steaming mug; our street (the skateboard + manual, the kickflip); inside the saucer = a talk-show studio: a bright stage, a couch, stands of aliens, a giant screen, a GRANDPA · SEASON 35 poster; a spotlight on Dad holding up Gary.
 - **Allowed (allow.txt + here):** Dad and Hex lifted in the beam (intended hover), the saucer hovering, Hex holding Dad's leg (intended contact), Mr. Doyle seated on the studio couch.
 

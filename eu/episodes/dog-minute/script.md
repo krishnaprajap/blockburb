@@ -57,7 +57,7 @@ In this world, dogs get one minute to tell on you. Cats take all the time they w
 - **PROOFS 6-14 s:** most dogs say "I love you" and "ball" / the mayor's dog told where the money was: the mayor's in jail / cats don't get a minute (nobody knows why).
 - **CLUES 14-19 s:** Duchess saw it too / she sighs like a grown-up / Patch's mom blames the heater.
 - **COUNTDOWN 19-35 s:** three days: 40 sausages (the burp sounds like "vase") / teaching him to fill the minute with "ball" (Duchess watches every lesson) / the glued vase looks like a pineapple.
-- **FLIP 35-56 s:** noon, cake, Mom holds the pineapple; 59 seconds of "ball"; from the couch: "It was them. March ninth, four twelve." Duchess. Cats can talk all year, they just never wanted to talk to us; the 3 clues listed back; grounded for a month; echo: "In this world, every dog gets one minute to snitch. Cats take all the time they want." Hard cut.
+- **FLIP 35-56 s:** noon, cake, Mom holds the pineapple; 59 seconds of "ball"; from the couch: "It was them. March ninth, four twelve." Duchess. Cats can talk all year, they just never wanted to talk to us; the 3 clues listed back; grounded for a month; echo: "In this world, dogs get one minute to tell on you. Cats take all the time they want." Hard cut.
 
 ## Planted clues, listed back
 1. "Cats don't get a minute. Nobody knows why." -> "that's why cats get no minute".

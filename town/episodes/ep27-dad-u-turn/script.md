@@ -46,9 +46,10 @@ Dad still says, "Don't make me turn this car around."
 Mom says, "You can't. You'd get lost."
 
 ## Voice notes (Adam, speed 1.15)
-- No pause after "In this town,". "He's getting better." flat. "Nobody answered. U-turn. Saturday." = three quick hits.
+- No pause after "In this town,". "He got better." flat. "Nobody answered. U-turn. Saturday." = three quick hits.
 - Dad's catchphrase both times in Hex's voice, a little louder (an impression). "You can't. You'd get lost." flat, fast: the last laugh.
 - Captions: "43", "SATURDAY 42", "SATURDAY 43".
+- If the take runs over 59 s: cut "Most never do." and "He got better." (~1.5 s).
 
 ## Outline (TOWN anchor rule, 4 beats)
 - **HOOK 0-4 s:** the law (a dad's U-turn restarts the day) + 43 Saturdays + because of my dad (the anchor: why, and how does it end?).
