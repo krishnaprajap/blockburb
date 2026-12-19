@@ -1,7 +1,7 @@
-# EU · "In This World, Every Dog Gets One Minute to Snitch" · working title "Duchess"
+# EU · "In This World, Dogs Get One Minute to Tell on You" · working title "Duchess"
 **STATUS: script for the owner's OK** (19 Dec 2026, Opus chat). An "In this world" video = EU. Hex narrates (Adam), Patch on screen.
-**Hand-over:** hook test 3/3 · quality 96 · uniqueness 96 (web only, see Scores) · 2-sec 9/9 (planned) · 216 words · est. ~56 s
-**Angle:** every dog owner has wondered what their dog would say. Here dogs get one minute a year to talk, at noon on their birthday, and they snitch.
+**Hand-over:** hook test 3/3 · quality 96 · uniqueness 96 (web only, see Scores) · 2-sec 9/9 (planned) · 218 words · est. ~56 s
+**Angle:** every dog owner has wondered what their dog would say. Here dogs get one minute a year to talk, at noon on their birthday, and they tell on you.
 Patch's dog Waffles turns six today, and in March he watched Hex and Patch break Patch's mom's vase. Three days of plans to fill the minute with "ball" work...
 then the cat on the couch talks: "It was them. March ninth, four twelve." Cats can talk all year. They just never wanted to talk to us.
 Dog people and cat people both send it ("this is literally my cat").
@@ -20,13 +20,13 @@ Dog people and cat people both send it ("this is literally my cat").
 3. Moving: push-in past Patch to the dog; by ~1.5 s the clock's sweep hand starts and Waffles' jaw drops open.
 4. Sound at 0.0 s: a party horn + a dog's bark that bends into a word ("Ruff-HI").
 5. No hook-text box (caption + the banner only).
-6. Voice: "In this world, every dog gets one minute to snitch." done by ~2.1 s (rule + consequence); Patch's dog + today by ~4 s; the stake (he saw us break Patch's mom's vase) by ~6 s.
-7. Sound off: a terrified kid with a glued vase next to a dog in a party hat opening his mouth + "IN THIS WORLD, EVERY DOG GETS ONE MINUTE TO SNITCH" = the premise and the danger.
+6. Voice: "In this world, dogs get one minute to tell on you." done by ~2.1 s (rule + consequence); Patch's dog + today by ~4 s; the stake (he saw us break Patch's mom's vase) by ~6 s.
+7. Sound off: a terrified kid with a glued vase next to a dog in a party hat opening his mouth + "IN THIS WORLD, DOGS GET ONE MINUTE TO TELL ON YOU" = the premise and the danger.
 8. episode.json `"star0": true`; checks.txt `star patch 0` + `star prop:waffles 0`.
 9. Bright frame 0: see above.
 
 ## Voice script
-In this world, every dog gets one minute to snitch.
+In this world, dogs get one minute to tell on you.
 Once a year, on their birthday. Patch's dog, Waffles, turns six today.
 In March, Waffles watched us break Patch's mom's vase.
 Most dogs just say "I love you" and "ball," and "ball."
@@ -45,7 +45,7 @@ Duchess.
 Cats can talk all year. They just never wanted to talk to us.
 So that's why cats get no minute, why she sighs, why she watched every lesson.
 Patch's mom grounded us for a month.
-In this world, every dog gets one minute to snitch. Cats take all the time they want.
+In this world, dogs get one minute to tell on you. Cats take all the time they want.
 
 ## Voice notes (Adam, speed 1.15)
 - No pause after "In this world,". The dog's "I love you. Ball. Ball. Ball." in Hex's voice doing a happy dog. "Fifty-nine seconds of ball." fast.
@@ -53,7 +53,7 @@ In this world, every dog gets one minute to snitch. Cats take all the time they 
 - Captions: "6", "40", "59 SECONDS", "MARCH 9, 4:12".
 
 ## Outline (EU rubric)
-- **HOOK 0-6 s:** the rule (one minute to snitch, on their birthday) + Waffles turns six today + he saw us break Patch's mom's vase.
+- **HOOK 0-6 s:** the rule (one minute to tell on you, on their birthday) + Waffles turns six today + he saw us break Patch's mom's vase.
 - **PROOFS 6-14 s:** most dogs say "I love you" and "ball" / the mayor's dog told where the money was: the mayor's in jail / cats don't get a minute (nobody knows why).
 - **CLUES 14-19 s:** Duchess saw it too / she sighs like a grown-up / Patch's mom blames the heater.
 - **COUNTDOWN 19-35 s:** three days: 40 sausages (the burp sounds like "vase") / teaching him to fill the minute with "ball" (Duchess watches every lesson) / the glued vase looks like a pineapple.
@@ -66,12 +66,12 @@ In this world, every dog gets one minute to snitch. Cats take all the time they 
 
 ## Tests
 - **Cold viewer at 2 s:** dogs here get one minute to talk, and they tell on you (the picture: a dog about to speak, a kid hiding a broken vase).
-- **HOOK TEST 3/3:** (1) rule + consequence ("to snitch") in 12 syllables, ~2.1 s; (2) Patch's dog, today, our crime by ~6 s; (3) no "?" anywhere.
+- **HOOK TEST 3/3:** (1) rule + consequence ("to tell on you", words every kid knows) in 12 syllables, ~2.1 s; (2) Patch's dog, today, our crime by ~6 s; (3) no "?" anywhere.
 - **EU pre-flight:** exact numbers (one minute, six, March, forty sausages, three days, fifty-nine seconds, four twelve, a month), 3 proofs, a 3-day countdown, 3 clues listed back, the last line echoes the first.
 - **Entertainment:** 9 laughs (ball ball, the mayor in jail, the heater, the burp, the pineapple vase, Mom holding the pineapple, 59 seconds of ball, the cat's timestamp, "Cats take all the time they want"); Patch drives the comedy (the sausages, the lessons, the glue job).
 - **Parents win views (rule 14):** Patch's mom is the stake (her vase), on screen at the reveal holding the pineapple, and the punishment.
 - **Sends:** cat owners ("this is my cat"), dog owners, siblings who broke something together.
-- No CTA, no feeling words, `slopcheck.py` clean, 216 words (~3.9 words/s, est. ~56 s).
+- No CTA, no feeling words, `slopcheck.py` clean, 218 words (~3.9 words/s, est. ~56 s).
 
 ## Music
 **comfort_chain** (warm, cosy, "everything is fine before it isn't": a pet birthday). It stops dead on "Then, from the couch:" (silence, a long cat sigh); back in, soft, on "Patch's mom grounded us for a month." Under 60 s.
@@ -81,6 +81,7 @@ In this world, every dog gets one minute to snitch. Cats take all the time they 
 - **Animals:** Waffles = the Ep03 dog (`town/episodes/ep03-my-twin-stopped/story.js`, `mkDog`), golden, a party hat, a jaw that opens for "talking"; Duchess = a new cat (a CC0 low-poly cat .glb, ask the owner after the OK, or a kit cat built like the dog: body, head, ears, tail; half-lidded eyes, one brow).
 - **Places:** Patch's living room (EU's own room set may need a living-room corner; Patch's room is LOCKED: build the living room on empty land), a March flashback (the ball, the vase smashing, the cat watching), the mayor's money shot (a vault, the dog pointing).
 - **Props:** the vase -> glued "pineapple" vase (lumpy, glue drips), forty sausages, a bone cake, a 60 s wall clock, a ball.
+- **episode.json:** `"hooktest": true` (EU folders have no version number, so hookcheck would fall back to the old hookscore floor), `"opener": "In this world"`, `"star0": true`.
 - **Allowed (allow.txt + here):** the dog standing on the table (intended), Duchess lying on the couch (the story uses the seat), Patch's mom holding the vase.
 
 ## Scores (honest, PROCESS.md rubric)

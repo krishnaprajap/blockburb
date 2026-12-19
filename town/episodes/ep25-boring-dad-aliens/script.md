@@ -1,6 +1,6 @@
 # TOWN Ep25 · "In This Town, Aliens Take the Most Boring Dad" · working title "Gary"
 **STATUS: script for the owner's OK** (19 Dec 2026, Opus chat). Folder 25 (ep08-20 stay reserved for the 14-day plan).
-**Hand-over:** hook test 3/3 · quality 95 · uniqueness 95 (web only, see Scores) · 2-sec 9/9 (planned; the stills prove it) · 215 words · est. ~58 s
+**Hand-over:** hook test 3/3 · quality 95 · uniqueness 95 (web only, see Scores) · 2-sec 9/9 (planned; the stills prove it) · 217 words · est. ~58 s
 **Angle:** every kid has called their dad boring. Here it's dangerous: once a year a flying saucer takes the most boring dad in town, and this year it's Hex's
 (he irons his socks and has a favorite screw named Gary). Hex has 5 days to make him cool, fails, grabs Dad's leg in the beam, and finds out what the town got
 wrong: it's not a kidnapping, it's the most popular talk show in space, and the flashing lights were applause. Kids send it to their dads ("this is you").
@@ -30,7 +30,7 @@ This year, it's mine, and they come Friday.
 See that empty lawn chair? Last year, Mr. Doyle talked about gutters for one hour, and zap.
 Every time a dad says something boring, the saucer's lights flash, so the mayor wears a cape now.
 And my dad irons his socks. He has a favorite screw named Gary.
-This month, the lights flashed over our house forty times, and the whole town brought casseroles.
+This month, the lights flashed over our house forty times, and the whole street came to say goodbye.
 Grandma shrugged. "Your grandpa went up in ninety-one. He still sends money."
 So I had five days to make Dad cool.
 Day one, a skateboard. He read the manual.
@@ -58,7 +58,7 @@ And the mayor still wears the cape. Nobody's told him.
 
 ## Planted clues, paid at the end
 1. The lights flash at boring things (frame 0 + 0:10) -> "the flashing lights were applause".
-2. 40 flashes over our house = the town's casseroles -> they loved him most.
+2. 40 flashes over our house = the whole street came to say goodbye -> the flashes were applause: they loved him most.
 3. Grandma: "He still sends money." -> Grandpa's poster, season 35 (a star, not a prisoner).
 4. Mr. Doyle zapped mid-gutters (0:08) -> on stage, talking gutters, the crowd wild.
 5. Gary the screw (0:16) -> the standing ovation. The mayor's cape (0:12) -> the last line.
@@ -66,8 +66,8 @@ And the mayor still wears the cape. Nobody's told him.
 ## Tests
 - **Cold viewer at 2 s:** a flying saucer takes the most boring dad in town (the picture: a beige dad in a beam). Plain fact, no riddle.
 - **HOOK TEST 3/3:** (1) sentence 1 = the rule + its consequence, 12 syllables, ~2.1 s; (2) "it's mine" + "they come Friday" by ~3.5 s; (3) no "?" in the first 5 s except the "See that empty lawn chair?" pointer (~4 s).
-- **Story tests 9/9:** (1) source: "my dad is so boring" + alien abduction, both known everywhere; (2) world: 8 gags (the lawn chair, the cape, socks, Gary, casseroles, Grandpa's money, the manual, the 40-minute kickflip); (3) the town's yearly threat by ~3.5 s; (4) Hex acts: trains Dad 5 days, then grabs his leg and goes up; Dad is the underdog of the rule; (5) the twist reframes the rule (abduction = fame) with 4 clues already shown; (6) stranger at 0:50: "ha, it's a TALK SHOW" ("oh, clever" + a laugh); (7) ending: two callbacks (Gary, the cape), a laugh; (8) ours: first sci-fi/aliens story, the other-side twist kind; (9) telling: present-tense tour, "So I had five days" turns it to the past, the town as one ("the whole town brought casseroles", "the whole street cheered", "Nobody cheered", "Nobody's told him"), no feeling words, 1 quoted line (Grandma's clue).
-- **Laughs (9):** zap, the cape, ironed socks, Gary, casseroles, "still sends money", the manual, the 40-minute kickflip, "Nobody's told him."
+- **Story tests 9/9:** (1) source: "my dad is so boring" + alien abduction, both known everywhere; (2) world: 8 gags (the lawn chair, the cape, socks, Gary, the goodbye street, Grandpa's money, the manual, the 40-minute kickflip); (3) the town's yearly threat by ~3.5 s; (4) Hex acts: trains Dad 5 days, then grabs his leg and goes up; Dad is the underdog of the rule; (5) the twist reframes the rule (abduction = fame) with 4 clues already shown; (6) stranger at 0:50: "ha, it's a TALK SHOW" ("oh, clever" + a laugh); (7) ending: two callbacks (Gary, the cape), a laugh; (8) ours: first sci-fi/aliens story, the other-side twist kind; (9) telling: present-tense tour, "So I had five days" turns it to the past, the town as one ("the whole street came to say goodbye", "the whole street cheered", "Nobody cheered", "Nobody's told him"), no feeling words, 1 quoted line (Grandma's clue).
+- **Laughs (9):** zap, the cape, ironed socks, Gary, the goodbye street, "still sends money", the manual, the 40-minute kickflip, "Nobody's told him."
 - **Parents win views (rule 14):** Dad is the premise, the danger and the star of the payoff; Mom + Grandma ride on it (one line each).
 - **Sends:** kids to their dads ("this is you"), dads to their kids (proudly boring), families to the group chat.
 - No CTA, no feeling words, `slopcheck.py` clean, 215 words (~3.7 words/s, est. ~58 s calibrated on Ep07/14/23's real takes).
@@ -78,7 +78,7 @@ And the mayor still wears the cape. Nobody's told him.
 ## Build notes (for the Sonnet chat)
 - **Models (ask the owner after the OK):** a flying saucer (CC0 .glb, or a kit piece: a flattened disc + glass dome + 12 rim lights that blink on a clap rhythm), aliens for the studio crowd (new blocky extras: green skin, 3 eyes = the `anime` face with a third eye decal; data, not new rig code). Everything else exists or is a simple prop.
 - **Looks (data only):** Dad = beige cardigan buttoned to the top, pocket protector, tucked shirt, socks with creases; Hex = his face + hair, a bright orange tee with HEX on the chest; the mayor = suit + a red cape; Mr. Doyle = gutter-cleaning overalls; Grandma = cardigan, arms crossed; Mom = one shot on the couch with popcorn at the end.
-- **Places:** the town square in noon sun (the sign, the casserole crowd); Mr. Doyle's front lawn with the empty lawn chair + a steaming mug; our street (the skateboard + manual, the kickflip); inside the saucer = a talk-show studio: a bright stage, a couch, stands of aliens, a giant screen, a GRANDPA · SEASON 35 poster; a spotlight on Dad holding up Gary.
+- **Places:** the town square in noon sun (the sign); our street, neighbours in a line waving handkerchiefs at Dad on the porch; Mr. Doyle's front lawn with the empty lawn chair + a steaming mug; our street (the skateboard + manual, the kickflip); inside the saucer = a talk-show studio: a bright stage, a couch, stands of aliens, a giant screen, a GRANDPA · SEASON 35 poster; a spotlight on Dad holding up Gary.
 - **Allowed (allow.txt + here):** Dad and Hex lifted in the beam (intended hover), the saucer hovering, Hex holding Dad's leg (intended contact), Mr. Doyle seated on the studio couch.
 
 ## Scores (honest, PROCESS.md TOWN rubric)
@@ -88,6 +88,6 @@ And the mayor still wears the cape. Nobody's told him.
   Closest: (1) a Roblox "In This Town" Short about spying on aliens (aliens, no boring rule); (2) "In this town, every time you say 'I'm bored', something comes alive" (boredom, no aliens, no dad); (3) a TV comedy where aliens study the most average man on Earth (a different job, no twist like ours).
 
 ## Weak spots (said honestly)
-- "Casseroles" (food for a family in mourning) is an adult/US joke; the picture (sad neighbours handing over dishes) has to carry it for kids.
+- "The whole street came to say goodbye" has to read as a joke, not grief: the picture (neighbours waving handkerchiefs while Dad irons a sock) carries it.
 - Hex's training fails, so his big action is grabbing Dad's leg; the payoff comes from the aliens, not from Hex's plan.
 - Uniqueness is web-only (no paid vidIQ search: it costs credits and needs a yes).

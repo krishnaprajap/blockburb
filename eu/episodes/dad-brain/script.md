@@ -37,7 +37,7 @@ At home, Mom decides everything. Dad picks the volume.
 Mom said, "He'll do what he always does."
 Eight a.m., he stubbed his toe, and two billion dads hopped on one foot.
 Noon, Patch made him a sandwich. Dad dropped it. So did two billion dads.
-My plan: if Dad says yes to a dog, every kid on Earth gets one.
+Patch's plan: if Dad says yes to a dog, every kid on Earth gets one.
 Kids lined up outside our house. You could see them from space.
 Eleven fifty-nine, I asked, "Dad, can I have a dog?"
 Two billion dads thought about it.
@@ -55,7 +55,7 @@ In this world, what one dad does, every dad does. Moms each get their own brain.
 - **HOOK 0-5 s:** the rule + one dad drives the dad brain each day; today, mine; whatever he does, two billion dads do forever.
 - **PROOFS 5-22 s:** '94 Ohio, socks with sandals / Japan, the couch, "I was watching that" / Brazil, "I know a shortcut", lost ever since / Grandpa, '89: "We'll see," nobody's seen anything since.
 - **CLUES 22-27 s:** at home Mom decides everything, Dad picks the volume / Mom: "He'll do what he always does."
-- **ESCALATION 27-44 s:** 8 a.m. the toe (two billion hops) / noon Patch's sandwich (two billion drops) / Hex's plan: a yes to a dog = a dog for every kid on Earth / a line of kids visible from space.
+- **ESCALATION 27-44 s:** 8 a.m. the toe (two billion hops) / noon Patch's sandwich (two billion drops) / Patch's plan: a yes to a dog = a dog for every kid on Earth / a line of kids visible from space.
 - **FLIP 44-56 s:** 11:59, "Dad, can I have a dog?"; two billion dads think; "Ask your mother." That's why every dad says it (Grandpa dodged, Mom decides, Mom knew). Mom said yes, just to me. Echo: "In this world, what one dad does, every dad does. Moms each get their own brain." Hard cut.
 
 ## Planted clues, listed back
@@ -67,7 +67,7 @@ In this world, what one dad does, every dad does. Moms each get their own brain.
 - **Cold viewer at 2 s:** all the dads in the world copy one dad (the picture: a horizon of dads hopping together).
 - **HOOK TEST 3/3:** (1) rule + consequence in 11 syllables, ~2.0 s; (2) "Today, it's mine" + "forever" by ~5 s; (3) no "?" anywhere before 0:45.
 - **EU pre-flight:** exact numbers (two billion, '94, '89, 8 a.m., noon, 11:59), 4 proofs, an escalation through one day, 3 clues listed back, the last line echoes the first.
-- **Entertainment:** 9 laughs (socks, "I was watching that", the shortcut, "We'll see", the volume, two billion hops, two billion sandwiches, from space, "Ask your mother"); Patch gets the sandwich gag + is on screen all day (bubble-wrapping Dad in the picture).
+- **Entertainment:** 9 laughs (socks, "I was watching that", the shortcut, "We'll see", the volume, two billion hops, two billion sandwiches, from space, "Ask your mother"); Patch gets the sandwich gag + the dog plan + is on screen all day (bubble-wrapping Dad in the picture).
 - **Parents win views (rule 14):** Dad is the premise and the punchline; Mom is the answer and the last line.
 - **Sends:** everyone to their dad; dads to dads; moms to the family chat ("every mom has her own brain").
 - No CTA, no feeling words, `slopcheck.py` clean, 219 words (~3.9 words/s, est. ~56 s).
@@ -76,7 +76,8 @@ In this world, what one dad does, every dad does. Moms each get their own brain.
 **numbers** (warm, everyday family comedy). It stops dead on "Eleven fifty-nine" (a clock tick, two billion dads breathing in); back in on a downbeat with "Mom said yes." Under 60 s.
 
 ## Build notes (for the Sonnet chat)
-- **Cast (EU):** Hex (face + hair, a bright green tee with HEX), Patch (his locked look), Hex's Dad (new: glasses, moustache, polo shirt tucked into shorts, socks with sandals), Hex's Mom (new: one line, arms crossed, the last word), Grandpa in one '89 flashback (EU's Grandpa look, younger).
+- **Cast (EU):** Hex (face + hair, a bright green tee with HEX), Patch (his locked look), Hex's Dad (new: glasses, moustache, polo shirt tucked into shorts, socks with sandals), Hex's Mom (new: one line, arms crossed, the last word), Grandpa in one '89 flashback (Hex's grandpa: a NEW look, younger; not v1.01's Grandpa, who is Patch's).
+- **episode.json:** `"hooktest": true` (EU folders have no version number, so hookcheck would fall back to the old hookscore floor), `"opener": "In this world"`, `"star0": true`.
 - **Crowds:** the "every dad" shots = instanced dad extras in many outfits and skin tones (data only), moving on one shared animation track; far ones over open ground (red label: real scale, feet visible in wides).
 - **Places:** our street (the hop), a globe shot (sock-white continents, a line of kids from our door visible from space), the couch, the kitchen (Mom), the front door at 11:59 with the kids' line outside.
 - **Props:** bubble wrap (a quilted see-through shell over Dad), a sandwich falling, a glowing "dad brain" above Dad's head with a little steering wheel (an in-world visual, not a text box).
@@ -89,6 +90,6 @@ In this world, what one dad does, every dad does. Moms each get their own brain.
   Closest: (1) "share one brain cell" Shorts (golden retrievers, friend squads: a meme caption, no story); (2) "In this town, NOBODY has a brain... except me" (brains, not dads); (3) the dad-joke compilations that list the same habits (no rule, no plot).
 
 ## Weak spots (said honestly)
-- Patch has one gag; the story is Hex + his dad. If the owner wants Patch bigger, Patch can be the kid who asks at 11:59 (it changes "mine").
+- Patch has two beats (the sandwich, the dog plan); the story is Hex + his dad. If the owner wants Patch bigger, Patch can be the kid who asks at 11:59 (it changes "mine").
 - "Ask your mother" may be guessed one beat early by adults.
 - EU's opener becomes "In this world," from this script on (new for EU; the owner's word, "in this world videos").
