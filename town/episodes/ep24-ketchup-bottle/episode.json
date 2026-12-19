@@ -1,2 +1,19 @@
-{"title": "In This Town ep24 - Nobody Has Ever Tasted Ketchup", "frames": 3820, "seconds": 127.33, "audio": "audio_ep24.py", "style": 2, "star0": true, "hooktest": true, "opener": "In this town", "bright0": true,
- "waiver": {"by": "owner", "date": "18 Dec 2026", "note": "goopie-style long video, 'skip all the rules for this one and break every rule'", "maxlen": 130, "first_by": 2.6, "no_songs": true}}
+{
+  "title": "In This Town ep24 - Nobody Has Ever Tasted Ketchup",
+  "frames": 3820,
+  "seconds": 127.33,
+  "audio": "audio_ep24.py",
+  "style": 2,
+  "star0": true,
+  "hooktest": true,
+  "opener": "In this town",
+  "bright0": true,
+  "waiver": {
+    "by": "owner",
+    "date": "18 Dec 2026",
+    "note": "goopie-style long video, 'skip all the rules for this one and break every rule'",
+    "maxlen": 130,
+    "first_by": 2.6,
+    "songs_ok": "use our background music (owner, 19 Dec 2026)"
+  }
+}

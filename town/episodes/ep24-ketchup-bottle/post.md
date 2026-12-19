@@ -4,7 +4,10 @@ Video: the .mp4 that `.\render.cmd town\episodes\ep24-ketchup-bottle` writes to 
 Post only after the PC says **VIDEO CHECK GREEN**.
 Cover: `cover.jpg` (1080x1920) = a custom render: Hex, shocked, at the foot of the mountain-tall KETCHUP bottle, with "300 YEARS / TO FILL IT" on top.
 The twist (the Golden Tower is a french fry, the town is a side dish on a plate, the giant wants mayo) stays in the video: never in the title, description, tags or cover.
-Music: an original loop made in `audio_ep24.py` (none of the owner's 6 songs: the video is over 60 s), so there's no copyright claim.
+Music: `numbers`, the channel's own song (owner, 19 Dec 2026). ⚠ It's copyrighted and the video is 2:07: YouTube blocks a claimed Short over 1 minute worldwide.
+Before it goes public: upload it as Private and wait for the "Checks" step (copyright). No claim = publish. A claim = YouTube will block it:
+set `USE_SONG = False` in `audio_ep24.py`, run `.\render.cmd town\episodes\ep24-ketchup-bottle -FinishOnly` (the original loop, never claimed; frames untouched),
+delete the private upload and upload the new file. (The "never re-upload" rule is for public Shorts that stall, not a private one YouTube would block.)
 
 ## YouTube Shorts
 **Title:** In This Town, Nobody Has Ever Tasted Ketchup

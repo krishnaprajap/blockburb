@@ -53,10 +53,12 @@ WV = epj.get("waiver") if isinstance(epj.get("waiver"), dict) and epj["waiver"].
 MAXLEN = float(WV.get("maxlen", 59.5))
 if secs and secs > MAXLEN: P.append(f"length {secs:.1f} s: max {MAXLEN:g} s (the songs are copyrighted; claimed Shorts over 1 min get blocked)")
 if secs and secs > 59.5 and secs <= MAXLEN:
-    N.append(f"note: owner waiver ({WV.get('date', '?')}): {secs:.1f} s allowed, no copyrighted song may play")
+    _ok = str(WV.get("songs_ok") or "").strip()   # the owner's own words choosing a song over 60 s anyway (Ep24, 19 Dec 2026)
+    N.append(f"note: owner waiver ({WV.get('date', '?')}): {secs:.1f} s allowed" + ("" if _ok else ", no copyrighted song may play"))
     _aud = rd(epj.get("audio", "")) or ""
     _songs = [t for t in ("numbers", "fallen_down", "7_weeks_3_days", "hey_kids", "comfort_chain", "school_rooftop") if re.search(r"\b" + t + r"\b", _aud)]
     if not _aud: P.append(f"length {secs:.1f} s: the audio script {epj.get('audio')} is missing (over 59.5 s it must be checked for the copyrighted songs)")
+    elif (_songs or re.search(r"\bbed\(|music\.py|engine/music", _aud)) and _ok: N.append(f"note: OWNER CHOSE a copyrighted song over 60 s ({', '.join(_songs) or 'bed()'}: \"{_ok}\"): YouTube blocks a claimed Short over 1 min worldwide; tell the owner every time")
     elif _songs or re.search(r"\bbed\(|music\.py|engine/music", _aud): P.append(f"length {secs:.1f} s with the owner's copyrighted music ({', '.join(_songs) or 'bed()'}): over 59.5 s no song may play")
 MUSIC = epj.get("format") == "music"   # a music short (see the top): the story-length rules don't apply, the music rule below does
 _caps = rd("work/captions.ass") or ""   # 🔴 (Ep23, 17 Dec 2026: the PC's video check went RED on a caption 0.12 s past the end; the gate never looked)

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """TOWN Ep24 "Nobody Has Ever Tasted Ketchup": music + SFX stems (render.ps1 step 3 runs it; mix.py puts both under the voice).
-The video is 2:07 (the owner's waiver, 18 Dec 2026: goopie-style long video), so NONE of the owner's 6 copyrighted songs may play
-(a claimed Short over 1 min gets blocked). Music = an ORIGINAL light, bouncy C-major pizzicato loop made here (112 BPM: plucks,
-soft bass, a tiny shaker): the cheerful small-town bed of goopie's reels. It stops dead for "Plip." (f2832-2850), for "Crunch."
-(f3110-3141) and before the last line "It's empty." (f3786: the deadpan lands in silence, hard cut).
-SFX = the channel library engine/sfx/ (CC0; LICENSES.csv) + small synth bits (squelch, crunch, plip, elephant toot, rumble).
-Cue times = video frames (30 fps); the words are in work/words.json."""
+Music (owner, 19 Dec 2026: "use our background music") = `numbers`, the channel's own "In This Town" song (C# major, 93.83 BPM, one steady
+warm groove for 175 s, so it covers all 2:07 without a loop). It plays from frame 0 (bar 0), stops dead for "Plip." (f2832-2850),
+comes back on "The bottle was full" (bar 38), stops for "Crunch." (f3110-3141), comes back on "Then the clouds moved" (bar 42) and
+stops before the last line "It's empty." (f3786: the deadpan lands in silence, hard cut).
+⚠ The song is copyrighted and the video is over 60 s: YouTube blocks a claimed Short over 1 minute worldwide (engine/music/README.md).
+USE_SONG = False brings back the original loop made here (an untouched C-major pizzicato bed, never claimed).
+SFX = the channel library engine/sfx/ (CC0; LICENSES.csv) + small synth bits (squelch, crunch, plip, elephant toot, rumble);
+pitched bits go through in_key() so they sit in the song's key. Cue times = video frames (30 fps); the words are in work/words.json."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engine"))
 import numpy as np
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, fades, phase, modal, pan, place, make_ir, convolve_st, write_wav, read_wav
@@ -35,7 +37,8 @@ def madd(y, x, t, g=1.0):   # add mono x into mono y at t seconds
     i = ns(t); m = min(len(x), len(y) - i)
     if m > 0: y[i:i + m] += g * x[:m]
 
-# ---------------------------------------------------------------- music: an original loop, made here (none of the 6 songs)
+# ---------------------------------------------------------------- music: the owner's song, or the original loop made here
+USE_SONG = True; TRACK = "numbers"
 BPM = 112; BEAT = 60.0 / BPM; BAR = 4 * BEAT
 def hz(n): return 440.0 * 2 ** ((n - 69) / 12.0)
 _pl, _bs = {}, {}
@@ -66,8 +69,16 @@ def music(a, b, soft=1.0):   # the loop from second a to second b, bar 1 at a (s
     fo = min(ns(0.12), n1 - n0); env[n1 - fo:n1] *= np.linspace(1, 0, fo)
     return y * env
 SECTIONS = [(0.0, F(2832)), (F(2850), F(3110)), (F(3141), F(3786))]
-for a, b in SECTIONS: mus += music(a, b)
-mus = convolve_st(mus, make_ir(1.2, 5))[:, :N] * 0.35 + mus
+if USE_SONG:
+    from music import bed, in_key, gated_db, PRE
+    music_bed = bed(DUR, [(0.0, F(2832), 0), (F(2850) - PRE, F(3110), 38), (F(3141) - PRE, F(3786), 42)], TRACK)
+    mus = convolve_st(music_bed, make_ir(1.8, 5))[:, :N] * 0.7 + music_bed * 0.5
+    mus *= 10 ** ((gated_db(music_bed[:, :ns(16.0)]) + 1.5 - gated_db(mus)) / 20); mus += music_bed
+    def K(f0, fr): return in_key(f0, F(fr), music_bed)   # a pitched SFX snapped into the song's key at that frame
+else:
+    for a, b in SECTIONS: mus += music(a, b)
+    mus = convolve_st(mus, make_ir(1.2, 5))[:, :N] * 0.35 + mus
+    def K(f0, fr): return f0
 
 # ---------------------------------------------------------------- synth bits
 def ding(a=1.0, f0=1046.5): return a * fades(modal(1.0, [(f0, 1, 0.45), (f0 * 2.0, 0.4, 0.25), (f0 * 1.5, 0.3, 0.3)]), 0.001, 0.08)
@@ -115,7 +126,7 @@ S(fades(loop(lib("people/footsteps_run"), F(2670 - 2450)), 0.05, 0.3), 2450, 0.3
 # ---------------------------------------------------------------- cues
 S(WS, 0, 0.7); S(squelch(1.0, 0.36, 1100), 0, 0.9); S(POP, 2, 0.4)                          # FRAME 0: a hit at 0.0 s (a ketchup squelch + whoosh)
 S(glug(0.5, 3), 92)                                                                          # we've been filling it
-S(ding(0.35), 151); hit(SPARK, 186, 0.45)                                                    # full / the sky gives us a prize
+S(ding(0.35, K(1046.5, 151)), 151); hit(SPARK, 186, 0.45)                                                    # full / the sky gives us a prize
 S(CRICK, 214, 0.35)                                                                          # nobody knows
 S(POP, 252, 0.4)                                                                             # see that guy?
 S(squelch(0.7), 284, 0.6, -0.2); S(squelch(0.6, 0.3, 800), 296, 0.5, 0.2)                    # squashing
@@ -125,7 +136,7 @@ S(SW, 408, 0.45)                                                                
 for i, f in enumerate((468, 474, 480, 486, 492)): S(squelch(0.5, 0.28, 950 - 40 * i), f, 0.45, (-0.5, 0.3, -0.1, 0.5, -0.3)[i])   # the whole town squashing
 S(cut(lib("cartoon/slide_whistle_up"), 0, 0.9, 0.01, 0.2), 527, 0.35)                        # grow a tomato
 S(squelch(1.0, 0.4, 1000), 557, 0.8); S(THUD, 558, 0.3)                                      # squash it
-S(POP, 667, 0.5); S(ding(0.25, 1568), 669)                                                   # a sticker
+S(POP, 667, 0.5); S(ding(0.25, K(1568, 669)), 669)                                                   # a sticker
 S(DING, 703, 0.35); S(BUZZ, 724, 0.3)                                                        # a hot dog / with no ketchup
 S(cut(lib("crowd/groan"), 0, 1.4, 0.02, 0.4), 780, 0.3)                                      # nobody has ever tasted ketchup
 S(cut(lib("town/car_horn"), 0, 0.6, 0.01, 0.15), 820, 0.35); S(CLANG, 836, 0.35)             # sold our car / for a steamroller
@@ -135,7 +146,7 @@ for f, g in ((924, 0.7), (940, 0.75), (956, 0.8), (970, 0.85)): S(squelch(g, 0.3
 S(RIM, 996, 0.4)                                                                             # It's Dad.
 S(toot(0.6), 1036); S(squelch(1.0, 0.5, 700), 1055, 0.85); S(THUD, 1056, 0.5)                # an elephant / to sit on his tomatoes
 S(cut(lib("animal/dog_bark"), 0, 0.8, 0.01, 0.2), 1144, 0.3)                                 # the doghouse
-for i, f in enumerate(range(1164, 1192, 7)): S(ding(0.12, (784, 659, 784, 659)[i % 4]), f)  # Lopez tiptoes (pizzicato sneak)
+for i, f in enumerate(range(1164, 1192, 7)): S(ding(0.12, K((784, 659, 784, 659)[i % 4], f)), f)  # Lopez tiptoes (pizzicato sneak)
 S(glug(0.6, 5), 1210)                                                                        # poured in tomato soup
 S(CLANG, 1245, 0.45)                                                                         # he's in jail
 S(cut(lib("nature/bubbles"), 0, 1.2, 0.02, 0.3), 1270, 0.3)                                  # the soup's still in there
@@ -145,9 +156,9 @@ hit(cut(lib("home/coffee_slurp"), 1.0, 2.3, 0.03, 0.2), 1484, 0.5)              
 S(cut(lib("nature/splash"), 0, 1.0, 0.02, 0.4), 1536, 0.25)                                  # like the beach
 S(WS, 1556, 0.4)                                                                             # and me?
 hit(BOING, 1610, 0.6); S(cut(lib("cartoon/slide_whistle_up"), 0, 0.8, 0.01, 0.2), 1630, 0.35); S(rustle(0.8), 1652); S(THUD, 1654, 0.3)   # bounce into a bush
-S(cut(lib("crowd/aww"), 0, 1.6, 0.02, 0.4), 1742, 0.3); S(ding(0.3, 1568), 1773)            # the size of a pea / Steve
+S(cut(lib("crowd/aww"), 0, 1.6, 0.02, 0.4), 1742, 0.3); S(ding(0.3, K(1568, 1773)), 1773)            # the size of a pea / Steve
 S(cut(lib("home/chair_creak"), 0, 0.6, 0.01, 0.2), 1802, 0.3)                               # the sock drawer
-S(ding(0.15, 1318.5), 1880); S(ding(0.12, 1046.5), 1903)                                     # "Nobody's squashing you, Steve."
+S(ding(0.15, K(1318.5, 1880)), 1880); S(ding(0.12, K(1046.5, 1903)), 1903)                                     # "Nobody's squashing you, Steve."
 S(SW, 1926, 0.4); S(glug(0.4, 2), 1960)                                                      # last week, almost full
 S(squeal(0.18), 1990)                                                                        # the mayor's megaphone
 for i, f in enumerate(range(2066, 2112, 5)): S(squelch(0.55, 0.3, 1000 - 20 * (i % 5)), f, 0.5, ((i * 0.37) % 1.2) - 0.6)   # the whole town at once
@@ -158,7 +169,7 @@ S(WS, 2408, 0.35, -0.4); S(WS, 2416, 0.35, 0.4); S(BOOM, 2432, 0.6)             
 S(SCR, 2452, 0.4)                                                                            # I ran.
 S(cut(lib("crowd/chant_big"), 0, 3.0, 0.1, 0.8), 2474, 0.25)                                 # the whole town ran after me
 S(rumble(F(2540 - 2518), 0.5), 2518); S(toot(0.55), 2546); S(cut(lib("meme/cartoon_scream"), 0, 1.0, 0.01, 0.3), 2566, 0.3)   # the steamroller, the elephant, Mom
-S(ding(0.2, 1568), 2728)                                                                     # Steve nodded
+S(ding(0.2, K(1568, 2728)), 2728)                                                                     # Steve nodded
 S(THUD, 2754, 0.35); S(cut(lib("magic/power_up"), 0, 1.4, 0.02, 0.3), 2778, 0.3)            # I sat down / heavy enough
 S(plip(0.9), 2839)                                                                           # Plip. (the music is out)
 S(DING, 2858, 0.5); hit(SPARK, 2866, 0.55)                                                   # the bottle was full

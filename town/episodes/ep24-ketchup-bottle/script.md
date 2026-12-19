@@ -74,15 +74,17 @@ So now there's a mayo jar as tall as a mountain. It's empty.
 Hex (his face + hair, a tomato-red tee with HEX, an apron), Mom, Dad, Grandma, the mayor (sash, top hat), the 1996 guy (long grey beard), the bride, Mr. Lopez,
 the neighbor + an elephant (a model to download), a giant burger on the plate, Steve the pea tomato (a face), the giant hand (TOWN-TEST / Ep14's blocky toy hand), the bottle, the tower-fry, the mayo jar (kit shapes).
 
-## Music + sound (build, 18 Dec 2026)
-No song from the owner's 6 (the video is 2:07; a claimed Short over 1 min gets blocked). `audio_ep24.py` makes an ORIGINAL light C-major
-pizzicato loop (112 BPM: plucks, soft bass, a tiny shaker), goopie's cheerful small-town bed. It stops dead for "Plip." (f2832-2850),
-"Crunch." (f3110-3141) and the last line "It's empty." (f3786, deadpan in silence, hard cut). SFX: the CC0 library (engine/sfx) + synth
-squelches, crunches, the plip, an elephant toot, rumbles. Frame 0 = a ketchup squelch + whoosh at 0.0 s. Easy to swap for a free track the owner picks.
+## Music + sound (owner, 19 Dec 2026: "use our background music")
+`numbers`, the channel's own "In This Town" song (warm, steady, light comedy; 175 s long, so it covers all 2:07 without a loop).
+It plays from frame 0, stops dead for "Plip." (f2832-2850), comes back on "The bottle was full", stops for "Crunch." (f3110-3141),
+comes back on "Then the clouds moved" and stops before the last line "It's empty." (f3786, deadpan in silence, hard cut).
+⚠ The song is copyrighted and the video is 2:07: YouTube blocks a claimed Short over 1 minute worldwide. `USE_SONG = False` in
+`audio_ep24.py` brings back the original loop (never claimed; the 18 Dec render used it). SFX: the CC0 library + synth squelches,
+crunches, the plip, an elephant toot, rumbles; pitched bits sit in the song's key. Frame 0 = a ketchup squelch + whoosh at 0.0 s.
 
 ## Waiver (episode.json "waiver")
 The owner: "Skip all the rules for this one and break every rule" (18 Dec 2026). The gate takes the length up to 130 s and the first
-sentence by 2.6 s for this episode only, and then checks that no copyrighted song is in the audio script.
+sentence by 2.6 s for this episode only. 19 Dec 2026 the owner chose the song anyway (`songs_ok`): the gate prints the block warning every time.
 
 ## Allowed contacts (allow.txt, every one intended)
 - Dad sits on the steamroller seat and drives it (sitting / hovering / touching the steamroller).
