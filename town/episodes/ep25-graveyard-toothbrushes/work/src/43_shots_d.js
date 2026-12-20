@@ -35,7 +35,7 @@ const dadBzz = (a, b, camf) => { const p = stoneXZ(0, 1);
 SH.push([1939, 1966, () => { set(8, 0, 40); dadBzz(1939, 1965, () => cam(1939, 1965, [24, 3.8, 3.4], [8.0, 4.4, 0.4], 42, { push: 0.15, shake: 0.55, blur: 0.25 })); }]);
 // 53 (1966-1998) "Mom went in circles.": the camera stands still in the middle, Mom runs round it, dizzy
 SH.push([1966, 1999, () => { set(-6, 20, 60); const a = 2.0 - (f - 1966) * 0.08, R = 7.2, cx = -9, cz = 18.5, mx = cx + R * Math.cos(a), mz = cz + R * Math.sin(a), ry = Math.atan2(Math.sin(a), -Math.cos(a));
-  put("mom", mx, 0, mz, ry, addPose(RUN((f - 1966) * 0.42, { ...glanceTo(mx, mz, ry, cx, cz, 1.0), neckZ: 0.1 * Math.sin(f * 0.4) }), { shLX: -0.1, shLZ: -2.5, elL: -0.3, shRX: 0.7, shRZ: 0.35, elR: -0.3 }), f > 1985 ? "worried" : "laugh"); hold(B.brushes[3], "mom", "L"); aim(B.brushes[3], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[3]);
+  put("mom", mx, 0, mz, ry, addPose(RUN((f - 1966) * 0.42, { ...glanceTo(mx, mz, ry, cx, cz, 1.0), neckZ: 0.1 * Math.sin(f * 0.4) }), { shLX: -0.1, shLZ: -1.7, elL: -0.3, shRX: 0.7, shRZ: 0.35, elR: -0.3 }), f > 1985 ? "worried" : "laugh"); hold(B.brushes[3], "mom", "L"); aim(B.brushes[3], [0.4 * Math.cos(ry), 1, -0.4 * Math.sin(ry)], [1, 0, 0]); H.actor(B.brushes[3]);
   cam(f, f + 1, [cx, 3.2, cz], [mx, 3.7, mz], 66, { push: 0, drift: 0, blur: 0.3 }); }]);
 // 54 (1999-2041) "They let Mr. Lopez out to help.": the bars rise, he steps out with a brush
 SH.push([1999, 2042, () => { set(-24, 28, 50); const up = sm(k01(2004, 2018)), w = sm(k01(2014, 2041)); B.jailBars.position.y = 8.2 * up; const z = lerp(24.4, 35, w);
