@@ -31,7 +31,7 @@ Timmii, 25 Oct, 1.4M; "your piggy bank is a real pig", Plinkwood Tales, 5 Dec). 
   a short film "Piggy 9" has a piggy bank that grows into a creature (ours: it was always a real pig + the mayor's scam); a few may guess "it's alive" early: the mayor layer is the real surprise.
 - **Models:** a blocky giant pig (kit shapes; legs hidden in 4 hills until it stands), wheelbarrow, coins, apples. **Scores (estimated, scored for real at the script):** hook test 3/3 · Q ~96 · U ~92 · idea 9.4.
 
-## 2. "In This Town, Nobody Has Ever Read the Instructions" (the freshest family comedy, a new twist kind)
+## 2. "In This Town, Nobody Has Ever Read the Instructions": TAKEN (ytcheck 20 Dec 2026: "In This Town, No Dad Has Ever Read the Instructions", "In this town nobody reads the instructions.", "The Town Forgot The Instructions")
 - **Line 1 (9 words):** "In this town, nobody has ever read the instructions."
 - **Frame 0:** Hex close, low angle, hanging on to a leaning lamp post; behind him the town built wrong at a tilt, the bridge upside down with its
   THIS SIDE UP sticker pointing at the river (the gag reads with the sound off), a giant leftover screw on the hill like a monument.
@@ -55,7 +55,7 @@ Timmii, 25 Oct, 1.4M; "your piggy bank is a real pig", Plinkwood Tales, 5 Dec). 
   frame 0's giant object is a screw + a tilted town, less iconic than a ketchup bottle.
 - **Models:** cardboard town (kit boxes, flaps, foam peanuts, bubble wrap), the box mountain with print, the screw, the LOCKED town as the real town. **Scores (estimated):** hook test 3/3 · Q ~95 · U ~92 · idea 9.2.
 
-## 3. "In This Town, Recess Has Lasted 300 Years" (the freshest world)
+## 3. "In This Town, Recess Has Lasted 300 Years": TAKEN (ytcheck 20 Dec 2026: "In This Town, Recess Never ENDS", "The Recess That Never Ends", "In This Town, Grown-Ups Get Recess" and more)
 - **Line 1 (9 words):** "In this town, recess has lasted three hundred years."
 - **Frame 0:** a dodgeball whips past Hex's face (a smack at 0.0 s); behind him a playground full of grown-ups and grandpas, the school with its giant bell
   and SCHOOL readable, the clock stuck at 10:15. **The clue: Grandma on the bench with a whistle.**
@@ -74,3 +74,7 @@ Timmii, 25 Oct, 1.4M; "your piggy bank is a real pig", Plinkwood Tales, 5 Dec). 
 - **Why it can beat Ep24's first 30 s:** nostalgia for adults + a dream for kids at frame 0; grown-ups on swings read with the sound off.
 - **Risks (honest):** no giant everyday object at frame 0 (the format's rule): the bell + SCHOOL carry it; the twist sits on Grandma (a world reframe, not a secret love).
 - **Models:** playground pieces (kit), the school exterior + Ep04's corridor and classrooms, a bell. **Scores (estimated):** hook test 3/3 · Q ~95 · U ~95 · idea 9.0.
+
+## Round 2 (20 Dec 2026): premises checked with `engine/research/ytcheck.py` BEFORE pitching
+Taken: advent calendar, swear jar, fortune cookie, gumball machine, wishbone, balloon, birthday candle, toilet paper, smoke alarm, overdue library book,
+loose sweater thread, Dad's shortcut, TV remote, shoe, queue number. Clean (no same premise found): **a giant plaster nobody dares rip off**, **the end of the tape nobody can find**, a crossword.

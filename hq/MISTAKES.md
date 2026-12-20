@@ -157,6 +157,11 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
   crowded (a toilet, a volcano, a giant, a giant's hand, bunkers, a box).
 - Rule: **before a uniqueness score, search YouTube for "in this town" + the exact premise noun (and "we live in a ___"); any hit with the same premise = not unique, whatever the twist.
   Say what was searched in the hand-over line. A web search that finds nothing is not proof: say so, and the owner's YouTube check wins.**
+- 20 Dec 2026, again: 3 pitches (Piggy Bank, Instructions, Recess) passed a web search and were ALL already on YouTube (the Piggy Bank's line 1 word for word).
+  Fix: **`python3 engine/research/ytcheck.py "in this town <premise>" ...`** reads YouTube's own search page (free, no key, no vidIQ credits; it found all 7
+  copies the paid vidIQ search found). **Check every premise with it BEFORE pitching it**, 2-3 queries each (the noun, the noun + the town's job, "we live in/on a ___").
+  The test is the exact premise (the object + what the town does with it), not the noun: ketchup videos are everywhere, but no giant bottle the town fills existed before Ep24.
+  Why so crowded: tutorials teaching "In This Town" Shorts with Claude have 100-335K views, so the obvious premises get made 10-20 times; pitch the less obvious one.
 
 **🔴 F6. Stuck at 61-67% stayed-to-watch on every video; TOWN-TEST 2 shipped a dark frame 0 (13 Dec 2026).**
 - Owner: "retention still near 65 bro, i said you have to make stories which are near 80 to 90%, dont you understand" (TEST 2: 63.6%, 2.7K at 17 h).
