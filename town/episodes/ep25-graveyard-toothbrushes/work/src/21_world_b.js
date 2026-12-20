@@ -1,0 +1,68 @@
+
+  // ======== BRISTLE'S SHOP (the clue: a giant toothbrush on the roof, EST. 1726, Mrs. Bristle in the door waving a cookie) ========
+  W.shop = (() => { const g = new THREE.Group(); const wall = std("#7be0c8", { roughness: 0.8 }), trim = std("#ffffff", { roughness: 0.7 });
+    const body = box(16, 11, 12, wall); body.position.y = 5.5; g.add(body);
+    for (const sx of [-1, 1]) { const pil = box(0.9, 11, 0.9, trim); pil.position.set(sx * 8, 5.5, 6.1); g.add(pil); }
+    const sh = new THREE.Shape(); sh.moveTo(-9.6, 0); sh.lineTo(0, 6.5); sh.lineTo(9.6, 0); sh.lineTo(-9.6, 0); const rf = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 13.4, bevelEnabled: false }), std("#ff5a7a", { roughness: 0.7 })); rf.position.set(0, 11, -6.7); g.add(rf);
+    // the giant toothbrush on the roof (blue handle, white head, bristle pins), tilted 14 degrees
+    const tb = new THREE.Group(); const hnd = box(1.5, 11, 1.1, std("#2f8fff", { roughness: 0.3 })); hnd.position.y = 5.5; tb.add(hnd); const hd = box(2.5, 4.6, 1.1, std("#ffffff", { roughness: 0.3 })); hd.position.y = 13.3; tb.add(hd);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const b = box(0.5, 0.9, 1.3, std(["#ffd23f", "#ff6f9c"][(i + j) % 2])); b.position.set(-0.55 + j * 1.1, 11.6 + i * 1.1, 1.1); tb.add(b); }
+    tb.position.set(0, 15.2, 1.2); tb.rotation.z = -0.24; g.add(tb);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(14.4, 3.6), new THREE.MeshBasicMaterial({ map: signT([["BRISTLE'S TOOTHBRUSHES", "#2f8fff", 78], ["EST. 1726", "#e0243f", 74]], "#fff8e0", "#e0243f", 1024, 256, 20) })); sg.position.set(0, 9.0, 6.12); g.add(sg);
+    const door = box(4.4, 6.6, 0.2, std("#20242e")); door.position.set(0, 3.3, 6.04); g.add(door);     // dark open doorway
+    const dframe = [[4.4, 0.5, 0, 6.85], [0.5, 6.6, -2.45, 3.3], [0.5, 6.6, 2.45, 3.3]]; for (const [w, h, x, y] of dframe) { const f = box(w, h, 0.5, trim); f.position.set(x, y, 6.2); g.add(f); }
+    for (const sx of [-1, 1]) { const wn = box(4.2, 3.6, 0.2, std("#bfe8ff", { roughness: 0.2 })); wn.position.set(sx * 5.6, 4.6, 6.06); g.add(wn);
+      for (let i = 0; i < 6; i++) { const t2 = box(0.28, 2.0, 0.2, std(["#ff6f9c", "#ffd23f", "#2f8fff", "#7be07a", "#b58cff", "#ff8f3a"][i])); t2.position.set(sx * 5.6 - 1.5 + i * 0.6, 4.1, 6.22); t2.rotation.z = 0.1 * (i - 2.5); g.add(t2); } }
+    const aw = new THREE.Mesh(new THREE.BoxGeometry(16.6, 0.4, 3.6), new THREE.MeshStandardMaterial({ map: tex(256, 64, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? "#ffffff" : "#e0243f"; c.fillRect(i * 32, 0, 32, h); } }), roughness: 0.8 })); aw.position.set(0, 7.0, 7.9); aw.rotation.x = 0.22; g.add(aw);
+    const ch = box(1.6, 3.6, 1.6, std("#c96a4a")); ch.position.set(5.4, 15.4, -2); g.add(ch); return g; })();
+  add(W.shop, 16, 0, -27, "shop");
+  // rocking chair at the shop door (Mrs. Bristle sits in it); its runners rock in the shots
+  W.chair = (() => { const g = new THREE.Group(); const wd = std("#a05a2a"); const seat = box(2.4, 0.3, 2.0, wd); seat.position.y = 1.5; g.add(seat); const back = box(2.4, 2.6, 0.25, wd); back.position.set(0, 2.9, -0.95); back.rotation.x = -0.18; g.add(back);
+    for (const sx of [-1, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.12, 6, 20, Math.PI), wd); r.rotation.set(0, HP, Math.PI); r.scale.set(1, 0.5, 1); r.position.set(sx * 1.2, 0.8, 0); g.add(r); const l = box(0.18, 1.0, 0.18, wd); l.position.set(sx * 1.1, 1.0, 0.7); g.add(l); const l2 = l.clone(); l2.position.z = -0.7; g.add(l2); } return g; })();
+  W.chairPivot = new THREE.Group(); W.chairPivot.add(W.chair); add(W.chairPivot, 22.5, 0.0, -19.0, "rocker");
+  // the price board + the empty church
+  W.church = (() => { const g = new THREE.Group(); const wall = std("#f4efe4", { roughness: 0.9 }); const body = box(13, 9, 10, wall); body.position.y = 4.5; g.add(body);
+    const sh = new THREE.Shape(); sh.moveTo(-7.4, 0); sh.lineTo(0, 5.4); sh.lineTo(7.4, 0); sh.lineTo(-7.4, 0); const rf = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 11, bevelEnabled: false }), std("#7a5a8a", { roughness: 0.8 })); rf.position.set(0, 9, -5.5); g.add(rf);
+    const tw = box(3.6, 6, 3.6, wall); tw.position.set(0, 12, -1); g.add(tw); const sp = new THREE.Mesh(new THREE.ConeGeometry(2.8, 5, 4), std("#7a5a8a")); sp.position.set(0, 17.4, -1); sp.rotation.y = Math.PI / 4; g.add(sp);
+    const kx = box(0.4, 2.6, 0.4, std("#ffd23f")); kx.position.set(0, 21.4, -1); g.add(kx); const kx2 = box(1.5, 0.4, 0.4, std("#ffd23f")); kx2.position.set(0, 21.8, -1); g.add(kx2);
+    const dr = box(3.6, 5.6, 0.2, std("#5a3a22")); dr.position.set(0, 2.8, 5.05); g.add(dr); for (const a of [0.5, -0.5]) { const pl = box(4.4, 0.5, 0.15, std("#8a6a42")); pl.position.set(0, 2.8, 5.18); pl.rotation.z = a; g.add(pl); }
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 2.6), new THREE.MeshBasicMaterial({ map: signT([["FUNERALS", "#2a2a30", 110]], "#f8f0d8", "#7a5a8a", 512, 160, 14) })); sg.position.set(0, 7.2, 5.08); g.add(sg);
+    const web = tex(128, 128, (c, w, h) => { c.strokeStyle = "rgba(235,235,240,0.95)"; c.lineWidth = 2; for (let i = 0; i <= 6; i++) { c.beginPath(); c.moveTo(0, 0); c.lineTo(w, i * h / 6); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(i * w / 6, h); c.stroke(); } for (let r = 1; r < 5; r++) { c.beginPath(); c.arc(0, 0, r * 26, 0, HP); c.stroke(); } });
+    for (const [x, y, s] of [[-1.9, 5.6, 2.8], [1.9, 5.6, 2.8]]) { const wb = plane(s, s, web, { alpha: true, double: true }); wb.position.set(x, y, 5.2); wb.scale.x = x < 0 ? 1 : -1; g.add(wb); }
+    return g; })();
+  add(W.church, -52, 0, -6, "church"); W.church.rotation.y = 0.5;
+  W.tumble = (() => { const g = new THREE.Group(); for (let i = 0; i < 3; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(1.0 + i * 0.12, 0.07, 6, 18), std("#b58a4a")); t.rotation.set(i * 1.1, i * 0.7, i * 0.3); g.add(t); } return g; })(); W.tumble.visible = false; room.add(hide(shadowed(W.tumble)));
+
+  // ======== THE ROCK GUY'S BOULDER + the 1996 calendar ========
+  W.rock = (() => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 16), std("#9aa0ac", { roughness: 0.22, metalness: 0.1 })); m.scale.set(2.6, 2.1, 2.3); m.position.y = 1.6; g.add(m);
+    const sh = new THREE.Mesh(new THREE.SphereGeometry(0.62, 16, 8), std("#e8ecf4", { roughness: 0.05, metalness: 0.3, emissive: "#9aa6c0", emissiveIntensity: 0.4 })); sh.scale.set(1.4, 0.7, 1.2); sh.position.set(0.1, 3.4, 0.5); g.add(sh);   // polished to a shine
+    return g; })(); add(W.rock, -36, 0, 46, "rock");
+  W.cal = (() => { const t = tex(256, 320, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); g.fillStyle = "#e0243f"; g.fillRect(0, 0, w, 90); txt(g, "JANUARY", w / 2, 46, 58); txt(g, "1996", w / 2, 190, 110, "#2a2a30"); g.strokeStyle = "rgba(120,120,130,0.6)"; g.lineWidth = 2; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(w, 0); g.lineTo(w - 60 - i * 6, 30 + i * 22); g.stroke(); } });
+    const p = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4, 0.1), [std("#ffffff"), std("#ffffff"), std("#ffffff"), std("#ffffff"), new THREE.MeshBasicMaterial({ map: t }), std("#ffffff")]); b.position.y = 6; p.add(b); const post = box(0.3, 4.2, 0.3, std("#8a5a2a")); post.position.set(0, 2.1, -0.2); p.add(post); return p; })(); W.cal.visible = false; room.add(hide(shadowed(W.cal)));
+  W.webs = plane(4, 4, tex(128, 128, (c, w, h) => { c.strokeStyle = "rgba(240,240,245,0.95)"; c.lineWidth = 2; for (let i = 0; i <= 6; i++) { c.beginPath(); c.moveTo(0, 0); c.lineTo(w, i * h / 6); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(i * w / 6, h); c.stroke(); } for (let r = 1; r < 5; r++) { c.beginPath(); c.arc(0, 0, r * 26, 0, HP); c.stroke(); } }), { alpha: true, double: true }); W.webs.visible = false; room.add(hide(W.webs));
+
+  // ======== GRANDMA'S PORTRAIT (painted: young, apron, cookie, the wink) + speech bubble + the RECIPE stone ========
+  W.portraitT = tex(320, 400, (g, w, h) => { g.fillStyle = "#ffe9b8"; g.fillRect(0, 0, w, h); g.fillStyle = "#ffd6e6"; g.beginPath(); g.arc(w * 0.5, h * 0.4, w * 0.5, 0, 7); g.fill();
+    g.fillStyle = "#fff8ea"; g.beginPath(); g.moveTo(w * 0.12, h); g.lineTo(w * 0.2, h * 0.68); g.lineTo(w * 0.8, h * 0.68); g.lineTo(w * 0.88, h); g.fill(); g.fillStyle = "#e0243f"; g.fillRect(w * 0.36, h * 0.68, w * 0.28, h * 0.05);
+    g.fillStyle = "#ffffff"; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(w * (0.28 + (i * 0.11) % 0.5), h * (0.8 + (i % 3) * 0.05), 5, 0, 7); g.fill(); }
+    g.fillStyle = "#7a4a2a"; g.beginPath(); g.ellipse(w * 0.5, h * 0.34, w * 0.27, h * 0.2, 0, 0, 7); g.fill(); g.fillRect(w * 0.23, h * 0.34, w * 0.1, h * 0.2); g.fillRect(w * 0.67, h * 0.34, w * 0.1, h * 0.2);
+    g.fillStyle = "#f6d2b0"; g.beginPath(); g.ellipse(w * 0.5, h * 0.42, w * 0.2, h * 0.17, 0, 0, 7); g.fill(); g.fillStyle = "#7a4a2a"; g.beginPath(); g.ellipse(w * 0.5, h * 0.3, w * 0.22, h * 0.09, 0, 0, 7); g.fill();
+    g.strokeStyle = "#2a2020"; g.lineWidth = 7; g.lineCap = "round"; g.beginPath(); g.arc(w * 0.4, h * 0.42, 14, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.fillStyle = "#2a2020"; g.beginPath(); g.arc(w * 0.6, h * 0.42, 11, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(w * 0.6 + 3, h * 0.42 - 3, 3.5, 0, 7); g.fill();   // the WINK (left eye shut)
+    g.fillStyle = "#ff9ab0"; g.beginPath(); g.arc(w * 0.33, h * 0.5, 11, 0, 7); g.arc(w * 0.67, h * 0.5, 11, 0, 7); g.fill(); g.strokeStyle = "#c0505f"; g.lineWidth = 6; g.beginPath(); g.arc(w * 0.5, h * 0.5, 17, 0.2, Math.PI - 0.2); g.stroke();
+    g.fillStyle = "#c98d4c"; g.beginPath(); g.arc(w * 0.82, h * 0.58, 34, 0, 7); g.fill(); g.fillStyle = "#6a3a1c"; for (const [x, y] of [[0.8, 0.56], [0.85, 0.6], [0.79, 0.62], [0.84, 0.54]]) { g.beginPath(); g.arc(w * x, h * y, 5, 0, 7); g.fill(); } });
+  W.portrait = (() => { const g = new THREE.Group(); const gold = std("#ffcf3a", { metalness: 0.5, roughness: 0.3 }); const fr = box(5.6, 7.0, 0.5, gold); fr.position.y = 4.5; g.add(fr); const cv = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 6.0), new THREE.MeshBasicMaterial({ map: W.portraitT })); cv.position.set(0, 4.5, 0.28); g.add(cv);
+    for (const s of [-1, 1]) { const l = box(0.3, 5.0, 0.3, std("#8a5a2a")); l.position.set(s * 2.2, 2.5, -0.5); l.rotation.z = s * 0.1; g.add(l); } return g; })(); W.portrait.visible = false; room.add(hide(shadowed(W.portrait)));
+  W.bubble = (s1, s2) => { const t = tex(512, 256, (g, w, h) => { g.fillStyle = "#ffffff"; g.strokeStyle = "#2a2a30"; g.lineWidth = 10; g.beginPath(); g.roundRect(14, 14, w - 28, h - 70, 40); g.fill(); g.stroke(); g.beginPath(); g.moveTo(w * 0.2, h - 58); g.lineTo(w * 0.12, h - 8); g.lineTo(w * 0.34, h - 58); g.fill(); g.stroke(); g.fillStyle = "#ffffff"; g.fillRect(w * 0.205, h - 66, w * 0.13, 12);
+    txt(g, s1, w / 2, (h - 70) * (s2 ? 0.34 : 0.5) + 14, 64, "#2a2a30"); if (s2) txt(g, s2, w / 2, (h - 70) * 0.74 + 14, 64, "#e0243f"); }); const p = plane(5.2, 2.6, t, { alpha: true, double: true }); p.visible = false; room.add(hide(p)); return p; };
+  W.bub1 = W.bubble("USE A", "TOOTHBRUSH"); W.bub2 = W.bubble("IT GETS IN", "THE CRACKS");
+  W.recipe = (() => { const g = new THREE.Group(); const t = stoneTexFor((c, w, h) => { c.fillStyle = "#d89a52"; c.beginPath(); c.arc(w / 2, h * 0.36, 40, 0, 7); c.fill(); c.strokeStyle = "#a8682a"; c.lineWidth = 5; c.stroke(); c.fillStyle = "#5a3a1a"; for (const [x, y] of [[-12, -14], [14, -8], [-4, 10], [16, 16], [-20, 6]]) { c.beginPath(); c.arc(w / 2 + x, h * 0.36 + y, 6, 0, 7); c.fill(); } txt(c, "RECIPE", w / 2, h * 0.66, 38, "#8a5a2a"); txt(c, "INSIDE", w / 2, h * 0.78, 30, "#9aa2b4"); });
+    const m = new THREE.Mesh(stoneGeo, [new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }), std("#cfd4de")]); g.add(m); g.scale.set(1.15, 1.15, 1.15); return g; })(); add(W.recipe, 17, 0, 16, "recipestone");
+
+  // ======== DOGS (a blocky dog with a toothbrush in its mouth; the tail wags) + a tiny cap for kids is just a scaled character ========
+  W.dogs = [0, 1, 2, 3].map((i) => { const g = new THREE.Group(); const c = ["#e0a040", "#8a5a3a", "#f2f2ee", "#3a3a44"][i], m = std(c, { roughness: 0.8 }), dk = std(["#a8702a", "#5a3a22", "#c8c8c0", "#1c1c22"][i], { roughness: 0.8 });
+    const body = box(2.8, 1.5, 1.2, m); body.position.y = 1.9; g.add(body); const hd = new THREE.Group(); hd.position.set(1.8, 2.6, 0); const head = box(1.2, 1.1, 1.0, m); hd.add(head); const sn = box(0.7, 0.55, 0.6, dk); sn.position.set(0.8, -0.2, 0); hd.add(sn); const ns = box(0.2, 0.2, 0.2, std("#1c1c22")); ns.position.set(1.18, -0.05, 0); hd.add(ns);
+    for (const s of [-1, 1]) { const ear = box(0.3, 0.8, 0.3, dk); ear.position.set(-0.1, 0.3, s * 0.55); ear.rotation.x = s * 0.3; hd.add(ear); const eye = box(0.14, 0.2, 0.1, std("#1c1c22")); eye.position.set(0.58, 0.18, s * 0.3); hd.add(eye); } g.add(hd);
+    const tail = box(1.2, 0.3, 0.3, dk); tail.position.set(-1.4, 2.5, 0); tail.geometry.translate(-0.5, 0, 0); g.add(tail); g.userData.tail = tail; g.userData.head = hd;
+    const legs = []; for (const [x, z] of [[1.0, 0.4], [1.0, -0.4], [-1.0, 0.4], [-1.0, -0.4]]) { const l = box(0.4, 1.2, 0.4, dk); l.geometry.translate(0, -0.6, 0); l.position.set(x, 1.3, z); g.add(l); legs.push(l); } g.userData.legs = legs;
+    const tbr = new THREE.Group(); const hd2 = box(1.3, 0.2, 0.2, std(["#ff6f9c", "#2f8fff", "#7be07a", "#ffd23f"][i])); tbr.add(hd2); const bs = box(0.5, 0.2, 0.24, std("#ffffff")); bs.position.set(0.8, 0.0, 0); tbr.add(bs); tbr.position.set(1.0, -0.38, 0); sn.add(tbr);
+    g.visible = false; named(g, "dog"); shadowed(g); scene.add(g); return g; });
