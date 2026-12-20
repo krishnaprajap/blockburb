@@ -59,7 +59,7 @@ const cull = () => { const c = S.cam; if (!c) return; RAYC = RAYC || new THREE.R
       for (const an of [ch.LL.an, ch.RL.an]) { const fp = an.getWorldPosition(new V3()), d = fp.clone().sub(pc.position), dist = d.length(); RAYC.set(pc.position, d.normalize()); RAYC.near = 0; RAYC.far = dist - 0.35;
         if (RAYC.intersectObjects(chars, true).length) { hid = true; break; } if (RAYC.intersectObjects(occ, true).length) nProp++; }
       if (nProp >= 2) hid = true;
-      if (!hid) { const hp = new V3(p.x, p.y + 4.7, p.z), d = hp.clone().sub(pc.position), dist = d.length(); RAYC.set(pc.position, d.normalize()); RAYC.near = 0; RAYC.far = dist - 0.6;   // the face must be seen too
+      if (!hid) { const hp = new V3(p.x, p.y + 4.7 * (ch.root.scale.y || 1), p.z), d = hp.clone().sub(pc.position), dist = d.length(); RAYC.set(pc.position, d.normalize()); RAYC.near = 0; RAYC.far = dist - 0.6;   // the face must be seen too
         if (RAYC.intersectObjects(chars, true).length || RAYC.intersectObjects(occ, true).length) hid = true; } }
     if (hid) { ch.root.visible = false; if (br) br.visible = false; } } };
 // the crowd: scrubbers on the stones r0..r1 that fit whole in the current frame (call AFTER the camera), nearest first; named chars placed before are never doubled

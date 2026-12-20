@@ -9,14 +9,14 @@ SH.push([563, 611, () => { set(-4, 24, 40);
   crowd(0, 5, { max: 10, gap: 0.2, avoid: [[-4, 24, 3.5]] }); cull(); }]);
 // 17 (611-640) "We don't have electricity,": the cord's plug is stuck in the grass; Dad looks down, shrugs
 SH.push([611, 641, () => { set(-4, 24, 40); const sh = sm(k01(624, 634));
-  put("dad", -4, 0, 24, 0.45, idle({ shRX: -0.9, elR: -1.1, neckX: 0.32, shLZ: -0.1, ...mixP(SHRUG, sh), ...(sh > 0 ? { shRX: -0.9 + 0.35 * sh, elR: -1.1 } : {}), ...react(626, 0.9) }), f < 625 ? "worried" : "sad"); elec("dad", [0, 1, 0.3]);
+  put("dad", -4, 0, 24, 0.45, idle({ shRX: -0.9, elR: -1.1, neckX: 0.32, shLZ: -0.1, ...mixP(SHRUG, sh), ...(sh > 0 ? { shRX: -0.9 + 0.35 * sh, elR: -1.1 } : {}), ...react(626, 0.9) }), f < 625 ? "worried" : "sad"); elec("dad", [0.25, 1, 0.5]);
   B.plug.visible = true; B.plug.position.set(...P(-2.4, 0.75, 26.4)); B.plug.rotation.set(0, 0, Math.PI); H.actor(B.plug); const w = wristOf("dad", "R"); cord([w[0], w[1] - 0.2, w[2]], [-2.4, 0.95, 26.4], 1.5);
-  path(611, 640, [-1.0, 1.5, 34], [-1.0, 2.9, 33], [-2.9, 1.0, 26], [-3.9, 4.0, 24], 44, 42, { blur: 0.25 });
+  path(611, 640, [-1.0, 2.2, 34], [-1.0, 3.2, 33], [-3.0, 3.3, 26], [-3.9, 4.0, 24], 46, 42, { blur: 0.25 });
   crowd(0, 4, { max: 8, gap: 0.2, avoid: [[-4, 24, 3.5]] }); cull(); }]);
 // 18 (641-669) "so he just goes,": Dad at his stone takes a big breath, brush up
 SH.push([641, 670, () => { set(10, 4, 40); const k = k01(641, 668);
   put("dad", 10.4, 0, 6, 0.0, idle({ shRX: -1.3, shRZ: -0.42, elR: -1.1, shLZ: -0.3, waistX: -0.14 * Math.sin(k * Math.PI), bob: 0.08 * k }), "grin"); elec("dad");
-  mcu(641, 669, 10.4, 6, 0.0, { d: 11.4, fov: 42, ly: 5.2, push: 0.2 }); crowd(0, 3, { max: 8, gap: 0.2, avoid: [[10.4, 6, 3.5]], not: [[0, 1]] }); cull(); }]);
+  mcu(641, 669, 10.4, 6, 0.0, { d: 11.4, fov: 42, ly: 4.8, push: 0.2 }); crowd(0, 3, { max: 8, gap: 0.2, avoid: [[10.4, 6, 3.5]], not: [[0, 1]] }); cull(); }]);
 // 19 (670-693) "Bzzzz.": side view, the whole body trembles, dirt flies, handheld shake
 SH.push([670, 694, () => { set(8, 0, 40); const p = stoneXZ(0, 1), shk = f < 686 ? 0.5 : 0.28;
   scrubAt("dad", 0, p[0], p[1], 0.3, { brush: B.electric, dx: -2.0, yaw: -0.6, amp: 0.35, extra: { ...glanceTo(8.4, 1.9, Math.PI - 0.6, 25, 2.4, 1.0), ...BZZ(2.4) }, face: "laugh" });
@@ -53,8 +53,8 @@ SH.push([861, 879, () => { set(-8, 26, 40);
 SH.push([879, 925, () => { set(-6, 28, 40); const bow = sm(k01(892, 904));
   B.hairbrush.visible = true; B.hairbrush.position.set(...P(-6, 3.15, 30)); B.hairbrush.rotation.set(0, 0, 0); H.actor(B.hairbrush);
   put("cousin", -3.6, 0, 25.5, 0.3, idle({ shLZ: -1.0, shLX: -0.5, elL: -0.9, shRZ: 0.2, ...react(882, 0.8) }), "smug");
-  const ring = [["e1", -9.3, 30.6, HP], ["e2", -9.0, 24.6, HP * 0.8]];
-  for (const [k, x, z, ry] of ring) put(k, x, 0, z, ry, idle({ waistX: 0.95 * bow, neckX: 0.25 * bow, shLX: 0.3 * bow, shRX: 0.3 * bow }), bow > 0.5 ? "smile" : "shock");
+  const ring = [["e1", -10.1, 30.6, HP], ["e2", -9.8, 24.6, HP * 0.8]];
+  for (const [k, x, z, ry] of ring) put(k, x, 0, z, ry, idle({ waistX: 0.75 * bow, neckX: 0.25 * bow, shLX: 0.3 * bow, shRX: 0.3 * bow }), bow > 0.5 ? "smile" : "shock");
   path(879, 924, [-6, 3.0, 54], [-6.2, 4.2, 48], [-6.4, 4.0, 28.5], [-6, 4.0, 28.5], 50, 46, { blur: 0.25 }); plume("spark", [-6, 6.0, 30], { n: 12, spread: 1.3, rise: 2, life: 24, size: 0.5 }); ring.forEach(([k]) => CULL.push([k, null])); cull();
   crowd(0, 4, { max: 8, gap: 0.25 }); cull(); }]);
 // 26 (925-976) "Mr. Lopez cheated with a power washer.": Lopez blasts a stone clean, spray + dirt everywhere

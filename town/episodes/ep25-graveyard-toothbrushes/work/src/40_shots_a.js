@@ -19,7 +19,7 @@ SH.push([78, 107, () => { set(7, 2, 40); const a = stoneXZ(0, 0), b = stoneXZ(0,
 // 4 (107-136) "She took her cookie recipe": Grandma's portrait, young, apron, cookie, wink; sparkles
 SH.push([107, 137, () => { set(-14, 14, 40); B.portrait.visible = true; B.portrait.position.set(-14, 0, 14); cam(107, 136, [-14, 4.6, 31], [-14, 4.7, 14], 42, { push: 0.2, blur: 0.25 }); plume("spark", [-14, 1.5, 15.5], { n: 22, spread: 3.2, rise: 6.5, life: 46, size: 0.8 }); }]);
 // 5 (137-154) "to the grave.": the RECIPE stone, Mom gasps beside it
-SH.push([137, 155, () => { set(14, 16, 40); const m = put("mom", 11.2, 0, 18.4, Math.PI / 2 - 0.55, idle({ ...POPS, ...react(139, 1.4) }), "shock"); cam(137, 154, [10.4, 3.7, 34], [13.2, 3.8, 16.5], 46, { push: 0.12, blur: 0.2 }); }]);
+SH.push([137, 155, () => { set(14, 16, 40); const m = put("mom", 11.2, 0, 18.4, Math.PI / 2 - 0.55, idle({ ...POPS, ...react(139, 1.4) }), "shock"); path(137, 154, [25.0, 3.8, 27], [20.5, 3.9, 23.0], [11.6, 3.9, 18.4], [11.2, 3.9, 18.4], 46, 42, { blur: 0.2 }); }]);
 // 6 (155-175) "See that guy?": Hex points, low
 SH.push([155, 176, () => { set(-18, 36, 40); put("hex", -18, 0, 36, 0.35, idle({ shRZ: 1.35, shRX: -0.5, elR: -0.05, neckY: -0.2, neckX: -0.05, ...react(157, 0.8) }), "smug", { mouth: talk(f) }); cam(155, 175, [-14.5, 2.7, 46], [-18.3, 5.0, 36], 42, { push: 0.14, blur: 0.2 }); }]);
 // 7 (176-257) "He's been brushing the same tombstone since 1996.": the rock guy scrubbing, beard to the grass, the 1996 calendar beside him

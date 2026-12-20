@@ -22,8 +22,9 @@ SH.push([1830, 1869, () => { set(38, 40, 60);
 // 50 (1869-1894) "Tonight.": low on the mayor, fist up, the bell clangs, the sky turns to sunset
 SH.push([1869, 1895, () => { set(36, 28, 40); B.bellP.rotation.z = 0.8 * spring(f - 1869, 0.5, 0.09); const k = sm(k01(1869, 1878));
   const [cx, cz] = front2(MY[0], MY[2], -0.85, 9.6, -0.3);
-  put("mayor", MY[0], MY[1], MY[2], 0.1, idle({ shLZ: -2.6 * k, shLX: 0, elL: -0.2, shRX: -1.45, shRZ: -0.9, elR: -1.5, ...glanceTo(MY[0], MY[2], 0.1, cx, cz, 0.9, -0.15), ...react(1870, 1.3) }), "angry", { mouth: talk(f) }); hold(B.mega, "mayor"); aim(B.mega, [0, 1, 0.1], [1, 0, 0]); H.actor(B.mega);
-  mcu(1869, 1894, MY[0], MY[2], -0.85, { d: 9.6, fov: 48, head: 7.2, y: 4.2, ly: 7.6, push: 0.25, mood: "sunset", expo: 1.3, lat: -0.3 }); }]);
+  CH.mayor.waist.children.forEach((c) => { if (Math.abs(c.rotation.z - 0.62) < 1e-6) c.visible = false; });   // the sash would cross his mouth in this low close-up
+  put("mayor", MY[0], MY[1], MY[2], 0.1, idle({ shLZ: -2.6 * k, shLX: 0, elL: -0.2, shRX: -1.45, shRZ: -0.9, elR: -1.5, ...glanceTo(MY[0], MY[2], 0.1, cx, cz, 0.9, 0.08), ...react(1870, 1.3) }), "angry", { mouth: talk(f) }); hold(B.mega, "mayor"); aim(B.mega, [0, 1, 0.1], [1, 0, 0]); H.actor(B.mega);
+  mcu(1869, 1894, MY[0], MY[2], -0.85, { d: 9.6, fov: 48, head: 7.2, y: 7.3, ly: 7.9, push: 0.25, mood: "sunset", expo: 1.3, lat: -0.3 }); }]);
 // 51 (1895-1938) "The whole town brushed at once.": a crane over the valley, everybody in sync
 SH.push([1895, 1939, () => { set(0, -10, 80); path(1895, 1938, [-3, 2.8, 46], [-2, 9, 12], [0, 4.6, 12], [0, 4.2, -30], 56, 58, { blur: 0.2 });
   crowd(0, 11, { max: 40, gap: 0.04, sync: true }); cull(); }]);
@@ -33,9 +34,9 @@ const dadBzz = (a, b, camf) => { const p = stoneXZ(0, 1);
   const T = tipOf(B.electric); plume("dirt", [T[0], T[1], T[2] + 0.4], { n: 20, spread: 1.8, rise: 3.6, life: 12, size: 0.5, dz: 0.3 }); camf(); crowd(0, 5, { max: 10, gap: 0.2, not: [[0, 1]], sync: true }); cull(); };
 SH.push([1939, 1966, () => { set(8, 0, 40); dadBzz(1939, 1965, () => cam(1939, 1965, [24, 3.8, 3.4], [8.0, 4.4, 0.4], 42, { push: 0.15, shake: 0.55, blur: 0.25 })); }]);
 // 53 (1966-1998) "Mom went in circles.": the camera stands still in the middle, Mom runs round it, dizzy
-SH.push([1966, 1999, () => { set(-6, 20, 60); const a = (f - 1966) * 0.08, R = 7.2, cx = -9, cz = 18.5, mx = cx + R * Math.cos(a), mz = cz + R * Math.sin(a), ry = Math.atan2(-Math.sin(a), Math.cos(a));
-  put("mom", mx, 0, mz, ry, RUN(f * 0.85, { ...glanceTo(mx, mz, ry, cx, cz, 1.0), neckZ: 0.1 * Math.sin(f * 0.4) }), f > 1985 ? "worried" : "laugh"); hold(B.brushes[3], "mom"); aim(B.brushes[3], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[3]);
-  cam(f, f + 1, [cx, 3.6, cz], [mx, 4.5, mz], 50, { push: 0, drift: 0, blur: 0.3 }); }]);
+SH.push([1966, 1999, () => { set(-6, 20, 60); const a = 2.0 - (f - 1966) * 0.08, R = 7.2, cx = -9, cz = 18.5, mx = cx + R * Math.cos(a), mz = cz + R * Math.sin(a), ry = Math.atan2(Math.sin(a), -Math.cos(a));
+  put("mom", mx, 0, mz, ry, addPose(RUN(f * 0.85, { ...glanceTo(mx, mz, ry, cx, cz, 1.0), neckZ: 0.1 * Math.sin(f * 0.4) }), { shRX: -0.9, shRZ: 0.55, elR: -0.3 }), f > 1985 ? "worried" : "laugh"); hold(B.brushes[3], "mom"); aim(B.brushes[3], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[3]);
+  cam(f, f + 1, [cx, 3.2, cz], [mx, 3.7, mz], 66, { push: 0, drift: 0, blur: 0.3 }); }]);
 // 54 (1999-2041) "They let Mr. Lopez out to help.": the bars rise, he steps out with a brush
 SH.push([1999, 2042, () => { set(-24, 28, 50); const up = sm(k01(2004, 2018)), w = sm(k01(2014, 2041)); B.jailBars.position.y = 8.2 * up; const z = lerp(24.4, 35, w);
   put("lopezJ", -24.55, 0, z, 0.0, f < 2014 ? idle({ shRZ: 0.0, ...react(2006, 0.6) }) : walk(f * 0.3, 0.85, { shRZ: 1.0, elR: -1.5, neckY: 0.05 * Math.sin(f * 0.2) }), f < 2012 ? "worried" : "grin"); hold(B.brushes[0], "lopezJ"); aim(B.brushes[0], [0, 1, 0], [1, 0, 0.05]); H.actor(B.brushes[0]);
@@ -47,11 +48,11 @@ SH.push([2042, 2066, () => { const d = f < 2049 ? 0 : f < 2056 ? 1 : 2; set(7, 2
   pile([14, 50, 60][d], 7, 3, 6); for (const t0 of [2043, 2047, 2051, 2055, 2059, 2063]) bits("bristle", t0, [4, 4.6, 0.6], { n: 8, up: 7, spread: 3, life: 18, size: 1.0 });
   cam(2042, 2065, [24, 3.2, 12], [6.4, 3.4, 1.1], 46, { push: 0.1, blur: 0.2, shake: 0.12 }); }]);
 // 56 (2066-2104) "bristles fell like snow.": bristles drift past the lens, kids and dogs catching them
-SH.push([2066, 2105, () => { set(0, 12, 80); dogAt(0, 7.2, 11.5, -1.9, 0.6); dogAt(1, -8.6, 9.5, -0.8, 0.6);
+SH.push([2066, 2105, () => { set(0, 12, 80); dogAt(0, 8.8, 11.5, -1.9, 0.6); dogAt(1, -9.4, 9.5, -0.8, 0.6);
   snow(-24, 22, 2, 30, 22, { n: 160, speed: 3.4, size: 2.2 });
-  ["e17", "e18", "e19", "e20", "e21"].forEach((k, i) => { const x = -5.4 + i * 2.7, z = 12.5 + (i % 2) * 2.4; put(k, x, 0, z, 0.5 - i * 0.25, idle({ shRZ: 2.2 + 0.2 * Math.sin(f * 0.4 + i), shLZ: -2.2, shRX: -0.2, neckX: -0.6, bob: 0.1 * Math.abs(Math.sin(f * 0.35 + i)) }), "laugh", { scale: 0.64 }); });
-  path(2066, 2104, [-13, 3.0, 28], [-5, 3.6, 24], [-1, 4.4, 10], [2, 5.4, 8], 52, 48, { blur: 0.25 });
-  ["e17", "e18", "e19", "e20", "e21"].forEach((k) => CULL.push([k, null])); crowd(0, 5, { max: 12, gap: 0.05, avoid: [[7.2, 11.5, 3], [-8.6, 9.5, 3], [-0.4, 13.7, 8]] }); cull(); }]);
+  ["e17", "e18", "e19", "e20", "e21"].forEach((k, i) => { const x = -4.6 + i * 2.3, z = 12.5 + ((i + 1) % 2) * 2.4; put(k, x, 0, z, 0.5 - i * 0.25, idle({ shRZ: 2.2 + 0.2 * Math.sin(f * 0.4 + i), shLZ: -2.2, shRX: -0.2, neckX: -0.6, bob: 0.1 * Math.abs(Math.sin(f * 0.35 + i)) }), "laugh", { scale: 0.64 }); });
+  path(2066, 2104, [-13, 3.0, 28], [-5, 3.6, 24], [-1, 4.2, 10], [2, 3.6, 8], 52, 48, { blur: 0.25 });
+  ["e17", "e18", "e19", "e20", "e21"].forEach((k) => CULL.push([k, null])); crowd(0, 5, { max: 12, gap: 0.05, avoid: [[8.8, 11.5, 3], [-9.4, 9.5, 3], [-0.4, 13.7, 8]] }); cull(); }]);
 // 57 (2105-2154) "Mrs. Bristle sold out in an hour.": SOLD OUT over the door, coins flying
 SH.push([2105, 2155, () => { set(16, -14, 50); const t = f - 2114; B.soldout.visible = t >= 0; B.soldout.scale.setScalar(t < 0 ? 0.01 : 1 + 0.3 * spring(t, 0.55, 0.13) - 0.3 * Math.max(0, 1 - t / 3)); H.actor(B.soldout);
   put("gran", 14.4, 0, -19.2, 0.0, idle({ shLZ: -1.0, shRZ: 1.0, elL: -0.6, elR: -0.6, shLX: -0.3, shRX: -0.3, ...react(2116, 1.0) }), "laugh"); for (const t0 of [2116, 2124, 2132, 2140, 2148]) bits("spark", t0, [14.4, 7.4, -18.8], { n: 14, up: 9, spread: 6, life: 24, size: 0.9, floor: 0.2 });
@@ -61,11 +62,11 @@ SH.push([2155, 2202, () => { set(0, -50, 100); const k = k01(2155, 2201);
   path(2155, 2201, [0, 2.8, 36], [0, 4.2, -88], [0, 3.8, -20], [0, 8.6, -150], 56, 54, { blur: 0.15, ease: (x) => x });
   for (let i = 0; i < 3; i++) plume("spark", [-8 + i * 8, 3, 8 - ((f * 2 + i * 40) % 90)], { n: 12, spread: 2, rise: 3, life: 22, size: 0.6 }); crowd(0, 11, { max: 24, gap: 0.2, amp: 0.7 }); cull(); }]);
 // 59 (2202-2260) "and every toothbrush in town was bald.": a row of sad faces, the bald brushes slip out of their fingers (physics)
-SH.push([2202, 2261, () => { set(0, 24, 50); const keys = ["e2", "e4", "e6"], xs = [-3.5, 0, 3.5], f0 = f, rel = sm(k01(2234, 2246)); const starts = [];
+SH.push([2202, 2261, () => { set(0, 24, 50); const keys = ["e2", "e4"], xs = [-2.0, 1.7], f0 = f, rel = sm(k01(2234, 2246)); const starts = [];
   f = 2202; keys.forEach((k, i) => { put(k, xs[i], 0, 22 + (i % 2), 0.0, idle({ shRX: -1.3, shRZ: -0.55, elR: -1.1 }), "sad"); hold(B.bald[i], k); aim(B.bald[i], [0, 1, 0], [1, 0, 0.05]); starts.push([B.bald[i].position.clone(), B.bald[i].quaternion.clone()]); }); f = f0;
   keys.forEach((k, i) => { put(k, xs[i], 0, 22 + (i % 2), 0.0, idle({ shRX: -1.3 + 1.3 * rel, shRZ: -0.55 + 0.55 * rel, elR: -1.1 + 1.0 * rel, neckX: 0.25 * rel }), f > 2240 ? "cry" : "sad"); });
-  const bodies = B.bald.slice(0, 3).map((g, i) => { g.visible = true; g.position.copy(starts[i][0]); g.quaternion.copy(starts[i][1]); H.actor(g); return { obj: g, mass: 0.2, shape: "box", vel: [(i - 2) * 0.6, 0.5, 1.2], spin: [2 + i, 1, 3 - i], bounce: 0.4, friction: 0.5, start: 1.1 + i * 0.05 }; });
-  phys("bald", 2202, bodies); camAt(2202, 2260, 0, 23, 0.0, 26, 0, 4.4, 4.0, 44, { push: 0.2, blur: 0.2 }); }]);
+  const bodies = B.bald.slice(0, 2).map((g, i) => { g.visible = true; g.position.copy(starts[i][0]); g.quaternion.copy(starts[i][1]); H.actor(g); return { obj: g, mass: 0.2, shape: "box", vel: [(i - 2) * 0.6, 0.5, 1.2], spin: [2 + i, 1, 3 - i], bounce: 0.4, friction: 0.5, start: 1.1 + i * 0.05 }; });
+  phys("bald", 2202, bodies); camAt(2202, 2260, -0.2, 23, 0.0, 22, 0, 4.4, 4.0, 40, { push: 0.2, blur: 0.2 }); }]);
 // 60 (2261-2300) "Then the whole town looked at Larry,": every head turns to the lens, one after another
 const arc = () => { const ks = ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15", "e16"]; return ks; };
 SH.push([2261, 2301, () => { set(0, -2, 60);

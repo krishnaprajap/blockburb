@@ -6,7 +6,7 @@ const M0 = [17.4, 0, -8.4];                          // where the mayor stops
 SH.push([1297, 1348, () => { set(18, -12, 60); const k = k01(1297, 1346), x = lerp(15.6, M0[0], sm(k)), z = lerp(-19.0, M0[2], sm(k)), wob = 0.5 + 1.2 * k;
   put("mayor", x, 0, z, 0.55, walk(f * 0.3, 0.7 * (1 - 0.6 * sm(k01(1334, 1346))), { shRZ: 0.9, shRX: -0.2, elR: -1.55, neckY: 0.1 * Math.sin(f * 0.2), sway: 0.05 * Math.sin(f * 0.23) }), "grin");
   const w = wristOf("mayor", "R"); stackAt(w[0] + 0.2, w[1] + 0.4, w[2], wob); queue();
-  path(1297, 1347, [41, 9.6, 7], [33, 9.2, 3], [17.5, 8.4, -13.0], [17.8, 6.6, -11.0], 52, 50, { blur: 0.3 }); cull(); }]);
+  path(1297, 1347, [41, 14.5, 7], [33, 13.4, 3], [17.5, 7.4, -13.0], [17.8, 5.6, -11.0], 52, 50, { blur: 0.3 }); cull(); }]);
 // 35 (1348-1367) "He doesn't brush.": he lets go, the tower topples (physics), a shrug
 SH.push([1348, 1368, () => { set(18, -12, 60); const dn = sm(k01(1348, 1356)), f0 = f;
   f = 1348; put("mayor", M0[0], 0, M0[2], 0.55, idle({ shRZ: 0.9, shRX: -0.2, elR: -1.55 }), "smug"); const w0 = wristOf("mayor", "R"); f = f0;   // the tower's start pose never depends on the frame being rendered (physics replays from it)
@@ -58,7 +58,7 @@ SH.push([1649, 1673, () => { set(-14, 8, 40); const t = f - 1658, yy = t < 0 ? l
 // 45 (1673-1707) "Every night I tell them all,": Hex in bed, the amber lamp, the three pins in the cup
 const bedSet = () => { set(OX, OZ, 40); put("hex", ...BD(-2.6, 3.0, -3.4), 0.0, idle({ hipLX: -1.5, hipRX: -1.5, knL: 0.1, knR: 0.1, waistX: -0.04, shLX: -0.25, shRX: -0.25, elL: -0.5, elR: -0.5, shRZ: 0.2, shLZ: -0.2, ...react(1675, 0.4) }), "smile", { mouth: talk(f) });
   const c = BD(1.4, 3.7, -5.6); B.hexbrush.visible = true; B.hexbrush.position.set(...P(...c)); B.hexbrush.rotation.set(0, 0, 0); H.actor(B.hexbrush); steveAt(PX + BD(2.5, 3.6, -5.0)[0], 3.6, PZ + BD(2.5, 3.6, -5.0)[2], -0.3); steveLook(-0.3, 0.1); steveBlink(15); };
-SH.push([1673, 1708, () => { bedSet(); const [bx, , bz] = BD(-2.6, 0, -3.4); mcu(1673, 1707, bx, bz, 0.0, { d: 10.2, fov: 38, head: 5.3, y: 4.9, push: 0.2, mood: "amber" }); }]);
+SH.push([1673, 1708, () => { bedSet(); const [bx, , bz] = BD(-2.6, 0, -3.4); cam(1673, 1707, BD(-0.9, 6.0, 11.0), BD(-0.7, 5.5, -4.5), 46, { push: 0.07, blur: 0.25, mood: "amber" }); }]);
 // 46 (1708-1752) "Hold on, guys." / "Last week,": a whisper to the cup, Steve listening, the lamp glowing
 SH.push([1708, 1753, () => { bedSet(); put("hex", ...BD(-2.6, 3.0, -3.4), 0.5, idle({ hipLX: -1.5, hipRX: -1.5, knL: 0.1, knR: 0.1, waistX: 0.06, shLX: -0.25, shRX: -0.25, elL: -0.5, elR: -0.5, neckY: 0.5 * sm(k01(1708, 1720)), neckX: 0.1 }), f < 1730 ? "smile" : "worried", { mouth: talk(f) });
-  cam(1708, 1752, BD(2.2, 5.4, 10.5), BD(-1.3, 5.0, -4.5), 42, { push: 0.15, blur: 0.25, mood: "amber" }); }]);
+  cam(1708, 1752, BD(-1.0, 6.0, 11.5), BD(-0.9, 5.4, -4.5), 46, { push: 0.1, blur: 0.25, mood: "amber" }); }]);
