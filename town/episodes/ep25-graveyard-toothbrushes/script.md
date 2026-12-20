@@ -1,6 +1,6 @@
 # TOWN Ep25 · "In This Town, We Clean Graveyards With Toothbrushes" · working title "Grandma's Grave"
 **STATUS: script v1 for the owner's OK (20 Dec 2026).** The owner's idea: "in this town we clean graveyards with a tooth brush until we find grandma.
-there are 10000 graveyards. use goopie yt format to enhance and improve this script." Long format (`town/FORMAT-LONG.md`, Ep24's beat map + its fixes).
+there are 10000 graveyards. use goopie yt format to enhance and improve this script." **Format: LONG** (rule 17; builds on the Ep24 hit: a 300-year town quest, a family, the underdog's tiny friend, a twist with a first-shot clue) (`town/FORMAT-LONG.md`, Ep24's beat map + its fixes). Title 51 characters (postcheck ≤ 60).
 Uniqueness: `python3 engine/research/ytcheck.py` on "in this town graveyard toothbrush", "in this town we clean graves", "in this town 10000 graveyards grandma",
 "took the recipe to the grave in this town": no video with this premise (closest: "Grandma Has INFINITE Teeth", "We Wash the Clothes of the Dead",
 "Whatever You Promise at a Grave Comes True": different rules).
