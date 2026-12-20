@@ -394,7 +394,7 @@ const SCRUB_W = 0.95;                                // rad per frame: ~4.8 stro
 const scrubPose = (ph = 0, amp = 1) => { const t = f * SCRUB_W + ph, s = Math.sin(t), c = Math.cos(t);
   return idle({ shRX: -1.1 + 0.1 * s * amp, shRZ: 0.04 + 0.1 * c * amp, elR: -0.55 + 0.3 * c * amp, wrR: 0.15 * s * amp, shLX: -0.45, shLZ: 0.28, elL: -1.0, waistX: 0.2 + 0.03 * s * amp, waistY: 0.18 * s * amp, neckX: 0.14, bob: 0.03 * Math.abs(c) * amp, sway: 0.05 * s * amp }); };
 const BZZ = (amp = 1) => ({ neckZ: 0.05 * amp * Math.sin(f * 2.9), neckY: 0.04 * amp * Math.sin(f * 3.7), shRZ: 0.05 * amp * Math.sin(f * 3.3), sway: 0.05 * amp * Math.sin(f * 3.1) });   // a 12 Hz tremor
-const RUN = (ph, o = {}) => addPose(POSES.walk(ph, 1.9), { shLX: 0, shRX: 0, ...o, waistX: 0.3 + (o.waistX || 0), shLZ: -0.1, shRZ: 0.1, elL: -1.1, elR: -1.1, neckX: -0.1 });
+const RUN = (ph, o = {}) => addPose(POSES.walk(ph, 1.45), { shLX: 0, shRX: 0, ...o, waistX: 0.3 + (o.waistX || 0), shLZ: -0.1, shRZ: 0.1, elL: -1.1, elR: -1.1, neckX: -0.1 });
 const POPS = { shLZ: -0.75, shRZ: 0.75, shLX: -0.3, shRX: -0.3, elL: -0.7, elR: -0.7, waistX: -0.1, neckX: -0.12 };
 const SHRUG = { shLZ: -0.55, shRZ: 0.55, shLX: -0.35, shRX: -0.35, elL: -1.5, elR: -1.5, neckX: -0.32 };
 const ARMS = { shLX: -0.55, shRX: -0.55, shLZ: 0.62, shRZ: -0.62, elL: -1.95, elR: -1.95 };   // arms crossed
@@ -782,18 +782,17 @@ SH.push([2301, 2335, () => { set(0, 6, 60);
 SH.push([2335, 2357, () => { set(0, 22, 60); const k = k01(2335, 2356), z = 12 + 9 * k * k + 0.0, sp = 0.5 * Math.min(1, k * 3);
   put("hex", 0.4 * Math.sin(k * 3), 0, z, 0.0 + 0.1 * Math.sin(k * 5), RUN(f * 0.95, { shRZ: 0.2, ...react(2336, 1.2) }), "horror", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
   cam(2335, 2356, [1.8, 1.7, z + 9.5], [0, 3.8, z], 52, { push: 0.0, shake: 0.2, blur: 0.25 }); }]);
-// 63 (2357-2394) "The whole town ran after me,": the mob charges, brushes up
-SH.push([2357, 2395, () => { set(0, 10, 80); const t = f - 2357, lz = 6 + 0.5 * t;
+// 63 (2357-2394) "The whole town ran after me,": the mob charges, brushes up (a V behind Hex across the open plaza)
+SH.push([2357, 2395, () => { set(0, 10, 80); const t = f - 2357, lz = 46 + 0.5 * t;
   put("hex", 0, 0, lz, 0.0, RUN(f * 0.95, { ...BZZ(0.3) }), "horror", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
-  const mob = [["dad", -1.2, -9], ["mom", 1.2, -10.5], ["mayor", -1.2, -12.6], ["lopezJ", 1.2, -14], ["e1", -1.2, -16.2], ["e2", 1.2, -17.6], ["e3", -1.2, -19.8], ["e4", 1.2, -21.2], ["e5", -1.2, -23.4]];
-  mob.forEach(([k, dx, dz], i) => { put(k, dx, 0, lz + dz, 0.0, RUN(f * 0.85 + i, { shRZ: 2.2, shRX: -0.2, elR: -0.7, shLZ: -0.5 }), "angry"); hold(B.brushes[(i * 3) % 24], k); aim(B.brushes[(i * 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 3) % 24]); });
-  cam(f, f + 1, [0.6, 9.0, lz + 13], [0, 2.8, lz - 9], 58, { push: 0, drift: 0, blur: 0.2, shake: 0.2 }); }]);
-// 64 (2395-2444) "and Dad went bzzzz the whole way.": a tracking shot beside the runners, Dad buzzing
+  const mob = [["dad", -4.0, -5.4], ["mom", 3.4, -5.8], ["e1", -3.0, -11.4], ["e2", 3.0, -12.2], ["e3", 0.0, -14.5], ["e4", -1.2, -18.0], ["e5", 3.0, -18.6]];
+  mob.forEach(([k, dx, dz], i) => { put(k, dx, 0, lz + dz, 0.0, RUN(f * 0.85 + i, { shRZ: 2.2, shRX: -0.2, elR: -0.7, shLZ: -0.5 }), "angry"); hold(B.brushes[(i * 3) % 24], k); aim(B.brushes[(i * 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 3) % 24]); if (k[0] === "e") CULL.push([k, B.brushes[(i * 3) % 24]]); });
+  cam(f, f + 1, [0.6, 9.6, lz + 10.0], [0, 2.6, lz - 3.2], 60, { push: 0, drift: 0, blur: 0.2, shake: 0.2 }); cull(); }]);
+// 64 (2395-2444) "and Dad went bzzzz the whole way.": a tracking shot ahead of the runners, Dad buzzing in front
 SH.push([2395, 2445, () => { set(0, -40, 100); const t = f - 2395, lz = -20 - 0.62 * t;
-  put("mom", -1.2, 0, lz - 4, Math.PI, RUN(f * 0.85, { shRZ: 2.2, elR: -0.7, ...glanceTo(-1.2, lz - 4, Math.PI, 0.2, lz - 18, 0.8) }), "angry"); hold(B.brushes[3], "mom"); aim(B.brushes[3], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[3]);
-  put("dad", 1.2, 0, lz, Math.PI, RUN(f * 0.85 + 1, { shRX: -1.0, shRZ: 0.2, elR: -0.6, ...BZZ(2.0), ...glanceTo(1.2, lz, Math.PI, 0.2, lz - 18, 0.9) }), "laugh"); elec("dad", [0.4, 1, -0.2]);
-  put("mayor", 0, 0, lz + 4.4, Math.PI, RUN(f * 0.8 + 2, { shRZ: 2.0, elR: -0.7, ...glanceTo(0, lz + 4.4, Math.PI, 0.2, lz - 18, 0.8) }), "grin"); hold(B.brushes[9], "mayor"); aim(B.brushes[9], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[9]);
-  cam(f, f + 1, [-0.3, 3.0, lz - 14], [0.1, 4.4, lz + 1], 54, { push: 0, drift: 0, blur: 0.25, shake: 0.35 }); }]);
+  put("dad", 0.0, 0, lz, Math.PI, addPose(RUN(f * 0.85 + 1, { ...BZZ(2.0), ...glanceTo(0, lz, Math.PI, 0.2, lz - 18, 0.9) }), { shRX: -0.35, shRZ: 0.85, elR: -0.4 }), "laugh"); elec("dad", [0.4, 1, -0.2]);
+  [["e1", -0.55, 6.2], ["e2", 0.55, 12.4], ["e3", -0.55, 18.6]].forEach(([k, dx, dz], i) => { CULL.push([k, B.brushes[(i * 5 + 3) % 24]]); put(k, dx, 0, lz + dz, Math.PI, RUN(f * 0.85 + i * 1.7, { shRZ: 2.1, elR: -0.7, ...glanceTo(dx, lz + dz, Math.PI, 0.2, lz - 18, 0.8) }), "angry"); hold(B.brushes[(i * 5 + 3) % 24], k); aim(B.brushes[(i * 5 + 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 5 + 3) % 24]); });
+  cam(f, f + 1, [0.0, 5.4, lz - 11.5], [0.0, 3.6, lz + 3.5], 54, { push: 0, drift: 0, blur: 0.25, shake: 0.35 }); cull(); }]);
 // 65 (2445-2518) "Up the hill, to the very last grave.": Hex climbs the ramp, the camera cranes up with him, the town stops at the foot
 SH.push([2445, 2519, () => { set(0, -150, 80); const k = sm(k01(2450, 2502)), z = lerp(-132, -166.4, k), y = hillY(z) + 0.28, pant = k01(2502, 2518) > 0 ? 1 : 0;
   put("hex", 0, y, z, Math.PI, k < 1 ? RUN(f * 0.95, { shLZ: -0.1 }) : idle({ waistX: 0.18 + 0.04 * Math.sin(f * 0.5), neckX: 0.2, bob: 0.03 * Math.sin(f * 0.5), shRX: -0.4, elR: -0.9 }), k < 1 ? "horror" : "worried"); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);

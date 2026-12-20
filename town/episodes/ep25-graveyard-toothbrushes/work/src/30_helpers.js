@@ -33,7 +33,7 @@ const SCRUB_W = 0.95;                                // rad per frame: ~4.8 stro
 const scrubPose = (ph = 0, amp = 1) => { const t = f * SCRUB_W + ph, s = Math.sin(t), c = Math.cos(t);
   return idle({ shRX: -1.1 + 0.1 * s * amp, shRZ: 0.04 + 0.1 * c * amp, elR: -0.55 + 0.3 * c * amp, wrR: 0.15 * s * amp, shLX: -0.45, shLZ: 0.28, elL: -1.0, waistX: 0.2 + 0.03 * s * amp, waistY: 0.18 * s * amp, neckX: 0.14, bob: 0.03 * Math.abs(c) * amp, sway: 0.05 * s * amp }); };
 const BZZ = (amp = 1) => ({ neckZ: 0.05 * amp * Math.sin(f * 2.9), neckY: 0.04 * amp * Math.sin(f * 3.7), shRZ: 0.05 * amp * Math.sin(f * 3.3), sway: 0.05 * amp * Math.sin(f * 3.1) });   // a 12 Hz tremor
-const RUN = (ph, o = {}) => addPose(POSES.walk(ph, 1.9), { shLX: 0, shRX: 0, ...o, waistX: 0.3 + (o.waistX || 0), shLZ: -0.1, shRZ: 0.1, elL: -1.1, elR: -1.1, neckX: -0.1 });
+const RUN = (ph, o = {}) => addPose(POSES.walk(ph, 1.45), { shLX: 0, shRX: 0, ...o, waistX: 0.3 + (o.waistX || 0), shLZ: -0.1, shRZ: 0.1, elL: -1.1, elR: -1.1, neckX: -0.1 });
 const POPS = { shLZ: -0.75, shRZ: 0.75, shLX: -0.3, shRX: -0.3, elL: -0.7, elR: -0.7, waistX: -0.1, neckX: -0.12 };
 const SHRUG = { shLZ: -0.55, shRZ: 0.55, shLX: -0.35, shRX: -0.35, elL: -1.5, elR: -1.5, neckX: -0.32 };
 const ARMS = { shLX: -0.55, shRX: -0.55, shLZ: 0.62, shRZ: -0.62, elL: -1.95, elR: -1.95 };   // arms crossed
