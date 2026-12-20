@@ -5,7 +5,12 @@ Every one: 1:55-2:10, ~480 words, Hex narrates, Mom + Dad + Grandma + the mayor 
 Uniqueness: web searches found no match for any of the three (searched "in this town" + piggy bank / instructions + leftover screw / recess never ends),
 but web search can't see YouTube Shorts (F5): the picked one gets a vidIQ YouTube search (5 of the 15 credits left until 7 Jan) or the owner's own YouTube check.
 
-## 1. "In This Town, Our Piggy Bank Is a Mountain" (recommended: the fair repeat of Ep24's spine, a new twist kind)
+## 1. "In This Town, Our Piggy Bank Is a Mountain": DROPPED (20 Dec 2026, the owner picked it; the vidIQ YouTube check found it TAKEN)
+vidIQ YouTube search "in this town piggy bank" (5 credits): our line 1 already exists word for word ("In This Town, There's A Piggy Bank As Big As A Mountain",
+Odd Town Stories, 10 Dec 2026), the 300-year giant piggy bank quest twice ("Nobody Has Ever Cracked the Giant Piggy Bank", Sky High Studios, 12 Dec, 13.7K;
+"Nobody Has Opened the Giant Piggy Bank for 300 Years", In This Blox World, 15 Dec, 16K) and our twist as a premise ("In This World Piggy Banks Are Alive",
+Timmii, 25 Oct, 1.4M; "your piggy bank is a real pig", Plinkwood Tales, 5 Dec). The web search had found nothing: F5 again, only the YouTube search counts.
+(Pitch kept below for the record.)
 - **Line 1 (11 words):** "In this town, our piggy bank's as big as a mountain."
 - **Frame 0:** Hex close, low angle, shocked, a coin in his fist; behind him a giant pink piggy bank with its coin slot and BANK painted on its side,
   the town tiny around it. **The clue: the pig blinks in frame 0.**
