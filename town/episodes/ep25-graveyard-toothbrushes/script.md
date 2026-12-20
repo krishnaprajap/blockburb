@@ -127,3 +127,11 @@ Hex shocked, holding his 3-bristle toothbrush in front of the endless rows of to
   callbacks + a new scam; ours; told as a tour then "Last week,".
 - **Weak spots (honest):** the clues are strong, so a sharp viewer may call Mrs. Bristle at ~0:45 (that becomes comments, but it can cost a little at the reveal);
   the frame-0 object is a crowd + a toothbrush, not one giant object with a word (the "GRAVEYARD 1 OF 10,000" sign carries the word).
+
+## Allowed contacts (allow.txt, every one intended)
+- Hex sits on his bed (bedroom, blanket, pillow) and talks to Steve the rock (sitting / hovering / touching the bedroom).
+- Grandma rocks in her rocker and works behind her counter and kitchen with the cookie jar (sitting / touching the rocker, the kitchen; the cookie in her hand and in the mayor's mouth).
+- Lopez's washer scrubs him at the sink (touching Lopez).
+- Everyone's held props sit in their fists (brush, shovel, cookie, cord, megaphone): the grip is inside the hand.
+- Hex's brush stays in his fist; Hex reaches the very last stone and Steve slides into its carved cracks (touching the last stone).
+- The plug sticks in the grass, the bald brushes land in the dirt, the stack of bristles tumbles onto the mayor (touching the ground / the mayor).

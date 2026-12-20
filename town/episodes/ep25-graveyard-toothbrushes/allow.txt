@@ -1,0 +1,25 @@
+# one regex per line = an INTENDED contact/pose (also in script.md "Allowed contacts").
+# Hex sits on his bed (the bedroom: bed, blanket, pillow) and talks to Steve the rock: the story.
+hex sitting
+hex hovering
+hex into bedroom
+hex lying
+# Grandma rocks in her rocker and stands behind her counter / kitchen with the cookie jar: the story.
+gran sitting
+gran into rocker
+cookie into gran
+cookie into mayor
+prop into kitchen
+# Lopez's washer rubs his back at the sink while he brushes the stones: the story.
+washer into lopez
+# Held props sit in the fist (the grip is inside the hand), the town brushes, bites cookies, holds shovels.
+prop into (hex|mom|dad|mayor|lopezJ|gran|e[0-9]+)
+hexbrush into hex
+# Hex reaches the very last stone, Steve slides into its carved cracks: the story.
+hex into laststone
+hexbrush into laststone
+prop into laststone
+# The plug sticks in the grass, the bald brushes land in the dirt, the stack of bristles tumbles on the mayor: the story.
+prop in the ground
+bristlestack in the ground
+bristlestack into mayor

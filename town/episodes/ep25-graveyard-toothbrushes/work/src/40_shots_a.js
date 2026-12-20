@@ -31,7 +31,7 @@ SH.push([258, 283, () => { set(-35, 48, 60); const cx = -22.5, cz = 57.5; rockGu
 // 9 (283-307) "My name is Hex,": MCU to camera, low, the gate behind
 SH.push([283, 308, () => { set(-2, 12, 40); put("hex", -2, 0, 12, 0.12, idle({ shRZ: 0.12, shLZ: -0.12, ...react(285, 0.7) }), "smile", { mouth: talk(f) }); cam(283, 307, [-1.4, 2.4, 20.5], [-2, 3.9, 12], 40, { push: 0.15, blur: 0.2 }); }]);
 // 10 (308-372) "and there are 10 thousand graveyards in our town.": crane up behind Hex over the endless rows
-SH.push([308, 373, () => { set(0, -30, 100); put("hex", 0, 0, 12, Math.PI, idle({ shRZ: 0.1, shLZ: -0.1, ...react(310, 0.5) }), "smile"); path(308, 372, [0.5, 3.6, 25], [0, 38, 46], [0, 4.2, 10], [0, 2, -70], 48, 58, { ease: (k) => 1 - Math.pow(1 - k, 2.2) }); crowd(0, 11, { max: 24, gap: 0.1, avoid: [[0, 12, 3]] }); cull(); }]);
+SH.push([308, 373, () => { set(0, -30, 100); put("hex", 0, 0, 12, Math.PI, idle({ shRZ: 0.1, shLZ: -0.1, ...react(310, 0.5) }), "smile"); path(308, 372, [0.5, 3.6, 25], [0, 36, 44], [0, 4.2, 10], [0, 2.5, -38], 48, 60, { ease: (k) => 1 - Math.pow(1 - k, 2.2) }); crowd(0, 11, { max: 24, gap: 0.1, avoid: [[0, 12, 3]] }); cull(); }]);
 // 11 (373-423) "Nobody's ever been to a funeral.": the empty church, the tumbleweed
 SH.push([373, 424, () => { set(-50, -2, 60); const k = k01(373, 423); B.tumble.visible = true; B.tumble.position.set(lerp(-26, -60, k), 1.2 + 0.9 * Math.abs(Math.sin(f * 0.35)), lerp(15.5, 9.5, k)); B.tumble.rotation.set(f * 0.2, f * 0.1, f * 0.25);
   path(373, 423, [-37, 3.4, 20], [-44, 2.8, 11], [-49.6, 4.2, -1.6], [-50.4, 4.6, -1.6], 46, 44, { blur: 0.3 }); }]);

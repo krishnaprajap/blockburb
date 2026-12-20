@@ -1,0 +1,10 @@
+DONE 106
+sheet: work/sheet.jpg (106 stills, captions burned in, UI zones in red)
+2 frames 0-3869:2: clips, look, owner's notes...
+  note: long format: 129.0 s
+  note: OWNER CHOSE a copyrighted song over 60 s (numbers: "the long format (owner, 20 Dec 2026)"): YouTube blocks a claimed Short over 1 min worldwide: post.md says upload Private first and read the copyright Checks; tell the owner every time
+  note: pace 3.7 words/s (480 words)
+  note: frame 0 measured (frames 0-59): luma 181 / near-black 0.9% / colourfulness 108
+  note: title 51 characters: "In This Town, We Clean Graveyards With Toothbrushes"
+  note: mix -16.41 LUFS -> gain +2.41 dB; final -14.05 LUFS, true peak -1.20 dBTP, limiter max GR -1.80 dB, 1.5% of the time over 0.5 dB, largest gain step 0.004 dB
+[42;30m ✅ GATE GREEN (stills, frames 0-3869:2): every check passed. [0m

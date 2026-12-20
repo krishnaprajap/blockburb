@@ -526,7 +526,7 @@ SH.push([258, 283, () => { set(-35, 48, 60); const cx = -22.5, cz = 57.5; rockGu
 // 9 (283-307) "My name is Hex,": MCU to camera, low, the gate behind
 SH.push([283, 308, () => { set(-2, 12, 40); put("hex", -2, 0, 12, 0.12, idle({ shRZ: 0.12, shLZ: -0.12, ...react(285, 0.7) }), "smile", { mouth: talk(f) }); cam(283, 307, [-1.4, 2.4, 20.5], [-2, 3.9, 12], 40, { push: 0.15, blur: 0.2 }); }]);
 // 10 (308-372) "and there are 10 thousand graveyards in our town.": crane up behind Hex over the endless rows
-SH.push([308, 373, () => { set(0, -30, 100); put("hex", 0, 0, 12, Math.PI, idle({ shRZ: 0.1, shLZ: -0.1, ...react(310, 0.5) }), "smile"); path(308, 372, [0.5, 3.6, 25], [0, 38, 46], [0, 4.2, 10], [0, 2, -70], 48, 58, { ease: (k) => 1 - Math.pow(1 - k, 2.2) }); crowd(0, 11, { max: 24, gap: 0.1, avoid: [[0, 12, 3]] }); cull(); }]);
+SH.push([308, 373, () => { set(0, -30, 100); put("hex", 0, 0, 12, Math.PI, idle({ shRZ: 0.1, shLZ: -0.1, ...react(310, 0.5) }), "smile"); path(308, 372, [0.5, 3.6, 25], [0, 36, 44], [0, 4.2, 10], [0, 2.5, -38], 48, 60, { ease: (k) => 1 - Math.pow(1 - k, 2.2) }); crowd(0, 11, { max: 24, gap: 0.1, avoid: [[0, 12, 3]] }); cull(); }]);
 // 11 (373-423) "Nobody's ever been to a funeral.": the empty church, the tumbleweed
 SH.push([373, 424, () => { set(-50, -2, 60); const k = k01(373, 423); B.tumble.visible = true; B.tumble.position.set(lerp(-26, -60, k), 1.2 + 0.9 * Math.abs(Math.sin(f * 0.35)), lerp(15.5, 9.5, k)); B.tumble.rotation.set(f * 0.2, f * 0.1, f * 0.25);
   path(373, 423, [-37, 3.4, 20], [-44, 2.8, 11], [-49.6, 4.2, -1.6], [-50.4, 4.6, -1.6], 46, 44, { blur: 0.3 }); }]);
@@ -791,7 +791,7 @@ SH.push([2357, 2395, () => { set(0, 10, 80); const t = f - 2357, lz = 46 + 0.5 *
   cam(f, f + 1, [0.6, 9.6, lz + 10.0], [0, 2.6, lz - 3.2], 60, { push: 0, drift: 0, blur: 0.2, shake: 0.2 }); cull(); }]);
 // 64 (2395-2444) "and Dad went bzzzz the whole way.": a tracking shot ahead of the runners, Dad buzzing in front
 SH.push([2395, 2445, () => { set(0, -40, 100); const t = f - 2395, lz = -20 - 0.62 * t;
-  put("dad", 0.0, 0, lz, Math.PI, addPose(RUN(f * 0.85 + 1, { ...BZZ(2.0), ...glanceTo(0, lz, Math.PI, 0.2, lz - 18, 0.9) }), { shRX: -0.35, shRZ: 0.85, elR: -0.4 }), "laugh"); elec("dad", [0.4, 1, -0.2]);
+  put("dad", 0.15, 0, lz, Math.PI, addPose(RUN(f * 0.85 + 1, { ...BZZ(0.9), ...glanceTo(0, lz, Math.PI, 0.2, lz - 18, 0.9) }), { shRX: -0.35, shRZ: 0.3, elR: -0.4 }), "laugh"); elec("dad", [0.4, 1, -0.2]);
   [["e1", -0.55, 6.2], ["e2", 0.55, 12.4], ["e3", -0.55, 18.6]].forEach(([k, dx, dz], i) => { CULL.push([k, B.brushes[(i * 5 + 3) % 24]]); put(k, dx, 0, lz + dz, Math.PI, RUN(f * 0.85 + i * 1.7, { shRZ: 2.1, elR: -0.7, ...glanceTo(dx, lz + dz, Math.PI, 0.2, lz - 18, 0.8) }), "angry"); hold(B.brushes[(i * 5 + 3) % 24], k); aim(B.brushes[(i * 5 + 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 5 + 3) % 24]); });
   cam(f, f + 1, [0.0, 5.4, lz - 11.5], [0.0, 3.6, lz + 3.5], 54, { push: 0, drift: 0, blur: 0.25, shake: 0.35 }); cull(); }]);
 // 65 (2445-2518) "Up the hill, to the very last grave.": Hex climbs the ramp, the camera cranes up with him, the town stops at the foot
