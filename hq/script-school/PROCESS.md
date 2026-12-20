@@ -120,7 +120,7 @@ owner sees it. If it still can't reach 95, say which part is stuck and pitch a s
 - 20 Twist -> reframes the world or the rule with 2+ clues already shown (`STORY.md` test 5); a twist that is only a family member's secret love scores 10 at most.
 - 10 Ending -> lands ON the payoff, hard cut that loops, no CTA (echoing the first line is a bonus, not a must).
 **Uniqueness /100**
-- 40 Premise: no video in the `/yt-viral` research, `outliers.md` or a fresh search (vidIQ outliers, YouTube) does this rule. Name the 3 closest and the difference.
+- 40 Premise: no video in the `/yt-viral` research, `outliers.md` or a fresh YouTube search (`python3 engine/research/ytcheck.py`, free; MISTAKES F5) does this rule. Name the 3 closest and the difference.
 - 30 Twist: not the niche's stock twist (dead all along, a dream, a twin, a time loop) unless the angle on it is new; say what's new.
 - 20 Details: specific images and numbers nobody has used (not "a girl with a secret").
 - 10 Ours: not a repeat of our own posted episodes or the series slate, nor the twist kind of our last 3 (`STORY.md` test 8).
