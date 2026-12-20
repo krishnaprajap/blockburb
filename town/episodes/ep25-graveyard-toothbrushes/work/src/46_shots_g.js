@@ -2,8 +2,8 @@
 // ======================= 3354-3869: THE CLUE REPLAYED, THE ROCK GUY, GRANDMA AT THE COUNTER, THE ROOM, THE SHOVELS =======================
 // 91 (3354-3418) "She was waving one at me in the very first shot.": frame 0 again, a red circle round Mrs. Bristle's cookie, the camera pushes in on it
 SH.push([3354, 3419, () => { frame0(); CULL.length = 0; const k = sm(k01(3354, 3418)), t = f - 3366;
-  // the replay nudges Hex a step right so Mrs. Bristle is not hidden behind his arm
-  put("hex", -0.4, 0, 10, 0.05, idle({ shRZ: 2.55, shRX: -0.15, elR: -0.7, shLZ: -0.2, waistX: -0.05 }), "shock", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0], [1, 0, 0.05]); H.actor(B.hexbrush);
+  // after the cut to the macro, Mrs. Bristle stands a step right so the lens lane to her cookie is clear
+  if (f >= 3384) { put("gran", -2.4, 0, 4.2, 0.0, idle({ shLZ: -2.75, shLX: -0.2, elL: -0.35 + 0.3 * Math.sin(f * 0.5), neckZ: -0.05 }), "wink"); hold(B.cookie, "gran", "L"); aim(B.cookie, [0, 1, 0], [1, 0, 0]); H.actor(B.cookie); }
   B.cookie.updateMatrixWorld(true); const ck = B.cookie.localToWorld(new V3(0, 1.55, 0.2)); const cp = [ck.x - PX, ck.y, ck.z - PZ];
   B.ring.visible = t >= 0; B.ring.position.set(cp[0], cp[1], cp[2]); B.ring.scale.setScalar(t < 0 ? 0.01 : Math.max(0.01, 1.5 - 0.5 * outC(t / 8) + 0.06 * Math.sin(f * 0.5))); B.ring.updateWorldMatrix(true, false); H.actor(B.ring);
   // wide push-in (3354-3383), then a hard cut to a tight macro on the circled cookie
@@ -18,9 +18,9 @@ SH.push([3467, 3512, () => { set(-35, 48, 40); const cx = -29.5, cz = 58.5; rock
   cam(3467, 3511, [cx, 4.4, cz], [-31.6, 4.2, 46.0], 38, { push: 0.22, blur: 0.2 }); }]);
 // 94 (3512-3557) "Mom asked Grandma for the recipe.": the shop counter, Mom begging, hands together
 SH.push([3512, 3558, () => { set(OX + 400, OZ, 40); const [mx, , mz] = CN(-1.6, 0, 1.8);
-  // Mom is seen from Grandma's side of the counter (Grandma is behind the lens, so her question lands on Mom's face)
-  put("mom", mx, 0, mz, Math.PI + 0.12, idle({ shRX: -1.25, shRZ: -0.55, elR: -1.5, shLX: -1.25, shLZ: 0.55, elL: -1.5, neckX: 0.1, ...BZZ(0.2), ...react(3516, 0.6) }), "teary", { mouth: talk(f * 0.6) });
-  cam(3512, 3557, CN(lerp(-0.2, -1.2, sm(k01(3512, 3557))), 3.75, -6.3), CN(-1.6, 4.3, 1.8), 50, { push: 0.1, blur: 0.25 }); }]);
+  put("gran", ...CN(1.9, 0, -4.8), 0.0, idle({ shLZ: -0.2, shRZ: 0.2, ...react(3520, 0.4) }), "smile");
+  put("mom", mx + 0.7, 0, mz, 0.7, idle({ shRX: -0.75, shRZ: -0.4, elR: -1.7, shLX: -0.75, shLZ: 0.4, elL: -1.7, neckX: 0.1, ...BZZ(0.2), ...react(3516, 0.6) }), "teary", { mouth: talk(f * 0.6) });
+  cam(3512, 3557, CN(lerp(-1.3, -0.7, sm(k01(3512, 3557))), 4.8, 9.4), CN(-0.5, 4.3, -1.6), 54, { push: 0.1, blur: 0.25 }); }]);
 // 95 (3558-3603) "Grandma said, 'Buy a toothbrush.'": Grandma thumbs up over her shoulder at the brush wall, a wink
 SH.push([3558, 3604, () => { set(OX + 400, OZ, 40); const [gx, , gz] = CN(0.4, 0, -4.8);
   put("gran", gx, 0, gz, 0.0, idle({ shRZ: 1.7 * sm(k01(3562, 3574)), shRX: -0.15, elR: -1.2 * sm(k01(3562, 3574)), shLZ: -0.2, ...react(3560, 0.7) }), f > 3590 ? "wink" : "smile");
@@ -61,7 +61,7 @@ SH.push([3793, 3827, () => { set(-2, 12, 40); put("hex", -2, 0, 12, 0.12, idle({
 // 103 (3827-3869) "to the grave.": the whole town marches into the endless graveyards with shovels, the camera cranes up and away; hard cut
 SH.push([3827, 3870, () => { set(0, -6, 100); const k = k01(3827, 3869);
   const rowA = ["dad", "mom", "mayor", "lopezJ"], rowB = ["e1", "e2", "e3"], rowC = ["e4", "e5", "e6", "e7"];
-  const place = (keys, xs, z0, base) => keys.forEach((key, i) => { const z = z0 - 0.1 * (f - 3827);
-    put(key, xs[i], 0, z, Math.PI, walk(f * 0.3 + base + i, 0.85, { shRZ: 0.3, shRX: -0.3, elR: -1.5, shLZ: -0.1 }), "grin"); const sh = B.shovels[(base + i) % 14]; sh.scale.setScalar(0.62); hold(sh, key); aim(sh, [0, 1, -0.5], [1, 0, 0.05]); H.actor(sh); if (key[0] === "e") CULL.push([key, sh]); });
+  const place = (keys, xs, z0, base) => keys.forEach((key, i) => { const z = z0 - 0.14 * (f - 3827);
+    put(key, xs[i], 0, z, Math.PI, walk(0.174 * (f - 3827) + base + i, 0.85, { shRZ: 0.3, shRX: -0.3, elR: -1.5, shLZ: -0.1 }), "grin"); const sh = B.shovels[(base + i) % 14]; sh.scale.setScalar(0.62); hold(sh, key); aim(sh, [0, 1, -0.5], [1, 0, 0.05]); H.actor(sh); if (key[0] === "e") CULL.push([key, sh]); });
   place(rowA, [-8.4, -4.2, 0, 4.2], 18, 0); place(rowB, [-6.3, -2.1, 2.1], 13.2, 4); place(rowC, [-8.4, -4.2, 0, 4.2], 8.4, 7);
   path(3827, 3869, [-2.4, 8.5, 50], [-2.4, 15, 40], [-2.1, 4.6, -6], [-2.1, 4.6, -60], 56, 60, { blur: 0.2 }); cull(); }]);

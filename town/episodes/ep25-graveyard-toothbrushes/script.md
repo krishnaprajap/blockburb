@@ -128,10 +128,11 @@ Hex shocked, holding his 3-bristle toothbrush in front of the endless rows of to
 - **Weak spots (honest):** the clues are strong, so a sharp viewer may call Mrs. Bristle at ~0:45 (that becomes comments, but it can cost a little at the reveal);
   the frame-0 object is a crowd + a toothbrush, not one giant object with a word (the "GRAVEYARD 1 OF 10,000" sign carries the word).
 
-## Allowed contacts (allow.txt, every one intended)
-- Hex sits on his bed (bedroom, blanket, pillow) and talks to Steve the rock (sitting / hovering / touching the bedroom).
-- Grandma rocks in her rocker and works behind her counter and kitchen with the cookie jar (sitting / touching the rocker, the kitchen; the cookie in her hand and in the mayor's mouth).
-- Lopez's washer scrubs him at the sink (touching Lopez).
-- Everyone's held props sit in their fists (brush, shovel, cookie, cord, megaphone): the grip is inside the hand.
-- Hex's brush stays in his fist; Hex reaches the very last stone and Steve slides into its carved cracks (touching the last stone).
-- The plug sticks in the grass, the bald brushes land in the dirt, the stack of bristles tumbles onto the mayor (touching the ground / the mayor).
+## Allowed contacts (allow.txt, every one intended and limited to its shot's frames)
+- Bedroom, frames 1660-1760 and 3620-3730: Hex sits on his bed (blanket, pillow, lamp) and talks to Steve the rock (sitting / hovering / touching the bedroom).
+- Hill, frames 2445-2830: Hex climbs the ramp and stands on top of the hill (the checker does not know the ramp is a surface: "hovering").
+- Rocker, frames 1150-1300 and cookie bites 1365-1410: Grandma rocks in her rocker and holds the cookie jar scene's cookie; the mayor bites a cookie.
+- Kitchen 750-790 and washer 925-1035: Mom's kitchen props in her hands; Lopez's washer scrubs him at the sink.
+- Held props sit in the fist (the grip is inside the hand): Steve on Hex's palm 1570-1650, the mob's brushes 2355-2396, the megaphone 1835-1870, Hex's brush 2335-2395 / 2450-2495, the town's cookies at the mouth 3310-3355.
+- Last stone, frames 2495-2520 and 2735-2785: Hex reaches the very last stone; Steve slides into its carved cracks.
+- The plug sticks in the grass (610-642), the bald brushes land in the dirt (2254-2262), the stack of bristles tumbles onto the mayor (1350-1370).

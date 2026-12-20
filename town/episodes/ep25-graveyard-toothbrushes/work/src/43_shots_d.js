@@ -35,11 +35,11 @@ const dadBzz = (a, b, camf) => { const p = stoneXZ(0, 1);
 SH.push([1939, 1966, () => { set(8, 0, 40); dadBzz(1939, 1965, () => cam(1939, 1965, [24, 3.8, 3.4], [8.0, 4.4, 0.4], 42, { push: 0.15, shake: 0.55, blur: 0.25 })); }]);
 // 53 (1966-1998) "Mom went in circles.": the camera stands still in the middle, Mom runs round it, dizzy
 SH.push([1966, 1999, () => { set(-6, 20, 60); const a = 2.0 - (f - 1966) * 0.08, R = 7.2, cx = -9, cz = 18.5, mx = cx + R * Math.cos(a), mz = cz + R * Math.sin(a), ry = Math.atan2(Math.sin(a), -Math.cos(a));
-  put("mom", mx, 0, mz, ry, addPose(RUN(f * 0.85, { ...glanceTo(mx, mz, ry, cx, cz, 1.0), neckZ: 0.1 * Math.sin(f * 0.4) }), { shRX: -0.9, shRZ: 0.55, elR: -0.3 }), f > 1985 ? "worried" : "laugh"); hold(B.brushes[3], "mom"); aim(B.brushes[3], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[3]);
+  put("mom", mx, 0, mz, ry, addPose(RUN((f - 1966) * 0.42, { ...glanceTo(mx, mz, ry, cx, cz, 1.0), neckZ: 0.1 * Math.sin(f * 0.4) }), { shLX: -0.1, shLZ: -2.5, elL: -0.3, shRX: 0.7, shRZ: 0.35, elR: -0.3 }), f > 1985 ? "worried" : "laugh"); hold(B.brushes[3], "mom", "L"); aim(B.brushes[3], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[3]);
   cam(f, f + 1, [cx, 3.2, cz], [mx, 3.7, mz], 66, { push: 0, drift: 0, blur: 0.3 }); }]);
 // 54 (1999-2041) "They let Mr. Lopez out to help.": the bars rise, he steps out with a brush
 SH.push([1999, 2042, () => { set(-24, 28, 50); const up = sm(k01(2004, 2018)), w = sm(k01(2014, 2041)); B.jailBars.position.y = 8.2 * up; const z = lerp(24.4, 35, w);
-  put("lopezJ", -24.55, 0, z, 0.0, f < 2014 ? idle({ shRZ: 0.0, ...react(2006, 0.6) }) : walk(f * 0.3, 0.85, { shRZ: 1.0, elR: -1.5, neckY: 0.05 * Math.sin(f * 0.2) }), f < 2012 ? "worried" : "grin"); hold(B.brushes[0], "lopezJ"); aim(B.brushes[0], [0, 1, 0], [1, 0, 0.05]); H.actor(B.brushes[0]);
+  put("lopezJ", -24.55, 0, z, 0.0, f < 2014 ? idle({ shRZ: 0.0, ...react(2006, 0.6) }) : walk((z - 24.4) / 0.805, 0.85, { shRZ: 1.0, elR: -1.5, neckY: 0.05 * Math.sin(f * 0.2) }), f < 2012 ? "worried" : "grin"); hold(B.brushes[0], "lopezJ"); aim(B.brushes[0], [0, 1, 0], [1, 0, 0.05]); H.actor(B.brushes[0]);
   path(1999, 2041, [-24, 3.2, 40], [-23, 3.8, 51], [-24.5, 4.4, 26], [-24.5, 4.4, 34], 40, 42, { blur: 0.25 }); }]);
 // 55 (2042-2065) "For 3 days,": day 1, day 2, day 3: the bristle pile round Mom and Dad grows
 const pile = (n, cx, cz, r) => { const pool = B.fx.bristle; for (let i = 0; i < n; i++) { const m = pool[100 + i]; m.position.set(...P(cx + (hash(i, 21) - 0.5) * 2 * r, 0.15, cz + (hash(i, 22) - 0.5) * 2 * r)); m.rotation.set(0, hash(i, 23) * 6, HP); m.scale.set(1, 2.6, 1); m.visible = true; } };
@@ -81,21 +81,21 @@ SH.push([2301, 2335, () => { set(0, 6, 60);
   cam(f, f + 1, [0.2, 4.2, 14 + d], [0.2, 4.4, 14], fv, { push: 0, drift: 0, blur: 0.3 }); ar.forEach((k) => CULL.push([k, null])); cull(); }]);
 // 62 (2335-2356) "I ran.": Hex bursts into a run, straight at the lens
 SH.push([2335, 2357, () => { set(0, 22, 60); const k = k01(2335, 2356), z = 12 + 9 * k * k + 0.0, sp = 0.5 * Math.min(1, k * 3);
-  put("hex", 0.4 * Math.sin(k * 3), 0, z, 0.0 + 0.1 * Math.sin(k * 5), RUN(f * 0.95, { shRZ: 0.2, ...react(2336, 1.2) }), "horror", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
+  put("hex", 0.4 * Math.sin(k * 3), 0, z, 0.0 + 0.1 * Math.sin(k * 5), RUN((z - 12) / 1.37, { shRZ: 0.2, ...react(2336, 1.2) }), "horror", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
   cam(2335, 2356, [1.8, 1.7, z + 9.5], [0, 3.8, z], 52, { push: 0.0, shake: 0.2, blur: 0.25 }); }]);
 // 63 (2357-2394) "The whole town ran after me,": the mob charges, brushes up (a V behind Hex across the open plaza)
 SH.push([2357, 2395, () => { set(0, 10, 80); const t = f - 2357, lz = 46 + 0.5 * t;
-  put("hex", 0, 0, lz, 0.0, RUN(f * 0.95, { ...BZZ(0.3) }), "horror", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
+  put("hex", 0, 0, lz, 0.0, RUN((f - 2357) * 0.365, { ...BZZ(0.3) }), "horror", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
   const mob = [["dad", -4.0, -5.4], ["mom", 3.4, -5.8], ["e1", -3.0, -11.4], ["e2", 3.0, -12.2], ["e3", 0.0, -14.5], ["e4", -1.2, -18.0], ["e5", 3.0, -18.6]];
-  mob.forEach(([k, dx, dz], i) => { put(k, dx, 0, lz + dz, 0.0, RUN(f * 0.85 + i, { shRZ: 2.2, shRX: -0.2, elR: -0.7, shLZ: -0.5 }), "angry"); hold(B.brushes[(i * 3) % 24], k); aim(B.brushes[(i * 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 3) % 24]); if (k[0] === "e") CULL.push([k, B.brushes[(i * 3) % 24]]); });
+  mob.forEach(([k, dx, dz], i) => { put(k, dx, 0, lz + dz, 0.0, RUN((f - 2357) * 0.365 + i * 1.3, { shRZ: 2.2, shRX: -0.2, elR: -0.7, shLZ: -0.5 }), "angry"); hold(B.brushes[(i * 3) % 24], k); aim(B.brushes[(i * 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 3) % 24]); if (k[0] === "e") CULL.push([k, B.brushes[(i * 3) % 24]]); });
   cam(f, f + 1, [0.6, 9.6, lz + 10.0], [0, 2.6, lz - 3.2], 60, { push: 0, drift: 0, blur: 0.2, shake: 0.2 }); cull(); }]);
 // 64 (2395-2444) "and Dad went bzzzz the whole way.": a tracking shot ahead of the runners, Dad buzzing in front
 SH.push([2395, 2445, () => { set(0, -40, 100); const t = f - 2395, lz = -20 - 0.62 * t;
-  put("dad", 0.15, 0, lz, Math.PI, addPose(RUN(f * 0.85 + 1, { ...BZZ(0.9), ...glanceTo(0, lz, Math.PI, 0.2, lz - 18, 0.9) }), { shRX: -0.35, shRZ: 0.3, elR: -0.4 }), "laugh"); elec("dad", [0.4, 1, -0.2]);
-  [["e1", -0.55, 6.2], ["e2", 0.55, 12.4], ["e3", -0.55, 18.6]].forEach(([k, dx, dz], i) => { CULL.push([k, B.brushes[(i * 5 + 3) % 24]]); put(k, dx, 0, lz + dz, Math.PI, RUN(f * 0.85 + i * 1.7, { shRZ: 2.1, elR: -0.7, ...glanceTo(dx, lz + dz, Math.PI, 0.2, lz - 18, 0.8) }), "angry"); hold(B.brushes[(i * 5 + 3) % 24], k); aim(B.brushes[(i * 5 + 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 5 + 3) % 24]); });
+  put("dad", 0.15, 0, lz, Math.PI, addPose(RUN((f - 2395) * 0.45 + 1, { ...BZZ(0.9), ...glanceTo(0, lz, Math.PI, 0.2, lz - 18, 0.9) }), { shRX: -0.35, shRZ: 0.3, elR: -0.4 }), "laugh"); elec("dad", [0.4, 1, -0.2]);
+  [["e1", -0.55, 6.2], ["e2", 0.55, 12.4], ["e3", -0.55, 18.6]].forEach(([k, dx, dz], i) => { CULL.push([k, B.brushes[(i * 5 + 3) % 24]]); put(k, dx, 0, lz + dz, Math.PI, RUN((f - 2395) * 0.45 + i * 1.7, { shRZ: 2.1, elR: -0.7, ...glanceTo(dx, lz + dz, Math.PI, 0.2, lz - 18, 0.8) }), "angry"); hold(B.brushes[(i * 5 + 3) % 24], k); aim(B.brushes[(i * 5 + 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 5 + 3) % 24]); });
   cam(f, f + 1, [0.0, 5.4, lz - 11.5], [0.0, 3.6, lz + 3.5], 54, { push: 0, drift: 0, blur: 0.25, shake: 0.35 }); cull(); }]);
 // 65 (2445-2518) "Up the hill, to the very last grave.": Hex climbs the ramp, the camera cranes up with him, the town stops at the foot
 SH.push([2445, 2519, () => { set(0, -150, 80); const k = sm(k01(2450, 2502)), z = lerp(-132, -166.4, k), y = hillY(z) + 0.28, pant = k01(2502, 2518) > 0 ? 1 : 0;
-  put("hex", 0, y, z, Math.PI, k < 1 ? RUN(f * 0.95, { shLZ: -0.1 }) : idle({ waistX: 0.18 + 0.04 * Math.sin(f * 0.5), neckX: 0.2, bob: 0.03 * Math.sin(f * 0.5), shRX: -0.4, elR: -0.9 }), k < 1 ? "horror" : "worried"); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
+  put("hex", 0, y, z, Math.PI, k < 1 ? RUN(k * 30.1, { shLZ: -0.1 }) : idle({ waistX: 0.18 + 0.04 * Math.sin(f * 0.5), neckX: 0.2, bob: 0.03 * Math.sin(f * 0.5), shRX: -0.4, elR: -0.9 }), k < 1 ? "horror" : "worried"); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
   ["dad", "mom", "mayor", "lopezJ", "e1", "e2", "e3", "e4"].forEach((key, i) => { const x = -9 + i * 2.6, zz = -124 - (i % 3) * 2.6; put(key, x, 0, zz, Math.PI, idle({ shRZ: 2.2, elR: -0.7, bob: 0.04 * Math.abs(Math.sin(f * 0.3 + i)) }), "angry"); hold(B.brushes[(i * 3) % 24], key); aim(B.brushes[(i * 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 3) % 24]); });
   path(2445, 2518, [17, 5.4, -132], [5, 21.0, -153], [0, 4.6, -139], [0, 17.4, -168], 52, 48, { blur: 0.25 }); }]);

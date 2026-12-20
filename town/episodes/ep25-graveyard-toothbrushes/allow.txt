@@ -1,25 +1,34 @@
-# one regex per line = an INTENDED contact/pose (also in script.md "Allowed contacts").
-# Hex sits on his bed (the bedroom: bed, blanket, pillow) and talks to Steve the rock: the story.
-hex sitting
-hex hovering
-hex into bedroom
-hex lying
-# Grandma rocks in her rocker and stands behind her counter / kitchen with the cookie jar: the story.
-gran sitting
-gran into rocker
-cookie into gran
-cookie into mayor
-prop into kitchen
-# Lopez's washer rubs his back at the sink while he brushes the stones: the story.
-washer into lopez
-# Held props sit in the fist (the grip is inside the hand), the town brushes, bites cookies, holds shovels.
-prop into (hex|mom|dad|mayor|lopezJ|gran|e[0-9]+)
-hexbrush into hex
-# Hex reaches the very last stone, Steve slides into its carved cracks: the story.
-hex into laststone
-hexbrush into laststone
-prop into laststone
-# The plug sticks in the grass, the bald brushes land in the dirt, the stack of bristles tumbles on the mayor: the story.
-prop in the ground
-bristlestack in the ground
-bristlestack into mayor
+# one regex per line = an INTENDED contact/pose, each limited to its shot's frames (also in script.md "Allowed contacts").
+# Hex sits on his bed in the bedroom (blanket, pillow, lamp) and talks to Steve the rock: the story.
+^f(166[0-9]|167[0-9]|168[0-9]|169[0-9]|170[0-9]|171[0-9]|172[0-9]|173[0-9]|174[0-9]|175[0-9]|1760) hex (sitting|hovering|into bedroom)
+^f(362[0-9]|363[0-9]|364[0-9]|365[0-9]|366[0-9]|367[0-9]|368[0-9]|369[0-9]|370[0-9]|371[0-9]|372[0-9]|3730) hex (sitting|hovering|into bedroom)
+# Hex climbs the hill ramp and stands on its top (the checker does not know the ramp is a surface): the story.
+^f(2445|2446|2447|2448|2449|245[0-9]|246[0-9]|247[0-9]|248[0-9]|249[0-9]|25[0-9][0-9]|26[0-9][0-9]|27[0-9][0-9]|280[0-9]|281[0-9]|282[0-9]|2830) hex hovering
+# Grandma rocks in her rocker (the cookie jar scene) and holds the cookie: the story.
+^f(115[0-9]|116[0-9]|117[0-9]|118[0-9]|119[0-9]|120[0-9]|121[0-9]|122[0-9]|123[0-9]|124[0-9]|125[0-9]|1260) gran (sitting|into rocker)
+^f(1165|1166|1167|1168|1169|117[0-9]|118[0-9]|119[0-9]|120[0-9]|121[0-9]|122[0-9]|123[0-9]|124[0-9]|1250|1251|1252|1253|1254|1255) prop into gran
+^f(125[0-9]|126[0-9]|127[0-9]|128[0-9]|129[0-9]|1300) cookie into gran
+^f(338[0-9]|339[0-9]|340[0-9]|3410|3411|3412|3413|3414|3415) prop into gran
+# The mayor takes a bite of Grandma's cookie; he holds the megaphone: the story.
+^f(1365|1366|1367|1368|1369|137[0-9]|138[0-9]|139[0-9]|140[0-9]|1410) cookie into mayor
+^f(1835|1836|1837|1838|1839|184[0-9]|185[0-9]|186[0-9]|1870) prop into mayor
+# Mom's kitchen (the washer / the kitchen props in her hands) and Lopez's washer: the story.
+^f(75[0-9]|76[0-9]|77[0-9]|78[0-9]|790) prop into kitchen
+^f(925|926|927|928|929|93[0-9]|94[0-9]|95[0-9]|96[0-9]|97[0-9]|98[0-9]|99[0-9]|100[0-9]|101[0-9]|102[0-9]|1030|1031|1032|1033|1034|1035) washer into lopez
+# Held props sit in the fist (the grip is inside the hand): Steve on Hex's palm, the brush, the cord, the mob's brushes.
+^f(157[0-9]|158[0-9]|159[0-9]|160[0-9]|161[0-9]|162[0-9]|163[0-9]|164[0-9]|1650) prop into hex
+^f(266[0-9]|267[0-9]|268[0-9]|269[0-9]|270[0-9]|271[0-9]|272[0-9]|273[0-9]|2740) prop into hex
+^f(316[0-9]|3170) prop into hex
+^f(2335|2336|2337|2338|2339|234[0-9]|235[0-9]|236[0-9]|237[0-9]|238[0-9]|2390|2391|2392|2393|2394|2395) hexbrush into hex
+^f(245[0-9]|246[0-9]|247[0-9]|248[0-9]|2490|2491|2492|2493|2494|2495) hexbrush into hex
+^f(1995|1996|1997|1998|1999|200[0-9]|2010|2011|2012|2013|2014|2015) prop into lopezJ
+^f(2355|2356|2357|2358|2359|236[0-9]|237[0-9]|238[0-9]|2390|2391|2392|2393|2394|2395|2396) prop into (mom|dad|e[0-9]+)
+# The whole town bites Grandma's free cookie (cookies held at the mouth): the story.
+^f(331[0-9]|332[0-9]|333[0-9]|334[0-9]|3350|3351|3352|3353|3354|3355) prop into (dad|mom|mayor|lopezJ|e[0-9]+)
+# Hex reaches the very last stone; Steve slides into its carved cracks: the story.
+^f(2495|2496|2497|2498|2499|250[0-9]|251[0-9]|2520) (hex|hexbrush) into laststone
+^f(2735|2736|2737|2738|2739|274[0-9]|275[0-9]|276[0-9]|277[0-9]|2780|2781|2782|2783|2784|2785) prop into laststone
+# The plug sticks in the grass, the bald brushes land in the dirt, the stack of bristles tumbles onto the mayor: the story.
+^f(61[0-9]|62[0-9]|63[0-9]|640|641|642) prop in the ground
+^f(2254|2255|2256|2257|2258|2259|2260|2261|2262) prop in the ground
+^f(135[0-9]|136[0-9]|1370) bristlestack (in the ground|into mayor)
