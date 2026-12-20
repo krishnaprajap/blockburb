@@ -771,7 +771,7 @@ SH.push([2066, 2105, () => { set(0, 12, 80); dogAt(0, 8.8, 11.5, -1.9, 0.6); dog
 // 57 (2105-2154) "Mrs. Bristle sold out in an hour.": SOLD OUT over the door, coins flying
 SH.push([2105, 2155, () => { set(16, -14, 50); const t = f - 2114; B.soldout.visible = t >= 0; B.soldout.scale.setScalar(t < 0 ? 0.01 : 1 + 0.3 * spring(t, 0.55, 0.13) - 0.3 * Math.max(0, 1 - t / 3)); H.actor(B.soldout);
   put("gran", 14.4, 0, -19.2, 0.0, idle({ shLZ: -1.0, shRZ: 1.0, elL: -0.6, elR: -0.6, shLX: -0.3, shRX: -0.3, ...react(2116, 1.0) }), "laugh"); for (const t0 of [2116, 2124, 2132, 2140, 2148]) bits("spark", t0, [14.4, 7.4, -18.8], { n: 14, up: 9, spread: 6, life: 24, size: 0.9, floor: 0.2 });
-  path(2105, 2154, [23, 6.4, 2], [19.4, 5.9, -5.5], [15.2, 4.6, -21], [15.2, 4.4, -20.6], 52, 48, { blur: 0.25 }); }]);
+  path(2105, 2154, [23, 7.2, 2], [19.8, 7.0, -5.5], [15.2, 4.6, -21], [15.2, 4.4, -20.6], 52, 48, { blur: 0.25 }); }]);
 // 58 (2155-2201) "We cleaned every grave but one,": dolly down the sparkling clean rows towards the hill
 SH.push([2155, 2202, () => { set(0, -50, 100); const k = k01(2155, 2201);
   path(2155, 2201, [0, 2.8, 36], [0, 4.2, -88], [0, 3.8, -20], [0, 8.6, -150], 56, 54, { blur: 0.15, ease: (x) => x });
@@ -982,7 +982,7 @@ SH.push([3604, 3624, () => { set(OX + 400, OZ, 40); const [mx, , mz] = CN(-1.6, 
 // 97 (3624-3663) "Gary's in a frame on my wall.": from Hex's face in bed to the gold frame on the wall
 SH.push([3624, 3664, () => { set(OX, OZ, 40); put("hex", ...BD(-2.6, 3.0, -3.4), 0.0, idle({ hipLX: -1.5, hipRX: -1.5, knL: 0.1, knR: 0.1, waistX: -0.04, shLX: -0.25, shRX: -0.25, elL: -0.5, elR: -0.5, shRZ: 0.2, shLZ: -0.2, neckY: 0.5 * sm(k01(3626, 3640)), ...react(3626, 0.4) }), "smile", { mouth: talk(f) });
   bits("spark", 3640, BD(7.2, 7.4, -7.0), { n: 20, up: 4, spread: 5, life: 26, size: 0.5, floor: 4 });
-  path(3624, 3663, BD(-6.5, 5.2, 8.5), BD(3.8, 6.6, 3.4), BD(-2.6, 5.0, -3.4), BD(7.2, 7.2, -7.4), 40, 36, { blur: 0.3, mood: "amber" }); }]);
+  path(3624, 3663, BD(-6.5, 5.2, 8.5), BD(3.8, 6.6, 3.4), BD(-2.6, 5.0, -3.4), BD(7.2, 7.2, -7.4), 40, 36, { blur: 0.3, mood: "amber", ease: (k) => k < 0.2 ? 0 : k > 0.6 ? 1 : sm((k - 0.2) / 0.4) }); }]);
 // 98 (3664-3693) "Steve's still a little mossy.": Steve, moss on his head, sulking on the bedside
 const steveBed = (ry = 0, near = false) => { const p = near ? BD(-0.7, 4.32, -2.3) : BD(2.5, 3.6, -5.0); steveAt(PX + p[0], p[1], PZ + p[2], ry); };
 SH.push([3664, 3694, () => { set(OX, OZ, 40); steveBed(-0.25); B.steveMoss.visible = true; B.steveBrows.visible = true; steveBlink(5); steveLook(-0.6, -0.3);

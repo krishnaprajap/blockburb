@@ -20,13 +20,13 @@
 ^f(266[0-9]|267[0-9]|268[0-9]|269[0-9]|270[0-9]|271[0-9]|272[0-9]|273[0-9]|2740) prop into hex
 ^f(316[0-9]|3170) prop into hex
 ^f(2335|2336|2337|2338|2339|234[0-9]|235[0-9]|236[0-9]|237[0-9]|238[0-9]|2390|2391|2392|2393|2394|2395) hexbrush into hex
-^f(245[0-9]|246[0-9]|247[0-9]|248[0-9]|2490|2491|2492|2493|2494|2495|2496|2497|2498|2499|2500) hexbrush into hex
+^f(24[5-9][0-9]|250[0-5]) hexbrush into hex
 ^f(1995|1996|1997|1998|1999|200[0-9]|2010|2011|2012|2013|2014|2015) prop into lopezJ
 ^f(2355|2356|2357|2358|2359|236[0-9]|237[0-9]|238[0-9]|2390|2391|2392|2393|2394|2395|2396) prop into (mom|dad|e[0-9]+)
 # The whole town bites Grandma's free cookie (cookies held at the mouth): the story.
 ^f(331[0-9]|332[0-9]|333[0-9]|334[0-9]|3350|3351|3352|3353|3354|3355) prop into (dad|mom|mayor|lopezJ|e[0-9]+)
 # Hex reaches the very last stone; Steve slides into its carved cracks: the story.
-^f(2495|2496|2497|2498|2499|250[0-9]|251[0-9]|2520) (hex|hexbrush) into laststone
+^f(249[5-9]|25[0-3][0-9]|2540) (hex|hexbrush) into laststone
 ^f(2735|2736|2737|2738|2739|274[0-9]|275[0-9]|276[0-9]|277[0-9]|2780|2781|2782|2783|2784|2785) prop into laststone
 # The plug sticks in the grass, the bald brushes land in the dirt, the stack of bristles tumbles onto the mayor: the story.
 ^f(61[0-9]|62[0-9]|63[0-9]|640|641|642) prop in the ground

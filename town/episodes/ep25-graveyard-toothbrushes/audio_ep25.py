@@ -38,7 +38,8 @@ def madd(y, x, t, g=1.0):   # add mono x into mono y at t seconds
     if m > 0: y[i:i + m] += g * x[:m]
 
 # ---------------------------------------------------------------- music: the owner's song, or the original loop made here
-USE_SONG = True; TRACK = "numbers"
+NO_MUSIC = os.environ.get("EP25_MUSIC") == "none"   # render with NO background music at all (voice + sound effects only)
+USE_SONG = not NO_MUSIC; TRACK = "numbers"
 BPM = 112; BEAT = 60.0 / BPM; BAR = 4 * BEAT
 def hz(n): return 440.0 * 2 ** ((n - 69) / 12.0)
 _pl, _bs = {}, {}
@@ -76,7 +77,8 @@ if USE_SONG:
     mus *= 10 ** ((gated_db(music_bed[:, :ns(16.0)]) + 1.5 - gated_db(mus)) / 20); mus += music_bed
     def K(f0, fr): return in_key(f0, F(fr), music_bed)   # a pitched SFX snapped into the song's key at that frame
 else:
-    for a, b in SECTIONS: mus += music(a, b)
+    if not NO_MUSIC:
+        for a, b in SECTIONS: mus += music(a, b)
     mus = convolve_st(mus, make_ir(1.2, 5))[:, :N] * 0.35 + mus
     def K(f0, fr): return f0
 

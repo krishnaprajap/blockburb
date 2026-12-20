@@ -9,7 +9,7 @@ PY="${PYTHON:-python3}"   # render.ps1 passes the real python path (Windows has 
 "$PY" "$E/finish_audio.py"
 NF=$("$PY" -c "import json; print(json.load(open('episode.json'))['frames'])" 2>/dev/null || ls frames/f*.jpg | wc -l)   # episode.json, not ls: old frames past the end must not get in
 NAME=$(printf '%s' "$TITLE" | tr ' ' '_' | tr -d '<>:"/\\|?*' | sed 's/[._]*$//')   # file name Windows accepts: no < > : " / \ | ? *, no trailing dot
-OUT="out/$NAME.mp4"                                                                 # (v1.04 "You Laughed? You Lost." stopped the PC at step 6)
+OUT="out/$NAME${VSUFFIX:-}.mp4"                                                                 # (v1.04 "You Laughed? You Lost." stopped the PC at step 6)
 # JPEG frames are full range; newer ffmpeg (the PC) kept that = a "yuvj420p" video some phones show too contrasty. Always standard (tv) range:
 RANGE="scale=in_range=pc:out_range=tv,format=yuv420p"; VF=()
 if [ "${CAPTIONS:-1}" != "0" ] && [ -f work/words.json ]; then
@@ -17,7 +17,7 @@ if [ "${CAPTIONS:-1}" != "0" ] && [ -f work/words.json ]; then
   mkdir -p work/fonts; cp "$E/web/Anton.ttf" work/fonts/   # bundle the caption font so it works on any PC (Windows had no Anton -> fallback font)
   VF=(-vf "ass=work/captions.ass:fontsdir=work/fonts,$RANGE")
 else
-  OUT="out/$NAME-clean.mp4"; echo "captions: off"; VF=(-vf "$RANGE")
+  OUT="out/$NAME${VSUFFIX:-}-clean.mp4"; echo "captions: off"; VF=(-vf "$RANGE")
 fi
 mkdir -p out
 ffmpeg -y -loglevel error -framerate 30 -i frames/f%04d.jpg -i work/final.wav -map 0:v -map 1:a "${VF[@]}" \

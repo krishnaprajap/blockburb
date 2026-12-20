@@ -133,6 +133,6 @@ Hex shocked, holding his 3-bristle toothbrush in front of the endless rows of to
 - Hill, frames 2445-2830: Hex climbs the ramp and stands on top of the hill (the checker does not know the ramp is a surface: "hovering").
 - Rocker, frames 1150-1300 and cookie bites 1365-1410: Grandma rocks in her rocker and holds the cookie jar scene's cookie; the mayor bites a cookie.
 - Kitchen 750-790 and washer 925-1035: Mom's kitchen props in her hands; Lopez's washer scrubs him at the sink.
-- Held props sit in the fist (the grip is inside the hand): Steve on Hex's palm 1570-1650, the mob's brushes 2355-2396, the megaphone 1835-1870, Hex's brush 2335-2395 / 2450-2500, the town's cookies at the mouth 3310-3355, Mrs. Bristle's recipe cookie in her raised hand 3360-3420.
-- Last stone, frames 2495-2520 and 2735-2785: Hex reaches the very last stone; Steve slides into its carved cracks.
+- Held props sit in the fist (the grip is inside the hand): Steve on Hex's palm 1570-1650, the mob's brushes 2355-2396, the megaphone 1835-1870, Hex's brush 2335-2395 / 2450-2505, the town's cookies at the mouth 3310-3355, Mrs. Bristle's recipe cookie in her raised hand 3360-3420.
+- Last stone, frames 2495-2540 and 2735-2785: Hex reaches the very last stone; Steve slides into its carved cracks.
 - The plug sticks in the grass (610-642), the bald brushes land in the dirt (2254-2262), the stack of bristles tumbles onto the mayor (1350-1370).
