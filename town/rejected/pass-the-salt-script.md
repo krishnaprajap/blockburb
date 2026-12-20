@@ -1,5 +1,5 @@
 # TOWN Ep26 · "In This Town, Passing the Salt Takes 300 Years" · working title "Pass the Salt"
-**STATUS: v1 for the owner's OK (20 Dec 2026).** The owner: "make something new then / learn from the ketchup video and make a new script" (Ep24 at 25K in 1 day 11 h; Ep25 at 1.3K in 5 h).
+**STATUS: REJECTED by the owner (20 Dec 2026: "nah bro give something good").** Was v1 for the owner's OK. The owner: "make something new then / learn from the ketchup video and make a new script" (Ep24 at 25K in 1 day 11 h; Ep25 at 1.3K in 5 h).
 The owner's potato-fries seed was dropped first: ytcheck found "a mountain of potatoes... and everybody peels them" several times. **Format: LONG** (rule 17; `town/FORMAT-LONG.md`). It builds on **Ep24**: one giant, instantly known object with its word readable (SALT), a 300-year town job, Dad + Mom + Grandma gags, Steve's nod, a world twist with a first-shot clue, callbacks, a last line that echoes line 1.
 Title 46 characters (postcheck ≤ 60).
 
