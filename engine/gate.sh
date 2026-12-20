@@ -4,6 +4,8 @@
 # and render.ps1 on the PC refuses to render a version that did not pass the render gate.
 #   0 selftest   the checks must still catch every planted mistake (engine/selftest; re-runs only when the engine changed, ~40 s)
 #   1 hook       voice at frame 0, first sentence by ~2 s, hook 65+, sound hit, end on the last line, captions, owner's voice notes
+#                (+ the format: "long" 100-140 s, "loop" 15-30 s with a hard cut, "music")
+#   1c post      post.md (once written): title, hashtags spelled right, footer, the pinned one-tap choice, no parts / subscribe ask (postcheck.py)
 #   2 frames     clips (characters, props, walls, feet, floating) + look (head/body cut, hidden faces, UI zones, captions over faces,
 #                blob in front of the lens, giants, sitting/lying, feet in wide shots, void, mirrored labels, hook text 3-6 words,
 #                motion in the first 0.4 s, end card <= 1 s) + the owner's notes (checks.txt). stills = every 2nd frame, render = EVERY frame
@@ -41,6 +43,12 @@ while IFS= read -r l; do case "$l" in note:*) OK_NOTE+=("$l");; *" problems") ;;
 # 1b frame 0 (RULE 15, 13 Dec 2026: episode.json "bright0": true): bright + colourful first 2 s, measured; the line-1 caption at 0.0 s
 python3 "$E/frame0check.py" . > work/frame0.txt 2>&1
 while IFS= read -r l; do case "$l" in note:*) OK_NOTE+=("$l");; "") ;; *) RED+=("$l");; esac; done < work/frame0.txt
+
+# 1c post pack (postcheck.py, owner 20 Dec 2026): once post.md exists, every packaging rule (title, hashtags spelled right, footer,
+#    the pinned one-tap choice, no parts, no subscribe ask, checks.txt nopost) must pass; before that it is only a note
+python3 "$E/postcheck.py" . > work/post.txt 2>&1
+grep -qE "^[0-9]+ problems" work/post.txt || RED+=("POST CHECK CRASHED: $(tail -2 work/post.txt | tr '\n' ' ')")
+while IFS= read -r l; do case "$l" in note:*) OK_NOTE+=("$l");; *" problems") ;; "") ;; *) RED+=("$l");; esac; done < work/post.txt
 
 # 2 frames (+ owner's notes)
 if [ "$MODE" = render ]; then FR="0-$((NF - 1)):1"; else FR="0-$((NF - 1)):2"; fi

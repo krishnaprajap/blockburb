@@ -72,7 +72,9 @@ so we learn which box moved it.
 - [ ] The first sentence is a plain fact (no `?`, no "If..."), done by ~2 s, and it passes the cold-viewer test.
 - [ ] The 2-SECOND TEST passes 9/9 (above): frame 0 = the strange thing big + a face reacting (eyes open), bright and measured, no hook-text box
       (13 Dec 2026) + an on-topic sound at 0.0 s; the package is written in script.md and its stars in checks.txt.
-- [ ] EU + LAB: 200-220 words in flowing ~9-word sentences (55-59 s, strictly under 59.5 s; the gate needs 3.4+ words/s from TOWN ep07 / EU v1.05).
+- [ ] The format (owner, 20 Dec 2026, CLAUDE.md rule 17; the 55-59 s length is retired): LOOP = 50-90 words, 17-26 s, ONE absurd picture with a mom or dad, a hard cut ON the payoff
+  (`town/FORMAT-LOOP.md`); LONG (TOWN) = 430-500 words, 1:55-2:10 (`town/FORMAT-LONG.md`). Flowing ~9-word sentences; the gate checks each format's length + pace.
+- [ ] The pinned comment is written WITH the script: a one-tap choice the story sets up (a side to take, a yes/no about your own family), not "did you spot it?".
       **TOWN (owner, 20 Dec 2026): the LONG format, `town/FORMAT-LONG.md`: 430-500 words, 1:55-2:10, 3.7-4.0 words/s, its beat map line by line
       (each beat's time written next to the script line), episode.json `"format": "long"`.**
 - [ ] EU + LAB: exact numbers, 3+ proofs, a countdown or escalation, and 3 planted clues, all paid off (listed back) at the end. The last line echoes the first.

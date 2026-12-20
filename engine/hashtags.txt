@@ -1,0 +1,23 @@
+// postcheck.py: hashtags that are always spelled right (one per line, no #). A tag not on this list must have its word in the title/description.
+// Add a new evergreen tag here only after checking its spelling.
+shorts
+animation
+animated
+cartoon
+story
+storytime
+funny
+funnyvideos
+comedy
+roblox
+robloxstory
+robloxanimation
+blocky
+blockburb
+inthistown
+family
+dad
+mom
+christmas
+newyear
+halloween

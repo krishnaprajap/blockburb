@@ -2,6 +2,30 @@
 Target: "Stayed to watch" **90%** (owner, 10 Dec 2026; was 75-80%+): GO VIRAL in CLAUDE.md + the 2-SECOND TEST in `hq/script-school/PROCESS.md`.
 TOWN rows: start Notes with the group [anime] / [movie-tv] / [original] (owner's 15-video test, `town/README.md`).
 
+## 20 Dec 2026: snapshot, the HIT RATE, the TEST LOG (CLAUDE.md rule 17; full data: `hq/CHANNEL_ANALYSIS-2026-12-20.md`)
+Channel at 19 days: 16 Shorts, ~58.5K views, **83 subs** (57 on 17 Dec), 63.4% stayed, Shorts feed 95.1%, search 3.7%, **99% new viewers** (nobody returns yet),
+likes ~0.9% of views, **comments ~1 per 1,000 views**. Audience: India 32%, US 21%, Philippines 7%; age 35-44 biggest (36%); phone 46%, TV 39% (co-view 1.56: families).
+
+| Format | Videos | Avg views | Median | Best |
+|---|---|---|---|---|
+| LOOP 17-29 s | 6 | **5.6K** | 3.7K | dance 14.0K (+30 subs), 300 Dads 8.4K, Monster Eats One Dad 4.9K |
+| 50-60 s story (RETIRED) | 9 | 1.9K | 1.6K | Mom's Battery 3.7K |
+| LONG 2:07 | 1 | 9.2K in 1 day | - | Ketchup: 78.7% stayed, +31 subs (the most subs per view: ~0.34%) |
+
+**The hit rate = the main number.** A hit = 5K+ views within 7 days (~2.5x the channel's ~2K median). Now **3 of 16** (dance, 300 Dads, Ketchup). Target: 1 in 3.
+Update this line every week: `hits / videos posted` + the week's own rate.
+
+### Test log (each test: the video, then its numbers at 48 h and 7 days; never judge one video alone)
+| # | Test (from the analysis's H1-H6, fitted to our rules) | Videos | 48 h | 7 d | Result |
+|---|---|---|---|---|---|
+| T0 | Ketchup keeps growing after day 1 (re-check 21-22 Dec) | Ep24 `saV0Tnbj0G0` | | | |
+| T1 | LONG vs LOOP vs the old 50-60 s: views + subs per 1,000 views (H1, H3) | every video from 21 Dec | | | |
+| T2 | A returning star / world in a NEW standalone story beats the ~2K median (H2 without "Part 2") | the monster (no Santa hat), the ketchup world | | | |
+| T3 | The pinned one-tap choice lifts comments above 1 per 1,000 views | every video from 21 Dec | | | |
+| T4 | Christmas demand drops after 25 Dec (H6): loops after vs before | the first 3 loops after 25 Dec | | | |
+| T5 | The standard footer + clean packaging lifts subs per 1,000 views (H4) | every video from 21 Dec | | | |
+Not tested: subtitles (H5): our captions are burned in; Studio's "94% no subtitles" only means viewers didn't turn CC on.
+
 | Episode | Posted | Stayed to watch | Swiped away | Notes |
 |---|---|---|---|---|
 | v1.01 Shadow Check (Town) | 2 Dec 2026 | 60.7% | 39.3% | Last 28 days, YouTube. Too low: opening must stop the scroll harder. |

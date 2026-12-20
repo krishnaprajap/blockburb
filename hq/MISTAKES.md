@@ -19,6 +19,9 @@ The gate runs, in order:
    captions** (real caption boxes, same font metrics as the burn-in), panels in the caption band, void outside the set, mirrored labels,
    hook text 3-6 words at frame 0, motion in the first 0.4 s, captions too wide / 3+ lines, end card longer than 1 s.
    NOTES the owner's notes as rules in the episode's `checks.txt` (`absent|present|face|star <who> <frames>`, `noexpr`, `notext "<regex>"`, `nosay "<regex>"`; `star` = the 2-second test, F3).
+1c. **Post pack** (`postcheck.py`, 20 Dec 2026, section J): once post.md exists: title ≤ 60 characters with no hashtag, 1-3 hashtags spelled right
+   (`engine/hashtags.txt` or the word is in the text), the standard footer, the pinned comment = a one-tap choice, no "Part 2", no subscribe ask, `nopost` twist words.
+   The format (episode.json `"format"`): `long` 100-140 s, `loop` 15-30 s with a hard cut (≤ 0.6 s after the last word), `music`.
 3. **allow.txt**: only intended contacts/poses pass (one regex per line, also written in `script.md`).
 4. **Changes since the owner's OK**: after the owner OKs stills run `bash ../../../engine/approve.sh` (saves `approved/`, commit it).
    From then on the gate re-renders those frames and lists every changed one + `work/changes.jpg` (before | after).
@@ -219,3 +222,15 @@ Patch's pointing arm; a lower camera hid the landing behind a plant. After every
 - What happened: step 7 ran `git commit` with nothing to save (a test's `out/` never goes to GitHub), and git printed the PC's leftover files in red under the green DONE lines; the owner read it as an error.
 - Fix: step 7 commits only when `out/` changed; pull + push run quiet; npm's `engine/package.json` + `package-lock.json` (made by step 0) are ignored.
 - Rule: **what the PC prints after a GREEN render must look GREEN. Red text only when something is really wrong.**
+
+## 🔴 J. PACKAGING + FORMAT (found by the channel analysis, 20 Dec 2026: `hq/CHANNEL_ANALYSIS-2026-12-20.md`)
+**🔴 J1. A title cut off by its own hashtags (Santa Shakes Our Whole Town, 13 Dec 2026).** Typed at upload: "...Every Christmas #roblox #robloxstory #christmas a".
+- Fix: `postcheck.py` (gate step 1c): title ≤ 60 characters, no "#" in it; hashtags only in the description. Owner: paste the title from post.md, never retype it.
+**🔴 J2. A hashtag typo on our top Short (#cristmas on A 17-Foot Monster Out-Danced My Dad).**
+- Fix: every hashtag must be on `engine/hashtags.txt` or its word must be in the title/description (the selftest plants #cristmas).
+**🔴 J3. A promise never kept: You Laugh, You Lose said "Part 1 of 3"; Parts 2-3 were never made.** 99% of viewers are new: parts lose them.
+- Fix: rule 9 (no parts) is now checked in the post pack too ("Part 2", "1 of 3", "next part" = RED); the posted text is fixed (`hq/METADATA-FIXES.md`).
+**🔴 J4. Kept making the weakest format.** 9 of 16 Shorts were 50-60 s "strange rule" statements (avg 1.9K views) while the 17-29 s loops averaged 5.6K.
+- Fix: CLAUDE.md rule 17: two formats only (LONG + LOOP, `town/FORMAT-LOOP.md`); the gate checks `"format": "loop"`. Every pitch names its format.
+**🔴 J5. Pinned questions nobody answers (~1 comment per 1,000 views).** "Did you spot it…?" asks for effort.
+- Fix: the pinned comment = a one-tap choice ("Ketchup or mayo?"), written with the script; postcheck checks it.

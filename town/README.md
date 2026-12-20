@@ -16,6 +16,9 @@ Job: take a share of the views from a proven viral format.
 Every TOWN video = Ep24's recipe: 1:55-2:10, 430-500 words, its beat map, frame 0, sound, cover and post pack (Ep24 = 78.5% stayed, 8.7K in 21 h, our best ever).
 The anchor rule below still holds inside it.
 
+## Format: THE LOOP (owner, 20 Dec 2026) -> `FORMAT-LOOP.md`
+17-26 s, ONE absurd picture with a mom or dad, a hard cut on the payoff (the dance Short 14K, Monster Eats One Dad 4.9K). The week = 3 LONG + 4 LOOP (CLAUDE.md rule 17).
+
 ## Format: the ANCHOR RULE (owner, 10 Dec 2026; replaces the 6 Dec "rule + but mine + twist" template)
 Owner: "Not limited to In this town with a twist and an ending. Any idea in the niche that works and is unique: any story, any twist.
 It just has to start with In this town and be viral: it has to hook people like an anchor to the video."
@@ -32,8 +35,8 @@ It just has to start with In this town and be viral: it has to hook people like 
   anime / movie / TV tropes), the structure, the twist or no twist. The reel formula (rule + "mine", 3-4 proofs, countdown, clues listed
   back, echo) is now ONE toolbox, not the template: a one-night race, a search, a real-time countdown, a whodunit or an escalation all work.
 - **Still law (our numbers proved it):** GO VIRAL 1-3 (frame 0 = the strange thing + a strong face + 3-6 words of hook text + an SFX hit;
-  voice from frame 0), the picture shows what the voice says, 55-59 s, ONE complete story, no CTA (the question goes in the pinned comment),
-  Hex narrates in first person and stars, TOWN cast only, hook test 3/3 + quality / uniqueness 95+ (`hq/script-school/PROCESS.md`, TOWN rubric), 200-220 words from Ep07,
+  voice from frame 0), the picture shows what the voice says, LONG 1:55-2:10 or LOOP 17-26 s (55-59 s retired 20 Dec 2026), ONE complete story, no CTA (the question goes in the pinned comment),
+  Hex narrates in first person and stars, TOWN cast only, hook test 3/3 + quality / uniqueness 95+ (`hq/script-school/PROCESS.md`, TOWN rubric), the format's word count,
   uniqueness checked by a fresh search of the niche, style 2 visuals (`hq/STYLE-GUIDE.md`).
 - **Aim (data, 10 Dec 2026, `research-2026-12-10.md`):** our best result (Ep05, 65.6% stayed) = a family stake a stranger feels at once +
   a visible number + everyday comedy + a heart payoff. The niche's biggest outliers right now (0.8-5.5M) = ONE absurd everyday law a kid's
@@ -71,6 +74,10 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
 - Proposed reusable TOWN extras: a grumpy `clerk` and a chaotic `rival` (new characters: owner's OK first).
 
 ## Status
+- **20 Dec 2026 (owner, "yes do all 9", CLAUDE.md rule 17, `hq/CHANNEL_ANALYSIS-2026-12-20.md`):** two formats: LONG (`FORMAT-LONG.md`) + LOOP (`FORMAT-LOOP.md`); the 55-59 s length is retired.
+  **Ep21 Santa's Sleigh = SHELVED** (Christmas + the old length; no Santa premise after 25 Dec). **Ep22 My Dad Is Six-Seven** was written for 55-59 s: cut it to a LOOP
+  before the voice is recorded (the owner OKs the cut). **Slate:** the 17-foot monster comes back (no Santa hat) + a new story in the ketchup-bottle world, both standalone (never "Part 2").
+  Every pitch names its format (LONG / LOOP) and the hit it builds on.
 - Ep01 "Memory Shop": RENDERED + APPROVED (3 Dec 2026), post pack ready (`episodes/ep01-memory-shop/post.md`). Owner posts it, then log
   "stayed to watch" in hq/ANALYTICS.md. (Earlier TOWN work on the old laptop is abandoned.)
 - Ep02 "The 11:11 Rule": ON HOLD, don't build or render (owner, 6 Dec 2026). The draft used Patch + Patch's bedroom (EU).

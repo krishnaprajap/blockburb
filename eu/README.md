@@ -6,8 +6,9 @@ viewer stop. No series knowledge needed; it does not have to make sense, it has 
 - Hex narrates in FIRST person ("I / my"), Adam voice (owner, 6 Dec 2026); Patch is his goofy best friend, on screen (posted v1.01-v1.04 keep Patch as narrator). No spoken "Earth update one point zero X".
 - Frame 0 = the strangest image, close, already happening (research: `eu/research-2026-12-03.md`). Hook text 3-6 words.
 - Update / known issue / Developer are OPTIONAL (use only if they make it better). End on the twist; end card 1 s max; the question goes in the pinned comment.
-- Length: voice about 22-26 s (70-82 words at the owner's pace; 65 words took 20.5 s). Numbers as words in the voice, digits in captions.
-- **Series (owner, 5 Dec 2026):** You Laugh, You Lose (v1.04-v1.06) = 3 parts of 50-59 s each (~150-160 words). **Hooks 90+** on hookscore, 14 words or fewer (the gate scores only the first 5 s).
+- Length: **the LOOP format** (owner, 20 Dec 2026, CLAUDE.md rule 17, `../town/FORMAT-LOOP.md`): 17-26 s, 50-90 words, a hard cut on the payoff, no end card
+  (v1.03 It Rained 300 Dads = 0:26, 8.4K: the model). The 50-59 s length is retired. Numbers as words in the voice, digits in captions.
+- **Series: RETIRED (owner, 20 Dec 2026, rule 9: no parts).** You Laugh, You Lose stops at v1.04; Parts 2-3 are never made (its post text is fixed in `hq/METADATA-FIXES.md`). Was (5 Dec 2026): You Laugh, You Lose (v1.04-v1.06) = 3 parts of 50-59 s each (~150-160 words). **Hooks 90+** on hookscore, 14 words or fewer (the gate scores only the first 5 s).
 
 Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses it → a "Known issue" backfires → the Developer closes it.
 
