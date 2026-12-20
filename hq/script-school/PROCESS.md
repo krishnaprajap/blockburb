@@ -66,6 +66,9 @@ Hand-over line: `hook NN · quality NN · uniqueness NN · 2-sec 9/9`. After pos
 so we learn which box moved it.
 
 ## Pre-flight (owner's playbook, 7 Dec 2026): every box, before the owner sees a script
+- [ ] **Ep24 retention (owner, 20 Dec 2026: 78.5% stayed, flat from 0:32 to the end, every loss in the first 32 s; `hq/ANALYTICS.md` "Ep24 lesson"):**
+      setup ≤ 15 s; a close face in every shot of the first 10 s (no empty sign/sky/queue shots); no "here's how it works" line (show the
+      system through gags); the first named character gag by ~0:15, then a new one every 4-6 s.
 - [ ] The first sentence is a plain fact (no `?`, no "If..."), done by ~2 s, and it passes the cold-viewer test.
 - [ ] The 2-SECOND TEST passes 9/9 (above): frame 0 = the strange thing big + a face reacting (eyes open), bright and measured, no hook-text box
       (13 Dec 2026) + an on-topic sound at 0.0 s; the package is written in script.md and its stars in checks.txt.
