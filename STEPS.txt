@@ -21,6 +21,11 @@ ONE TIME ONLY (YouTube account, 2 minutes)
   Why: it proves the channel is a real person, so YouTube trusts it with bigger audiences.
   Also paste the fan-story invite into the channel description (text in hq/research-2026-12-05-shorts-algorithm.md).
 
+ONE TIME (20 Dec 2026, about 10 minutes): fix the text of the 16 posted Shorts
+  Open:  notepad hq\METADATA-FIXES.md
+  It lists the footer for every description, the 3 real errors (the Santa title, #cristmas, "Part 1 of 3")
+  and a new pinned comment for each Short. Do them in YouTube Studio and tick each row.
+
 EVERY EPISODE
   1. New chat in Claude: type  /blockburb EU   (or TOWN, LAB, GAME, HQ)
      Claude's first message says if the model fits the next step:
@@ -55,9 +60,12 @@ EVERY EPISODE
      At the end it checks the finished video itself:
        VIDEO CHECK GREEN = ready to post.   RED = don't post, send Claude a screenshot.
   7. Say "post pack"          -> title, description, tags, cover. Then post.
+     COPY the title from post.md (never retype it: that is how the Santa title got cut off and #cristmas happened).
+     Right after the upload: post the pinned comment from post.md and pin it (it's a quick either/or question).
+     In the first hour: reply to the first comments (a few words is fine). Early replies bring more comments.
      TOWN videos are ~2 minutes with your song: upload as PRIVATE first and wait for YouTube's
      copyright "Checks". No claim = publish. A claim = tell Claude "switch back" (the song would get it blocked).
-  8. After 2 days, send Claude a screenshot of the Short's analytics: "Stayed to watch" %,
+  8. After 2 days AND after 7 days, send Claude a screenshot of the Short's analytics: "Stayed to watch" %,
      average % viewed, views, returning viewers. Never delete a Short that stops growing.
      (Claude also reads each Short's full retention curve from YouTube itself: vidIQ is linked to the channel.)
   9. Aim for one Short EVERY day: while one is posted, ask Claude for the next.

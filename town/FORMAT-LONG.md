@@ -52,7 +52,8 @@ So the first 30 s is where every new script must beat Ep24; from 0:30 on, copy i
 - **Cover** (custom render, 1080x1920): Hex shocked at the foot of the giant object (its name readable) + **2-4 words with a number** on top
   in yellow/white Anton with a black outline ("300 YEARS / TO FILL IT"). Never the twist.
 - Title "In This Town, [the rule]". The description repeats the first 2-3 lines. Tags: the object, the town, the family, "blocky animation", "in this town".
-  The pinned comment points at the first-shot clue ("Did you spot it behind me in the very first shot? 👇"). No CTA anywhere.
+  The description ends with the standard footer (`hq/POSTING.md`). **The pinned comment = a one-tap choice about the story** ("Ketchup 🍅 or mayo 🥚? 👇"):
+  Ep24's "Did you spot it…?" got ~1 comment per 1,000 views (owner, 20 Dec 2026, CLAUDE.md rule 17). No CTA anywhere. `engine/postcheck.py` checks the pack (gate step 1c).
 - **Upload Private first and read YouTube's copyright "Checks"** (the song over 60 s). Claimed = `USE_SONG = False` + `.\render.cmd <ep> -FinishOnly`,
   then upload the new file. No claim = publish.
 
