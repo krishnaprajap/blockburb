@@ -38,7 +38,7 @@ function build(A) {
     const bn = cyl(0.62, 0.62, 0.2, std("#ffd23f", { roughness: 0.3 }), 28); bn.position.y = 0.62; hat.add(bn); hat.userData.nd = "skip"; CH.cousin.headG.add(hat);
     const mo = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 24), std("#ffd23f", { metalness: 0.7, roughness: 0.25 })); mo.position.set(0.24, 0.12, 0.7); mo.userData.nd = "skip"; CH.cousin.headG.add(mo);
     const ch = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.07, 8, 24, Math.PI), std("#ffd23f", { metalness: 0.8, roughness: 0.2 })); ch.rotation.set(0, 0, Math.PI); ch.position.set(0, 1.0, 0.56); ch.scale.set(1, 0.9, 0.5); ch.userData.nd = "skip"; CH.cousin.waist.add(ch); }
-  { const sash = new THREE.Group(); const sm2 = box(0.12, 2.6, 0.5, std("#e0243f")); sm2.position.set(0, 0, 0.72); sm2.userData.nd = "skip"; sash.add(sm2); sash.rotation.z = 0.62; sash.position.set(0, 0.95, 0); CH.mayor.waist.add(sash); }
+  { const sash = new THREE.Group(); const sm2 = box(0.5, 2.6, 0.12, std("#e0243f")); sm2.position.set(0, 0, 0.6); sm2.userData.nd = "skip"; sash.add(sm2); sash.rotation.z = 0.62; sash.position.set(0, 0.95, 0); CH.mayor.waist.add(sash); }
 
   // ======== GROUND, HILLS, SKY DECOR ========
   const grassT = tex(256, 256, (g, w, h) => { g.fillStyle = "#79d452"; g.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { g.fillStyle = i % 3 ? "#66c944" : "#92e56a"; g.fillRect((i * 97) % w, (i * 53) % h, 5, 10); } for (let i = 0; i < 14; i++) { g.fillStyle = ["#ffffff", "#ffd23f", "#ff7aa8"][i % 3]; g.fillRect((i * 83) % w, (i * 61) % h, 5, 5); } }, [160, 160]);
@@ -75,7 +75,7 @@ function build(A) {
 
   // ======== THE GRAVEYARD (12 rows x 15, the gate arch + sign, a picket fence) ========
   W.rows = []; W.stoneAt = [];
-  for (let r = 0; r < 12; r++) for (let kk = -10; kk < 10; kk++) { const k = kk < 0 ? -kk - 1 : kk, sg = kk < 0 ? -1 : 1, c = kk, x = sg * ((r % 2 ? 7.2 : 4.0) + 6.4 * k), z = -2 - r * 9; if (x > 5 && x < 27 && z < -13 && z > -40) continue;
+  for (let r = 0; r < 12; r++) for (let kk = -10; kk < 10; kk++) { const k = kk < 0 ? -kk - 1 : kk, sg = kk < 0 ? -1 : 1, c = kk, x = sg * ((r % 2 ? 7.2 : 4.0) + 6.4 * k), z = -2 - r * 9; if (x > 5 && x < 38 && z < -8 && z > -40) continue;
     const kind = (r * 7 + kk * 3 + 40) % 5; const g = W.stone(kind, (r + kk + 20) % 3 === 0); g.rotation.y = ((r * 5 + kk * 11 + 80) % 7 - 3) * 0.03; g.scale.set(1, 0.88 + ((r * 3 + kk + 30) % 5) * 0.06, 1); add(g, x, 0, z, "tomb"); W.stoneAt.push({ x, z, r, c }); }
   const fenceT = tex(256, 64, (g, w, h) => { g.clearRect(0, 0, w, h); for (let i = 0; i < 16; i++) { g.fillStyle = "#ffffff"; g.beginPath(); g.moveTo(i * 16 + 2, h); g.lineTo(i * 16 + 2, 14); g.lineTo(i * 16 + 8, 2); g.lineTo(i * 16 + 14, 14); g.lineTo(i * 16 + 14, h); g.fill(); g.fillStyle = "#e6e9f0"; g.fillRect(i * 16 + 2, 0, 3, h); } g.fillStyle = "#d5d9e4"; g.fillRect(0, 18, w, 5); g.fillRect(0, 44, w, 5); }, [18, 1]);
   { const fm = new THREE.MeshStandardMaterial({ map: fenceT, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8 });

@@ -29,7 +29,7 @@ const OUT = {
   beard: { anime: { style: "man", iris: "#4a3420", brow: "#d8d8de" }, skin: "#ecc19b", gloves: "#9bff7a", shirt: { type: "tee", base: "#7be07a", stripe: "#ffffff" }, pants: { base: "#5a4a3a" }, shoes: "#8a5a3a", hair: { color: "#d8d8de", style: "long" }, mustache: "#d8d8de" },
   lopez: { anime: { style: "man", iris: "#4a3420", brow: "#1d1b21" }, skin: "#c98d5e", gloves: "#ff9a3a", shirt: { type: "hoodie", base: "#5a6a3a" }, pants: { base: "#2a2a30" }, shoes: "#1c1c22", hair: { color: "#1d1b21", style: "neat" }, mustache: "#1d1b21" },
   lopezJ: { anime: { style: "man", iris: "#4a3420", brow: "#1d1b21" }, skin: "#c98d5e", shirt: { type: "tee", base: "#ffffff", stripe: "#1c1c22" }, pants: { base: "#ffffff" }, shoes: "#1c1c22", hair: { color: "#1d1b21", style: "neat" }, mustache: "#1d1b21" },
-  cousin: { anime: { style: "man", iris: "#3a6a9a", brow: "#7a3a1c" }, skin: "#f0c8a8", shirt: { type: "suit", base: "#1c1c22", tie: "#ffd23f" }, pants: { base: "#1c1c22" }, shoes: "#ffd23f", hair: { color: "#7a3a1c", style: "neat" }, mustache: "#7a3a1c" },
+  cousin: { glasses: true, fedora: { color: "#1c1c22", band: "#ffd23f" }, anime: { style: "man", iris: "#3a6a9a", brow: "#7a3a1c" }, skin: "#f0c8a8", shirt: { type: "suit", base: "#1c1c22", tie: "#ffd23f" }, pants: { base: "#1c1c22" }, shoes: "#ffd23f", hair: { color: "#7a3a1c", style: "neat" }, mustache: "#7a3a1c" },
   e1: { anime: { style: "girl", iris: "#3a7a5a", brow: "#c9a040" }, girl: true, gloves: GL[0], skin: SKIN[0], shirt: { type: "cute", base: "#ffd23f", accent: "#ffffff" }, pants: { base: "#8fb0dc", denim: true }, shoes: "#ffffff", hair: { color: "#ffb02e", style: "long" } },
   e2: { anime: { style: "man", iris: "#5a3420", brow: "#1d1b21" }, gloves: GL[1], skin: SKIN[3], shirt: { type: "tee", base: "#ff5a7a", stripe: "#ffffff" }, pants: { base: "#2f6fd6" }, shoes: "#f4f4f2", hair: { color: "#1d1b21", style: "spiky" } },
   e3: { anime: { style: "man", iris: "#4a3420", brow: "#7a5a3a" }, gloves: GL[2], skin: SKIN[1], shirt: { type: "bomber", base: "#a05ad8", tee: "#ffffff", rib: "#ffd23f" }, pants: { base: "#3a3a44" }, shoes: "#f4f4f2", hair: { color: "#7a5a3a", style: "fringe" } },
@@ -87,7 +87,7 @@ function build(A) {
     const bn = cyl(0.62, 0.62, 0.2, std("#ffd23f", { roughness: 0.3 }), 28); bn.position.y = 0.62; hat.add(bn); hat.userData.nd = "skip"; CH.cousin.headG.add(hat);
     const mo = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 24), std("#ffd23f", { metalness: 0.7, roughness: 0.25 })); mo.position.set(0.24, 0.12, 0.7); mo.userData.nd = "skip"; CH.cousin.headG.add(mo);
     const ch = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.07, 8, 24, Math.PI), std("#ffd23f", { metalness: 0.8, roughness: 0.2 })); ch.rotation.set(0, 0, Math.PI); ch.position.set(0, 1.0, 0.56); ch.scale.set(1, 0.9, 0.5); ch.userData.nd = "skip"; CH.cousin.waist.add(ch); }
-  { const sash = new THREE.Group(); const sm2 = box(0.12, 2.6, 0.5, std("#e0243f")); sm2.position.set(0, 0, 0.72); sm2.userData.nd = "skip"; sash.add(sm2); sash.rotation.z = 0.62; sash.position.set(0, 0.95, 0); CH.mayor.waist.add(sash); }
+  { const sash = new THREE.Group(); const sm2 = box(0.5, 2.6, 0.12, std("#e0243f")); sm2.position.set(0, 0, 0.6); sm2.userData.nd = "skip"; sash.add(sm2); sash.rotation.z = 0.62; sash.position.set(0, 0.95, 0); CH.mayor.waist.add(sash); }
 
   // ======== GROUND, HILLS, SKY DECOR ========
   const grassT = tex(256, 256, (g, w, h) => { g.fillStyle = "#79d452"; g.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { g.fillStyle = i % 3 ? "#66c944" : "#92e56a"; g.fillRect((i * 97) % w, (i * 53) % h, 5, 10); } for (let i = 0; i < 14; i++) { g.fillStyle = ["#ffffff", "#ffd23f", "#ff7aa8"][i % 3]; g.fillRect((i * 83) % w, (i * 61) % h, 5, 5); } }, [160, 160]);
@@ -124,7 +124,7 @@ function build(A) {
 
   // ======== THE GRAVEYARD (12 rows x 15, the gate arch + sign, a picket fence) ========
   W.rows = []; W.stoneAt = [];
-  for (let r = 0; r < 12; r++) for (let kk = -10; kk < 10; kk++) { const k = kk < 0 ? -kk - 1 : kk, sg = kk < 0 ? -1 : 1, c = kk, x = sg * ((r % 2 ? 7.2 : 4.0) + 6.4 * k), z = -2 - r * 9; if (x > 5 && x < 27 && z < -13 && z > -40) continue;
+  for (let r = 0; r < 12; r++) for (let kk = -10; kk < 10; kk++) { const k = kk < 0 ? -kk - 1 : kk, sg = kk < 0 ? -1 : 1, c = kk, x = sg * ((r % 2 ? 7.2 : 4.0) + 6.4 * k), z = -2 - r * 9; if (x > 5 && x < 38 && z < -8 && z > -40) continue;
     const kind = (r * 7 + kk * 3 + 40) % 5; const g = W.stone(kind, (r + kk + 20) % 3 === 0); g.rotation.y = ((r * 5 + kk * 11 + 80) % 7 - 3) * 0.03; g.scale.set(1, 0.88 + ((r * 3 + kk + 30) % 5) * 0.06, 1); add(g, x, 0, z, "tomb"); W.stoneAt.push({ x, z, r, c }); }
   const fenceT = tex(256, 64, (g, w, h) => { g.clearRect(0, 0, w, h); for (let i = 0; i < 16; i++) { g.fillStyle = "#ffffff"; g.beginPath(); g.moveTo(i * 16 + 2, h); g.lineTo(i * 16 + 2, 14); g.lineTo(i * 16 + 8, 2); g.lineTo(i * 16 + 14, 14); g.lineTo(i * 16 + 14, h); g.fill(); g.fillStyle = "#e6e9f0"; g.fillRect(i * 16 + 2, 0, 3, h); } g.fillStyle = "#d5d9e4"; g.fillRect(0, 18, w, 5); g.fillRect(0, 44, w, 5); }, [18, 1]);
   { const fm = new THREE.MeshStandardMaterial({ map: fenceT, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8 });
@@ -223,9 +223,9 @@ function build(A) {
   W.hexbrush = brushPart("#2f8fff", 3, "hexbrush");
   // Larry, Barry and Gary: name tags on the 3 pins (a canvas sprite plane each), shown by the macro shots
   W.tags = ["LARRY", "BARRY", "GARY"].map((n, i) => { const p = plane(2.4, 0.8, tex(256, 90, (g, w, h) => { g.fillStyle = "#ffffff"; g.strokeStyle = ["#e0b000", "#e0245f", "#2fa84a"][i]; g.lineWidth = 8; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 18); g.fill(); g.stroke(); txt(g, n, w / 2, h / 2 + 3, 54, "#2a2a30"); }), { alpha: true, double: true }); p.visible = false; scene.add(p); return p; });
-  W.electric = held((g) => { const gr = box(0.7, 0.9, 0.5, std("#ffffff", { roughness: 0.3 })); gr.position.y = 0.45; gr.userData.grip = true; g.add(gr); const bd = box(0.7, 2.4, 0.5, std("#ffffff", { roughness: 0.3 })); bd.position.y = -1.2; g.add(bd);
-    const bt = box(0.3, 0.3, 0.14, std("#e0243f")); bt.position.set(0, -0.7, 0.3); g.add(bt); const band = box(0.74, 0.3, 0.54, std("#2fb8c8")); band.position.y = 0.95; g.add(band); const hd = box(0.5, 1.3, 0.4, std("#ffffff")); hd.position.set(0, 1.9, 0); g.add(hd);
-    const bs = box(0.55, 1.2, 0.34, std("#ff5a7a")); bs.position.set(0.45, 1.9, 0); g.add(bs); named(g, "electric"); });
+  W.electric = held((g) => { const gr = box(0.7, 0.9, 0.5, std("#ffffff", { roughness: 0.3 })); gr.position.y = 0.45; gr.userData.grip = true; g.add(gr); const bd = box(0.7, 1.6, 0.5, std("#ffffff", { roughness: 0.3 })); bd.position.y = 1.7; g.add(bd);
+    const bt = box(0.3, 0.3, 0.14, std("#e0243f")); bt.position.set(0, 1.5, 0.3); g.add(bt); const band = box(0.74, 0.3, 0.54, std("#2fb8c8")); band.position.y = 2.5; g.add(band); const nk = box(0.4, 0.8, 0.4, std("#ffffff")); nk.position.set(0, 3.05, 0); g.add(nk); const hd = box(0.5, 1.3, 0.4, std("#ffffff")); hd.position.set(0, 3.9, 0); g.add(hd);
+    const bs = box(0.55, 1.2, 0.34, std("#ff5a7a")); bs.position.set(0.45, 3.9, 0); g.add(bs); named(g, "electric"); }); W.electric.userData.tip = [0.73, 3.9, 0];
   W.plug = held((g) => { const gr = box(0.4, 0.4, 0.4, std("#2a2a30")); gr.position.y = 0.2; gr.userData.grip = true; g.add(gr); for (const s of [-1, 1]) { const p = box(0.08, 0.4, 0.08, std("#c0c4cc", { metalness: 0.7 })); p.position.set(s * 0.12, 0.6, 0); g.add(p); } });
   W.hairbrush = held((g) => { const gr = box(0.3, 1.0, 0.26, std("#8a4a2a", { roughness: 0.4 })); gr.position.y = 0.5; gr.userData.grip = true; g.add(gr); const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.32, 20), std("#d83a8a", { roughness: 0.5 })); pad.scale.set(0.8, 1, 1.25); pad.rotation.x = HP; pad.position.set(0, 1.95, 0); g.add(pad);
     for (let i = 0; i < 14; i++) { const p = box(0.07, 0.07, 0.34, std("#ffffff")); p.position.set(-0.5 + (i % 5) * 0.25, 1.65 + Math.floor(i / 5) * 0.3, 0.33); g.add(p); } const jm = sph(0.16, std("#ffd23f", { metalness: 0.7, roughness: 0.2 }), 8); jm.position.set(0, 2.7, 0); g.add(jm); named(g, "hairbrush"); });
@@ -249,13 +249,114 @@ function build(A) {
     W.steveMoss = new THREE.Group(); for (let i = 0; i < 6; i++) { const m = sph(0.07, std("#3f9a30", { roughness: 1 }), 6); m.position.set(Math.cos(i * 1.4) * 0.2, 0.42 + (i % 3) * 0.08, Math.sin(i * 1.4) * 0.2); W.steveMoss.add(m); } W.steveMoss.visible = false; g.add(W.steveMoss);
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.userData.name = "steve"; } }); return g; })(); W.steve.visible = false; room.add(W.steve);
   // ======== FX POOL: small cubes for dirt, bristles, sparkles, crumbs, spray, fire (positions are analytic, deterministic: shots call bits()/snow()) ========
-  W.fxKinds = { dirt: ["#7a5a3a", 0.42], bristle: ["#ffffff", 0.3], spark: ["#ffe45a", 0.3], crumb: ["#c98d4c", 0.3], spray: ["#a8e6ff", 0.38], fire: ["#ff8a1f", 0.55], smoke: ["#555560", 0.7], moss: ["#5fae3a", 0.4], confetti: ["#ff5a7a", 0.3] };
+  W.fxKinds = { dirt: ["#7a5a3a", 0.42], bristle: ["#ffffff", 0.3], spark: ["#ffe45a", 0.3], crumb: ["#c98d4c", 0.3], spray: ["#3fb4ff", 0.42], fire: ["#ff8a1f", 0.55], smoke: ["#555560", 0.7], moss: ["#5fae3a", 0.4], confetti: ["#ff5a7a", 0.3] };
   W.fx = {};
-  for (const [k, [col, sz]] of Object.entries(W.fxKinds)) { W.fx[k] = []; for (let i = 0; i < 48; i++) { const m = box(sz, sz, sz, new THREE.MeshStandardMaterial({ color: col, roughness: 0.7, emissive: k === "spark" || k === "fire" ? col : "#000000", emissiveIntensity: k === "spark" ? 0.9 : k === "fire" ? 0.8 : 0 })); m.visible = false; m.castShadow = false; hide(m); scene.add(m); W.fx[k].push(m); } }
+  for (const [k, [col, sz]] of Object.entries(W.fxKinds)) { W.fx[k] = []; for (let i = 0; i < (k === "bristle" ? 160 : 48); i++) { const m = box(sz, sz, sz, new THREE.MeshStandardMaterial({ color: col, roughness: 0.7, emissive: k === "spark" || k === "fire" ? col : "#000000", emissiveIntensity: k === "spark" ? 0.9 : k === "fire" ? 0.8 : 0 })); m.visible = false; m.castShadow = false; hide(m); scene.add(m); W.fx[k].push(m); } }
   W.rockSign = (() => { const g = new THREE.Group(); const post = box(0.3, 2.6, 0.3, std("#8a5a2a")); post.position.y = 1.3; g.add(post); const pl = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.5), new THREE.MeshBasicMaterial({ map: signT([["ROCK", "#2a2a30", 150]], "#fff8e0", "#8a5a2a", 512, 240, 18) })); pl.position.set(0, 3.0, 0.2); g.add(pl); return g; })(); add(W.rockSign, -41.2, 0, 50.5, "rocksign");
   W.crack = (() => { const t = tex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = "#2a1a10"; g.lineWidth = 9; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(w * 0.5, 4); for (const [x, y] of [[0.42, 0.14], [0.55, 0.28], [0.4, 0.42], [0.56, 0.56], [0.46, 0.7], [0.54, 0.86], [0.5, 1.0]]) g.lineTo(w * x, h * y); g.stroke();
       g.lineWidth = 4; g.beginPath(); g.moveTo(w * 0.55, h * 0.28); g.lineTo(w * 0.74, h * 0.34); g.moveTo(w * 0.4, h * 0.42); g.lineTo(w * 0.22, h * 0.5); g.stroke(); g.fillStyle = "#6a4a2a"; for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(w * (0.44 + ((i * 37) % 14) / 70), h * (0.08 + i * 0.065), 6 + (i % 3) * 2, 0, 7); g.fill(); } g.fillStyle = "#5fae3a"; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(w * (0.3 + ((i * 53) % 40) / 100), h * (0.1 + i * 0.1), 7, 0, 7); g.fill(); } });
     const p = plane(2.6, 2.6, t, { alpha: true }); p.visible = false; room.add(hide(p)); return p; })();
+
+  // ======== SET PIECES for the middle of the story (room-local; interiors far away at OX/OZ) ========
+  const room3 = (w, d, hgt, wall, floor, trim = "#ffffff") => { const g = new THREE.Group(); const fl = box(w, 0.4, d, std(floor, { roughness: 0.6 })); fl.position.y = -0.2; g.add(fl);
+    const bk = box(w, hgt, 0.5, std(wall, { roughness: 0.9 })); bk.position.set(0, hgt / 2, -d / 2); g.add(bk); for (const s of [-1, 1]) { const sd = box(0.5, hgt, d, std(wall, { roughness: 0.9 })); sd.position.set(s * w / 2, hgt / 2, 0); g.add(sd); }
+    const bb = box(w - 0.6, 0.7, 0.2, std(trim)); bb.position.set(0, 0.35, -d / 2 + 0.35); g.add(bb); return g; };
+  const wallpaper = (w, h, draw) => plane(w, h, tex(512, Math.round(512 * h / w), draw));
+
+  // ---- Mom's kitchen (800, 1500): back wall of tiles, window, fridge, counter, the oven with its window glowing ----
+  W.kitchen = (() => { const g = room3(30, 18, 14, "#ffe29a", "#e8b86a"); const wp = wallpaper(29.4, 13.4, (c, w, h) => { c.fillStyle = "#fff3c4"; c.fillRect(0, 0, w, h); for (let i = 0; i < 14; i++) for (let j = 0; j < 7; j++) { c.fillStyle = (i + j) % 2 ? "#ffd86a" : "#fff3c4"; c.fillRect(i * w / 14, j * h / 7, w / 14, h / 7); } }); wp.position.set(0, 7, -8.72); g.add(wp);
+    const win = new THREE.Group(); const fr = box(7.4, 5.4, 0.3, std("#ffffff")); win.add(fr); const gl = plane(6.6, 4.6, tex(128, 128, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#7cc8ff"); gr.addColorStop(1, "#d8f0ff"); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = "#ffe45a"; c.beginPath(); c.arc(w * 0.75, h * 0.3, 14, 0, 7); c.fill(); })); gl.position.z = 0.17; win.add(gl); win.position.set(-1.5, 8.6, -8.5); g.add(win);
+    const fridge = box(3.6, 8.6, 3.4, std("#ffffff", { roughness: 0.3 })); fridge.position.set(-12.6, 4.3, -6.8); g.add(fridge); const fh = box(0.2, 2.2, 0.3, std("#9aa2b4")); fh.position.set(-10.7, 5.4, -5.0); g.add(fh);
+    const ct = box(10, 3.6, 3.6, std("#ff9ec4")); ct.position.set(-6.4, 1.8, -7.0); g.add(ct); const ctt = box(10.4, 0.35, 3.9, std("#ffffff")); ctt.position.set(-6.4, 3.75, -7.0); g.add(ctt); const bowl = cyl(1.2, 0.8, 1.0, std("#7be0ff"), 16); bowl.position.set(-8.2, 4.4, -7.0); g.add(bowl); const sp = box(0.18, 1.8, 0.18, std("#c98d4c")); sp.position.set(-8.0, 5.3, -7.0); sp.rotation.z = 0.4; g.add(sp);
+    const ov = box(6.2, 5.0, 3.8, std("#3a3f4c", { roughness: 0.4 })); ov.position.set(4.6, 2.5, -6.8); g.add(ov); const ow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.6), new THREE.MeshBasicMaterial({ color: "#ff9a2a" })); ow.position.set(4.6, 2.6, -4.88); g.add(ow); W.ovenWin = ow;
+    const hd = box(6.8, 2.4, 4.0, std("#c0c4cc", { metalness: 0.5, roughness: 0.4 })); hd.position.set(4.6, 9.4, -6.9); g.add(hd); for (let i = 0; i < 4; i++) { const kn = cyl(0.26, 0.26, 0.3, std("#ffffff"), 10); kn.rotation.x = HP; kn.position.set(2.5 + i * 1.4, 4.35, -4.8); g.add(kn); }
+    const rug = cyl(5.5, 5.5, 0.06, std("#7be0ff"), 28); rug.position.set(0, 0.03, -1.0); g.add(rug); return g; })(); add(W.kitchen, OX + 200, 0, OZ, "kitchen");
+  W.kit = (x, y, z) => [OX + 200 + x, y, OZ + z];       // room-local point in the kitchen
+
+  // ---- Hex's room (600, 1500): bed against the back wall, nightstand with the lamp + the cup, the gold frame ----
+  W.bedroom = (() => { const g = room3(26, 16, 13, "#8fd0ff", "#c98d4c"); const wp = wallpaper(25.4, 12.4, (c, w, h) => { c.fillStyle = "#a8dcff"; c.fillRect(0, 0, w, h); c.fillStyle = "#8fd0ff"; for (let i = 0; i < 12; i += 2) c.fillRect(i * w / 12, 0, w / 12, h); c.fillStyle = "#fff"; for (let i = 0; i < 10; i++) { c.beginPath(); c.arc(((i * 53) % 100) / 100 * w, ((i * 37) % 60) / 100 * h + 20, 5, 0, 7); c.fill(); } }); wp.position.set(0, 6.5, -7.72); g.add(wp);
+    const fr = box(8.8, 1.2, 11.6, std("#8a5a2a")); fr.position.set(-4.5, 0.6, -2.0); g.add(fr); const ms = box(8.2, 1.4, 11.0, std("#ffffff", { roughness: 0.9 })); ms.position.set(-4.5, 1.9, -2.0); g.add(ms); const hb = box(8.8, 4.6, 0.5, std("#8a5a2a")); hb.position.set(-4.5, 3.0, -7.6); g.add(hb);
+    const bl = box(8.4, 1.7, 7.8, std("#ff8f3a", { roughness: 0.9 })); bl.position.set(-4.5, 3.45, 0.8); g.add(bl); const pl = box(3.4, 0.9, 2.2, std("#ffffff", { roughness: 0.9 })); pl.position.set(-4.5, 3.1, -5.8); g.add(pl); W.pillowY = 3.55;
+    const ns = box(3.2, 3.6, 3.0, std("#a05a2a")); ns.position.set(2.2, 1.8, -6.2); g.add(ns); const lb = cyl(0.8, 1.1, 0.5, std("#2a2a30"), 14); lb.position.set(3.2, 3.85, -6.4); g.add(lb); const sh = new THREE.Mesh(new THREE.ConeGeometry(1.5, 1.5, 14, 1, true), new THREE.MeshStandardMaterial({ color: "#ffd890", emissive: "#ffb040", emissiveIntensity: 1.3, side: THREE.DoubleSide })); sh.position.set(3.2, 5.4, -6.4); g.add(sh);
+    W.cup = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.7, 1.7, 16, 1, true), new THREE.MeshStandardMaterial({ color: "#bfe8ff", transparent: true, opacity: 0.45, side: THREE.DoubleSide })); W.cup.position.set(1.4, 4.45, -5.6); g.add(W.cup); const cb = cyl(0.7, 0.7, 0.08, std("#bfe8ff"), 16); cb.position.set(1.4, 3.64, -5.6); g.add(cb);
+    const rug = cyl(4.6, 4.6, 0.06, std("#ff6f9c"), 28); rug.position.set(3.5, 0.03, 1.0); g.add(rug); return g; })(); add(W.bedroom, OX, 0, OZ, "bedroom");
+  W.bed = (x, y, z) => [OX + x, y, OZ + z];
+  W.garyFrame = (() => { const g = new THREE.Group(); const gold = std("#ffcf3a", { metalness: 0.5, roughness: 0.3 }); const fr = box(3.4, 4.4, 0.4, gold); g.add(fr); const bg = plane(2.8, 3.8, tex(128, 160, (c, w, h) => { c.fillStyle = "#fff8e8"; c.fillRect(0, 0, w, h); txt(c, "GARY", w / 2, h * 0.86, 30, "#2a2a30"); })); bg.position.z = 0.22; g.add(bg);
+    const pin = box(0.28, 1.7, 0.2, std("#7be07a", { roughness: 0.6 })); pin.position.set(0, 0.3, 0.32); g.add(pin); g.position.set(7.2, 7.4, -7.4); W.bedroom.add(g); return g; })();
+
+  // ---- the shop counter (1000, 1500): shelves of brushes, the counter, the cookie jar ----
+  W.counter = (() => { const g = room3(28, 16, 14, "#7be0c8", "#f4e4b8"); for (let r = 0; r < 3; r++) for (let i = 0; i < 18; i++) { const b = box(0.4, 2.0, 0.4, std(["#ff6f9c", "#2f8fff", "#ffd23f", "#7be07a", "#b58cff", "#ff8f3a"][(i + r) % 6])); b.position.set(-11.2 + i * 1.32, 6.4 + r * 2.5, -7.2); g.add(b); const hh = box(0.7, 0.5, 0.4, std("#ffffff")); hh.position.set(-11.2 + i * 1.32, 7.6 + r * 2.5, -7.2); g.add(hh); }
+    for (let r = 0; r < 3; r++) { const sf = box(26, 0.3, 1.2, std("#ffffff")); sf.position.set(0, 5.3 + r * 2.5, -7.1); g.add(sf); }
+    const cnt = box(15, 2.8, 3.4, std("#fff8ea")); cnt.position.set(0, 1.4, -1.4); g.add(cnt); const ctop = box(15.6, 0.4, 3.9, std("#e0243f")); ctop.position.set(0, 3.0, -1.4); g.add(ctop);
+    W.jar = new THREE.Group(); const gl = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 2.6, 18, 1, true), new THREE.MeshStandardMaterial({ color: "#d8f4ff", transparent: true, opacity: 0.35, side: THREE.DoubleSide })); gl.position.y = 1.3; W.jar.add(gl); for (let i = 0; i < 6; i++) { const ck = cyl(0.8, 0.8, 0.22, std("#d89a52", { roughness: 0.9 }), 14); ck.position.set(Math.cos(i * 2.1) * 0.35, 0.3 + i * 0.32, Math.sin(i * 2.1) * 0.3); W.jar.add(ck); } const lid = cyl(1.4, 1.4, 0.3, std("#e0243f"), 18); lid.position.y = 2.8; W.jar.add(lid); W.jar.position.set(4.6, 3.2, -1.4); g.add(W.jar);
+    const bell = cyl(0.5, 0.7, 0.5, std("#ffd23f", { metalness: 0.6, roughness: 0.3 }), 14); bell.position.set(-3.0, 3.4, -1.0); g.add(bell); return g; })(); add(W.counter, OX + 400, 0, OZ, "counter");
+  W.cnt = (x, y, z) => [OX + 400 + x, y, OZ + z];
+
+  // ---- the price board, the jail, the hairbrush cushion, the three washed stones, the stack of 40 brushes ----
+  W.priceT = tex(512, 336, (c, w, h) => { c.fillStyle = "#2f6a4a"; c.fillRect(0, 0, w, h); c.strokeStyle = "#e8d8b0"; c.lineWidth = 10; c.strokeRect(8, 8, w - 16, h - 16); txt(c, "TOOTHBRUSH", w / 2, h * 0.24, 76, "#ffffff"); c.fillStyle = "#ffd23f"; c.fillRect(w * 0.18, h * 0.43, w * 0.64, 7); txt(c, "= 1 WEEK'S", w / 2, h * 0.61, 70, "#ffd23f"); txt(c, "PAY", w / 2, h * 0.84, 80, "#ffd23f"); });
+  W.priceBoard = board(10.6, 7, W.priceT, 9, 0, 22, 0, true, room, "board");
+  W.jail = (() => { const g = new THREE.Group(); const wl = std("#9aa2b4", { roughness: 0.8 }); const bk = box(12, 8, 0.6, wl); bk.position.set(0, 4, -4); g.add(bk); for (const s of [-1, 1]) { const sd = box(0.6, 8, 8, wl); sd.position.set(s * 6, 4, 0); g.add(sd); } const rf = box(13, 0.8, 9, std("#5a5a6a")); rf.position.y = 8.2; g.add(rf);
+    const bar = std("#2a2a30", { metalness: 0.5, roughness: 0.4 }); W.jailBars = new THREE.Group(); g.add(W.jailBars); for (let i = 0; i < 11; i++) { const b = cyl(0.17, 0.17, 7.6, bar, 8); b.position.set(-5.5 + i * 1.1, 3.8, 3.8); W.jailBars.add(b); } const tp = box(11.6, 0.4, 0.5, bar); tp.position.set(0, 7.5, 3.8); W.jailBars.add(tp); const bt = box(11.6, 0.4, 0.5, bar); bt.position.set(0, 0.3, 3.8); W.jailBars.add(bt);
+    const sg = plane(6, 1.7, signT([["JAIL", "#ffffff", 120]], "#2a2a30", "#e0243f", 384, 112, 10)); sg.position.set(0, 9.3, 4.2); g.add(sg); const cot = box(4, 0.9, 7, std("#c98d4c")); cot.position.set(-3.6, 0.5, -0.2); g.add(cot); return g; })(); add(W.jail, -24, 0, 24, "jail");
+  W.cushion = (() => { const g = new THREE.Group(); const ct = box(3.6, 1.0, 2.6, std("#c81f4a", { roughness: 0.8 })); ct.position.y = 2.6; g.add(ct); const tb = box(4.2, 2.1, 3.2, std("#ffd23f", { metalness: 0.4, roughness: 0.4 })); tb.position.y = 1.05; g.add(tb); for (const [x, z] of [[-1.8, -1.3], [1.8, -1.3], [-1.8, 1.3], [1.8, 1.3]]) { const tl = sph(0.22, std("#ffd23f", { metalness: 0.6, roughness: 0.3 }), 8); tl.position.set(x, 2.2, z); g.add(tl); } return g; })(); add(W.cushion, -6, 0, 30, "cushion");
+  W.blanks = [0, 1, 2].map((i) => { const t = stoneTexFor(() => {}); const g = new THREE.Group(); g.add(new THREE.Mesh(stoneGeo, [new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }), std("#cfd4de")])); g.scale.set(1.15, 1.15, 1.15); return add(g, 14 + i * 6.2, 0, 52, "blank"); });
+  W.names = ["R.I.P.", "HERE LIES", "GONE BUT"].map((n, i) => { const t = tex(192, 276, (c, w, h) => { c.clearRect(0, 0, w, h); txt(c, n, w / 2, h * 0.3, 34, "#6a728a"); txt(c, ["ANNA", "JOE", "MAX"][i], w / 2, h * 0.5, 44, "#6a728a"); c.fillStyle = "#8a92a6"; c.fillRect(w * 0.25, h * 0.62, w * 0.5, 6); }); const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 1, depthWrite: false }); const p = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 4.0), m); p.position.set(14 + i * 6.2, 2.2, 52.62); p.visible = false; room.add(hide(p)); return p; });
+  W.stack = Array.from({ length: 40 }, (_, i) => { const g = new THREE.Group(); const col = ["#ff5a7a", "#2f8fff", "#ffd23f", "#7be07a", "#b58cff", "#ff8f3a", "#3fd6e0", "#ff6f9c"][i % 8]; const hnd = box(1.7, 0.22, 0.3, std(col, { roughness: 0.4 })); g.add(hnd); const hd = box(0.7, 0.26, 0.34, std("#ffffff")); hd.position.set(1.0, 0, 0); g.add(hd); const bs = box(0.7, 0.14, 0.3, std("#7be0ff")); bs.position.set(1.0, 0.2, 0); g.add(bs); named(g, "bristlestack"); shadowed(g); g.visible = false; scene.add(g); return g; });
+  W.bristle = held((g) => { const gr = box(0.2, 0.4, 0.2, std("#ffffff")); gr.position.y = 0.2; gr.userData.grip = true; g.add(gr); const bs = box(0.1, 1.7, 0.1, std("#ffffff", { roughness: 0.2, emissive: "#bfe8ff", emissiveIntensity: 0.4 })); bs.position.y = 1.2; g.add(bs); named(g, "bristle"); });
+  W.hat40 = null;
+  // the electric toothbrush's power cord: 18 short segments laid along a sagging curve by cord(a, b, sag) in the shots
+  W.cord = Array.from({ length: 18 }, () => { const m = box(0.16, 0.16, 1, std("#1c1c22")); m.visible = false; m.castShadow = false; hide(m); scene.add(m); return m; });
+
+  // ======== SET PIECES FOR THE SECOND HALF: stage + bell, THE LAST GRAVE hill, cake, calendar flip, blueprint, hollow stone, signs, pea ========
+  W.stage = (() => { const g = new THREE.Group(); const wd = std("#a05a2a", { roughness: 0.8 });
+    const dk = box(18, 2.4, 9, wd); dk.position.y = 1.2; g.add(dk); const cp = box(17.4, 0.14, 8.2, std("#e0243f")); cp.position.set(0, 2.47, 0); g.add(cp);
+    const pod = box(3.2, 3.2, 2.0, std("#7a4a1a")); pod.position.set(0, 4.1, -0.5); g.add(pod);
+    const bn = plane(13, 2.8, signT([["TOWN BRUSH DAY", "#ffffff", 66]], "#2f8fff", "#ffd23f", 700, 150, 12)); bn.position.set(0, 7.6, -4.3); g.add(bn);
+    for (const s of [-1, 1]) { const p = box(0.5, 9, 0.5, wd); p.position.set(s * 8.9, 4.5, -4.3); g.add(p); }
+    const post = box(0.5, 9.4, 0.5, wd); post.position.set(3.6, 7.1, 1.6); g.add(post); const arm = box(3.4, 0.4, 0.4, wd); arm.position.set(2.5, 11.6, 1.6); g.add(arm);
+    W.bellP = new THREE.Group(); W.bellP.position.set(1.4, 11.4, 1.6); const bl = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.6, 2.2, 14, 1, true), std("#ffd23f", { metalness: 0.6, roughness: 0.3, side: THREE.DoubleSide })); bl.position.y = -1.3; W.bellP.add(bl);
+    const cl = sph(0.38, std("#6a4a1a"), 8); cl.position.y = -2.3; W.bellP.add(cl); g.add(W.bellP); return g; })(); add(W.stage, 36, 0, 28, "stage");
+
+  // the last graveyard: a green hill with a ramp path and one stone on top (its front is a live canvas: moss clears left to right, then NOT DEAD. GONE TO WORK.)
+  W.hill = (() => { const g = new THREE.Group(); const grass = std("#7be07a", { roughness: 1 });
+    const cone = new THREE.Mesh(new THREE.CylinderGeometry(13, 34, 15.4, 32), grass); cone.position.y = 7.7; g.add(cone); const cap = cyl(13, 13, 0.2, std("#9bff7a", { roughness: 1 }), 32); cap.position.y = 15.4; g.add(cap);
+    const rp = box(7, 0.5, 26.04, std("#f4e4b8", { roughness: 1 })); rp.position.set(0, 7.95, 23.7); rp.rotation.x = 0.6338; g.add(rp); return g; })(); deco(W.hill, 0, 0, -170);
+  W.lastSign = board(10, 5.4, signT([["GRAVEYARD", "#ffd23f", 74], ["10,000 OF 10,000", "#ffffff", 50]], "#2f8fff", "#ffffff", 640, 340, 14), 8, 0, -132, 0, true, room, "lastsign");
+  { const LW = 192, LH = 276, lc = document.createElement("canvas"); lc.width = LW; lc.height = LH; const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace; lt.anisotropy = 8; lt.repeat.set(1 / SW, 1 / SHT); lt.offset.set(0.5, 0);
+    W.lastDraw = (p) => { const g = lc.getContext("2d"); g.fillStyle = "#dfe3ea"; g.fillRect(0, 0, LW, LH); for (let i = 0; i < 120; i++) { g.fillStyle = "rgba(120,130,150,0.10)"; g.fillRect((i * 37) % LW, (i * 61) % LH, 6, 3); }
+      txt(g, "NOT DEAD.", LW / 2, LH * 0.3, 31, "#5a6278"); txt(g, "GONE TO", LW / 2, LH * 0.47, 31, "#5a6278"); txt(g, "WORK.", LW / 2, LH * 0.63, 38, "#5a6278");
+      for (let i = 0; i < 460; i++) { const x = (i * 53) % LW, y = LH * 0.14 + ((i * 97) % Math.round(LH * 0.62)), edge = p * (LW + 30) - 15 + 12 * Math.sin(y * 0.09); if (x < edge) continue; g.fillStyle = ["#4fae3a", "#6cc94a", "#3f9a30"][i % 3]; g.beginPath(); g.arc(x, y, 5 + (i % 4) * 2, 0, 7); g.fill(); }
+      lt.needsUpdate = true; };
+    W.lastDraw(0); const grp = new THREE.Group(); grp.add(new THREE.Mesh(stoneGeo, [new THREE.MeshStandardMaterial({ map: lt, roughness: 0.8 }), std("#cfd4de")])); grp.scale.setScalar(1.5); W.lastStone = add(grp, 0, 15.4, -168, "laststone"); }
+
+  // the cake with 340 candles + a table, a "340" topper
+  W.cake = (() => { const g = new THREE.Group(); const tb = box(10, 0.5, 10, std("#a05a2a")); tb.position.y = 2.6; g.add(tb); for (const [x, z] of [[-4.4, -4.4], [4.4, -4.4], [-4.4, 4.4], [4.4, 4.4]]) { const l = box(0.7, 2.6, 0.7, std("#8a4a1a")); l.position.set(x, 1.3, z); g.add(l); }
+    const tiers = [[3.8, 1.5, "#fff0f5", 2.85], [2.8, 1.3, "#ffb3d1", 4.3], [1.8, 1.1, "#fff0f5", 5.5]]; for (const [r, h, c, y] of tiers) { const t = cyl(r, r, h, std(c, { roughness: 0.6 }), 32); t.position.y = y; g.add(t); }
+    const cm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.5, 0.1), std("#3fc1ff"), 340), fm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.2, 0.12), new THREE.MeshStandardMaterial({ color: "#ffd23f", emissive: "#ff9a1f", emissiveIntensity: 1.6 }), 340); const mx = new THREE.Matrix4();
+    const tops = [[3.4, 3.6, 1.5, 3.6, 150], [2.5, 4.95, 0.85, 2.6, 110], [1.5, 6.05, 0.2, 1.6, 80]]; let n = 0; for (const [rr, y, r0, r1, cnt] of tops) for (let i = 0; i < cnt && n < 340; i++, n++) { const a = i * 2.39996, r = Math.sqrt((i + 0.5) / cnt) * (r1 - r0) + r0 * 0.5, rad = Math.min(rr * 0.9, r); mx.makeTranslation(Math.cos(a) * rad, y + 0.25, Math.sin(a) * rad); cm.setMatrixAt(n, mx); mx.makeTranslation(Math.cos(a) * rad, y + 0.62, Math.sin(a) * rad); fm.setMatrixAt(n, mx); }
+    for (; n < 340; n++) { mx.makeTranslation(0, 6.3, 0); cm.setMatrixAt(n, mx); fm.setMatrixAt(n, mx); } cm.instanceMatrix.needsUpdate = fm.instanceMatrix.needsUpdate = true; g.add(cm, fm);
+    const top = plane(3.4, 1.6, signT([["340", "#e0243f", 120]], "#ffffff", "#e0243f", 256, 128, 10), { double: true }); top.position.set(0, 7.9, 0); g.add(top); const st = box(0.12, 1.4, 0.12, std("#8a4a1a")); st.position.set(0, 6.9, 0); g.add(st); return g; })(); add(W.cake, 24, 0, -9, "cake"); W.cake.visible = false;
+
+  // the calendar that flips through 300 years of toothbrush ads (a live canvas)
+  { const cw = 256, ch = 320, c = document.createElement("canvas"); c.width = cw; c.height = ch; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const ADS = [["BRISTLE'S", "BRUSH SALE"], ["FREE COOKIE", "WITH EVERY BRUSH"], ["NEW BRISTLES!", "BUY ONE"], ["BRISTLE'S", "SINCE FOREVER"], ["ASK ABOUT", "THE COOKIE"]], COL = ["#e0243f", "#2f8fff", "#2fa84a", "#b58cff", "#ff8f3a"];
+    W.calDraw = (year, k = 0) => { const g = c.getContext("2d"), i = Math.floor(year / 7) % 5; g.fillStyle = "#ffffff"; g.fillRect(0, 0, cw, ch); g.fillStyle = COL[i]; g.fillRect(0, 0, cw, 96); txt(g, String(year), cw / 2, 50, 76, "#ffffff"); txt(g, ADS[i][0], cw / 2, 160, 36, "#2a2a30"); txt(g, ADS[i][1], cw / 2, 206, 32, COL[i]);
+      g.fillStyle = "#2f8fff"; g.fillRect(cw / 2 - 52, 252, 104, 16); g.fillStyle = "#ffffff"; g.fillRect(cw / 2 + 30, 244, 30, 32); g.fillStyle = "#ffd23f"; for (let j = 0; j < 3; j++) g.fillRect(cw / 2 + 60, 246 + j * 11, 12, 7);
+      if (k > 0) { g.fillStyle = `rgba(255,255,255,${k})`; g.fillRect(0, 0, cw, ch * 0.5 * k); } t.needsUpdate = true; }; W.calDraw(1726);
+    const g = new THREE.Group(); const bk = box(5.4, 6.6, 0.3, std("#ffffff")); bk.position.y = 6; g.add(bk); const pl = new THREE.Mesh(new THREE.PlaneGeometry(4.9, 6.1), new THREE.MeshBasicMaterial({ map: t })); pl.position.set(0, 6, 0.17); g.add(pl); const ps = box(0.4, 3.2, 0.4, std("#8a5a2a")); ps.position.y = 1.6; g.add(ps);
+    W.calFlip = add(g, 29, 0, -13, "calflip"); W.calFlip.visible = false; }
+
+  // the blueprint, the hollow (cardboard) tombstone, the signs for the sold-out shop and the new shovel shop, a pea, six shovels
+  W.blueprint = board(14, 9, tex(640, 410, (g, w, h) => { g.fillStyle = "#1f4fb0"; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(255,255,255,0.2)"; g.lineWidth = 1; for (let x = 0; x < w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y < h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    g.strokeStyle = "#ffffff"; g.lineWidth = 3; for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { g.strokeRect(36 + i * 56, 104 + j * 54, 34, 28); g.beginPath(); g.moveTo(36 + i * 56, 104 + j * 54 + 14); g.lineTo(w - 190, 270); g.globalAlpha = 0.25; g.stroke(); g.globalAlpha = 1; }
+    g.strokeRect(w - 160, 190, 120, 110); g.beginPath(); g.moveTo(w - 160, 190); g.lineTo(w - 100, 140); g.lineTo(w - 40, 190); g.stroke(); txt(g, "SHOP", w - 100, 252, 36, "#ffd23f"); txt(g, "10,000 GRAVEYARDS", w * 0.42, 48, 46, "#ffffff"); txt(g, "= 1 SHOP", w * 0.42, 86, 36, "#ffd23f"); }), -56, 0, 40, 0.3, true, room, "blueprint");
+  W.hollow = (() => { const t = stoneTexFor((g, w, h) => { txt(g, "RIP", w / 2, h * 0.6, 40, "#9aa2b4"); }); const g = new THREE.Group(); g.add(new THREE.Mesh(stoneGeo, [new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }), std("#cfd4de")])); g.scale.setScalar(1.15); return g; })(); add(W.hollow, 26, 0, 18, "hollowstone"); W.hollow.visible = false;
+  W.soldout = plane(6.4, 2.4, signT([["SOLD OUT", "#e0243f", 118]], "#ffffff", "#e0243f", 512, 192, 16)); W.soldout.position.set(16, 3.6, -20.6); W.soldout.visible = false; room.add(hide(W.soldout));
+  W.shovelSign = plane(14.4, 3.6, signT([["BRISTLE'S SHOVELS", "#7a4a1a", 82], ["NEW!  OPENED THIS MORNING", "#e0243f", 54]], "#fff8e0", "#e0243f", 1024, 256, 20)); W.shovelSign.position.set(16, 9.0, -20.8); W.shovelSign.visible = false; room.add(hide(W.shovelSign));
+  W.pea = sph(0.27, std("#6fd05a", { roughness: 0.4 }), 14); W.pea.position.y = 0.27; W.pea.visible = false; room.add(hide(W.pea));
+  W.shovels = [0, 1, 2, 3, 4, 5].map(() => held((g) => { const gr = box(0.3, 1.0, 0.26, std("#8a4a2a")); gr.position.y = 0.5; gr.userData.grip = true; g.add(gr); const sh = box(0.22, 3.0, 0.22, std("#a05a2a")); sh.position.y = 2.2; g.add(sh); const bl = box(1.3, 1.6, 0.14, std("#c0c4cc", { metalness: 0.6, roughness: 0.3 })); bl.position.set(0, 4.3, 0); g.add(bl); const gr2 = box(0.7, 0.2, 0.28, std("#8a4a2a")); gr2.position.y = 3.7; g.add(gr2); named(g, "shovel"); }));
+  W.ring = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.1, 8, 40), new THREE.MeshBasicMaterial({ color: "#ff1f3a" })); W.ring.visible = false; room.add(hide(W.ring));
+  W.pinFx = [["#ffd23f"], ["#ff6f9c"], ["#7be07a"]].map(([c]) => { const m = box(0.66, 0.2, 0.2, std(c, { roughness: 0.6 })); m.visible = false; m.castShadow = true; hide(m); scene.add(m); return m; });
+  { const ic = plane(1.5, 1.5, tex(128, 128, (g, w, h) => { g.clearRect(0, 0, w, h); txt(g, "RECIPE", w / 2, h / 2, 30, "#ffffff", "Anton, Impact, sans-serif", "#b87a3a"); }), { alpha: true }); ic.position.set(0, 1.55, 0.335); W.cookie.add(ic); }
   return W;
 }
 
@@ -266,12 +367,12 @@ const k01 = (a, b) => cl((f - a) / (b - a));
 const P = (x, y, z) => [PX + x, y, PZ + z];
 const grade = (e = 1.12) => { S.grade = { expo: e, sat: 1.2, vig: 0.12, tint: [1, 1, 1] }; };
 // the camera: H.move(push-in / drift / rise, auto background blur) in room coordinates; shake = handheld; every shot moves (the gate flags a still camera > 1 s)
-const cam = (a, b, pos, look, fov, o = {}) => { const sh = o.shake || 0; H.move(a, b, [PX + pos[0] + sh * Math.sin(f * 2.3), pos[1] + sh * 0.6 * Math.sin(f * 3.1 + 1), PZ + pos[2]], [PX + look[0], look[1], PZ + look[2]], fov, { push: o.push ?? 0.1, drift: o.drift ?? 0, blur: o.blur, fovTo: o.fovTo, rise: o.rise }); H.mood("day"); grade(o.expo); if (o.fog) S.fog = o.fog; };
+const cam = (a, b, pos, look, fov, o = {}) => { const sh = o.shake || 0; H.move(a, b, [PX + pos[0] + sh * Math.sin(f * 2.3), pos[1] + sh * 0.6 * Math.sin(f * 3.1 + 1), PZ + pos[2]], [PX + look[0], look[1], PZ + look[2]], fov, { push: o.push ?? 0.1, drift: o.drift ?? 0, blur: o.blur, fovTo: o.fovTo, rise: o.rise }); H.mood(o.mood || "day"); if (!o.mood) grade(o.expo); else if (o.expo) S.grade = { ...S.grade, expo: o.expo }; if (o.fog) S.fog = o.fog; };
 // a free path between two camera set-ups (crane / track / dolly); ease = the curve
-const path = (a, b, p0, p1, l0, l1, fov0, fov1 = fov0, o = {}) => { const k = (o.ease ?? sm)(k01(a, b)); cam(f, f + 1, L3(p0, p1, k), L3(l0, l1, k), lerp(fov0, fov1, k), { push: 0, drift: 0, blur: o.blur, fog: o.fog, expo: o.expo, shake: o.shake }); };
+const path = (a, b, p0, p1, l0, l1, fov0, fov1 = fov0, o = {}) => { const k = (o.ease ?? sm)(k01(a, b)); cam(f, f + 1, L3(p0, p1, k), L3(l0, l1, k), lerp(fov0, fov1, k), { push: 0, drift: 0, blur: o.blur, fog: o.fog, expo: o.expo, shake: o.shake, mood: o.mood }); };
 // an orbit round a centre c: radius r0 -> r1, angle a0 -> a1 (0 = looking from +z), camera height h0 -> h1, looking at (c, ly)
 const orbit = (a, b, c, r0, r1, a0, a1, h0, h1, ly, fov0, fov1 = fov0, o = {}) => { const k = (o.ease ?? sm)(k01(a, b)), r = lerp(r0, r1, k), an = lerp(a0, a1, k);
-  cam(f, f + 1, [c[0] + Math.sin(an) * r, lerp(h0, h1, k), c[1] + Math.cos(an) * r], [c[0], ly, c[1]], lerp(fov0, fov1, k), { push: 0, drift: 0, blur: o.blur, expo: o.expo, shake: o.shake }); };
+  cam(f, f + 1, [c[0] + Math.sin(an) * r, lerp(h0, h1, k), c[1] + Math.cos(an) * r], [c[0], ly, c[1]], lerp(fov0, fov1, k), { push: 0, drift: 0, blur: o.blur, expo: o.expo, shake: o.shake, mood: o.mood }); };
 const set = (cx, cz, r, sun = [30, 80, 40]) => { S.look = "day"; S.sunFrom = sun; S.motion = false; S.center = [PX + cx, 0, PZ + cz]; S.shadowR = r; S.fog = [500, 2600]; };
 const put = (key, x, y, z, ry, pose, face, o = {}) => { const c = CH[key]; placeChar(c, P(x, y, z), ry, pose, face, o.noBlink ? 0 : H.blink(key.length * 7 + 5), o.mouth || null); c.root.visible = true; if (o.scale) c.root.scale.setScalar(o.scale); if (o.feet !== false) H.feet(c, y); return c; };
 const idle = (extra = {}) => addPose(POSES.idle(f), extra);
@@ -288,6 +389,7 @@ const headOf = (key) => { CH[key].root.updateMatrixWorld(true); const v = CH[key
 const wristOf = (key, side = "R") => { CH[key].root.updateMatrixWorld(true); const v = CH[key][side].wr.getWorldPosition(new V3()); return [v.x - PX, v.y, v.z - PZ]; };
 
 // ---------- animation library: every reaction anticipates then overshoots (spring), every scrub is a whole-body cycle ----------
+const TIPL = (br) => new V3(...(br.userData.tip || [0.7, 2.05, 0]));   // the bristle tip in the brush frame (the electric one is longer)
 const SCRUB_W = 0.95;                                // rad per frame: ~4.8 strokes a second
 const scrubPose = (ph = 0, amp = 1) => { const t = f * SCRUB_W + ph, s = Math.sin(t), c = Math.cos(t);
   return idle({ shRX: -1.1 + 0.1 * s * amp, shRZ: 0.04 + 0.1 * c * amp, elR: -0.55 + 0.3 * c * amp, wrR: 0.15 * s * amp, shLX: -0.45, shLZ: 0.28, elL: -1.0, waistX: 0.2 + 0.03 * s * amp, waistY: 0.18 * s * amp, neckX: 0.14, bob: 0.03 * Math.abs(c) * amp, sway: 0.05 * s * amp }); };
@@ -303,7 +405,7 @@ const react = (f0, amp = 1) => { const t = f - f0; if (t < 0) return {}; const a
 // the crowd: one scrubber at a stone (the brush head is solved onto the stone face every frame, so the bristles always touch)
 const scrubAt = (key, bi, sx, sz, ph = 0, o = {}) => { const ry = Math.PI + (o.yaw || 0), amp = o.amp ?? 1, br = o.brush || B.brushes[bi], faceZ = sz + 0.6; let cz = faceZ + 2.5;
   for (let i = 0; i < 2; i++) { put(key, sx + (o.dx || 0), 0, cz, ry, o.extra ? addPose(scrubPose(ph, amp), o.extra) : scrubPose(ph, amp), o.face || "grin", { scale: o.scale }); hold(br, key); const fw = fwd(ry); aim(br, [0.9, 0.35, fw[2] * 0.25], [fw[0], 0, fw[2]]);
-    const tip = br.localToWorld(new V3(0.7, 2.05, 0)); cz += faceZ + 0.04 - (tip.z - PZ); }
+    const tip = br.localToWorld(TIPL(br)); cz += faceZ + 0.04 - (tip.z - PZ); }
   return CH[key]; };
 // ---- the crowd is chosen BY THE CAMERA: only people who fit whole in the frame (no half people), then unseen feet get culled ----
 let PC = null, PCf = -1, RAYC = null;
@@ -326,16 +428,16 @@ const crowd = (r0, r1, o = {}) => { if (!S.cam) return 0; const pc = camObj(), k
     if (hash(s.r * 13 + s.c + 77, 3) < (o.gap ?? 0.15)) continue; const bb = bbox(pc, PX + ex, 0, PZ + ez); if (!bb.inside) continue; spots.push([Math.hypot(PX + ex - pc.position.x, PZ + ez - pc.position.z), s]); }
   spots.sort((a, b) => a[0] - b[0]); let n = 0;
   for (const [, s] of spots) { if (n >= (o.max ?? 99)) break; const key = keys[(s.r * 7 + s.c * 5 + 90) % keys.length]; if (CH[key].root.visible) continue; const bi = (s.r * 5 + s.c * 3 + 100) % 24, br = B.brushes[bi], kid = (o.kids || []).includes(key);
-    scrubAt(key, bi, s.x, s.z, s.r * 1.3 + s.c * 0.7, { yaw: ((s.r + s.c + 20) % 5 - 2) * 0.07, scale: kid ? 0.64 : undefined, amp: o.amp }); if (kid) br.scale.setScalar(0.64); CULL.push([key, br]); n++; }
+    scrubAt(key, bi, s.x, s.z, o.sync ? 0 : s.r * 1.3 + s.c * 0.7, { yaw: ((s.r + s.c + 20) % 5 - 2) * 0.07, scale: kid ? 0.64 : undefined, amp: o.amp }); if (kid) br.scale.setScalar(0.64); CULL.push([key, br]); n++; }
   return n; };
 // head turn toward a camera at (cx, cz) for a char at (px, pz) facing ry (neckY + = toward the char's right = + ry)
 const glanceTo = (px, pz, ry, cx, cz, mag = 1.0, up = 0.08) => { let rel = Math.atan2(cx - px, cz - pz) - ry; rel = Math.atan2(Math.sin(rel), Math.cos(rel)); return { neckY: Math.max(-1.15, Math.min(1.15, rel * mag)), neckX: up }; };
 // a scrubber at an arbitrary target point: the char stands facing ry, moved along its own forward axis until the bristle tip lands on (tx, tz)
 const scrubTo = (key, br, tx, tz, ry, ph = 0, o = {}) => { const fw = fwd(ry), amp = o.amp ?? 1; let px = tx - fw[0] * 2.6, pz = tz - fw[2] * 2.6;
   for (let i = 0; i < 3; i++) { put(key, px, o.y || 0, pz, ry, o.extra ? addPose(scrubPose(ph, amp), o.extra) : scrubPose(ph, amp), o.face || "grin", { scale: o.scale, feet: o.feet }); hold(br, key); aim(br, [0.9 * -fw[2] + 0.25 * fw[0], 0.35, 0.9 * fw[0] + 0.25 * fw[2]], [fw[0], 0, fw[2]]);
-    const tip = br.localToWorld(new V3(0.7, 2.05, 0)); px += tx - (tip.x - PX); pz += tz - (tip.z - PZ); }
+    const tip = br.localToWorld(TIPL(br)); px += tx - (tip.x - PX); pz += tz - (tip.z - PZ); }
   return CH[key]; };
-const tipOf = (br) => { const t = br.localToWorld(new V3(0.7, 2.05, 0)); return [t.x - PX, t.y, t.z - PZ]; };
+const tipOf = (br) => { const t = br.localToWorld(TIPL(br)); return [t.x - PX, t.y, t.z - PZ]; };
 // a dog (faces +x at ry 0) with its tail wagging and a toothbrush in its mouth
 const dogAt = (i, x, z, ry, trot = 0) => { const d = B.dogs[i]; d.visible = true; d.position.set(...P(x, 0, z)); d.rotation.y = ry; d.userData.tail.rotation.y = 0.55 * Math.sin(f * 0.9 + i); d.userData.head.rotation.z = 0.08 * Math.sin(f * 0.7 + i);
   d.userData.legs.forEach((l, j) => { l.rotation.z = trot * 0.7 * Math.sin(f * 0.8 + (j % 2 ? 0 : Math.PI) + (j > 1 ? Math.PI / 2 : 0)); }); H.actor(d); return d; };
@@ -344,14 +446,15 @@ const stoneXZ = (r, c) => { const s = B.stoneAt.find((q) => q.r === r && q.c ===
 // every shot table entry is found by frame; shots return nothing (they set S)
 
 // everything a shot may switch on is switched off again at the top of every frame (frames render out of order)
-const HIDE = ["crack", "hexbrush", "electric", "plug", "hairbrush", "cookie", "washer", "extinguisher", "mega", "shovel", "tea", "steve", "portrait", "bub1", "bub2", "cal", "webs", "tumble"];
-function hideProps() { for (const k of HIDE) if (B[k]) B[k].visible = false; for (const g of [B.brushes, B.bald, B.tags, B.cookies, B.dogs, B.extra || [], ...Object.values(B.fx)]) g.forEach((o) => (o.visible = false)); }
+const HIDE = ["crack", "hexbrush", "electric", "plug", "hairbrush", "cookie", "washer", "extinguisher", "mega", "shovel", "tea", "steve", "portrait", "bub1", "bub2", "cal", "webs", "tumble", "pea", "hollow", "calFlip", "soldout", "shovelSign", "cake", "ring"];
+function hideProps() { for (const k of HIDE) if (B[k]) B[k].visible = false; for (const g of [B.brushes, B.bald, B.tags, B.cookies, B.cord, B.names, B.stack, B.shovels, B.pinFx, B.dogs, B.extra || [], ...Object.values(B.fx)]) g.forEach((o) => (o.visible = false)); }
 function resetWorld() {
   hideProps();
-  B.steve.scale.set(1, 1, 1); B.steve.rotation.set(0, 0, 0); B.steveEyes.visible = true; B.steveShut.visible = false; B.steveBrows.visible = false; B.steveEyes.scale.set(1, 1, 1); B.steveMoss.visible = false;
+  B.steve.scale.set(1, 1, 1); B.steve.rotation.set(0, 0, 0); B.steveEyes.visible = true; B.steveShut.visible = false; B.steveBrows.visible = false; B.steveEyes.scale.set(1, 1, 1); B.steveEyes.position.y = 0.36; B.steveMoss.visible = false;
   B.stevePup.forEach((q, i) => q.position.set(i ? 0.1 : -0.1, -0.01, 0.06));
   B.beardTail.visible = false; for (const c of B.clouds) { c.visible = true; c.position.copy(c.userData.base); }
   B.chairPivot.rotation.z = 0.05 * Math.sin(f * 0.11);
+  B.hexbrush.children.slice(3).forEach((c) => c.scale.set(1, 1, 1)); B.bellP.rotation.z = 0; B.jailBars.position.y = 0; SQ = 1; B.calDraw(1726); B.lastDraw(0);
   if (B.reset) B.reset();
 }
 // physics.js puts the objects of the last physics shot back after a shot placed them: a shot without physics re-applies its own placements (v1.03's fix, MISTAKES E1)
@@ -359,7 +462,9 @@ function keepPhysics() { const L = B.physList || []; if (!L.length) return; cons
 const steveAt = (x, y, z, ry = 0) => { B.steve.visible = true; B.steve.position.set(x - PX, y, z - PZ); B.steve.rotation.y = ry; H.actor(B.steve); };
 const steveOn = (key, dy = 0.17) => { const c = CH[key]; c.root.updateMatrixWorld(true); const w = c.R.wr.localToWorld(new V3(0, -0.45, 0.05)); steveAt(w.x, w.y + dy, w.z, c.root.rotation.y); return w; };
 const steveLook = (dx, dy) => { for (const p of B.stevePup) { p.position.x = Math.sign(p.position.x || 1) * 0.1 + dx * 0.035; p.position.y = -0.01 + dy * 0.035; } };
-const steveBlink = (k) => { B.steveEyes.scale.y = (f + k) % 70 > 66 ? 0.15 : 1; };
+const steveBlink = (k) => { B.steveEyes.scale.y = ((f + k) % 70 > 66 ? 0.15 : 1) / SQ; };
+let SQ = 1; const steveSq = (k) => { SQ = k; const w = 1 + 0.75 * (1 - k); B.steve.scale.set(w, k, w); B.steveEyes.scale.set(1 / w, 1 / k, 1 / w); B.steveEyes.position.y = lerp(0.36, 0.6 + 0.1 / k, 1 - k); };   // k = 1 round ... 0.08 flat as a coin (the eyes stay round)
+const stackAt = (bx, by, bz, wob = 1, lean = 0) => { for (let i = 0; i < 40; i++) { const g = B.stack[i], sw = wob * i * 0.045 * Math.sin(f * 0.23 + i * 0.09) + lean * i * i * 0.004; g.visible = true; g.position.set(...P(bx + sw, by + 0.3 + i * 0.27, bz + wob * i * 0.02 * Math.sin(f * 0.17 + i))); g.rotation.set(0, (i % 2 ? 0.4 : -0.4) + 0.05 * wob * Math.sin(i + f * 0.1), 0); H.actor(g); } };
 // ---------- analytic particles (no simulation: a particle's place is a function of the frame) ----------
 const hash = (i, s = 0) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
 // a burst from o at frame f0: n bits flung up/out, gravity g, life in frames
@@ -374,9 +479,18 @@ const plume = (kind, o, opt = {}) => { const n = Math.min(opt.n ?? 20, 48), pool
     m.position.set(...P(o[0] + Math.cos(a) * r * (0.4 + ph) + (opt.dx ?? 0) * ph * 8 + Math.sin(f * 0.3 + i) * 0.2, o[1] + rise * ph, o[2] + Math.sin(a) * r * (0.4 + ph) + (opt.dz ?? 0) * ph * 8)); m.rotation.set(i, f * 0.1 + i, 0);
     m.scale.setScalar((opt.size ?? 1) * (opt.shrink === false ? 1 : Math.sin(ph * Math.PI) + 0.1)); m.visible = true; } };
 // bristles falling like snow over a box [x0..x1] x [z0..z1], from height h
-const snow = (x0, x1, z0, z1, h, opt = {}) => { const pool = B.fx.bristle, n = Math.min(opt.n ?? 48, 48), speed = opt.speed ?? 3.2;
+const snow = (x0, x1, z0, z1, h, opt = {}) => { const pool = B.fx.bristle, n = Math.min(opt.n ?? 48, pool.length), speed = opt.speed ?? 3.2;
   for (let i = 0; i < n; i++) { const m = pool[i], t = f / 30 * speed + hash(i, 7) * h, y = h - (t % h);
-    m.position.set(...P(x0 + (x1 - x0) * hash(i, 1) + Math.sin(f * 0.07 + i) * 0.7, y, z0 + (z1 - z0) * hash(i, 2))); m.rotation.set(f * 0.05 + i, f * 0.07, f * 0.03 + i); m.scale.set(1, 2.6, 1); m.visible = true; } };
+    m.position.set(...P(x0 + (x1 - x0) * hash(i, 1) + Math.sin(f * 0.07 + i) * 0.7, y, z0 + (z1 - z0) * hash(i, 2))); m.rotation.set(f * 0.05 + i, f * 0.07, f * 0.03 + i); m.scale.set(opt.size ?? 1, 2.6 * (opt.size ?? 1), opt.size ?? 1); m.visible = true; } };
+// the power cord: a sagging line of 18 segments from a to b (room-local points)
+const cord = (a, b, sag = 1.0) => { const N = B.cord.length, pt = (t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t) - sag * 4 * t * (1 - t), lerp(a[2], b[2], t)];
+  for (let i = 0; i < N; i++) { const p0 = pt(i / N), p1 = pt((i + 1) / N), m = B.cord[i], d = new V3(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]); m.position.set(...P((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2)); m.scale.set(1, 1, d.length() + 0.1); m.lookAt(m.position.clone().add(d)); m.visible = true; } };
+// a medium close-up in front of someone facing ry: the face lands at ~0.40 of the frame height whatever the distance
+const mcu = (a, b, x, z, ry, o = {}) => { const d = o.d ?? 8.6, fov = o.fov ?? 40, Hf = 2 * d * Math.tan(fov * Math.PI / 360), ly = o.ly ?? (o.head ?? 4.6) - 0.11 * Hf;
+  camAt(a, b, x, z, ry, d, o.lat ?? -0.5, o.y ?? 2.4, ly, fov, { push: o.push ?? 0.15, blur: o.blur ?? 0.2, shake: o.shake, mood: o.mood, expo: o.expo, drift: o.drift, rise: o.rise, fovTo: o.fovTo }); };
+// physics for one shot: bodies are placed at their start pose by the caller, t = seconds since the shot began
+const phys = (id, f0, bodies, o = {}) => { S.physics = { id, ground: o.ground ?? 0, colliders: o.colliders || [], bodies }; S.pt = (f - f0) / 30; };
+const mixP = (p, k) => Object.fromEntries(Object.entries(p).map(([a, b]) => [a, b * k]));   // a pose scaled by k (0 = none, 1 = full)
 
 // ======================= 0-250: THE RULE, THE GOAL, THE ROCK GUY (a close face in every shot) =======================
 // frame 0 (also replayed by shot 79 with a circle round Mrs. Bristle's cookie): Hex low + close, brush up beside his face, the town scrubbing behind the gate, the sign over his head, the shop with Mrs. Bristle waving a cookie
@@ -424,6 +538,264 @@ SH.push([492, 526, () => { set(-4, 1, 30); const p = stoneXZ(0, -1); const c = s
 SH.push([526, 563, () => { set(0, -10, 80);
   dogAt(0, 3.5, 12, -1.9, 1); dogAt(1, -5, 9.5, -0.8, 1); dogAt(2, 6.5, 6.5, 2.2, 0.5); dogAt(3, -9, 14.5, 0.3, 1);
   path(526, 562, [-8, 7.5, 34], [6, 17, 26], [0, 2.2, -6], [0, 2.5, -14], 52, 56, { blur: 0.2 }); crowd(0, 6, { max: 26, kids: ["e17", "e18", "e19", "e20", "e21"], gap: 0.05, avoid: [[3.5, 12, 3], [-5, 9.5, 3], [6.5, 6.5, 3], [-9, 14.5, 3]] }); cull(); }]);
+
+// ======================= 563-1296: DAD'S BZZZ, MOM'S OVEN, THE MONEY, LOPEZ'S WASHER, BRISTLE'S SHOP =======================
+const elec = (key, hd = [0, 1, 0.1]) => { hold(B.electric, key); aim(B.electric, hd, [1, 0, 0.05]); H.actor(B.electric); };
+const K = (x, y, z) => B.kit(x, y, z), BD = (x, y, z) => B.bed(x, y, z), CN = (x, y, z) => B.cnt(x, y, z);
+// 16 (563-610) "My dad bought an electric toothbrush.": Dad proud, the new brush up beside his face, sparkles
+SH.push([563, 611, () => { set(-4, 24, 40);
+  put("dad", -4, 0, 24, 0.12, idle({ shRX: -1.3, shRZ: -0.42, elR: -1.1, shLZ: -0.3, waistX: -0.04, ...react(566, 1.0) }), "grin"); elec("dad");
+  mcu(563, 610, -4, 24, 0.12, { d: 11.4, fov: 42, ly: 5.2 }); plume("spark", [-2.6, 8.2, 25.4], { n: 12, spread: 1.4, rise: 2.5, life: 28, size: 0.5 });
+  crowd(0, 5, { max: 10, gap: 0.2, avoid: [[-4, 24, 3.5]] }); cull(); }]);
+// 17 (611-640) "We don't have electricity,": the cord's plug is stuck in the grass; Dad looks down, shrugs
+SH.push([611, 641, () => { set(-4, 24, 40); const sh = sm(k01(624, 634));
+  put("dad", -4, 0, 24, 0.45, idle({ shRX: -0.9, elR: -1.1, neckX: 0.32, shLZ: -0.1, ...mixP(SHRUG, sh), ...(sh > 0 ? { shRX: -0.9 + 0.35 * sh, elR: -1.1 } : {}), ...react(626, 0.9) }), f < 625 ? "worried" : "sad"); elec("dad", [0, 1, 0.3]);
+  B.plug.visible = true; B.plug.position.set(...P(-2.4, 0.75, 26.4)); B.plug.rotation.set(0, 0, Math.PI); H.actor(B.plug); const w = wristOf("dad", "R"); cord([w[0], w[1] - 0.2, w[2]], [-2.4, 0.95, 26.4], 1.5);
+  path(611, 640, [-1.0, 1.5, 34], [-1.0, 2.9, 33], [-2.9, 1.0, 26], [-3.9, 4.0, 24], 44, 42, { blur: 0.25 });
+  crowd(0, 4, { max: 8, gap: 0.2, avoid: [[-4, 24, 3.5]] }); cull(); }]);
+// 18 (641-669) "so he just goes,": Dad at his stone takes a big breath, brush up
+SH.push([641, 670, () => { set(10, 4, 40); const k = k01(641, 668);
+  put("dad", 10.4, 0, 6, 0.0, idle({ shRX: -1.3, shRZ: -0.42, elR: -1.1, shLZ: -0.3, waistX: -0.14 * Math.sin(k * Math.PI), bob: 0.08 * k }), "grin"); elec("dad");
+  mcu(641, 669, 10.4, 6, 0.0, { d: 11.4, fov: 42, ly: 5.2, push: 0.2 }); crowd(0, 3, { max: 8, gap: 0.2, avoid: [[10.4, 6, 3.5]], not: [[0, 1]] }); cull(); }]);
+// 19 (670-693) "Bzzzz.": side view, the whole body trembles, dirt flies, handheld shake
+SH.push([670, 694, () => { set(8, 0, 40); const p = stoneXZ(0, 1), shk = f < 686 ? 0.5 : 0.28;
+  scrubAt("dad", 0, p[0], p[1], 0.3, { brush: B.electric, dx: -2.0, yaw: -0.6, amp: 0.35, extra: { ...glanceTo(8.4, 1.9, Math.PI - 0.6, 25, 2.4, 1.0), ...BZZ(2.4) }, face: "laugh" });
+  const T = tipOf(B.electric); plume("dirt", [T[0], T[1], T[2] + 0.4], { n: 18, spread: 1.6, rise: 3.4, life: 12, size: 0.5, dz: 0.3 });
+  cam(670, 693, [25.5, 4.5, 2.6], [8.0, 4.3, 0.4], 42, { push: 0.1, shake: shk, blur: 0.25 }); crowd(0, 4, { max: 8, gap: 0.3, not: [[0, 1]] }); cull(); }]);
+// 20 (694-736) "Mom wants that recipe most.": Mom rolls her sleeves, jaw set, the RECIPE stone behind her
+SH.push([694, 737, () => { set(14, 22, 40); const s = Math.sin(f * 0.55);
+  put("mom", 16.6, 0, 25.5, 0.05, idle({ shLX: -0.75, shRX: -0.75, shLZ: 0.3, shRZ: -0.3, elL: -1.95, elR: -1.95, wrL: 0.7 * s, wrR: -0.7 * s, neckX: 0.12, ...react(718, 1.3) }), f < 716 ? "angry" : "grin");
+  orbit(694, 736, [16.6, 25.5], 9.5, 7.8, -0.35, 0.1, 2.5, 2.6, 3.9, 40, 37, { blur: 0.25 }); }]);
+// 21 (737-784) "Everything she bakes catches fire.": the oven bursts into flames, cookies fly (physics), Mom grabs the extinguisher
+SH.push([737, 785, () => { set(OX + 200, OZ, 40); const grab = f >= 762;
+  put("mom", ...K(-0.5, 0, 1.2), 1.0, idle({ ...(f < 745 ? { shRX: -0.3, shLX: -0.3, elL: -1.3, elR: -1.3 } : grab ? { shRX: -1.35, elR: -0.2, shLX: -0.8, elL: -0.5, waistX: 0.1 } : { ...POPS, ...react(745, 1.6) }) }), f < 745 ? "grin" : "shock");
+  if (grab) { hold(B.extinguisher, "mom"); aim(B.extinguisher, [0.1, 0.8, 0.6], [0.4, 0, -0.9]); H.actor(B.extinguisher); }
+  const [ox, oy, oz] = K(4.6, 2.9, -4.6); if (f >= 742) { plume("fire", [ox, oy, oz + 0.3], { n: 34, spread: 1.7, rise: 6.5, life: 18, size: 1.05 }); plume("smoke", [ox, oy + 5, oz], { n: 14, spread: 2, rise: 5, life: 34, size: 1.1 }); }
+  if (grab) plume("spray", [ox - 2.6, 4.2, oz + 4.2], { n: 40, spread: 0.4, rise: 0, life: 10, dx: 0.38, dz: -0.18, size: 0.8, shrink: false });
+  const bodies = B.cookies.map((c, i) => { c.visible = f >= 743; c.position.set(...P(...K(4.6 + (i - 4.5) * 0.28, 3.0, -4.3))); c.rotation.set(0, 0, 0); H.actor(c);
+    return { obj: c, mass: 0.3, shape: "box", vel: [(hash(i, 3) - 0.35) * 9, 13 + 6 * hash(i, 4), 6 + 6 * hash(i, 5)], spin: [hash(i, 6) * 9, hash(i, 7) * 9, hash(i, 8) * 9], start: 0.2 + i * 0.012, bounce: 0.55, friction: 0.5 }; });
+  phys("kit", 737, bodies);
+  cam(737, 784, K(2.4, 4.7, 15.5), K(2.4, 3.9, -3), 50, { push: 0.1, shake: f > 745 ? 0.22 : 0, blur: 0.3 }); }]);
+// 22 (785-827) "A toothbrush costs a week's pay,": the price board, Hex deadpan beside it
+SH.push([785, 828, () => { set(9, 24, 40);
+  put("hex", 13.4, 0, 31, 0.25, idle({ shRZ: 1.45, elR: -0.12, neckY: -0.22, ...react(790, 0.6) }), "smug", { mouth: talk(f) });
+  cam(785, 827, [11.0, 4.4, 47], [11.0, 4.2, 24], 40, { push: 0.2, blur: 0.2 }); crowd(0, 3, { max: 6, gap: 0.3 }); cull(); }]);
+// 23 (828-860) "so bristles are money.": a man holds one bristle up like a diamond, cross-eyed
+SH.push([828, 861, () => { set(3, 25, 40);
+  put("e5", 3, 0, 25, 0.3, idle({ shRX: -1.25, shRZ: -0.95, elR: -0.9, neckX: 0.18, ...react(832, 0.9) }), "laugh"); hold(B.bristle, "e5"); aim(B.bristle, [0, 1, 0.1], [1, 0, 0]); H.actor(B.bristle);
+  const w = wristOf("e5", "R"); plume("spark", [w[0], w[1] + 1.4, w[2] + 0.4], { n: 14, spread: 1.0, rise: 2.4, life: 22, size: 0.45 });
+  mcu(828, 860, 3, 25, 0.3, { d: 8.4, fov: 40, push: 0.2 }); }]);
+// 24 (861-878) "My cousin's rich.": the cousin in the top hat, monocle, smug
+SH.push([861, 879, () => { set(-8, 26, 40);
+  put("cousin", -6, 0, 12, 0.18, idle({ shLZ: -0.9, shLX: -0.4, elL: -1.4, shRZ: 0.35, ...react(863, 0.8) }), "smug");
+  mcu(861, 878, -6, 12, 0.18, { d: 7.8, fov: 38, push: 0.2 }); }]);
+// 25 (879-924) "He has a hairbrush.": the hairbrush on a velvet cushion, the crowd bows
+SH.push([879, 925, () => { set(-6, 28, 40); const bow = sm(k01(892, 904));
+  B.hairbrush.visible = true; B.hairbrush.position.set(...P(-6, 3.15, 30)); B.hairbrush.rotation.set(0, 0, 0); H.actor(B.hairbrush);
+  put("cousin", -3.6, 0, 25.5, 0.3, idle({ shLZ: -1.0, shLX: -0.5, elL: -0.9, shRZ: 0.2, ...react(882, 0.8) }), "smug");
+  const ring = [["e1", -9.8, 30.6, HP], ["e2", -8.8, 24.4, HP * 0.8], ["e3", -2.4, 31.4, -HP]];
+  for (const [k, x, z, ry] of ring) put(k, x, 0, z, ry, idle({ waistX: 0.95 * bow, neckX: 0.25 * bow, shLX: 0.3 * bow, shRX: 0.3 * bow }), bow > 0.5 ? "smile" : "shock");
+  path(879, 924, [-6, 3.0, 50], [-6.2, 4.2, 43], [-6.4, 4.0, 28.5], [-6, 4.0, 28.5], 50, 46, { blur: 0.25 }); plume("spark", [-6, 6.0, 30], { n: 12, spread: 1.3, rise: 2, life: 24, size: 0.5 });
+  crowd(0, 4, { max: 8, gap: 0.25 }); cull(); }]);
+// 26 (925-976) "Mr. Lopez cheated with a power washer.": Lopez blasts a stone clean, spray + dirt everywhere
+SH.push([925, 977, () => { set(5, 4, 40);
+  put("lopez", 4.4, 0, 3.4, Math.PI, idle({ shRX: -1.2, shLX: -0.9, elR: -0.3, elL: -0.5, waistX: 0.1, waistY: 0.1 * Math.sin(f * 0.4), ...BZZ(0.5), ...glanceTo(4.4, 3.4, Math.PI, -7, 9, 0.9), ...react(928, 1.0) }), "laugh"); hold(B.washer, "lopez"); aim(B.washer, [0, 1, 0], [-1, 0, 0]); H.actor(B.washer);
+  const w = wristOf("lopez", "R"); plume("spray", [w[0], w[1] + 1.0, w[2] - 2.6], { n: 44, spread: 0.45, rise: 0, life: 9, dz: -0.3, size: 1.2, shrink: false }); plume("dirt", [4.2, 3, -0.8], { n: 16, spread: 2, rise: 3, life: 12, size: 0.5 });
+  cam(925, 976, [-7.5, 3.6, 9.5], [5.0, 3.6, 1.2], 46, { push: 0.1, shake: 0.2, blur: 0.25 }); crowd(0, 4, { max: 10, gap: 0.2, avoid: [[4.4, 3.4, 3.5]] }); cull(); }]);
+// 27 (977-1033) "He washed the names off 3 graveyards.": three stones, the names washed away one after another
+SH.push([977, 1034, () => { set(20, 52, 50); const x = lerp(11, 29, sm(k01(982, 1030)));
+  for (let i = 0; i < 3; i++) { B.names[i].visible = true; B.names[i].material.opacity = 1 - sm(k01(986 + i * 15, 1000 + i * 15)); }
+  const cx = lerp(2, 24, k01(977, 1033)); put("lopez", x, 0, 58.6, Math.PI, idle({ shRX: -1.2, shLX: -0.9, elR: -0.3, elL: -0.5, waistX: 0.1, ...BZZ(0.4), ...glanceTo(x, 58.6, Math.PI, cx, 66, 1.0) }), "smug"); hold(B.washer, "lopez"); aim(B.washer, [0, 1, 0], [-1, 0, 0]); H.actor(B.washer);
+  const w = wristOf("lopez", "R"); plume("spray", [w[0], w[1] + 1.0, w[2] - 2.6], { n: 44, spread: 0.45, rise: 0, life: 9, dz: -0.32, size: 1.2, shrink: false });
+  path(977, 1033, [2, 4.6, 69], [24, 4.4, 69], [8, 3.6, 54], [24, 3.6, 54], 46, 46, { blur: 0.25 }); }]);
+// 28 (1034-1060) "He's in jail.": Lopez in stripes between the bars, a sad little wave
+SH.push([1034, 1061, () => { set(-24, 25, 40);
+  put("lopezJ", -24.55, 0, 24.4, 0.0, idle({ ...POSES.wave(f), neckZ: 0.1, shLZ: -0.1 }), "sad");
+  mcu(1034, 1060, -24.55, 24.4, 0, { d: 10.6, fov: 40, push: 0.2 }); }]);
+// 29 (1061-1125) "Every toothbrush in town comes from Mrs.": the queue at the shop, crane in
+SH.push([1061, 1126, () => { set(22, -12, 60); const q = ["e9", "e10", "e11", "e12", "e13", "e14", "e15"];
+  q.forEach((k, i) => put(k, 20.5 + i * 2.7, 0, -17.2 + 0.25 * (i % 2), -HP, idle({ bob: 0.04 * Math.abs(Math.sin(f * 0.2 + i)), shLX: -0.2, ...react(1064 + i * 4, 0.4) }), i % 3 ? "smile" : "grin"));
+  path(1061, 1125, [48, 8.4, 12], [34, 7.6, 5], [30, 3.8, -17.4], [19, 5.6, -20], 46, 42, { blur: 0.3 }); }]);
+// 30 (1126-1151) "Bristle's shop.": the sign, then up the giant toothbrush on the roof
+SH.push([1126, 1152, () => { set(16, -22, 60);
+  path(1126, 1151, [17, 4.0, 2], [17, 13, -6], [16, 7.6, -24], [15, 21, -25], 48, 54, { blur: 0.3 }); }]);
+// 31 (1152-1186) "She never cleans graves.": Mrs. Bristle rocks in her chair with her tea
+SH.push([1152, 1187, () => { set(22, -17, 40); const rk = 0.07 * Math.sin(f * 0.14);
+  B.chairPivot.rotation.x = rk; put("gran", 22.5, 0, -18.6, 0.0, idle({ ...POSES.sit(), shRX: -0.95, elR: -1.5, shLX: -0.5, waistX: 0.0 }), "smile"); hold(B.tea, "gran"); aim(B.tea, [0, 1, 0], [1, 0, 0]); H.actor(B.tea); CH.gran.root.rotation.x = rk;
+  mcu(1152, 1186, 22.5, -18.6, 0.0, { d: 10.4, fov: 40, y: 2.8, push: 0.18 }); }]);
+// 32 (1187-1252) "She says her knees are 300 years old.": her knees, cobwebs, a crack, then the wink
+SH.push([1187, 1253, () => { set(22, -17, 40); const rk = 0.04 * Math.sin(f * 0.14);
+  B.chairPivot.rotation.x = rk; put("gran", 22.5, 0, -18.6, 0.0, idle({ ...POSES.sit(), shRX: -0.8, shLX: -0.8, elR: -0.6, elL: -0.6, ...(f > 1226 ? { shRX: -0.95, elR: -1.5 } : {}) }), f > 1226 ? "wink" : "worried"); CH.gran.root.rotation.x = rk;
+  B.webs.visible = f < 1226; B.webs.position.set(22.0, 1.9, -16.2); B.webs.scale.setScalar(0.7); if (f > 1226) { hold(B.tea, "gran"); aim(B.tea, [0, 1, 0], [1, 0, 0]); H.actor(B.tea); }
+  if (f < 1226) cam(1187, 1225, [24.6, 1.5, -9.8], [22.2, 2.0, -17.2], 40, { push: 0.1, blur: 0.3 }); else mcu(1226, 1252, 22.5, -18.6, 0.0, { d: 8.6, fov: 38, y: 2.8, push: 0.2 }); }]);
+// 33 (1253-1296) "Every brush comes with a free cookie.": the counter, the cookie jar, a free cookie held out to the lens
+SH.push([1253, 1297, () => { set(OX + 400, OZ, 40); const [gx, , gz] = CN(0.4, 0, -4.8);
+  put("gran", ...CN(0.4, 0, -4.8), 0.0, idle({ shLZ: -0.2, shRX: -1.1, shRZ: -0.85, elR: -1.0, shLX: -0.2, ...react(1262, 1.0) }), f > 1280 ? "wink" : "smile"); hold(B.cookie, "gran"); aim(B.cookie, [0, 1, 0.1], [0, 0, 1]); H.actor(B.cookie);
+  mcu(1253, 1296, gx, gz, 0.0, { d: 8.2, fov: 38, y: 3.6, lat: -0.4, push: 0.2, drift: 0.6 }); }]);
+
+// ======================= 1297-1752: THE MAYOR, HEX'S WORST BRUSH, STEVE, THE NIGHT TALK =======================
+const queue = (t0 = 0) => { ["e9", "e10", "e11", "e12", "e13", "e14", "e15"].forEach((k, i) => put(k, 20.5 + i * 2.7, 0, -17.2 + 0.25 * (i % 2), -HP, idle({ bob: 0.04 * Math.abs(Math.sin(f * 0.2 + i)), shLX: -0.2 }), i % 3 ? "smile" : "grin")); };
+const M0 = [17.4, 0, -8.4];                          // where the mayor stops
+// 34 (1297-1347) "Our mayor buys 40 toothbrushes a day.": out of the shop with a wobbling tower of 40 brushes
+SH.push([1297, 1348, () => { set(18, -12, 60); const k = k01(1297, 1346), x = lerp(15.6, M0[0], sm(k)), z = lerp(-19.0, M0[2], sm(k)), wob = 0.5 + 1.2 * k;
+  put("mayor", x, 0, z, 0.55, walk(f * 0.3, 0.7 * (1 - 0.6 * sm(k01(1334, 1346))), { shRZ: 0.9, shRX: -0.2, elR: -1.55, neckY: 0.1 * Math.sin(f * 0.2), sway: 0.05 * Math.sin(f * 0.23) }), "grin");
+  const w = wristOf("mayor", "R"); stackAt(w[0] + 0.2, w[1] + 0.4, w[2], wob); queue();
+  path(1297, 1347, [41, 9.6, 7], [33, 9.2, 3], [17.5, 8.4, -13.0], [17.8, 8.2, -11.0], 52, 50, { blur: 0.3 }); }]);
+// 35 (1348-1367) "He doesn't brush.": he lets go, the tower topples (physics), a shrug
+SH.push([1348, 1368, () => { set(18, -12, 60); const dn = sm(k01(1348, 1356)), f0 = f;
+  f = 1348; put("mayor", M0[0], 0, M0[2], 0.55, idle({ shRZ: 0.9, shRX: -0.2, elR: -1.55 }), "smug"); const w0 = wristOf("mayor", "R"); f = f0;   // the tower's start pose never depends on the frame being rendered (physics replays from it)
+  put("mayor", M0[0], 0, M0[2], 0.55, idle({ shRZ: 0.9 * (1 - dn) + dn * -0.55, shRX: -0.2 * (1 - dn) - 0.35 * dn, elR: -1.55 * (1 - dn) - 1.5 * dn, shLZ: -0.55 * dn, shLX: -0.35 * dn, elL: -1.5 * dn, neckX: -0.3 * dn }), "smug");
+  const bodies = B.stack.map((g, i) => { g.visible = true; g.position.set(...P(w0[0] + 0.2, w0[1] + 0.7 + i * 0.27, w0[2])); g.rotation.set(0, i % 2 ? 0.4 : -0.4, 0); H.actor(g);
+    return { obj: g, mass: 0.2, shape: "box", vel: [1.4 + (i / 40) * 4 * (0.5 + hash(i, 1)), 0, -1.2 - (i / 40) * 3 * hash(i, 2)], spin: [(hash(i, 3) - 0.5) * 7, (hash(i, 4) - 0.5) * 7, (hash(i, 5) - 0.5) * 9], bounce: 0.35, friction: 0.5, start: (i % 3) * 0.02 }; });
+  phys("tower", 1348, bodies); queue();
+  path(1348, 1367, [34, 7.6, 4], [29, 7.0, 0.5], [18.4, 7.4, -9.5], [18.4, 6.6, -9.8], 50, 48, { blur: 0.3, shake: 0.15 }); }]);
+// 36 (1368-1408) "He just really likes the cookies.": cheeks full, cookie in hand, crumbs
+SH.push([1368, 1409, () => { set(18, -12, 60); const ch = Math.sin(f * 0.7);
+  put("mayor", M0[0], 0, M0[2], 0.55, idle({ shRX: -1.2, shRZ: -0.3, elR: -1.9, neckX: 0.1 + 0.06 * ch, waistX: 0.04 * ch, shLX: -0.7, shLZ: 0.1, elL: -1.5 }), "grin", { mouth: talk(f * 0.8) });
+  hold(B.cookie, "mayor"); aim(B.cookie, [0, 1, 0.2], [0, 0, 1]); H.actor(B.cookie); const hd = headOf("mayor"); plume("crumb", [hd[0] + 0.8, hd[1] - 0.6, hd[2] + 0.9], { n: 18, spread: 1.4, rise: 2.2, life: 16, size: 0.4 });
+  mcu(1368, 1408, M0[0], M0[2], 0.55, { d: 7.6, fov: 38, push: 0.25 }); }]);
+// 37 (1409-1425) "And me?": Hex, deadpan
+SH.push([1409, 1426, () => { set(-2, 16, 40);
+  put("hex", -2, 0, 16, 0.1, idle({ ...react(1410, 0.5) }), "sad", { mouth: talk(f) }); mcu(1409, 1425, -2, 16, 0.1, { d: 7.4, fov: 38, push: 0.18 }); }]);
+// 38 (1426-1473) "I've got the worst toothbrush in town.": Hex's 3 pins in front of a row of huge full brushes
+SH.push([1426, 1474, () => { set(-2, 16, 40); const up = { shRZ: 2.3, shRX: -0.15, elR: -0.8 };
+  put("hex", -3, 0, 22, 0.1, idle({ shRX: -1.3, shRZ: -0.42, elR: -1.1, ...react(1428, 0.6) }), "sad", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0], [1, 0, 0.05]); H.actor(B.hexbrush);
+  [["e1", -9.2], ["e2", -5.6], ["e3", 0.0], ["e4", 3.6], ["e6", 7.4]].forEach(([k, x], i) => { put(k, x, 0, 13.5 + (i % 2) * 1.5, 0.1 - x * 0.02, idle({ ...up, shLZ: -0.2, ...react(1432 + i * 3, 0.7) }), "grin"); hold(B.brushes[i * 3 + 1], k); aim(B.brushes[i * 3 + 1], [0, 1, 0], [1, 0, 0.05]); H.actor(B.brushes[i * 3 + 1]); });
+  mcu(1426, 1473, -3, 22, 0.1, { d: 10.4, fov: 44, ly: 4.7, push: 0.2 }); }]);
+// 39 (1474-1502) "3 bristles.": macro, the three pins pop up one by one
+const hexMacro = () => { put("hex", -3, 0, 22, 0.1, idle({ shRX: -1.3, shRZ: -0.42, elR: -1.1 }), "sad", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0], [1, 0, 0.05]); H.actor(B.hexbrush); return tipOf(B.hexbrush); };
+SH.push([1474, 1503, () => { set(-2, 20, 40); const T = hexMacro();
+  [0, 1, 2].forEach((i) => { const t = f - (1476 + i * 8), s = t < 0 ? 0.001 : 1 + 0.5 * spring(t, 0.7, 0.2) * 1.0; B.hexbrush.children[3 + i].scale.set(Math.max(0.001, Math.min(1.3, s * Math.min(1, t / 3 + 0.2))), Math.max(0.001, Math.min(1.3, s)), 1); });
+  cam(1474, 1502, [T[0] - 0.15, T[1] + 0.15, T[2] + 5.4], [T[0] - 0.2, T[1] - 0.1, T[2]], 30, { push: 0.1, blur: 0.5 }); }]);
+// 40 (1503-1537) "Larry, Barry and Gary.": the three name tags, dolly-zoom
+SH.push([1503, 1538, () => { set(-2, 20, 40); const T = hexMacro(); const pins = [0, 1, 2].map((i) => { const v = B.hexbrush.children[3 + i].localToWorld(new V3(0.2, 0, 0)); return [v.x - PX, v.y, v.z - PZ]; });
+  [1503, 1514, 1522].forEach((t0, i) => { const t = f - t0, tg = B.tags[i]; tg.visible = t >= 0; const sc = t < 0 ? 0.01 : Math.max(0.01, 1 - 0.3 * (1 - spring(t, 0.6, 0.15)) - 0.5 * Math.max(0, 1 - t / 4)); tg.scale.setScalar(sc * 0.62); tg.position.set(pins[i][0] + 1.9 + PX - PX, pins[i][1], pins[i][2] + 0.4); tg.position.x = pins[i][0] + 1.85 + 0; tg.position.set(PX + pins[i][0] + 1.25, pins[i][1], PZ + pins[i][2] + 0.4); H.actor(tg); });
+  const k = sm(k01(1503, 1537)), d = lerp(12, 5.0, k), fv = 2 * Math.atan(3.4 / d) * 180 / Math.PI;
+  cam(f, f + 1, [T[0] + 0.7, T[1] + 0.15, T[2] + d], [T[0] + 0.7, T[1] + 0.15, T[2]], fv, { push: 0, drift: 0, blur: 0.5 }); }]);
+// 41 (1538-1574) "And my best friend is Steve.": Hex smiles, palm up, Steve round with huge eyes
+const palmHex = (x, z, face) => { put("hex", x, 0, z, 0.1, idle({ ...PALM, shRZ: -0.95, shRX: -0.95, elR: -1.2, shLZ: -0.1, neckX: 0.2, ...react(1540, 0.6) }), face, { mouth: talk(f) }); return steveOn("hex", 0.17); };
+SH.push([1538, 1575, () => { set(-2, 18, 40); const w = palmHex(-2, 18, "smile"); steveBlink(11); steveLook(0.4 * Math.sin(f * 0.1), 0.3);
+  mcu(1538, 1574, -2, 18, 0.1, { d: 7.6, fov: 40, ly: 3.6, push: 0.2 }); }]);
+// 42 (1575-1621) "He's a tomato the size of a pea.": macro, Steve and a pea side by side on the palm
+SH.push([1575, 1622, () => { set(-2, 18, 40); const w = palmHex(-2, 18, "smile"); steveBlink(25); steveLook(0.9 + 0.3 * Math.sin(f * 0.15), 0);
+  B.pea.visible = true; B.pea.position.set(w.x - PX + 0.85, w.y + 0.17 + 0.27, w.z - PZ - 0.02); H.actor(B.pea);
+  cam(1575, 1621, [w.x - PX + 0.4, w.y + 0.9, w.z - PZ + 4.6], [w.x - PX + 0.35, w.y + 0.55, w.z - PZ], 30, { push: 0.3, blur: 0.5 }); }]);
+// 43 (1622-1648) "He's flat.": Steve squashed flat as a coin
+SH.push([1622, 1649, () => { set(-2, 18, 40); const w = palmHex(-2, 18, "smile"); const t = f - 1624; steveSq(t < 0 ? 1 : Math.max(0.08, 1 - 0.92 * outC(t / 5) + 0.12 * Math.max(0, spring(t - 5, 0.8, 0.2)) * (t > 5 ? 1 : 0))); steveBlink(40); steveLook(0, 0.2);
+  cam(1622, 1648, [w.x - PX + 0.1, w.y + 0.45, w.z - PZ + 4.0], [w.x - PX + 0.05, w.y + 0.35, w.z - PZ], 30, { push: 0.25, blur: 0.5 }); }]);
+// 44 (1649-1672) "Long story.": flash of what happened: Hex sits down hard, SPLAT
+SH.push([1649, 1673, () => { set(-14, 8, 40); const t = f - 1658, yy = t < 0 ? lerp(9, 1.45, Math.pow(k01(1649, 1658), 2)) : 1.45;
+  put("hex", -14, yy, 8, HP, idle({ hipLX: -1.5, hipRX: -1.5, knL: 0.15, knR: 0.15, shLX: -0.9, shRX: -0.9, shLZ: -0.5, shRZ: 0.5, waistX: t < 0 ? 0.1 : -0.08 * spring(t, 0.8, 0.15), neckX: -0.1 }), t < 0 ? "shock" : "horror", { feet: false });
+  B.steve.visible = true; B.steve.position.set(-14 + 0.6, 0.0, 8.2); steveSq(t < 0 ? 1 : 0.1); H.actor(B.steve); if (t >= 0) bits("confetti", 1658, [-13.4, 0.8, 8.2], { n: 30, up: 9, spread: 6, life: 24, size: 0.9, floor: 0.2 });
+  cam(1649, 1672, [-8.5, 3.6, 22], [-13.6, 3.6, 8], 46, { push: 0.15, blur: 0.25, expo: 1.12 + 0.7 * Math.max(0, 1 - Math.abs(f - 1658) / 4) }); }]);
+// 45 (1673-1707) "Every night I tell them all,": Hex in bed, the amber lamp, the three pins in the cup
+const bedSet = () => { set(OX, OZ, 40); put("hex", ...BD(-2.6, 3.0, -3.4), 0.0, idle({ hipLX: -1.5, hipRX: -1.5, knL: 0.1, knR: 0.1, waistX: -0.04, shLX: -0.25, shRX: -0.25, elL: -0.5, elR: -0.5, shRZ: 0.2, shLZ: -0.2, ...react(1675, 0.4) }), "smile", { mouth: talk(f) });
+  const c = BD(1.4, 3.7, -5.6); B.hexbrush.visible = true; B.hexbrush.position.set(...P(...c)); B.hexbrush.rotation.set(0, 0, 0); H.actor(B.hexbrush); steveAt(PX + BD(2.5, 3.6, -5.0)[0], 3.6, PZ + BD(2.5, 3.6, -5.0)[2], -0.3); steveLook(-0.3, 0.1); steveBlink(15); };
+SH.push([1673, 1708, () => { bedSet(); const [bx, , bz] = BD(-2.6, 0, -3.4); mcu(1673, 1707, bx, bz, 0.0, { d: 9.4, fov: 38, head: 5.3, y: 4.9, push: 0.2, mood: "amber" }); }]);
+// 46 (1708-1752) "Hold on, guys." / "Last week,": a whisper to the cup, Steve listening, the lamp glowing
+SH.push([1708, 1753, () => { bedSet(); put("hex", ...BD(-2.6, 3.0, -3.4), 0.5, idle({ hipLX: -1.5, hipRX: -1.5, knL: 0.1, knR: 0.1, waistX: 0.06, shLX: -0.25, shRX: -0.25, elL: -0.5, elR: -0.5, neckY: 0.5 * sm(k01(1708, 1720)), neckX: 0.1 }), f < 1730 ? "smile" : "worried", { mouth: talk(f) });
+  cam(1708, 1752, BD(2.2, 5.4, 10.5), BD(-1.3, 5.0, -4.5), 42, { push: 0.15, blur: 0.25, mood: "amber" }); }]);
+
+// ======================= 1753-2518: THE LAST GRAVEYARD, THE STAGE, THE TOWN BRUSHES AT ONCE, THE CHASE, THE HILL =======================
+const hillY = (z) => cl((-136 - z) / 21) * 15.4;     // the ramp's height at world z
+const STAGE = [36, 0, 28], MY = [35.6, 2.54, 29.6];  // stage origin, where the mayor stands on it
+const lineup = (keys, x0, dx, z0, dz, ry, pose, face, extraFn) => keys.forEach((k, i) => { put(k, x0 + dx * i + (i % 2 ? dx * 0.3 : 0), 0, z0 + dz * (i % 3), ry, idle({ ...pose, ...(extraFn ? extraFn(i) : {}) }), typeof face === "function" ? face(i) : face); });
+// 47 (1753-1804) "we reached the very last graveyard.": the green hill, the one stone on top, the whole town gathered at its foot
+SH.push([1753, 1805, () => { set(0, -140, 80);
+  const g = ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12"]; g.forEach((k, i) => put(k, -15 + i * 2.7 + (i % 2) * 0.8, 0, -124 - (i % 3) * 3.6, Math.PI + (i % 4 - 1.5) * 0.08, idle({ bob: 0.02 * Math.sin(f * 0.1 + i) }), "smile"));
+  put("hex", 0.5, 0, -118, Math.PI, idle({ shRZ: 0.1 }), "smile");
+  path(1753, 1804, [-6, 3.0, -108], [8, 19, -122], [0, 9, -150], [0, 16.8, -168], 52, 48, { blur: 0.3 }); plume("spark", [0, 24.5, -168], { n: 10, spread: 1.6, rise: 2.6, life: 26, size: 0.5 }); }]);
+// 48 (1805-1829) "The mayor said,": the mayor on his stage with the megaphone, the bell above
+SH.push([1805, 1830, () => { set(36, 28, 40); const bw = 0.7 * spring(f - 1806, 0.45, 0.09); B.bellP.rotation.z = bw;
+  const [cx, cz] = front2(MY[0], MY[2], -0.85, 10.4, -0.3);
+  put("mayor", MY[0], MY[1], MY[2], 0.0, idle({ shRX: -1.45, shRZ: -0.9, elR: -1.5, shLZ: -0.4, ...glanceTo(MY[0], MY[2], 0.0, cx, cz, 0.9), ...react(1807, 1.0) }), "grin", { mouth: talk(f) }); hold(B.mega, "mayor"); aim(B.mega, [0, 1, 0.1], [1, 0, 0]); H.actor(B.mega);
+  mcu(1805, 1829, MY[0], MY[2], -0.85, { d: 10.4, fov: 50, head: 7.2, y: 6.4, ly: 6.9, push: 0.2, lat: -0.3 }); }]);
+// 49 (1830-1868) "Every toothbrush in town.": over his shoulder, the whole town cheering with brushes up
+SH.push([1830, 1869, () => { set(38, 40, 60);
+  put("mayor", MY[0], MY[1], MY[2], 0.0, idle({ shRX: -1.45, shRZ: -0.9, elR: -1.5, shLZ: -0.4 }), "grin"); hold(B.mega, "mayor"); aim(B.mega, [0, 1, 0.1], [1, 0, 0]); H.actor(B.mega);
+  const ks = ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15"];
+  ks.forEach((k, i) => { const r = Math.floor(i / 5), x = 26.5 + (i % 5) * 4.3 + (r % 2) * 2.1, z = 39 + r * 5.6; put(k, x, 0, z, Math.PI + 0.1 * Math.sin(i), idle({ shRZ: 2.5, shRX: -0.1, elR: -0.5, shLZ: -0.3, bob: 0.07 * Math.abs(Math.sin(f * 0.3 + i)) }), "grin"); hold(B.brushes[(i * 5) % 24], k); aim(B.brushes[(i * 5) % 24], [0, 1, 0], [1, 0, 0.05]); H.actor(B.brushes[(i * 5) % 24]); });
+  path(1830, 1868, [29.6, 6.4, 32], [33, 6.0, 34], [36, 5.4, 47], [36, 5.2, 45], 56, 52, { blur: 0.3 }); }]);
+// 50 (1869-1894) "Tonight.": low on the mayor, fist up, the bell clangs, the sky turns to sunset
+SH.push([1869, 1895, () => { set(36, 28, 40); B.bellP.rotation.z = 0.8 * spring(f - 1869, 0.5, 0.09); const k = sm(k01(1869, 1878));
+  const [cx, cz] = front2(MY[0], MY[2], -0.85, 9.6, -0.3);
+  put("mayor", MY[0], MY[1], MY[2], 0.1, idle({ shLZ: -2.6 * k, shLX: 0, elL: -0.2, shRX: -1.45, shRZ: -0.9, elR: -1.5, ...glanceTo(MY[0], MY[2], 0.1, cx, cz, 0.9, -0.15), ...react(1870, 1.3) }), "angry", { mouth: talk(f) }); hold(B.mega, "mayor"); aim(B.mega, [0, 1, 0.1], [1, 0, 0]); H.actor(B.mega);
+  mcu(1869, 1894, MY[0], MY[2], -0.85, { d: 9.6, fov: 48, head: 7.2, y: 4.2, ly: 7.6, push: 0.25, mood: "sunset", expo: 1.3, lat: -0.3 }); }]);
+// 51 (1895-1938) "The whole town brushed at once.": a crane over the valley, everybody in sync
+SH.push([1895, 1939, () => { set(0, -10, 80); path(1895, 1938, [-3, 2.8, 46], [-2, 9, 12], [0, 4.6, 12], [0, 4.2, -30], 56, 58, { blur: 0.2 });
+  crowd(0, 11, { max: 40, gap: 0.04, sync: true }); cull(); }]);
+// 52 (1939-1965) "Dad went bzzzz.": Dad and the electric brush, shaking again, the rows around him in sync
+const dadBzz = (a, b, camf) => { const p = stoneXZ(0, 1);
+  scrubAt("dad", 0, p[0], p[1], 0.3, { brush: B.electric, dx: -2.0, yaw: -0.6, amp: 0.35, extra: { ...glanceTo(8.4, 1.9, Math.PI - 0.6, 25, 2.4, 1.0), ...BZZ(2.6) }, face: "laugh" });
+  const T = tipOf(B.electric); plume("dirt", [T[0], T[1], T[2] + 0.4], { n: 20, spread: 1.8, rise: 3.6, life: 12, size: 0.5, dz: 0.3 }); camf(); crowd(0, 5, { max: 10, gap: 0.2, not: [[0, 1]], sync: true }); cull(); };
+SH.push([1939, 1966, () => { set(8, 0, 40); dadBzz(1939, 1965, () => cam(1939, 1965, [24, 3.8, 3.4], [8.0, 4.4, 0.4], 42, { push: 0.15, shake: 0.55, blur: 0.25 })); }]);
+// 53 (1966-1998) "Mom went in circles.": the camera stands still in the middle, Mom runs round it, dizzy
+SH.push([1966, 1999, () => { set(-6, 20, 60); const a = (f - 1966) * 0.08, R = 8.0, cx = -6, cz = 20, mx = cx + R * Math.cos(a), mz = cz + R * Math.sin(a), ry = Math.atan2(-Math.sin(a), Math.cos(a));
+  put("mom", mx, 0, mz, ry, RUN(f * 0.85, { ...glanceTo(mx, mz, ry, cx, cz, 1.0), neckZ: 0.1 * Math.sin(f * 0.4) }), f > 1985 ? "worried" : "laugh"); hold(B.brushes[3], "mom"); aim(B.brushes[3], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[3]);
+  cam(f, f + 1, [cx, 3.6, cz], [mx, 4.5, mz], 50, { push: 0, drift: 0, blur: 0.3 }); }]);
+// 54 (1999-2041) "They let Mr. Lopez out to help.": the bars rise, he steps out with a brush
+SH.push([1999, 2042, () => { set(-24, 28, 50); const up = sm(k01(2004, 2018)), w = sm(k01(2014, 2041)); B.jailBars.position.y = 8.2 * up; const z = lerp(24.4, 35, w);
+  put("lopezJ", -24.55, 0, z, 0.0, f < 2014 ? idle({ shRZ: 0.0, ...react(2006, 0.6) }) : walk(f * 0.3, 0.85, { shRZ: 1.0, elR: -1.5, neckY: 0.05 * Math.sin(f * 0.2) }), f < 2012 ? "worried" : "grin"); hold(B.brushes[0], "lopezJ"); aim(B.brushes[0], [0, 1, 0], [1, 0, 0.05]); H.actor(B.brushes[0]);
+  path(1999, 2041, [-24, 3.2, 40], [-23, 3.8, 51], [-24.5, 4.4, 26], [-24.5, 4.4, 34], 40, 42, { blur: 0.25 }); }]);
+// 55 (2042-2065) "For 3 days,": day 1, day 2, day 3: the bristle pile round Mom and Dad grows
+const pile = (n, cx, cz, r) => { const pool = B.fx.bristle; for (let i = 0; i < n; i++) { const m = pool[100 + i]; m.position.set(...P(cx + (hash(i, 21) - 0.5) * 2 * r, 0.15, cz + (hash(i, 22) - 0.5) * 2 * r)); m.rotation.set(0, hash(i, 23) * 6, HP); m.scale.set(1, 2.6, 1); m.visible = true; } };
+SH.push([2042, 2066, () => { const d = f < 2049 ? 0 : f < 2056 ? 1 : 2; set(7, 2, 40, [30 - 22 * d, 70 - 30 * d, 40]); const a = stoneXZ(0, 0), b = stoneXZ(0, 1);
+  scrubAt("dad", 2, a[0], a[1], 0.3, { extra: GLANCE(-1), face: d ? "worried" : "smile" }); scrubAt("mom", 3, b[0], b[1], 1.9, { extra: GLANCE(-1), face: d ? "worried" : "smile" });
+  pile([14, 50, 60][d], 7, 3, 6); for (const t0 of [2043, 2047, 2051, 2055, 2059, 2063]) bits("bristle", t0, [4, 4.6, 0.6], { n: 8, up: 7, spread: 3, life: 18, size: 1.0 });
+  cam(2042, 2065, [24, 3.2, 12], [6.4, 3.4, 1.1], 46, { push: 0.1, blur: 0.2, shake: 0.12 }); }]);
+// 56 (2066-2104) "bristles fell like snow.": bristles drift past the lens, kids and dogs catching them
+SH.push([2066, 2105, () => { set(0, 12, 80); dogAt(0, 3.5, 13, -1.9, 0.6); dogAt(1, -5, 10.5, -0.8, 0.6);
+  snow(-24, 22, 2, 30, 22, { n: 160, speed: 3.4, size: 2.2 });
+  ["e17", "e18", "e19", "e20", "e21"].forEach((k, i) => { const x = -6 + i * 3.3, z = 11 + (i % 2) * 3; put(k, x, 0, z, 0.5 - i * 0.25, idle({ shRZ: 2.2 + 0.2 * Math.sin(f * 0.4 + i), shLZ: -2.2, shRX: -0.2, neckX: -0.6, bob: 0.1 * Math.abs(Math.sin(f * 0.35 + i)) }), "laugh", { scale: 0.64 }); });
+  path(2066, 2104, [-13, 3.0, 28], [-5, 3.6, 24], [-1, 4.4, 10], [2, 5.4, 8], 52, 48, { blur: 0.25 });
+  crowd(0, 5, { max: 12, gap: 0.05, avoid: [[3.5, 13, 3], [-5, 10.5, 3], [-2.4, 12, 8]] }); cull(); }]);
+// 57 (2105-2154) "Mrs. Bristle sold out in an hour.": SOLD OUT over the door, coins flying
+SH.push([2105, 2155, () => { set(16, -14, 50); const t = f - 2114; B.soldout.visible = t >= 0; B.soldout.scale.setScalar(t < 0 ? 0.01 : 1 + 0.3 * spring(t, 0.55, 0.13) - 0.3 * Math.max(0, 1 - t / 3)); H.actor(B.soldout);
+  put("gran", 12.2, 0, -19.2, 0.0, idle({ shLZ: -1.0, shRZ: 1.0, elL: -0.6, elR: -0.6, shLX: -0.3, shRX: -0.3, ...react(2116, 1.0) }), "laugh"); for (const t0 of [2116, 2124, 2132, 2140, 2148]) bits("spark", t0, [12.2, 7.4, -18.8], { n: 14, up: 9, spread: 6, life: 24, size: 0.9, floor: 0.2 });
+  path(2105, 2154, [23, 6.4, 2], [19.4, 5.9, -5.5], [15.2, 4.6, -21], [15.2, 4.4, -20.6], 52, 48, { blur: 0.25 }); }]);
+// 58 (2155-2201) "We cleaned every grave but one,": dolly down the sparkling clean rows towards the hill
+SH.push([2155, 2202, () => { set(0, -50, 100); const k = k01(2155, 2201);
+  path(2155, 2201, [0, 2.8, 36], [0, 4.2, -88], [0, 3.8, -20], [0, 8.6, -150], 56, 54, { blur: 0.15, ease: (x) => x });
+  for (let i = 0; i < 3; i++) plume("spark", [-8 + i * 8, 3, 8 - ((f * 2 + i * 40) % 90)], { n: 12, spread: 2, rise: 3, life: 22, size: 0.6 }); crowd(0, 11, { max: 24, gap: 0.2, amp: 0.7 }); cull(); }]);
+// 59 (2202-2260) "and every toothbrush in town was bald.": a row of sad faces, the bald brushes slip out of their fingers (physics)
+SH.push([2202, 2261, () => { set(0, 24, 50); const keys = ["e2", "e4", "e6", "e8", "e1"], xs = [-7.6, -3.8, 0, 3.8, 7.6], f0 = f, rel = sm(k01(2234, 2246)); const starts = [];
+  f = 2202; keys.forEach((k, i) => { put(k, xs[i], 0, 22 + (i % 2), 0.0, idle({ shRX: -1.3, shRZ: -0.55, elR: -1.1 }), "sad"); hold(B.bald[i], k); aim(B.bald[i], [0, 1, 0], [1, 0, 0.05]); starts.push([B.bald[i].position.clone(), B.bald[i].quaternion.clone()]); }); f = f0;
+  keys.forEach((k, i) => { put(k, xs[i], 0, 22 + (i % 2), 0.0, idle({ shRX: -1.3 + 1.3 * rel, shRZ: -0.55 + 0.55 * rel, elR: -1.1 + 1.0 * rel, neckX: 0.25 * rel }), f > 2240 ? "cry" : "sad"); });
+  const bodies = B.bald.slice(0, 5).map((g, i) => { g.visible = true; g.position.copy(starts[i][0]); g.quaternion.copy(starts[i][1]); H.actor(g); return { obj: g, mass: 0.2, shape: "box", vel: [(i - 2) * 0.6, 0.5, 1.2], spin: [2 + i, 1, 3 - i], bounce: 0.4, friction: 0.5, start: 1.1 + i * 0.05 }; });
+  phys("bald", 2202, bodies); camAt(2202, 2260, 0, 23, 0.0, 22, 0, 4.4, 4.0, 44, { push: 0.2, blur: 0.2 }); }]);
+// 60 (2261-2300) "Then the whole town looked at Larry,": every head turns to the lens, one after another
+const arc = () => { const ks = ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15", "e16"]; return ks; };
+SH.push([2261, 2301, () => { set(0, -2, 60);
+  arc().forEach((k, i) => { const r = Math.floor(i / 8), x = -15 + (i % 8) * 4.1 + r * 2, z = -2 - r * 5, side = i % 2 ? 1 : -1, t = sm(k01(2264 + i * 1.6, 2278 + i * 1.6)); put(k, x, 0, z, 0.0, idle({ neckY: side * 0.9 * (1 - t), neckX: 0.05 }), t > 0.5 ? "suspicious" : "smile"); });
+  cam(2261, 2300, [0, 3.6, 16], [0, 4.6, -4], 50, { push: 0.3, blur: 0.25 }); }]);
+// 61 (2301-2334) "Barry and Gary.": dolly-zoom on Hex, sweating, the three pins trembling
+SH.push([2301, 2335, () => { set(0, 6, 60);
+  arc().slice(0, 14).forEach((k, i) => { const r = Math.floor(i / 7), x = -13 + (i % 7) * 4.3 + r * 2, z = 3 - r * 6; put(k, x, 0, z, 0.0, idle({ neckX: 0.05 }), "suspicious"); });
+  put("hex", 0, 0, 14, 0.0, idle({ shRX: -1.3, shRZ: -0.42, elR: -1.1, ...BZZ(1.6), neckX: 0.1 }), "horror", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0], [1, 0, 0.05]); H.actor(B.hexbrush);
+  bits("spray", 2301, [-0.8, 6.0, 15], { n: 6, up: 3, spread: 1.0, life: 20, size: 0.4, floor: 3 });
+  const k = sm(k01(2301, 2334)), d = lerp(15, 6, k), fv = 2 * Math.atan(3.4 / d) * 180 / Math.PI;
+  cam(f, f + 1, [0.2, 4.2, 14 + d], [0.2, 4.4, 14], fv, { push: 0, drift: 0, blur: 0.3 }); }]);
+// 62 (2335-2356) "I ran.": Hex bursts into a run, straight at the lens
+SH.push([2335, 2357, () => { set(0, 22, 60); const k = k01(2335, 2356), z = 12 + 9 * k * k + 0.0, sp = 0.5 * Math.min(1, k * 3);
+  put("hex", 0.4 * Math.sin(k * 3), 0, z, 0.0 + 0.1 * Math.sin(k * 5), RUN(f * 0.95, { shRZ: 0.2, ...react(2336, 1.2) }), "horror", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
+  cam(2335, 2356, [1.8, 1.7, z + 9.5], [0, 3.8, z], 52, { push: 0.0, shake: 0.2, blur: 0.25 }); }]);
+// 63 (2357-2394) "The whole town ran after me,": the mob charges, brushes up
+SH.push([2357, 2395, () => { set(0, 10, 80); const t = f - 2357, lz = 6 + 0.5 * t;
+  put("hex", 0, 0, lz, 0.0, RUN(f * 0.95, { ...BZZ(0.3) }), "horror", { mouth: talk(f) }); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
+  const mob = [["dad", -3, -9], ["mom", 2.8, -10.5], ["mayor", -6.8, -12], ["lopezJ", 6.2, -12.8], ["e1", 0.4, -15.4], ["e2", -2.8, -17], ["e3", 7.6, -17.6], ["e4", -8.4, -18.4], ["e5", 3.6, -20]];
+  mob.forEach(([k, dx, dz], i) => { put(k, dx, 0, lz + dz, 0.0, RUN(f * 0.85 + i, { shRZ: 2.2, shRX: -0.2, elR: -0.7, shLZ: -0.5 }), "angry"); hold(B.brushes[(i * 3) % 24], k); aim(B.brushes[(i * 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 3) % 24]); });
+  cam(f, f + 1, [1.2, 1.5, lz + 15], [0, 4.6, lz - 6], 56, { push: 0, drift: 0, blur: 0.2, shake: 0.2 }); }]);
+// 64 (2395-2444) "and Dad went bzzzz the whole way.": a tracking shot beside the runners, Dad buzzing
+SH.push([2395, 2445, () => { set(0, -40, 100); const t = f - 2395, lz = -20 - 0.62 * t;
+  put("mom", -0.6, 0, lz - 4, Math.PI, RUN(f * 0.85, { shRZ: 2.2, elR: -0.7, ...glanceTo(-0.6, lz - 4, Math.PI, 14, lz, 0.8) }), "angry"); hold(B.brushes[3], "mom"); aim(B.brushes[3], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[3]);
+  put("dad", 0.4, 0, lz, Math.PI, RUN(f * 0.85 + 1, { shRX: -1.0, shRZ: 0.2, elR: -0.6, ...BZZ(2.0), ...glanceTo(0.4, lz, Math.PI, 14, lz, 0.9) }), "laugh"); elec("dad", [0.4, 1, -0.2]);
+  put("mayor", -0.2, 0, lz + 4.4, Math.PI, RUN(f * 0.8 + 2, { shRZ: 2.0, elR: -0.7, ...glanceTo(-0.2, lz + 4.4, Math.PI, 14, lz, 0.8) }), "grin"); hold(B.brushes[9], "mayor"); aim(B.brushes[9], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[9]);
+  cam(f, f + 1, [27, 10.4, lz - 0.2], [0, 4.4, lz - 0.2], 52, { push: 0, drift: 0, blur: 0.25, shake: 0.35 }); }]);
+// 65 (2445-2518) "Up the hill, to the very last grave.": Hex climbs the ramp, the camera cranes up with him, the town stops at the foot
+SH.push([2445, 2519, () => { set(0, -150, 80); const k = sm(k01(2450, 2502)), z = lerp(-132, -166.4, k), y = hillY(z) + 0.28, pant = k01(2502, 2518) > 0 ? 1 : 0;
+  put("hex", 0, y, z, Math.PI, k < 1 ? RUN(f * 0.95, { shLZ: -0.1 }) : idle({ waistX: 0.18 + 0.04 * Math.sin(f * 0.5), neckX: 0.2, bob: 0.03 * Math.sin(f * 0.5), shRX: -0.4, elR: -0.9 }), k < 1 ? "horror" : "worried"); hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0.1], [1, 0, 0]); H.actor(B.hexbrush);
+  ["dad", "mom", "mayor", "lopezJ", "e1", "e2", "e3", "e4"].forEach((key, i) => { const x = -9 + i * 2.6, zz = -124 - (i % 3) * 2.6; put(key, x, 0, zz, Math.PI, idle({ shRZ: 2.2, elR: -0.7, bob: 0.04 * Math.abs(Math.sin(f * 0.3 + i)) }), "angry"); hold(B.brushes[(i * 3) % 24], key); aim(B.brushes[(i * 3) % 24], [0, 1, 0.1], [1, 0, 0]); H.actor(B.brushes[(i * 3) % 24]); });
+  path(2445, 2518, [17, 5.4, -132], [5, 21.0, -153], [0, 4.6, -139], [0, 17.4, -168], 52, 48, { blur: 0.25 }); }]);
 // fallback for frames without a shot yet (removed when every shot exists)
 SH.push([0, END, () => { set(0, -30, 100); frame0(); path(f, f + 1, [0, 2.5, 26], [0, 6, 20], [0, 5, 7], [0, 5, 7], 50); }]);
 

@@ -6,12 +6,12 @@ const k01 = (a, b) => cl((f - a) / (b - a));
 const P = (x, y, z) => [PX + x, y, PZ + z];
 const grade = (e = 1.12) => { S.grade = { expo: e, sat: 1.2, vig: 0.12, tint: [1, 1, 1] }; };
 // the camera: H.move(push-in / drift / rise, auto background blur) in room coordinates; shake = handheld; every shot moves (the gate flags a still camera > 1 s)
-const cam = (a, b, pos, look, fov, o = {}) => { const sh = o.shake || 0; H.move(a, b, [PX + pos[0] + sh * Math.sin(f * 2.3), pos[1] + sh * 0.6 * Math.sin(f * 3.1 + 1), PZ + pos[2]], [PX + look[0], look[1], PZ + look[2]], fov, { push: o.push ?? 0.1, drift: o.drift ?? 0, blur: o.blur, fovTo: o.fovTo, rise: o.rise }); H.mood("day"); grade(o.expo); if (o.fog) S.fog = o.fog; };
+const cam = (a, b, pos, look, fov, o = {}) => { const sh = o.shake || 0; H.move(a, b, [PX + pos[0] + sh * Math.sin(f * 2.3), pos[1] + sh * 0.6 * Math.sin(f * 3.1 + 1), PZ + pos[2]], [PX + look[0], look[1], PZ + look[2]], fov, { push: o.push ?? 0.1, drift: o.drift ?? 0, blur: o.blur, fovTo: o.fovTo, rise: o.rise }); H.mood(o.mood || "day"); if (!o.mood) grade(o.expo); else if (o.expo) S.grade = { ...S.grade, expo: o.expo }; if (o.fog) S.fog = o.fog; };
 // a free path between two camera set-ups (crane / track / dolly); ease = the curve
-const path = (a, b, p0, p1, l0, l1, fov0, fov1 = fov0, o = {}) => { const k = (o.ease ?? sm)(k01(a, b)); cam(f, f + 1, L3(p0, p1, k), L3(l0, l1, k), lerp(fov0, fov1, k), { push: 0, drift: 0, blur: o.blur, fog: o.fog, expo: o.expo, shake: o.shake }); };
+const path = (a, b, p0, p1, l0, l1, fov0, fov1 = fov0, o = {}) => { const k = (o.ease ?? sm)(k01(a, b)); cam(f, f + 1, L3(p0, p1, k), L3(l0, l1, k), lerp(fov0, fov1, k), { push: 0, drift: 0, blur: o.blur, fog: o.fog, expo: o.expo, shake: o.shake, mood: o.mood }); };
 // an orbit round a centre c: radius r0 -> r1, angle a0 -> a1 (0 = looking from +z), camera height h0 -> h1, looking at (c, ly)
 const orbit = (a, b, c, r0, r1, a0, a1, h0, h1, ly, fov0, fov1 = fov0, o = {}) => { const k = (o.ease ?? sm)(k01(a, b)), r = lerp(r0, r1, k), an = lerp(a0, a1, k);
-  cam(f, f + 1, [c[0] + Math.sin(an) * r, lerp(h0, h1, k), c[1] + Math.cos(an) * r], [c[0], ly, c[1]], lerp(fov0, fov1, k), { push: 0, drift: 0, blur: o.blur, expo: o.expo, shake: o.shake }); };
+  cam(f, f + 1, [c[0] + Math.sin(an) * r, lerp(h0, h1, k), c[1] + Math.cos(an) * r], [c[0], ly, c[1]], lerp(fov0, fov1, k), { push: 0, drift: 0, blur: o.blur, expo: o.expo, shake: o.shake, mood: o.mood }); };
 const set = (cx, cz, r, sun = [30, 80, 40]) => { S.look = "day"; S.sunFrom = sun; S.motion = false; S.center = [PX + cx, 0, PZ + cz]; S.shadowR = r; S.fog = [500, 2600]; };
 const put = (key, x, y, z, ry, pose, face, o = {}) => { const c = CH[key]; placeChar(c, P(x, y, z), ry, pose, face, o.noBlink ? 0 : H.blink(key.length * 7 + 5), o.mouth || null); c.root.visible = true; if (o.scale) c.root.scale.setScalar(o.scale); if (o.feet !== false) H.feet(c, y); return c; };
 const idle = (extra = {}) => addPose(POSES.idle(f), extra);
@@ -28,6 +28,7 @@ const headOf = (key) => { CH[key].root.updateMatrixWorld(true); const v = CH[key
 const wristOf = (key, side = "R") => { CH[key].root.updateMatrixWorld(true); const v = CH[key][side].wr.getWorldPosition(new V3()); return [v.x - PX, v.y, v.z - PZ]; };
 
 // ---------- animation library: every reaction anticipates then overshoots (spring), every scrub is a whole-body cycle ----------
+const TIPL = (br) => new V3(...(br.userData.tip || [0.7, 2.05, 0]));   // the bristle tip in the brush frame (the electric one is longer)
 const SCRUB_W = 0.95;                                // rad per frame: ~4.8 strokes a second
 const scrubPose = (ph = 0, amp = 1) => { const t = f * SCRUB_W + ph, s = Math.sin(t), c = Math.cos(t);
   return idle({ shRX: -1.1 + 0.1 * s * amp, shRZ: 0.04 + 0.1 * c * amp, elR: -0.55 + 0.3 * c * amp, wrR: 0.15 * s * amp, shLX: -0.45, shLZ: 0.28, elL: -1.0, waistX: 0.2 + 0.03 * s * amp, waistY: 0.18 * s * amp, neckX: 0.14, bob: 0.03 * Math.abs(c) * amp, sway: 0.05 * s * amp }); };
@@ -43,7 +44,7 @@ const react = (f0, amp = 1) => { const t = f - f0; if (t < 0) return {}; const a
 // the crowd: one scrubber at a stone (the brush head is solved onto the stone face every frame, so the bristles always touch)
 const scrubAt = (key, bi, sx, sz, ph = 0, o = {}) => { const ry = Math.PI + (o.yaw || 0), amp = o.amp ?? 1, br = o.brush || B.brushes[bi], faceZ = sz + 0.6; let cz = faceZ + 2.5;
   for (let i = 0; i < 2; i++) { put(key, sx + (o.dx || 0), 0, cz, ry, o.extra ? addPose(scrubPose(ph, amp), o.extra) : scrubPose(ph, amp), o.face || "grin", { scale: o.scale }); hold(br, key); const fw = fwd(ry); aim(br, [0.9, 0.35, fw[2] * 0.25], [fw[0], 0, fw[2]]);
-    const tip = br.localToWorld(new V3(0.7, 2.05, 0)); cz += faceZ + 0.04 - (tip.z - PZ); }
+    const tip = br.localToWorld(TIPL(br)); cz += faceZ + 0.04 - (tip.z - PZ); }
   return CH[key]; };
 // ---- the crowd is chosen BY THE CAMERA: only people who fit whole in the frame (no half people), then unseen feet get culled ----
 let PC = null, PCf = -1, RAYC = null;
@@ -66,16 +67,16 @@ const crowd = (r0, r1, o = {}) => { if (!S.cam) return 0; const pc = camObj(), k
     if (hash(s.r * 13 + s.c + 77, 3) < (o.gap ?? 0.15)) continue; const bb = bbox(pc, PX + ex, 0, PZ + ez); if (!bb.inside) continue; spots.push([Math.hypot(PX + ex - pc.position.x, PZ + ez - pc.position.z), s]); }
   spots.sort((a, b) => a[0] - b[0]); let n = 0;
   for (const [, s] of spots) { if (n >= (o.max ?? 99)) break; const key = keys[(s.r * 7 + s.c * 5 + 90) % keys.length]; if (CH[key].root.visible) continue; const bi = (s.r * 5 + s.c * 3 + 100) % 24, br = B.brushes[bi], kid = (o.kids || []).includes(key);
-    scrubAt(key, bi, s.x, s.z, s.r * 1.3 + s.c * 0.7, { yaw: ((s.r + s.c + 20) % 5 - 2) * 0.07, scale: kid ? 0.64 : undefined, amp: o.amp }); if (kid) br.scale.setScalar(0.64); CULL.push([key, br]); n++; }
+    scrubAt(key, bi, s.x, s.z, o.sync ? 0 : s.r * 1.3 + s.c * 0.7, { yaw: ((s.r + s.c + 20) % 5 - 2) * 0.07, scale: kid ? 0.64 : undefined, amp: o.amp }); if (kid) br.scale.setScalar(0.64); CULL.push([key, br]); n++; }
   return n; };
 // head turn toward a camera at (cx, cz) for a char at (px, pz) facing ry (neckY + = toward the char's right = + ry)
 const glanceTo = (px, pz, ry, cx, cz, mag = 1.0, up = 0.08) => { let rel = Math.atan2(cx - px, cz - pz) - ry; rel = Math.atan2(Math.sin(rel), Math.cos(rel)); return { neckY: Math.max(-1.15, Math.min(1.15, rel * mag)), neckX: up }; };
 // a scrubber at an arbitrary target point: the char stands facing ry, moved along its own forward axis until the bristle tip lands on (tx, tz)
 const scrubTo = (key, br, tx, tz, ry, ph = 0, o = {}) => { const fw = fwd(ry), amp = o.amp ?? 1; let px = tx - fw[0] * 2.6, pz = tz - fw[2] * 2.6;
   for (let i = 0; i < 3; i++) { put(key, px, o.y || 0, pz, ry, o.extra ? addPose(scrubPose(ph, amp), o.extra) : scrubPose(ph, amp), o.face || "grin", { scale: o.scale, feet: o.feet }); hold(br, key); aim(br, [0.9 * -fw[2] + 0.25 * fw[0], 0.35, 0.9 * fw[0] + 0.25 * fw[2]], [fw[0], 0, fw[2]]);
-    const tip = br.localToWorld(new V3(0.7, 2.05, 0)); px += tx - (tip.x - PX); pz += tz - (tip.z - PZ); }
+    const tip = br.localToWorld(TIPL(br)); px += tx - (tip.x - PX); pz += tz - (tip.z - PZ); }
   return CH[key]; };
-const tipOf = (br) => { const t = br.localToWorld(new V3(0.7, 2.05, 0)); return [t.x - PX, t.y, t.z - PZ]; };
+const tipOf = (br) => { const t = br.localToWorld(TIPL(br)); return [t.x - PX, t.y, t.z - PZ]; };
 // a dog (faces +x at ry 0) with its tail wagging and a toothbrush in its mouth
 const dogAt = (i, x, z, ry, trot = 0) => { const d = B.dogs[i]; d.visible = true; d.position.set(...P(x, 0, z)); d.rotation.y = ry; d.userData.tail.rotation.y = 0.55 * Math.sin(f * 0.9 + i); d.userData.head.rotation.z = 0.08 * Math.sin(f * 0.7 + i);
   d.userData.legs.forEach((l, j) => { l.rotation.z = trot * 0.7 * Math.sin(f * 0.8 + (j % 2 ? 0 : Math.PI) + (j > 1 ? Math.PI / 2 : 0)); }); H.actor(d); return d; };
