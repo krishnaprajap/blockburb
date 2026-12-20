@@ -28,18 +28,18 @@ SH.push([694, 737, () => { set(14, 22, 40); const s = Math.sin(f * 0.55);
   orbit(694, 736, [16.6, 25.5], 9.5, 7.8, -0.35, 0.1, 2.5, 2.6, 3.9, 40, 37, { blur: 0.25 }); }]);
 // 21 (737-784) "Everything she bakes catches fire.": the oven bursts into flames, cookies fly (physics), Mom grabs the extinguisher
 SH.push([737, 785, () => { set(OX + 200, OZ, 40); const grab = f >= 762;
-  put("mom", ...K(-0.5, 0, 1.2), 1.0, idle({ ...(f < 745 ? { shRX: -0.3, shLX: -0.3, elL: -1.3, elR: -1.3 } : grab ? { shRX: -1.35, elR: -0.2, shLX: -0.8, elL: -0.5, waistX: 0.1 } : { ...POPS, ...react(745, 1.6) }) }), f < 745 ? "grin" : "shock");
+  put("mom", ...K(0.9, 0, 1.2), 1.0, idle({ ...(f < 745 ? { shRX: -0.3, shLX: -0.3, elL: -1.3, elR: -1.3 } : grab ? { shRX: -1.35, elR: -0.2, shLX: -0.8, elL: -0.5, waistX: 0.1 } : { ...POPS, ...react(745, 1.6) }) }), f < 745 ? "grin" : "shock");
   if (grab) { hold(B.extinguisher, "mom"); aim(B.extinguisher, [0.1, 0.8, 0.6], [0.4, 0, -0.9]); H.actor(B.extinguisher); }
   const [ox, oy, oz] = K(4.6, 2.9, -4.6); if (f >= 742) { plume("fire", [ox, oy, oz + 0.3], { n: 34, spread: 1.7, rise: 6.5, life: 18, size: 1.05 }); plume("smoke", [ox, oy + 5, oz], { n: 14, spread: 2, rise: 5, life: 34, size: 1.1 }); }
   if (grab) plume("spray", [ox - 2.6, 4.2, oz + 4.2], { n: 40, spread: 0.4, rise: 0, life: 10, dx: 0.38, dz: -0.18, size: 0.8, shrink: false });
   const bodies = B.cookies.map((c, i) => { c.visible = f >= 743; c.position.set(...P(...K(4.6 + (i - 4.5) * 0.28, 3.0, -4.3))); c.rotation.set(0, 0, 0); H.actor(c);
     return { obj: c, mass: 0.3, shape: "box", vel: [(hash(i, 3) - 0.35) * 9, 13 + 6 * hash(i, 4), 6 + 6 * hash(i, 5)], spin: [hash(i, 6) * 9, hash(i, 7) * 9, hash(i, 8) * 9], start: 0.2 + i * 0.012, bounce: 0.55, friction: 0.5 }; });
   phys("kit", 737, bodies);
-  cam(737, 784, K(2.4, 4.7, 15.5), K(2.4, 3.9, -3), 50, { push: 0.1, shake: f > 745 ? 0.22 : 0, blur: 0.3 }); }]);
+  cam(737, 784, K(3.0, 4.7, 15.5), K(3.0, 3.9, -3), 52, { push: 0.1, shake: f > 745 ? 0.22 : 0, blur: 0.3 }); }]);
 // 22 (785-827) "A toothbrush costs a week's pay,": the price board, Hex deadpan beside it
 SH.push([785, 828, () => { set(9, 24, 40);
-  put("hex", 13.4, 0, 31, 0.25, idle({ shRZ: 1.45, elR: -0.12, neckY: -0.22, ...react(790, 0.6) }), "smug", { mouth: talk(f) });
-  cam(785, 827, [11.0, 4.4, 47], [11.0, 4.2, 24], 40, { push: 0.2, blur: 0.2 }); crowd(0, 3, { max: 6, gap: 0.3 }); cull(); }]);
+  put("hex", 13.0, 0, 31, 0.25, idle({ shRZ: 1.45, elR: -0.12, neckY: -0.22, ...react(790, 0.6) }), "smug", { mouth: talk(f) });
+  cam(785, 827, [12.2, 4.4, 47], [12.2, 4.2, 24], 40, { push: 0.2, blur: 0.2 }); crowd(0, 3, { max: 6, gap: 0.3 }); cull(); }]);
 // 23 (828-860) "so bristles are money.": a man holds one bristle up like a diamond, cross-eyed
 SH.push([828, 861, () => { set(3, 25, 40);
   put("e5", 3, 0, 25, 0.3, idle({ shRX: -1.25, shRZ: -0.95, elR: -0.9, neckX: 0.18, ...react(832, 0.9) }), "laugh"); hold(B.bristle, "e5"); aim(B.bristle, [0, 1, 0.1], [1, 0, 0]); H.actor(B.bristle);
@@ -53,9 +53,9 @@ SH.push([861, 879, () => { set(-8, 26, 40);
 SH.push([879, 925, () => { set(-6, 28, 40); const bow = sm(k01(892, 904));
   B.hairbrush.visible = true; B.hairbrush.position.set(...P(-6, 3.15, 30)); B.hairbrush.rotation.set(0, 0, 0); H.actor(B.hairbrush);
   put("cousin", -3.6, 0, 25.5, 0.3, idle({ shLZ: -1.0, shLX: -0.5, elL: -0.9, shRZ: 0.2, ...react(882, 0.8) }), "smug");
-  const ring = [["e1", -9.8, 30.6, HP], ["e2", -8.8, 24.4, HP * 0.8], ["e3", -2.4, 31.4, -HP]];
+  const ring = [["e1", -9.3, 30.6, HP], ["e2", -9.0, 24.6, HP * 0.8]];
   for (const [k, x, z, ry] of ring) put(k, x, 0, z, ry, idle({ waistX: 0.95 * bow, neckX: 0.25 * bow, shLX: 0.3 * bow, shRX: 0.3 * bow }), bow > 0.5 ? "smile" : "shock");
-  path(879, 924, [-6, 3.0, 50], [-6.2, 4.2, 43], [-6.4, 4.0, 28.5], [-6, 4.0, 28.5], 50, 46, { blur: 0.25 }); plume("spark", [-6, 6.0, 30], { n: 12, spread: 1.3, rise: 2, life: 24, size: 0.5 });
+  path(879, 924, [-6, 3.0, 54], [-6.2, 4.2, 48], [-6.4, 4.0, 28.5], [-6, 4.0, 28.5], 50, 46, { blur: 0.25 }); plume("spark", [-6, 6.0, 30], { n: 12, spread: 1.3, rise: 2, life: 24, size: 0.5 }); ring.forEach(([k]) => CULL.push([k, null])); cull();
   crowd(0, 4, { max: 8, gap: 0.25 }); cull(); }]);
 // 26 (925-976) "Mr. Lopez cheated with a power washer.": Lopez blasts a stone clean, spray + dirt everywhere
 SH.push([925, 977, () => { set(5, 4, 40);
@@ -67,7 +67,7 @@ SH.push([977, 1034, () => { set(20, 52, 50); const x = lerp(11, 29, sm(k01(982, 
   for (let i = 0; i < 3; i++) { B.names[i].visible = true; B.names[i].material.opacity = 1 - sm(k01(986 + i * 15, 1000 + i * 15)); }
   const cx = lerp(2, 24, k01(977, 1033)); put("lopez", x, 0, 58.6, Math.PI, idle({ shRX: -1.2, shLX: -0.9, elR: -0.3, elL: -0.5, waistX: 0.1, ...BZZ(0.4), ...glanceTo(x, 58.6, Math.PI, cx, 66, 1.0) }), "smug"); hold(B.washer, "lopez"); aim(B.washer, [0, 1, 0], [-1, 0, 0]); H.actor(B.washer);
   const w = wristOf("lopez", "R"); plume("spray", [w[0], w[1] + 1.0, w[2] - 2.6], { n: 44, spread: 0.45, rise: 0, life: 9, dz: -0.32, size: 1.2, shrink: false });
-  path(977, 1033, [2, 4.6, 69], [24, 4.4, 69], [8, 3.6, 54], [24, 3.6, 54], 46, 46, { blur: 0.25 }); }]);
+  path(977, 1033, [8, 4.6, 70], [26, 4.4, 70], [11.5, 3.6, 57], [29.5, 3.6, 57], 46, 46, { blur: 0.25 }); }]);
 // 28 (1034-1060) "He's in jail.": Lopez in stripes between the bars, a sad little wave
 SH.push([1034, 1061, () => { set(-24, 25, 40);
   put("lopezJ", -24.55, 0, 24.4, 0.0, idle({ ...POSES.wave(f), neckZ: 0.1, shLZ: -0.1 }), "sad");
@@ -75,10 +75,10 @@ SH.push([1034, 1061, () => { set(-24, 25, 40);
 // 29 (1061-1125) "Every toothbrush in town comes from Mrs.": the queue at the shop, crane in
 SH.push([1061, 1126, () => { set(22, -12, 60); const q = ["e9", "e10", "e11", "e12", "e13", "e14", "e15"];
   q.forEach((k, i) => put(k, 20.5 + i * 2.7, 0, -17.2 + 0.25 * (i % 2), -HP, idle({ bob: 0.04 * Math.abs(Math.sin(f * 0.2 + i)), shLX: -0.2, ...react(1064 + i * 4, 0.4) }), i % 3 ? "smile" : "grin"));
-  path(1061, 1125, [48, 8.4, 12], [34, 7.6, 5], [30, 3.8, -17.4], [19, 5.6, -20], 46, 42, { blur: 0.3 }); }]);
+  path(1061, 1125, [48, 15, 12], [34, 11.5, 5], [30, 3.8, -17.4], [19, 5.6, -20], 46, 42, { blur: 0.3 }); q.forEach((k) => CULL.push([k, null])); cull(); }]);
 // 30 (1126-1151) "Bristle's shop.": the sign, then up the giant toothbrush on the roof
 SH.push([1126, 1152, () => { set(16, -22, 60);
-  path(1126, 1151, [17, 4.0, 2], [17, 13, -6], [16, 7.6, -24], [15, 21, -25], 48, 54, { blur: 0.3 }); }]);
+  path(1126, 1151, [20.2, 4.0, 2], [17, 13, -6], [16, 7.6, -24], [15, 21, -25], 48, 54, { blur: 0.3 }); }]);
 // 31 (1152-1186) "She never cleans graves.": Mrs. Bristle rocks in her chair with her tea
 SH.push([1152, 1187, () => { set(22, -17, 40); const rk = 0.07 * Math.sin(f * 0.14);
   B.chairPivot.rotation.x = rk; put("gran", 22.5, 0, -18.6, 0.0, idle({ ...POSES.sit(), shRX: -0.95, elR: -1.5, shLX: -0.5, waistX: 0.0 }), "smile"); hold(B.tea, "gran"); aim(B.tea, [0, 1, 0], [1, 0, 0]); H.actor(B.tea); CH.gran.root.rotation.x = rk;

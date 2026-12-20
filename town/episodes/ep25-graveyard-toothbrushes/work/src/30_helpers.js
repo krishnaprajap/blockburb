@@ -53,12 +53,14 @@ const bbox = (pc, x, y, z, hx = 1.25, hz = 0.8, hh = 6.8) => { let mnx = 9, mxx 
   for (const dx of [-hx, hx]) for (const dz of [-hz, hz]) for (const dy of [0, hh]) { const v = new V3(x + dx, y + dy, z + dz); if (v.clone().applyMatrix4(pc.matrixWorldInverse).z > -0.5) { bad = true; continue; } v.project(pc); mnx = Math.min(mnx, v.x); mxx = Math.max(mxx, v.x); mny = Math.min(mny, v.y); mxy = Math.max(mxy, v.y); }
   return { mnx, mxx, mny, mxy, bad, inside: !bad && mnx >= -0.995 && mxx <= 0.995 && mny >= -1.0 && mxy <= 0.985, outside: mxx < -1.05 || mnx > 1.05 || mxy < -1.05 || mny > 1.05 }; };
 const CULL = [];
-const cull = () => { const c = S.cam; if (!c) return; RAYC = RAYC || new THREE.Raycaster(); const pc = camObj(); const occ = [B.K("tomb"), B.K("shop"), B.K("arch")].filter(Boolean);
+const cull = () => { const c = S.cam; if (!c) return; RAYC = RAYC || new THREE.Raycaster(); const pc = camObj(); const occ = ["tomb", "shop", "arch", "board", "cushion", "jail", "kitchen"].map((k) => B.K(k)).filter(Boolean);
   for (const [key, br] of CULL.splice(0)) { const ch = CH[key]; if (!ch.root.visible) continue; const p = ch.root.position; const bb = bbox(pc, p.x, p.y, p.z); let hid = !bb.inside && !bb.outside;
     if (bb.inside) { const chars = [...CAST.filter((k) => k !== key && CH[k].root.visible).map((k) => CH[k].root), ...B.dogs.filter((d) => d.visible)]; let nProp = 0;
       for (const an of [ch.LL.an, ch.RL.an]) { const fp = an.getWorldPosition(new V3()), d = fp.clone().sub(pc.position), dist = d.length(); RAYC.set(pc.position, d.normalize()); RAYC.near = 0; RAYC.far = dist - 0.35;
         if (RAYC.intersectObjects(chars, true).length) { hid = true; break; } if (RAYC.intersectObjects(occ, true).length) nProp++; }
-      if (nProp >= 2) hid = true; }
+      if (nProp >= 2) hid = true;
+      if (!hid) { const hp = new V3(p.x, p.y + 4.7, p.z), d = hp.clone().sub(pc.position), dist = d.length(); RAYC.set(pc.position, d.normalize()); RAYC.near = 0; RAYC.far = dist - 0.6;   // the face must be seen too
+        if (RAYC.intersectObjects(chars, true).length || RAYC.intersectObjects(occ, true).length) hid = true; } }
     if (hid) { ch.root.visible = false; if (br) br.visible = false; } } };
 // the crowd: scrubbers on the stones r0..r1 that fit whole in the current frame (call AFTER the camera), nearest first; named chars placed before are never doubled
 const crowd = (r0, r1, o = {}) => { if (!S.cam) return 0; const pc = camObj(), keys = o.keys || CROWD, avoid = [...(o.avoid || []), [6.9, -6.5, 2.7], [-6.9, -6.5, 2.7]], spots = [];

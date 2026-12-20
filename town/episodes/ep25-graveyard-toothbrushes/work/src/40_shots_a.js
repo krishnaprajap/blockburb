@@ -12,7 +12,7 @@ function frame0(ry = 0.05, raise = 1) {
 }
 const f0crowd = () => crowd(0, 7, { max: 24, gap: 0.12, avoid: [[-1.4, 10, 4.2], [-2.4, 4.2, 3.4]] });
 SH.push([0, 36, () => { frame0(); cam(0, 35, [-3.2, 2.4, 25.2], [-0.8, 4.9, 10], 50, { push: 0.1, blur: 0.15 }); f0crowd(); cull(); }]);
-SH.push([36, 78, () => { const k = sm(k01(36, 77)); frame0(0.05 - 0.9 * k, 1); orbit(36, 77, [-1.4, 10], 15.5, 23, 0.0, -1.1, 2.4, 7.5, 4.6, 50, 54, { blur: 0.2 }); f0crowd(); cull(); }]);
+SH.push([36, 78, () => { const k = sm(k01(36, 77)); frame0(0.05 - 0.9 * k, 1); orbit(36, 77, [-1.4, 10], 15.5, 19.5, 0.0, -0.8, 2.4, 7.5, 4.6, 50, 54, { blur: 0.2 }); f0crowd(); cull(); }]);
 // 3 (78-106) "We're looking for Grandma.": Mom + Dad scrubbing at neighbouring stones, the camera down the row, their faces turned to us
 SH.push([78, 107, () => { set(7, 2, 40); const a = stoneXZ(0, 0), b = stoneXZ(0, 1); scrubAt("dad", 2, a[0], a[1], 0.3, { extra: GLANCE(-1), face: "smile" }); scrubAt("mom", 3, b[0], b[1], 1.9, { extra: GLANCE(-1), face: "smile" });
   cam(78, 106, [27, 4.3, 13], [6.4, 4.3, 1.1], 48, { push: 0.1, blur: 0.2 }); crowd(0, 5, { not: [[0, 0], [0, 1]], max: 8, gap: 0.3 }); cull(); }]);
