@@ -64,7 +64,7 @@ if (-not $NoPush) {
   Step "7/7 save to GitHub" {
     # commit only when out/ has something new: a test's out/ never goes to GitHub, and "git commit" with
     # nothing to save prints a red list of the PC's leftover files that looks like an error (TOWN-TEST 1)
-    if (git status --porcelain out) { git add out; git commit -q -m "$($c.title): final render" }
+    if (git status --porcelain out) { git add out; Get-ChildItem out -Filter *.mp4 | Where-Object { $_.Length -gt 95MB } | ForEach-Object { git reset -q -- "out/$($_.Name)"; Write-Host "$($_.Name) is over GitHub's 100 MB limit: it stays on this PC (not saved to GitHub)" -ForegroundColor Yellow }; git commit -q -m "$($c.title): final render" }
     else { Write-Host "nothing new to save (a test's video stays on this PC)" }
     $global:LASTEXITCODE = 0
     git pull --no-edit -q; if ($LASTEXITCODE -ne 0) { return }
