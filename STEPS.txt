@@ -54,7 +54,9 @@ EVERY EPISODE
      "did NOT pass Claude's render check" = tell Claude: "run the render gate".
      At the end it checks the finished video itself:
        VIDEO CHECK GREEN = ready to post.   RED = don't post, send Claude a screenshot.
-  7. Say "post pack"          -> title, description, tags. Then post.
+  7. Say "post pack"          -> title, description, tags, cover. Then post.
+     TOWN videos are ~2 minutes with your song: upload as PRIVATE first and wait for YouTube's
+     copyright "Checks". No claim = publish. A claim = tell Claude "switch back" (the song would get it blocked).
   8. After 2 days, send Claude a screenshot of the Short's analytics: "Stayed to watch" %,
      average % viewed, views, returning viewers. Never delete a Short that stops growing.
      (Claude also reads each Short's full retention curve from YouTube itself: vidIQ is linked to the channel.)

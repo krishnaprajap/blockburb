@@ -46,6 +46,8 @@ Before pitching ideas, writing any script or staging any shot, read `hq/PLAYBOOK
 
 ## Working rules
 - Making an episode: read `engine/STAGING.md` (not the big engine files) and copy v1.02's story.js. One stills round, then show the owner.
+- **TOWN (owner, 20 Dec 2026): every video = the LONG format. Read `town/FORMAT-LONG.md` before any idea, script, shot plan or post pack;
+  `town/episodes/ep24-ketchup-bottle/` is the reference build (story.js, audio_ep24.py, post.md, cover.jpg).**
 - Owner preferences: see "Owner preferences" in `CLAUDE.md`.
 - Locked work (town, props, characters, motion, physics, indoor sets, v1.01 Town) never changes without the owner's OK.
 - Every new render: match or beat v1.01 (Town) quality; run `engine/clipcheck.mjs` and fix every clip before the full render.

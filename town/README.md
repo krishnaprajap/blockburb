@@ -12,6 +12,10 @@ Job: take a share of the views from a proven viral format.
   or EU's rooms (Patch's room, the dev office). Shared and fine: Hex, the engine, the locked town, props, the hallway set, the motion pack.
   EU ideas stay in EU, TOWN ideas stay in TOWN.
 
+## Format: THE LONG FORMAT (owner, 20 Dec 2026) -> `FORMAT-LONG.md`
+Every TOWN video = Ep24's recipe: 1:55-2:10, 430-500 words, its beat map, frame 0, sound, cover and post pack (Ep24 = 78.5% stayed, 8.7K in 21 h, our best ever).
+The anchor rule below still holds inside it.
+
 ## Format: the ANCHOR RULE (owner, 10 Dec 2026; replaces the 6 Dec "rule + but mine + twist" template)
 Owner: "Not limited to In this town with a twist and an ending. Any idea in the niche that works and is unique: any story, any twist.
 It just has to start with In this town and be viral: it has to hook people like an anchor to the video."

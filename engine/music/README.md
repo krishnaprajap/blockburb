@@ -22,6 +22,9 @@ fallen_down: every 3rd beat = 3/4). Only `hey_kids` has words (checked with spee
 - Pitched SFX over a song: `in_key()`. Hits that should land on the music's "1": `downbeats(TRACK, stretch)`.
 - Never under the narration: `hey_kids` (sung lyrics).
 - Keep every video with this music **under 60 s** (YouTube blocks any Short over 1 minute that has a Content ID claim, see below).
+  Exception (owner, 20 Dec 2026): the TOWN long format (`town/FORMAT-LONG.md`). TOWN Ep24 (2:07) played `numbers` and was NOT blocked.
+  Only a song at least as long as the video (`numbers` 175 s; `comfort_chain` ~157 s; `7_weeks_3_days` ~146 s), with Ep24's `USE_SONG` fallback,
+  and the owner uploads Private first and reads the copyright Checks before publishing.
 
 ## Copyright (checked 5 Dec 2026): all six are copyrighted
 None of the six is under a free licence. They are commercial releases (Molina via the label Tambourhinoceros; Toby Fox's Undertale

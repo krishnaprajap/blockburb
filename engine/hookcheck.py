@@ -16,6 +16,10 @@ Prints one line per problem ("hook ...", "end ...", "captions ...") and a last l
     story rules are swapped (the 50-59.5 s story length, the 3.4 words/s pace, "end on the last line"); instead the music carries the
     video: it plays from the end of the first sentence with no silence > 0.8 s and runs to the last frame (tail <= 0.6 s, one beat).
     Every other rule above still applies (voice from frame 0, the first sentence by 2.2 s, the opener, the hook test's "?" rule, ...).
+  - LONG FORMAT (episode.json "format": "long", owner 20 Dec 2026: TOWN's default after Ep24 = 78.5% stayed, 8.7K in 21 h; town/FORMAT-LONG.md):
+    100-140 s (Ep24 2:07), 3.6+ words/s (Ep24 3.8 = 485 words). A song may play over 60 s (Ep24's numbers was not blocked), but the gate
+    prints the reminder every time: upload Private first and read YouTube's copyright Checks (a claimed Short over 1 min is blocked).
+    Every other rule above still applies (the first sentence by 2.2 s included).
   - captions: work/captions.ass exists, starts at frame 0 and covers every spoken word
   - the owner's notes on the voice: checks.txt lines  nosay "<regex>"  # note
   - no call to action in the video: the voice or any text in story.js asking to subscribe / like / comment / follow ("cta ...")
@@ -50,21 +54,23 @@ W = json.loads(rd("work/words.json") or "[]")
 # "I want this exact style script. Skip all the rules for this one and break every rule" = a goopie-style 2:07 video) lifts only the numbers it names.
 # Over 59.5 s the copyright guard gets STRICTER: none of the owner's 6 songs may be in the audio script at all.
 WV = epj.get("waiver") if isinstance(epj.get("waiver"), dict) and epj["waiver"].get("by") == "owner" and epj["waiver"].get("note") else {}
-MAXLEN = float(WV.get("maxlen", 59.5))
+LONG = epj.get("format") == "long"   # TOWN's long format (owner, 20 Dec 2026; see the top)
+MAXLEN = 140.0 if LONG else float(WV.get("maxlen", 59.5))
 if secs and secs > MAXLEN: P.append(f"length {secs:.1f} s: max {MAXLEN:g} s (the songs are copyrighted; claimed Shorts over 1 min get blocked)")
 if secs and secs > 59.5 and secs <= MAXLEN:
-    _ok = str(WV.get("songs_ok") or "").strip()   # the owner's own words choosing a song over 60 s anyway (Ep24, 19 Dec 2026)
-    N.append(f"note: owner waiver ({WV.get('date', '?')}): {secs:.1f} s allowed" + ("" if _ok else ", no copyrighted song may play"))
+    _ok = str(WV.get("songs_ok") or "").strip() or ("the long format (owner, 20 Dec 2026)" if LONG else "")   # the owner's choice of a song over 60 s (Ep24, 19 Dec 2026)
+    N.append(f"note: long format: {secs:.1f} s" if LONG else f"note: owner waiver ({WV.get('date', '?')}): {secs:.1f} s allowed" + ("" if _ok else ", no copyrighted song may play"))
     _aud = rd(epj.get("audio", "")) or ""
     _songs = [t for t in ("numbers", "fallen_down", "7_weeks_3_days", "hey_kids", "comfort_chain", "school_rooftop") if re.search(r"\b" + t + r"\b", _aud)]
     if not _aud: P.append(f"length {secs:.1f} s: the audio script {epj.get('audio')} is missing (over 59.5 s it must be checked for the copyrighted songs)")
-    elif (_songs or re.search(r"\bbed\(|music\.py|engine/music", _aud)) and _ok: N.append(f"note: OWNER CHOSE a copyrighted song over 60 s ({', '.join(_songs) or 'bed()'}: \"{_ok}\"): YouTube blocks a claimed Short over 1 min worldwide; tell the owner every time")
+    elif (_songs or re.search(r"\bbed\(|music\.py|engine/music", _aud)) and _ok: N.append(f"note: OWNER CHOSE a copyrighted song over 60 s ({', '.join(_songs) or 'bed()'}: \"{_ok}\"): YouTube blocks a claimed Short over 1 min worldwide: post.md says upload Private first and read the copyright Checks; tell the owner every time")
     elif _songs or re.search(r"\bbed\(|music\.py|engine/music", _aud): P.append(f"length {secs:.1f} s with the owner's copyrighted music ({', '.join(_songs) or 'bed()'}): over 59.5 s no song may play")
 MUSIC = epj.get("format") == "music"   # a music short (see the top): the story-length rules don't apply, the music rule below does
 _caps = rd("work/captions.ass") or ""   # 🔴 (Ep23, 17 Dec 2026: the PC's video check went RED on a caption 0.12 s past the end; the gate never looked)
 _ends = [int(h) * 3600 + int(m) * 60 + float(x) for h, m, x in re.findall(r"^Dialogue: [^,]*,[^,]*,(\d+):(\d+):([\d.]+),", _caps, re.M)]
 if secs and _ends and max(_ends) > secs + 0.05: P.append(f"captions run past the end ({max(_ends):.2f} s > {secs:.2f} s): clamp the last caption (fix_words.py / phrases.json duration) to the video length")
-if secs and epj.get("style", 1) >= 2 and secs < 50 and not MUSIC: P.append(f"length {secs:.1f} s: style 2 episodes run 55-59.5 s (owner, 6 Dec 2026: one full story)")
+if secs and LONG and secs < 100: P.append(f"length {secs:.1f} s: the long format runs 100-140 s (owner, 20 Dec 2026; Ep24 2:07)")
+if secs and epj.get("style", 1) >= 2 and secs < 50 and not MUSIC and not LONG: P.append(f"length {secs:.1f} s: style 2 episodes run 55-59.5 s (owner, 6 Dec 2026: one full story)")
 
 if not W: P.append("hook no work/words.json (run voice.py on the voice first)")
 else:
@@ -113,7 +119,7 @@ else:
             wps = len(W) / secs
             if MUSIC: N.append(f"note: music short, {len(W)} words (no pace rule)")
             # episode.json "pace" = a per-episode minimum the owner OK'd in chat (FLAT-01, 16 Dec 2026: a slow love story); default 3.4
-            elif wps < float(epj.get("pace", 3.4)): P.append(f"pace {wps:.1f} words/s ({len(W)} words in {secs:.1f} s): write 200-220 words for 55-59 s (the short viral hits speak 3.8 words/s)")
+            elif wps < float(epj.get("pace", 3.6 if LONG else 3.4)): P.append(f"pace {wps:.1f} words/s ({len(W)} words in {secs:.1f} s): " + ("write 430-500 words for 1:55-2:10 (Ep24: 485 words, 3.8 words/s)" if LONG else "write 200-220 words for 55-59 s (the short viral hits speak 3.8 words/s)"))
             else: N.append(f"note: pace {wps:.1f} words/s ({len(W)} words)")
     else:
         hs = os.path.join(root, ".claude/skills/yt-script/hookscore.py")
