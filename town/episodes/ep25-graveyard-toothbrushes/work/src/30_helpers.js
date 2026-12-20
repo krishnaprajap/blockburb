@@ -4,7 +4,7 @@ let f = 0, AA = null, H = null, S = null, CH = null, THREE = null, POSES = null,
 const SH = [];                                       // the shot table: [from, to (exclusive), fn]
 const k01 = (a, b) => cl((f - a) / (b - a));
 const P = (x, y, z) => [PX + x, y, PZ + z];
-const grade = (e = 1.12) => { S.grade = { expo: e, sat: 1.2, vig: 0.12, tint: [1, 1, 1] }; };
+const grade = (e = 1.12) => { S.grade = { expo: e, sat: 0.92, vig: 0.12, tint: [1, 1, 1] }; };
 // the camera: H.move(push-in / drift / rise, auto background blur) in room coordinates; shake = handheld; every shot moves (the gate flags a still camera > 1 s)
 const cam = (a, b, pos, look, fov, o = {}) => { const sh = o.shake || 0; H.move(a, b, [PX + pos[0] + sh * Math.sin(f * 2.3), pos[1] + sh * 0.6 * Math.sin(f * 3.1 + 1), PZ + pos[2]], [PX + look[0], look[1], PZ + look[2]], fov, { push: o.push ?? 0.1, drift: o.drift ?? 0, blur: o.blur, fovTo: o.fovTo, rise: o.rise }); H.mood(o.mood || "day"); if (!o.mood) grade(o.expo); else if (o.expo) S.grade = { ...S.grade, expo: o.expo }; if (o.fog) S.fog = o.fog; };
 // a free path between two camera set-ups (crane / track / dolly); ease = the curve
