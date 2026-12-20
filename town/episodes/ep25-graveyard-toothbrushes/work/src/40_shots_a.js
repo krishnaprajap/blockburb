@@ -4,20 +4,20 @@
 function frame0(ry = 0.05, raise = 1) {
   set(0, -30, 100);
   // Hex, a little left of centre, facing the lens, the brush up beside his head
-  const c = put("hex", -2.2, 0, 10, ry, idle({ shRZ: 2.55 * raise, shRX: -0.15, elR: -0.7 * raise, shLZ: -0.2, waistX: -0.05 }), "shock", { mouth: f > 0 ? talk(f) : null });
+  const c = put("hex", -1.4, 0, 10, ry, idle({ shRZ: 2.55 * raise, shRX: -0.15, elR: -0.7 * raise, shLZ: -0.2, waistX: -0.05 }), "shock", { mouth: f > 0 ? talk(f) : null });
   hold(B.hexbrush, "hex"); aim(B.hexbrush, [0, 1, 0], [1, 0, 0.05]); H.actor(B.hexbrush);
   // Mrs. Bristle on the path under the gate, waving a cookie at him (the payoff of the very last story beat)
-  put("gran", -8.6, 0, 3.0, 0.25, idle({ shLZ: -2.3, shLX: -0.3, elL: -0.45 + 0.3 * Math.sin(f * 0.5), neckZ: -0.05 }), "wink");
-  hold(B.cookie, "gran", "L"); aim(B.cookie, [0, 1, 0], [0, 0, 1]); H.actor(B.cookie); CULL.push(["gran", B.cookie]);
+  put("gran", -2.4, 0, 4.2, 0.0, idle({ shLZ: -2.75, shLX: -0.2, elL: -0.35 + 0.3 * Math.sin(f * 0.5), neckZ: -0.05 }), "wink");
+  hold(B.cookie, "gran", "L"); aim(B.cookie, [0, 1, 0], [1, 0, 0]); H.actor(B.cookie); CULL.push(["gran", B.cookie]);
 }
-const f0crowd = () => crowd(0, 7, { max: 24, gap: 0.12, avoid: [[-2.2, 10, 4.2], [-8.6, 3, 4.0]] });
-SH.push([0, 36, () => { frame0(); cam(0, 35, [-3.2, 2.4, 25.2], [-1.6, 4.9, 10], 50, { push: 0.1, blur: 0.15 }); f0crowd(); cull(); }]);
-SH.push([36, 78, () => { const k = sm(k01(36, 77)); frame0(0.05 - 0.9 * k, 1); orbit(36, 77, [-2.2, 10], 15.5, 23, 0.0, -1.1, 2.4, 7.5, 4.6, 50, 54, { blur: 0.2 }); f0crowd(); cull(); }]);
+const f0crowd = () => crowd(0, 7, { max: 24, gap: 0.12, avoid: [[-1.4, 10, 4.2], [-2.4, 4.2, 3.4]] });
+SH.push([0, 36, () => { frame0(); cam(0, 35, [-3.2, 2.4, 25.2], [-0.8, 4.9, 10], 50, { push: 0.1, blur: 0.15 }); f0crowd(); cull(); }]);
+SH.push([36, 78, () => { const k = sm(k01(36, 77)); frame0(0.05 - 0.9 * k, 1); orbit(36, 77, [-1.4, 10], 15.5, 23, 0.0, -1.1, 2.4, 7.5, 4.6, 50, 54, { blur: 0.2 }); f0crowd(); cull(); }]);
 // 3 (78-106) "We're looking for Grandma.": Mom + Dad scrubbing at neighbouring stones, the camera down the row, their faces turned to us
 SH.push([78, 107, () => { set(7, 2, 40); const a = stoneXZ(0, 0), b = stoneXZ(0, 1); scrubAt("dad", 2, a[0], a[1], 0.3, { extra: GLANCE(-1), face: "smile" }); scrubAt("mom", 3, b[0], b[1], 1.9, { extra: GLANCE(-1), face: "smile" });
   cam(78, 106, [27, 4.3, 13], [6.4, 4.3, 1.1], 48, { push: 0.1, blur: 0.2 }); crowd(0, 5, { not: [[0, 0], [0, 1]], max: 8, gap: 0.3 }); cull(); }]);
 // 4 (107-136) "She took her cookie recipe": Grandma's portrait, young, apron, cookie, wink; sparkles
-SH.push([107, 137, () => { set(5, 14, 40); B.portrait.visible = true; B.portrait.position.set(5, 0, 14); cam(107, 136, [5, 4.6, 31], [5, 4.7, 14], 42, { push: 0.2, blur: 0.25 }); plume("spark", [5, 1.5, 15.5], { n: 22, spread: 3.2, rise: 6.5, life: 46, size: 0.8 }); }]);
+SH.push([107, 137, () => { set(-14, 14, 40); B.portrait.visible = true; B.portrait.position.set(-14, 0, 14); cam(107, 136, [-14, 4.6, 31], [-14, 4.7, 14], 42, { push: 0.2, blur: 0.25 }); plume("spark", [-14, 1.5, 15.5], { n: 22, spread: 3.2, rise: 6.5, life: 46, size: 0.8 }); }]);
 // 5 (137-154) "to the grave.": the RECIPE stone, Mom gasps beside it
 SH.push([137, 155, () => { set(14, 16, 40); const m = put("mom", 11.2, 0, 18.4, Math.PI / 2 - 0.55, idle({ ...POPS, ...react(139, 1.4) }), "shock"); cam(137, 154, [10.4, 3.7, 34], [13.2, 3.8, 16.5], 46, { push: 0.12, blur: 0.2 }); }]);
 // 6 (155-175) "See that guy?": Hex points, low
@@ -36,8 +36,8 @@ SH.push([308, 373, () => { set(0, -30, 100); put("hex", 0, 0, 12, Math.PI, idle(
 SH.push([373, 424, () => { set(-50, -2, 60); const k = k01(373, 423); B.tumble.visible = true; B.tumble.position.set(lerp(-26, -60, k), 1.2 + 0.9 * Math.abs(Math.sin(f * 0.35)), lerp(15.5, 9.5, k)); B.tumble.rotation.set(f * 0.2, f * 0.1, f * 0.25);
   path(373, 423, [-37, 3.4, 20], [-44, 2.8, 11], [-49.6, 4.2, -1.6], [-50.4, 4.6, -1.6], 46, 44, { blur: 0.3 }); }]);
 // 12 (424-491) "Grandma's last words were, Use a toothbrush.": the portrait again from a low angle; the speech bubble pops
-SH.push([424, 492, () => { set(5, 14, 40); B.portrait.visible = true; B.portrait.position.set(5, 0, 14); const t = f - 464, s = t < 0 ? 0.001 : 1 + 0.35 * spring(t, 0.5, 0.2) - 0.35 * Math.max(0, 1 - t / 3) * 0 ; B.bub1.visible = t >= 0; B.bub1.position.set(6.3, 9.2, 14.5); B.bub1.scale.setScalar(Math.max(0.01, t < 0 ? 0.01 : 0.78 * (1 - 0.3 * spring(t, 0.55, 0.16))));
-  cam(424, 491, [8.6, 2.9, 31], [5.6, 5.4, 14], 44, { push: 0.15, blur: 0.25 }); plume("spark", [5, 1.5, 15.5], { n: 14, spread: 3.2, rise: 6.5, life: 60, size: 0.7 }); }]);
+SH.push([424, 492, () => { set(-14, 14, 40); B.portrait.visible = true; B.portrait.position.set(-14, 0, 14); const t = f - 464, s = t < 0 ? 0.001 : 1 + 0.35 * spring(t, 0.5, 0.2) - 0.35 * Math.max(0, 1 - t / 3) * 0 ; B.bub1.visible = t >= 0; B.bub1.position.set(-12.7, 9.2, 14.5); B.bub1.scale.setScalar(Math.max(0.01, t < 0 ? 0.01 : 0.78 * (1 - 0.3 * spring(t, 0.55, 0.16))));
+  cam(424, 491, [-10.4, 2.9, 31], [-13.4, 5.4, 14], 44, { push: 0.15, blur: 0.25 }); plume("spark", [-14, 1.5, 15.5], { n: 14, spread: 3.2, rise: 6.5, life: 60, size: 0.7 }); }]);
 // 13 (492-525) "It gets in the cracks.": macro, bristles in the stone, dirt pops out
 SH.push([492, 526, () => { set(-4, 1, 30); const p = stoneXZ(0, -1); const c = scrubAt("e2", 6, p[0], p[1], 0.4, { amp: 1.15 }); const T = tipOf(B.brushes[6]); B.crack.visible = true; B.crack.position.set(T[0] + 0.1, T[1] - 0.1, p[1] + 0.64);
   for (const f0 of [496, 504, 512, 520]) bits("dirt", f0, [T[0], T[1], T[2] + 0.3], { n: 8, up: 4, spread: 2.2, life: 16, size: 0.45, floor: 0.3 }); cam(492, 525, [T[0] + 3.7, T[1] + 0.7, T[2] + 2.2], T, 34, { push: 0.08, blur: 0.4 }); }]);

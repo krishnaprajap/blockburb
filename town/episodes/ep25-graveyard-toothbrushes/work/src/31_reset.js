@@ -4,11 +4,11 @@ const HIDE = ["crack", "hexbrush", "electric", "plug", "hairbrush", "cookie", "w
 function hideProps() { for (const k of HIDE) if (B[k]) B[k].visible = false; for (const g of [B.brushes, B.bald, B.tags, B.cookies, B.cord, B.names, B.stack, B.shovels, B.pinFx, B.dogs, B.extra || [], ...Object.values(B.fx)]) g.forEach((o) => (o.visible = false)); }
 function resetWorld() {
   hideProps();
-  B.steve.scale.set(1, 1, 1); B.steve.rotation.set(0, 0, 0); B.steveEyes.visible = true; B.steveShut.visible = false; B.steveBrows.visible = false; B.steveEyes.scale.set(1, 1, 1); B.steveEyes.position.y = 0.36; B.steveMoss.visible = false;
+  B.steve.scale.set(1, 1, 1); B.steve.rotation.set(0, 0, 0); B.steveEyes.visible = true; B.steveShut.visible = false; B.steveBrows.visible = false; B.steveEyes.scale.set(1, 1, 1); B.steveEyes.position.set(0, 0.36, 0.22); B.steveMoss.visible = false;
   B.stevePup.forEach((q, i) => q.position.set(i ? 0.1 : -0.1, -0.01, 0.06));
   B.beardTail.visible = false; for (const c of B.clouds) { c.visible = true; c.position.copy(c.userData.base); }
   B.chairPivot.rotation.z = 0.05 * Math.sin(f * 0.11);
-  B.hexbrush.children.slice(3).forEach((c) => c.scale.set(1, 1, 1)); B.bellP.rotation.z = 0; B.jailBars.position.y = 0; SQ = 1; B.calDraw(1726); B.lastDraw(0);
+  B.hexbrush.children.slice(3).forEach((c, i) => { c.scale.set(1, 1, 1); c.position.set(0.48, 1.75 + i * 0.38, 0); c.rotation.set(0, 0, 0); }); B.bellP.rotation.z = 0; B.shovels.forEach((q) => q.scale.setScalar(1)); B.jailBars.position.y = 0; SQ = 1; B.calDraw(1726); B.lastDraw(0);
   if (B.reset) B.reset();
 }
 // physics.js puts the objects of the last physics shot back after a shot placed them: a shot without physics re-applies its own placements (v1.03's fix, MISTAKES E1)
