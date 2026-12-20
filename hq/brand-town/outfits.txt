@@ -1,0 +1,23 @@
+const SKIN = ["#f0c8a8", "#e2b48e", "#c98d5e", "#8d5a3b", "#ecc19b"];
+const OUT = {
+  hex: { skin: "#e8b98f", plaster: true, anime: { iris: "#e8325f", cool: true }, hightops: true, shirt: { type: "zip", base: "#2f8fff", tee: "#ffffff", print: "#e0243f", chain: true, tag: "HEX" },
+    pants: { base: "#3a5fb0", denim: true, stitch: "#e8edf6" }, shoes: "#fafaf6", hair: { color: "#141318", style: "messy" } },
+  dad: { skin: "#e2b48e", shirt: { type: "polo", base: "#ff8f3a", collar: "#fff4d6" }, pants: { base: "#3a5fb0", denim: true }, shoes: "#6b4a2e", stubble: "#2a2420",
+    cap: { color: "#ffd23f" }, hair: { color: "#2a2420", style: "short" }, anime: { style: "man", iris: "#5a3a24", brow: "#2a2420" } },
+  mom: { anime: { style: "girl", iris: "#6a4a2a", brow: "#4a2c18" }, girl: true, skin: "#ecc19b", shirt: { type: "cute", base: "#2fd67a", accent: "#c9ffe0" }, pants: { base: "#8fb0dc", denim: true }, shoes: "#ffffff", hair: { color: "#6a3a1c", style: "long" } },
+  gran: { anime: { style: "girl", iris: "#5a7a9a", brow: "#d8d8de" }, girl: true, skin: "#f0c8a8", shirt: { type: "cardigan", base: "#b58cff", inner: "#ffffff" }, pants: { base: "#6a6f8a" }, shoes: "#c0243f", hair: { color: "#f2f2f6", style: "bob" }, glasses: true },
+  mayor: { anime: { style: "man", iris: "#4a6a8a", brow: "#f2f2f6" }, skin: "#f0c8a8", belly: true, shirt: { type: "suit", base: "#2a2f6a", tie: "#e0243f" }, pants: { base: "#2a2f6a" }, shoes: "#1c1c22",
+    hair: { color: "#f2f2f6", style: "neat" }, mustache: "#f2f2f6", fedora: { color: "#1c1c22", band: "#e0243f" } },
+  beard: { anime: { style: "man", iris: "#4a3420", brow: "#d8d8de" }, skin: "#ecc19b", shirt: { type: "tee", base: "#9fd8ff", stripe: "#ffffff" }, pants: { base: "#9fd8ff" }, shoes: "#8a5a3a", hair: { color: "#d8d8de", style: "long" }, mustache: "#d8d8de" },
+  lopez: { anime: { style: "man", iris: "#4a3420", brow: "#1d1b21" }, skin: "#c98d5e", shirt: { type: "hoodie", base: "#5a6a3a" }, pants: { base: "#2a2a30" }, shoes: "#1c1c22", hair: { color: "#1d1b21", style: "neat" }, mustache: "#1d1b21" },
+  neigh: { anime: { style: "man", iris: "#5a3420", brow: "#2a2228" }, skin: "#8d5a3b", shirt: { type: "hawaii", base: "#2fd6b0", flower: "#ffd84a", leaf: "#2f7a4a" }, pants: { base: "#f2e6a8", shorts: true }, shoes: "#3a2a20", hair: { color: "#2a2228", style: "curly" }, belly: true },
+  vend: { anime: { style: "man", iris: "#3a6a9a", brow: "#7a3a1c" }, skin: "#f0c8a8", shirt: { type: "polo", base: "#ffffff", collar: "#e0243f" }, pants: { base: "#e0243f" }, shoes: "#ffffff", cap: { color: "#e0243f" }, hair: { color: "#7a3a1c", style: "short" } },
+  e1: { anime: { style: "girl", iris: "#3a7a5a", brow: "#c9a040" }, girl: true, skin: SKIN[0], shirt: { type: "cute", base: "#ff6f9c", accent: "#ffd0dc" }, pants: { base: "#8fb0dc", denim: true }, shoes: "#ffffff", hair: { color: "#ffd23f", style: "long" } },
+  e2: { anime: { style: "man", iris: "#5a3420", brow: "#1d1b21" }, skin: SKIN[3], shirt: { type: "tee", base: "#ffd23f", stripe: "#2f6fd6" }, pants: { base: "#2f6fd6" }, shoes: "#f4f4f2", hair: { color: "#1d1b21", style: "spiky" } },
+  e3: { anime: { style: "man", iris: "#4a3420", brow: "#7a5a3a" }, skin: SKIN[1], shirt: { type: "bomber", base: "#a05ad8", tee: "#ffffff", rib: "#ffd23f" }, pants: { base: "#3a3a44" }, shoes: "#f4f4f2", hair: { color: "#7a5a3a", style: "fringe" } },
+  e4: { anime: { style: "girl", iris: "#5a3a24", brow: "#2a2420" }, girl: true, skin: SKIN[2], shirt: { type: "cardigan", base: "#ff8f3a", inner: "#ffffff" }, pants: { base: "#6a6f8a" }, shoes: "#ffffff", hair: { color: "#2a2420", style: "curly" } },
+  e5: { anime: { style: "man", iris: "#3a6a9a", brow: "#c96a2a" }, skin: SKIN[0], shirt: { type: "tee", base: "#2fd6b0", stripe: "#ffffff" }, pants: { base: "#c8b48a", shorts: true }, shoes: "#f4f4f2", hair: { color: "#c96a2a", style: "swoop" }, freckles: true },
+  e6: { anime: { style: "girl", iris: "#3a6a9a", brow: "#1d1b21" }, girl: true, skin: SKIN[4], shirt: { type: "tee", base: "#3fc1ff", stripe: "#ffffff" }, pants: { base: "#ff6f9c" }, shoes: "#ffffff", hair: { color: "#1d1b21", style: "bob" } },
+  e7: { anime: { style: "man", iris: "#5a3420", brow: "#9a9aa2" }, skin: SKIN[2], shirt: { type: "polo", base: "#7be07a", collar: "#ffffff" }, pants: { base: "#5a4a3a" }, shoes: "#3a2a20", hair: { color: "#9a9aa2", style: "short" }, belly: true, glasses: true },
+  e8: { anime: { style: "girl", iris: "#6a4a2a", brow: "#7a3a1c" }, girl: true, skin: SKIN[1], shirt: { type: "cute", base: "#ffd23f", accent: "#ff8f3a" }, pants: { base: "#3a5fb0", denim: true }, shoes: "#ffffff", hair: { color: "#7a3a1c", style: "long" } },
+};

@@ -26,6 +26,20 @@ ONE TIME (20 Dec 2026, about 10 minutes): fix the text of the 16 posted Shorts
   It lists the footer for every description, the 3 real errors (the Santa title, #cristmas, "Part 1 of 3")
   and a new pinned comment for each Short. Do them in YouTube Studio and tick each row.
 
+REBRAND TO "IN THIS TOWN" (20 Dec 2026, about 10 minutes; Claude made everything, you only paste + upload)
+  Files:  hq\brand-town\out\   (after  git pull)      Texts:  notepad hq\BIO.md   (every box is copy-paste ready, with its character count)
+  YouTube Studio (studio.youtube.com) -> Customization:
+    Branding tab:  Picture  = blockburb_profile_800.png        Banner image = blockburb_banner_2560.png
+                   Video watermark (optional) = blockburb_profile_800.png
+    Basic info tab: Description = the "YouTube channel description" block in BIO.md · Links = Instagram (blockburb.tv) · name stays "Blockburb"
+    Layout tab:    Video spotlight -> For people who have not subscribed (channel trailer) = "In This Town, Nobody Has Ever Tasted Ketchup" (Ep24, our best)
+  YouTube Studio -> Settings -> Channel -> Basic info: Keywords = the "keywords" block in BIO.md
+  YouTube Studio -> Settings -> Upload defaults: description footer, tags, category, comments (the list is in BIO.md)
+  Instagram (app) -> Edit profile:  Change photo = blockburb_profile_1080.png (it shows in a circle)
+    Name = Blockburb | In This Town · Bio = the 3-line bio in BIO.md · Link = https://www.youtube.com/@blockburb
+  Check on a phone afterwards: the banner shows Hex + BLOCKBURB + the tagline (the phone crop is hq\brand-town\out\banner_phone_view.jpg).
+  Not in this pack: the 16 posted Shorts keep their text fixes in hq\METADATA-FIXES.md (that list is separate and still applies).
+
 EVERY EPISODE
   1. New chat in Claude: type  /blockburb EU   (or TOWN, LAB, GAME, HQ)
      Claude's first message says if the model fits the next step:
