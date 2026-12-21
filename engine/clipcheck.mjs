@@ -235,7 +235,7 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE, STAR0, BRI
         if (n === "ephook") hookSeen = hookSeen || (f === 0 ? (cv?.__txt || "?") : null); });
       // void: you can see outside the set (indoors: any ray that hits nothing; outdoors: a ray going down that hits no ground)
       const indoor = ["room", "hall", "dev"].includes(S.look) || !!S.studio || !!S.closedRoom, fogFar = sc.fog ? sc.fog.far : 3000, blobD = Math.min(2.5, ((S.dof && S.dof[1]) || 14) / 4), blobs = new Map(); let vc = 0;
-      for (let gy = 0; gy < 16; gy++) for (let gx = 0; gx < 9; gx++) { rc.setFromCamera(new THREE.Vector2(((gx + 0.5) / 9) * 2 - 1, 1 - ((gy + 0.5) / 16) * 2), cam); rc.near = 0; rc.far = 3000; const d = rc.ray.direction;
+      for (let gy = 0; gy < 16; gy++) for (let gx = 0; gx < 9; gx++) { rc.setFromCamera(new THREE.Vector2(((gx + 0.5) / 9) * 2 - 1, 1 - ((gy + 0.5) / 16) * 2), cam); rc.near = 0; rc.far = cam.far || 3000; const d = rc.ray.direction;
         const h = rc.intersectObjects(occl, false)[0];
         if (h && h.distance < blobD && !h.object.userData.ground && !flat(h.object)) { const key = who(h.object); blobs.set(key, (blobs.get(key) || 0) + 1); }
         if (indoor ? !h : d.y < -0.03 && cp.y / -d.y < fogFar * 0.85 && (!h || h.distance > cp.y / -d.y + 3)) vc++; }

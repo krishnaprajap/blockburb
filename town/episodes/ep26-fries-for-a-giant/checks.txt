@@ -1,0 +1,7 @@
+# TOWN Ep26 owner notes + the 2-second test (the gate checks these forever)
+nosay "update"
+star hex 0  # frame 0: Hex close, centred, eyes open
+star prop:friesbox 0  # frame 0: the house-sized FRIES box is the strange thing
+star prop:gianthand 0  # frame 0: the giant hand taking it
+absent patch all
+nopost "small fries|drive-?thru|drive thru|\bcar\b|milkshake"  # the twist stays out of the post pack

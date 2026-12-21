@@ -1,0 +1,11 @@
+# one regex per line = an INTENDED pose (also in script.md "Allowed contacts").
+# Grandma sits on her bench (she never works): the story.
+gran sitting
+gran hovering
+gran into bench
+# Lopez's jail is a chest freezer: he stands inside it, and it hops along in the chase with him in it: the story.
+lopez.*freezer
+lopez hovering
+# Hex leans over Steve's bottle-cap bed on his dresser: the story.
+hex.*dresser
+hex.*capbed

@@ -108,3 +108,14 @@ Hex shocked under the giant hand taking the FRIES box; text "300 YEARS / 1 ORDER
 - **Uniqueness 95:** premise 37 (ytcheck, 6 queries: "we make fries for a giant", "a giant on the mountain eats fries", "our town is a drive thru", "giant drive thru", "small fries"; nobody has a town cooking fries for a giant; the 3 closest: "In This Town... You Have to Feed the Giant" (no fries, no order), "In This Town... A T Rex Ordered One French Fry!" (one fry, no town job), "In this town there's a mountain of potatoes... and everybody peels them" (peeling, no giant); -3 for the crowded potato corner) · twist 29 (a misheard drive-thru order + the mountain is a car: new to the niche) · details 19 (the freezer jail, the curly-fry house, Dad peeling the wallpaper, the cake cut into fries, the honking mountain, exact change, the huge dog) · ours 10 (the owner's seed; a new twist kind for us: a misheard order + a drive-thru).
 - **2-sec 9/9** (package above). **Story tests 9/9:** the giant + fries (everyone knows both) made a whole town's job; the town runs on it (jobs, money, a jail, the mayor, a cheater); the goal by 4 s; Hex has the worst spot (too small) and acts (runs up the mountain, hands over his bag); the twist reframes the world with 6 clues; the stranger's reaction: "ha, he said SMALL fries, and it's a drive-thru!"; callbacks + the next order; ours; told as a tour, then "Last week,".
 - **Weak spots (honest):** "We're not a town. We're a drive-thru." repeats Ep24's "We're not a town. We're a side dish." on purpose (a house line for returning viewers; easy to cut); the mountain-car must read as a mountain until the honk shot, so its headlights stay small and dim before the reveal.
+
+## Allowed contacts (mirrors `allow.txt`)
+- Grandma sits on her bench (she never works): `gran sitting`, `gran hovering`, `gran into bench`.
+- Mr. Lopez stands inside his chest-freezer jail, and it hops along in the chase with him in it: `lopez.*freezer`, `lopez hovering`.
+- Hex leans over Steve's bottle-cap bed on his dresser: `hex.*dresser`, `hex.*capbed`.
+
+## Build notes (21 Dec 2026)
+- Caps off everyone (the red caps hid Hex's and Dad's eyes); aprons stay.
+- Music: plays from frame 0, stops for "Steve nodded." (f2625), back on "I held up my bag" (bar 38), stops for "Crunch." + "Finally. Small fries." (f2852), back on "He never said all the fries" (bar 40, so 8 s of no music never drags), stops for the honk alone (f3097), back on "and the clouds moved" (bar 42), stops before the last line (f3758).
+- The 1996 guy stands on his step in every shot (a walking foot goes into the next riser: the stairs rise 2.0 per 1.8 tread).
+- The line of cars runs past 3000 units: the camera's far plane is 14000 for f3233-3350 only (story.js), and the void check now uses the camera's real far plane (engine/clipcheck.mjs), so a far grass plane under those wides counts as ground.
