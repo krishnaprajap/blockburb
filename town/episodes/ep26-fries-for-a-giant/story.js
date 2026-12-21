@@ -253,10 +253,10 @@ function build(A) {
     W.backSticks = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 46, 5), std("#ffd45a", { roughness: 0.5 }), 160); { const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(); for (let i = 0; i < 160; i++) { const x = CAR.r0 + 10 + (i * 41) % (CAR.r1 - CAR.r0 - 20), z = CAR.side - 30 - (i * 67) % 230, y = CAR.top + 60 + ((i * 31) % 5) * 26; M.compose(new V3(x, y, z), Q.setFromEuler(E.set(i * 0.7, i, i * 1.3)), new V3(1, 1, 1)); W.backSticks.setMatrixAt(i, M); } } g.add(W.backSticks);
     hide(shadowed(g)); }
   // the drive-thru road, the DRIVE THRU sign, the line of cars to the horizon (all after the reveal)
-  W.farG = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), std("#8fd468", { roughness: 1 })); W.farG.rotation.x = -HP; W.farG.position.set(8000, -0.06, 0); W.farG.userData.ground = true; W.farG.visible = false; room.add(W.farG);
+  W.farG = new THREE.Mesh(new THREE.RingGeometry(3185, 40000, 128, 1), std("#8fd468", { roughness: 1 })); W.farG.rotation.x = -HP; W.farG.position.set(0, -0.02, 0); W.farG.userData.ground = true; W.farG.visible = false; room.add(W.farG);   // a ring round the ground disc (no overlap, no flicker)
   W.after = new THREE.Group(); room.add(W.after); { const g = W.after;
-    const rd = new THREE.Mesh(new THREE.PlaneGeometry(20000, 640), std("#5a5f6a", { roughness: 0.95 })); rd.rotation.x = -HP; rd.position.set(8500, 0.06, CZ); g.add(rd);
-    for (let i = 0; i < 60; i++) { const d = new THREE.Mesh(new THREE.PlaneGeometry(160, 10), std("#ffffff")); d.rotation.x = -HP; d.position.set(-1400 + i * 340, 0.08, CZ + 330); g.add(d); }
+    const rd = new THREE.Mesh(new THREE.PlaneGeometry(20000, 640), std("#5a5f6a", { roughness: 0.95 })); rd.rotation.x = -HP; rd.position.set(8500, 1.0, CZ); g.add(rd);
+    for (let i = 0; i < 60; i++) { const d = new THREE.Mesh(new THREE.PlaneGeometry(160, 10), std("#ffffff")); d.rotation.x = -HP; d.position.set(-1400 + i * 340, 1.1, CZ + 330); g.add(d); }
     const sg = new THREE.Group(); const post = box(16, 300, 16, std("#e0243f")); post.position.y = 150; sg.add(post);
     const bd = new THREE.Mesh(new THREE.BoxGeometry(300, 100, 10), [std("#e0243f"), std("#e0243f"), std("#e0243f"), std("#e0243f"), new THREE.MeshBasicMaterial({ map: signT([["◀ DRIVE THRU", "#ffffff", 130]], "#e0243f", "#ffd23f", 768, 256) }), std("#e0243f")]); bd.position.y = 340; sg.add(bd);
     sg.scale.setScalar(1.6); sg.position.set(-980, 0, -330); g.add(sg);
@@ -385,7 +385,7 @@ export function shot(f, A) {
   const REVEAL = f >= 3181 && !(f >= 3351 && f < 3422);
   B.mound.visible = !REVEAL; B.after.visible = REVEAL; B.farG.visible = REVEAL; B.car.visible = true; B.giant.visible = true; B.dog.visible = true;
   for (const c of B.bank) { c.m.position.copy(c.base); c.m.visible = !REVEAL; c.m.scale.setScalar(1); }
-  B.hg.visible = false; B.bigBox.visible = false; B.bigBox.scale.setScalar(1); B.bigBox.rotation.set(0, 0, 0); B.gap.visible = true; B.hole.visible = false; if (B.camObj && B.camObj.far !== (f >= 3233 && f < 3351 ? 14000 : 3000)) { B.camObj.far = f >= 3233 && f < 3351 ? 14000 : 3000; B.camObj.updateProjectionMatrix(); }
+  B.hg.visible = false; B.bigBox.visible = false; B.bigBox.scale.setScalar(1); B.bigBox.rotation.set(0, 0, 0); B.gap.visible = true; B.hole.visible = false; { const wide = f >= 3233 && f < 3351, fa = wide ? 14000 : 3000, ne = wide ? 5 : f >= 3181 && f < 3208 ? 2 : 0.2; if (B.camObj && (B.camObj.far !== fa || B.camObj.near !== ne)) { B.camObj.far = fa; B.camObj.near = ne; B.camObj.updateProjectionMatrix(); } }   // the two far wides see 14 km: a far plane + a near plane of 5 (no ground flicker)
   for (const b of B.birds) b.visible = false; B.river.visible = false; for (const c of B.crumbs) { c.visible = false; c.scale.setScalar(1); } B.coin.visible = false; B.ring.visible = false;
   B.steve.visible = false; B.steve.scale.setScalar(1); B.steve.rotation.set(0, 0, 0); B.steveBody.scale.set(1.7, 0.32, 1.7); B.steveEyes.visible = true; B.steveEyes.scale.set(1, 1, 1); B.steveShut.visible = false; B.steveBrows.visible = false;
   B.stevePup.forEach((q, i) => q.position.set(i ? 0.1 : -0.1, -0.01, 0.06)); B.drop.visible = false; B.bagDot.visible = f >= 2700;
