@@ -66,6 +66,7 @@ function build(A) {
       const sp = 1 - 0.62 * e - 0.13 * (Math.sin(v.x * 23 + v.z * 17 + seed * 4) > 0.55 ? 1 : 0); col.push(sp, sp * 0.96, sp * 0.9); }
     g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g; };
   const potSkin = () => std("#b9783c", { roughness: 0.8, vertexColors: true });
+  /* onTop alone is NOT enough (Ep26: the room floor lost to the 3200-wide ground circle for 3 frames): every layer also sits 0.025+ above the one below */
   const onTop = (m, n) => { for (const x of [].concat(m.material)) { x.polygonOffset = true; x.polygonOffsetFactor = -n; x.polygonOffsetUnits = -n; } return m; };
   const cyl = (rt, rb, h, m, seg = 24) => new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m);
   const sph = (r, m, s = 20) => new THREE.Mesh(new THREE.SphereGeometry(r, s, Math.max(8, s >> 1)), m);
@@ -289,7 +290,7 @@ function build(A) {
     W.backSticks = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 46, 5), std("#ffd45a", { roughness: 0.5 }), 160); { const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(); for (let i = 0; i < 160; i++) { const x = CAR.r0 + 10 + (i * 41) % (CAR.r1 - CAR.r0 - 20), z = CAR.side - 30 - (i * 67) % 230, y = CAR.top + 60 + ((i * 31) % 5) * 26; M.compose(new V3(x, y, z), Q.setFromEuler(E.set(i * 0.7, i, i * 1.3)), new V3(1, 1, 1)); W.backSticks.setMatrixAt(i, M); } } g.add(W.backSticks);
     hide(shadowed(g)); }
   // the drive-thru road, the DRIVE THRU sign, the line of cars to the horizon (all after the reveal)
-  W.farG = new THREE.Mesh(new THREE.RingGeometry(3185, 40000, 128, 1), std("#8fd468", { roughness: 1 })); W.farG.rotation.x = -HP; W.farG.position.set(0, -0.02, 0); W.farG.userData.ground = true; W.farG.visible = false; room.add(W.farG);   // a ring round the ground disc (no overlap, no flicker)
+  W.farG = new THREE.Mesh(new THREE.RingGeometry(3200, 40000, 96, 1), std("#8fd468", { roughness: 1 })); W.farG.rotation.x = -HP; W.farG.position.set(0, -0.02, 0); W.farG.userData.ground = true; W.farG.visible = false; room.add(W.farG);   // a ring round the ground disc, the same 96 segments so they meet vertex to vertex: no overlap (the old 15-unit overlap shimmered at 3 km)
   W.after = new THREE.Group(); room.add(W.after); { const g = W.after;
     const rd = new THREE.Mesh(new THREE.PlaneGeometry(20000, 640), std("#5a5f6a", { roughness: 0.95 })); rd.rotation.x = -HP; rd.position.set(8500, 1.0, CZ); onTop(rd, 1); g.add(rd);
     for (let i = 0; i < 60; i++) { const d = new THREE.Mesh(new THREE.PlaneGeometry(160, 10), std("#ffffff")); d.rotation.x = -HP; d.position.set(-1400 + i * 340, 1.1, CZ + 330); onTop(d, 2); g.add(d); }
@@ -345,7 +346,7 @@ function build(A) {
   // ======== INTERIORS (far away): the potato hall inside, the kitchen, Hex's room ========
   { const g = new THREE.Group(); g.position.set(OX, 0, OZ); room.add(g); W.hallIn = g;
     const flT = tex(128, 128, (c, w, h) => { c.fillStyle = "#d8b886"; c.fillRect(0, 0, w, h); c.fillStyle = "#c9a774"; for (let y = 0; y < h; y += 16) c.fillRect(0, y, w, 3); }, [16, 12]);
-    const fl = new THREE.Mesh(new THREE.BoxGeometry(220, 1, 160), std("#ffffff", { map: flT, roughness: 0.9 })); fl.position.y = -0.5; onTop(fl, 4); fl.userData.ground = true; fl.userData.name = "hallfloor"; g.add(fl);
+    const fl = new THREE.Mesh(new THREE.BoxGeometry(220, 1, 160), std("#ffffff", { map: flT, roughness: 0.9 })); fl.position.y = -0.44; onTop(fl, 4); fl.userData.ground = true; fl.userData.name = "hallfloor"; g.add(fl);
     const wallM = std("#e0243f", { roughness: 0.8 }); for (const [w, d, x, z] of [[220, 2, 0, -80], [2, 160, -110, 0], [2, 160, 110, 0]]) { const wl = box(w, 60, d, wallM); wl.position.set(x, 30, z); g.add(hide(shadowed(wl))); }
     for (let i = 0; i < 8; i++) { const wn = new THREE.Mesh(new THREE.PlaneGeometry(14, 12), new THREE.MeshBasicMaterial({ color: "#bfe8ff" })); wn.position.set(-91 + i * 26, 40, -78.9); g.add(wn); }
     for (let i = 0; i < 6; i++) { const b = box(2.4, 2.4, 160, std("#ffd23f")); b.position.set(-90 + i * 36, 62, 0); g.add(hide(b)); }
@@ -366,13 +367,13 @@ function build(A) {
     W.dust = []; for (let i = 0; i < 6; i++) { const t = new THREE.Group(); const tb = box(12, 0.5, 6, std("#c98d4c")); tb.position.y = 2.65; t.add(tb); for (const [x, z] of [[-5, -2.4], [5, -2.4], [-5, 2.4], [5, 2.4]]) { const l = box(0.6, 2.4, 0.6, std("#8a5a2a")); l.position.set(x, 1.2, z); t.add(l); } t.position.set(-60 + (i % 3) * 60, 0, 30 + Math.floor(i / 3) * 22); g.add(shadowed(named(t, "table"))); W.dust.push(t); } }
   { const g = new THREE.Group(); g.position.set(OX + 300, 0, OZ); room.add(g); W.kitchen = g;
     const flT = tex(128, 128, (c, w, h) => { for (let x = 0; x < 4; x++) for (let y = 0; y < 4; y++) { c.fillStyle = (x + y) % 2 ? "#ffffff" : "#ffd0d6"; c.fillRect(x * 32, y * 32, 32, 32); } }, [8, 6]);
-    const fl = new THREE.Mesh(new THREE.BoxGeometry(40, 1, 30), std("#ffffff", { map: flT })); fl.position.y = -0.5; onTop(fl, 4); fl.userData.ground = true; g.add(fl);
+    const fl = new THREE.Mesh(new THREE.BoxGeometry(40, 1, 30), std("#ffffff", { map: flT })); fl.position.y = -0.44; onTop(fl, 4); fl.userData.ground = true; g.add(fl);
     W.wallT = tex(256, 256, (c, w, h) => { c.fillStyle = "#fff4c2"; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { c.fillStyle = "#ffd23f"; c.fillRect(x, 0, 12, h); } c.fillStyle = "#e0243f"; for (let i = 0; i < 16; i++) { c.beginPath(); c.arc((i * 64) % w + 22, Math.floor(i / 4) * 64 + 32, 5, 0, TAU); c.fill(); } }, [4, 2]);
     for (const [w, d, x, z] of [[40, 1, 0, -15], [1, 30, -20, 0]]) { const wl = box(w, 18, d, std("#ffffff", { map: W.wallT })); wl.position.set(x, 9, z); g.add(hide(shadowed(wl))); }
     const win = new THREE.Mesh(new THREE.PlaneGeometry(9, 6.5), new THREE.MeshBasicMaterial({ map: tex(256, 192, (c, w, h) => { c.fillStyle = "#9fdcff"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffffff"; c.beginPath(); c.arc(70, 60, 26, 0, TAU); c.arc(100, 56, 32, 0, TAU); c.fill(); c.strokeStyle = "#ffffff"; c.lineWidth = 12; c.strokeRect(0, 0, w, h); c.fillRect(w / 2 - 5, 0, 10, h); }) })); win.position.set(8, 10, -14.4); g.add(win);
     const tb = new THREE.Group(); const top = box(10, 0.5, 6, std("#ffffff")); top.position.y = 3.4; tb.add(top); for (const [x, z] of [[-4.4, -2.4], [4.4, -2.4], [-4.4, 2.4], [4.4, 2.4]]) { const l = box(0.5, 3.2, 0.5, std("#e0243f")); l.position.set(x, 1.6, z); tb.add(l); }
     tb.position.set(2, 0, -2); g.add(shadowed(named(tb, "table"))); W.tableTop = 3.65;
-    W.cake = new THREE.Group(); { /* the birthday cake cut into fries (owner, 21 Dec 2026: the old 6x6 cubes read as sugar cubes): long sponge sticks with pink frosting standing in a red fries carton, one candle */
+    W.cake = new THREE.Group(); { /* the birthday cake cut into fries (self-review, 21 Dec 2026: the old 6x6 cubes read as sugar cubes): long sponge sticks with pink frosting standing in a red fries carton, one candle */
       const ct = box(1.9, 1.25, 1.2, std("#e8202e", { roughness: 0.55 })); ct.position.y = 0.625; W.cake.add(ct);
       const lb = box(1.0, 0.42, 0.02, std("#ffd23f", { roughness: 0.6 })); lb.position.set(0, 0.7, 0.61); W.cake.add(lb);
       const sp = std("#f3d39a", { roughness: 0.75 }), fr = std("#ff8fc0", { roughness: 0.5 }), cr = std("#fff6ee", { roughness: 0.6 });
@@ -385,7 +386,7 @@ function build(A) {
     W.strip = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1, 1, 12), std("#ffffff", { map: W.wallT, side: THREE.DoubleSide })); W.strip.visible = false; g.add(hide(W.strip));
     W.bare = onTop(new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1), std("#d8ccb2", { roughness: 0.95 })), 2); W.bare.visible = false; g.add(hide(W.bare)); }
   { const g = new THREE.Group(); g.position.set(OX + 600, 0, OZ); room.add(g); W.hexRoom = g; const flT = tex(128, 128, (c, w, h) => { c.fillStyle = "#e0b478"; c.fillRect(0, 0, w, h); c.fillStyle = "#c9985a"; for (let y = 0; y < h; y += 16) c.fillRect(0, y, w, 3); }, [6, 6]);
-    const fl = new THREE.Mesh(new THREE.BoxGeometry(30, 1, 24), std("#ffffff", { map: flT })); fl.position.y = -0.5; onTop(fl, 4); fl.userData.ground = true; g.add(fl);
+    const fl = new THREE.Mesh(new THREE.BoxGeometry(30, 1, 24), std("#ffffff", { map: flT })); fl.position.y = -0.44; onTop(fl, 4); fl.userData.ground = true; g.add(fl);
     const wpT = tex(128, 128, (c, w, h) => { c.fillStyle = "#ffd6a8"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffffff"; for (let i = 0; i < 12; i++) { c.beginPath(); c.arc((i * 43) % w, (i * 71) % h, 5, 0, TAU); c.fill(); } }, [4, 2]);
     for (const [w, d, x, z] of [[30, 1, 0, -12], [1, 24, -15, 0], [30, 1, 0, 12], [1, 24, 15, 0]]) { const wl = box(w, 16, d, std("#ffffff", { map: wpT })); wl.position.set(x, 8, z); g.add(hide(shadowed(wl))); }
     const dr = new THREE.Group(); const body = box(7, 2.4, 4, std("#ff8f3a", { roughness: 0.6 })); body.position.y = 1.2; dr.add(body); const lamp = cyl(0.7, 0.9, 1.4, std("#ffd23f", { emissive: "#ffcf2f", emissiveIntensity: 0.9 }), 16); lamp.position.set(2.4, 3.1, -1.2); dr.add(lamp);
@@ -442,7 +443,7 @@ export function shot(f, A) {
   const REVEAL = f >= 3181 && !(f >= 3351 && f < 3422);
   B.mound.visible = !REVEAL; B.after.visible = REVEAL; B.farG.visible = REVEAL; B.car.visible = true; B.giant.visible = true; B.dog.visible = true;
   for (const c of B.bank) { c.m.position.copy(c.base); c.m.visible = !REVEAL; c.m.scale.setScalar(1); }
-  B.hg.visible = false; B.bigBox.visible = false; B.bigBox.scale.setScalar(1); B.bigBox.rotation.set(0, 0, 0); B.gap.visible = true; B.hole.visible = false; { const wide = f >= 3233 && f < 3351, fa = wide ? 14000 : 3000, ne = wide ? 5 : f >= 3181 && f < 3208 ? 2 : 0.2; if (B.camObj && (B.camObj.far !== fa || B.camObj.near !== ne)) { B.camObj.far = fa; B.camObj.near = ne; B.camObj.updateProjectionMatrix(); } }   // the two far wides see 14 km: a far plane + a near plane of 5 (no ground flicker)
+  B.hg.visible = false; B.bigBox.visible = false; B.bigBox.scale.setScalar(1); B.bigBox.rotation.set(0, 0, 0); B.gap.visible = true; B.hole.visible = false; { const wide = f >= 3233 && f < 3351, fa = wide ? 14000 : 3000, ne = wide ? 5 : f >= 3181 && f < 3208 ? 2 : f >= 2476 && f < 2524 ? 1.5 : 0.2;   /* 2476-2523: the town 500 below, its 3-5 cm layers need a near of 1.5 */ if (B.camObj && (B.camObj.far !== fa || B.camObj.near !== ne)) { B.camObj.far = fa; B.camObj.near = ne; B.camObj.updateProjectionMatrix(); } }   // the two far wides see 14 km: a far plane + a near plane of 5 (no ground flicker)
   for (const b of B.birds) b.visible = false; B.river.visible = false; for (const c of B.crumbs) { c.visible = false; c.scale.setScalar(1); } for (const m of B.peels) m.visible = false; B.peeler.scale.setScalar(1); B.salt.scale.setScalar(1); B.ring.rotation.set(0, 0, 0); B.ring.scale.setScalar(1); for (const m of B.heap) m.visible = false; B.board.visible = false; B.coin.visible = false; B.ring.visible = false;
   B.steve.visible = false; B.steve.scale.setScalar(1); B.steve.rotation.set(0, 0, 0); B.steveBody.scale.set(1.7, 0.32, 1.7); B.steveEyes.visible = true; B.steveEyes.scale.set(1, 1, 1); B.steveShut.visible = false; B.steveBrows.visible = false;
   B.stevePup.forEach((q, i) => q.position.set(i ? 0.1 : -0.1, -0.01, 0.06)); B.drop.visible = false; B.bagDot.visible = f >= 2700;
@@ -600,7 +601,7 @@ export function shot(f, A) {
   bubbles(f >= 2075 && f < 2105 ? 2.2 : 1);
   if (f < 884) { set(LK[0] + 45, LK[1], 60); const dp = B.dockP;
     ["e2", "e7"].forEach((k, i) => { const x = dp[0] - 4 - i * 5, z = dp[2] + (i ? -1.7 : 1.4); put(k, x, dp[1], z, -HP - 0.2, idle({ shRX: -1.5, shLX: -1.5, elR: -0.3, elL: -0.3, waistX: 0.25 }), "laugh", { feet: false }); H.feet(CH[k], dp[1]); ct(i, k); });
-    /* from over the oil, facing the workers (owner, 21 Dec 2026: their backs + no lake read as nothing): their faces, the boxes, the bubbling gold below */
+    /* from over the oil, facing the workers (self-review, 21 Dec 2026: their backs + no lake read as nothing): their faces, the boxes, the bubbling gold below */
     frame(860, 883, [hd("e2"), hd("e7"), new V3(dp[0] - 14 + PX, 0.1, dp[2] + PZ)], { ry: -HP + 0.15, el: 0.3, band: 0.5, push: 0.06 }); return S; }
   // 24 (884-916) "The lake is oil.": low over the bubbling gold, a worker on the dock sweating
   if (f < 917) { set(LK[0] + 45, LK[1], 40); const dp = B.dockP; put("e5", dp[0] - 6, dp[1], dp[2] - 0.6, -HP - 0.5, idle({ shRX: -0.4, elR: -0.6 }), "worried", { feet: false }); H.feet(CH.e5, dp[1]);
@@ -689,9 +690,9 @@ export function shot(f, A) {
     put("hex", RM[0] - 0.9, 0, RM[1] - 8.0, -HP + 0.3, idle({ waistX: 0.3, neckX: 0.25, shRX: -0.3, elR: -0.3 }), f < 1747 ? "smile" : "teary", { mouth: f >= 1747 ? talk(f) : null });
     steveAt(cb.x, cb.y + 0.19, cb.z - 0.08, -0.35); B.steveShut.visible = f > 1770; B.steveEyes.visible = f <= 1770;
     const hh = CH.hex.headG.getWorldPosition(new V3()), mx = (hh.x + cb.x) / 2 - PX, my = (hh.y + cb.y) / 2, mz = (hh.z + cb.z) / 2 - PZ;
-    /* Hex at the dresser's end, leaning over the cap bed, the camera in front of both faces (owner, 21 Dec 2026: Steve read as a red dot, Hex as a back) */
-    if (f < 1747) frame(1714, 1746, [hd("hex"), B.capBed], { ry: -0.25, el: 0.18, band: 0.56, fov: 48, push: 0.05, mood: "amber" });
-    else frame(1747, 1797, [hd("hex"), B.capBed], { ry: -0.45, el: 0.12, band: 0.62, fov: 46, push: 0.06, mood: "amber" });
+    /* Hex at the dresser's end, leaning over the cap bed, the camera in front of both faces (self-review, 21 Dec 2026: Steve read as a red dot, Hex as a back) */
+    if (f < 1747) frame(1714, 1746, [hd("hex"), B.capBed], { ry: -0.25, el: 0.1, band: 0.56, fov: 48, push: 0.05, mood: "amber" });
+    else frame(1747, 1797, [hd("hex"), B.capBed], { ry: -0.5, el: 0.08, band: 0.62, fov: 46, push: 0.06, mood: "amber" });
     S.look = "day"; return S; }
 
   // ======================= 1798-2301: THE LAST POTATO, THREE DAYS, ONE FRY SHORT =======================
@@ -753,8 +754,7 @@ export function shot(f, A) {
     cam(2476, 2523, [4, B.slopeY(GZ(s) - 14) + 6, GZ(s) - 14], [0, GY(s) + 2.5, GZ(s) + 2], 50, { push: 0.03 }); return S; }
   // 65 (2524-2572) "A hand came out of the clouds.": on the deck: Hex looks up; a giant open hand comes down out of the clouds behind him
   const deckHex = (pose, face, o = {}) => put("hex", HD[0], HD[1], HD[2], 0, pose, face, o);
-  /* the scale wide (owner, 21 Dec 2026: the hand read as a beige box): from the air in front of the deck, Hex small on its edge, the giant's fingers + palm filling the sky */
-  /* frame 0's look (owner, 21 Dec 2026: from 60 away Hex was a dot and the fingers read as beige blocks): low in front of Hex, his face big, the giant fingers coming down out of the sky above him */
+  /* frame 0's look (self-review, 21 Dec 2026: from 60 away Hex was a dot and the fingers read as beige blocks): low in front of Hex, his face big, the giant fingers coming down out of the sky above him */
   const handWide = (a, b, o = {}) => cam(a, b, [2, DK.y + 30, HD[2] + 190], [2, DK.y + 12, HD[2] - 26], 50, { push: 0.05, blur: 0, ...o });
   const giantCam = (a, b, o = {}) => cam(a, b, [1.5, DK.y + 0.5, HD[2] + 12], [0.8, DK.y + 6.0, HD[2] - 0.5], 64, { push: 0.04, blur: 0, ...o });
   if (f < 2573) { set(0, -360, 80); deckHex(idle({ neckX: -0.5, shLZ: -0.4, shRX: -0.7, shRZ: 0.1, elR: -1.1 }), "horror"); hold(B.bag, "hex"); const k = sm(k01(2524, 2552));
@@ -788,8 +788,8 @@ export function shot(f, A) {
   // 72 (2816-2851) "The hand took it.": a macro: two giant fingertips pinch the tiny bag out of his hand
   if (f < 2852) { set(0, -360, 30); const k = k01(2818, 2840); deckHex(idle({ shRX: -2.8, shRZ: -0.15, elR: -0.2, neckX: -0.45 }), "shock");
     const c = CH.hex; c.root.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(c.R.wr), top = new V3((bb.min.x + bb.max.x) / 2 - PX, bb.max.y, (bb.min.z + bb.max.z) / 2 - PZ);
-    const up = sm(k01(2836, 2851)) * 30; handAt([top.x + 0.2, top.y + 2.4 - 1.4 * sm(k) + up, top.z - 1.2], [-0.25, 0, 0], 0.15 + 0.5 * sm(k), 0.05);
-    if (f < 2836) hold(B.bag, "hex"); else { const b = B.bag; b.visible = true; b.position.set(top.x + PX, top.y + 0.6 + up, top.z + PZ); b.rotation.set(0, 0, 0); H.actor(b); }
+    const up = sm(k01(2836, 2851)) * 30; handAt([top.x + 0.2, top.y + 9 - 6 * sm(k) + up, top.z - 1.2], [0, 0, 0], 0.1 + 0.35 * sm(k), 0.12);
+    if (f < 2836) hold(B.bag, "hex"); else { const b = B.bag; b.visible = true; b.position.set(top.x + PX, top.y + 1.6 + up, top.z + PZ); b.rotation.set(0, 0, 0); H.actor(b); }
     const hh = c.headG.getWorldPosition(new V3()); const lx = (hh.x - PX + top.x) / 2, ly = (hh.y + top.y) / 2, lz = (hh.z - PZ + top.z) / 2;
     handWide(2816, 2851, { push: 0.08 }); return S; }
   // 73 (2852-2872) "Crunch.": up into the clouds, CRUNCH; crumbs rain down on Hex
