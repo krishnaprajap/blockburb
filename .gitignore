@@ -27,6 +27,9 @@ eu/episodes/v1.01-town/work/finish.log
 **/work/changes.jpg
 **/work/vc/
 **/work/fonts/
+# engine/preview.sh output (quick look, temp)
+**/work/pv/
+**/work/pv.jpg
 engine/selftest/out/
 **/work/hook.txt
 # character sheet renders (rebuild: node ../../../engine/render.mjs in the character folder)
