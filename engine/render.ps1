@@ -48,7 +48,15 @@ if (-not $FinishOnly) { Step "1b/7 Claude's checks passed on this exact version"
   $g = $null; try { $g = Get-Content (Join-Path $EpDir "gate.ok") -Raw | ConvertFrom-Json } catch { $g = $null }
   $h = (node "$Eng\gatehash.mjs" $EpDir | Out-String).Trim()
   if (-not $g -or $g.hash -ne $h -or $g.mode -ne "render" -or -not $g.green) {
-    Write-Host "This version did NOT pass Claude's render check. Don't render: tell Claude 'run the render gate and push'." -ForegroundColor Red; $global:LASTEXITCODE = 1
+    Write-Host "This version did NOT pass Claude's render check. Don't render: tell Claude 'run the render gate and push'." -ForegroundColor Red
+    # the PC's copy can differ from GitHub (a half-finished merge, a local edit, a stray file): show Claude exactly what differs
+    Write-Host "What this PC has (send Claude this screenshot): hash here $h, gate.ok $($g.hash)" -ForegroundColor Yellow
+    git --no-pager log -1 --format="on: %D | last commit: %h %s"
+    git fetch -q origin main
+    Write-Host "files that differ from GitHub main:" -ForegroundColor Yellow
+    git --no-pager diff --stat origin/main -- engine $Episode
+    git status --short -- engine $Episode
+    $global:LASTEXITCODE = 1
   } else { Write-Host "passed ($h)" -ForegroundColor Green }
 } }
 
