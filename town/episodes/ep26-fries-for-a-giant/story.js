@@ -205,7 +205,7 @@ function build(A) {
       g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, rockM); m.position.set(cx, cy, cz); W.mound.add(m); return m; };
     peak(-1010, -40, -620, 470, 640, 440, 1.3); peak(1010, -40, -600, 470, 600, 440, 2.9);
     peak(-560, -20, -470, 170, 420, 150, 4.1); peak(560, -20, -480, 160, 400, 150, 5.7); peak(-300, -10, -455, 95, 330, 80, 7.2); peak(320, -10, -455, 90, 320, 80, 8.4);
-    peak(-118, 150, -395, 52, 230, 40, 9.1); peak(124, 150, -398, 48, 215, 40, 10.3); peak(-190, 120, -405, 60, 250, 45, 11.7); peak(200, 110, -410, 62, 240, 45, 12.2);
+    W.crags = [peak(-118, 150, -395, 52, 230, 40, 9.1), peak(124, 150, -398, 48, 215, 40, 10.3), peak(-190, 120, -405, 60, 250, 45, 11.7), peak(200, 110, -410, 62, 240, 45, 12.2)];   /* hidden in shots 80-81: they stood between the camera and the giant in the window */
     for (let i = 0; i < 16; i++) { const sx = i % 2 ? 1 : -1, z = -120 - (i >> 1) * 30 - (i % 3) * 7, x = sx * (34 + (i * 23) % 70); peak(x, mH(x, z) - 4, z, 9 + (i % 4) * 4, 14 + (i % 3) * 7, 8 + (i % 3) * 3, 20 + i); }
     for (let i = 0; i < 90; i++) { const x = ((i * 137) % 1300) - 650, z = ST.z0 - 20 - ((i * 59) % 300); if (Math.abs(x) < 26) continue; const y = mH(x, z);
       if (i % 3) { const t = new THREE.Group(); const tr = cyl(1.4, 1.8, 12, std("#8a5a2a"), 8); tr.position.y = 6; t.add(tr); const cn = new THREE.Mesh(new THREE.ConeGeometry(7, 18, 10), std(["#2f9a3a", "#3fae32", "#2a8a36"][i % 3], { roughness: 0.9 })); cn.position.y = 17; t.add(cn); t.scale.setScalar(1 + (i % 4) * 0.35); t.position.set(x, y - 1.5, z); W.mound.add(t); }
@@ -372,8 +372,15 @@ function build(A) {
     const win = new THREE.Mesh(new THREE.PlaneGeometry(9, 6.5), new THREE.MeshBasicMaterial({ map: tex(256, 192, (c, w, h) => { c.fillStyle = "#9fdcff"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffffff"; c.beginPath(); c.arc(70, 60, 26, 0, TAU); c.arc(100, 56, 32, 0, TAU); c.fill(); c.strokeStyle = "#ffffff"; c.lineWidth = 12; c.strokeRect(0, 0, w, h); c.fillRect(w / 2 - 5, 0, 10, h); }) })); win.position.set(8, 10, -14.4); g.add(win);
     const tb = new THREE.Group(); const top = box(10, 0.5, 6, std("#ffffff")); top.position.y = 3.4; tb.add(top); for (const [x, z] of [[-4.4, -2.4], [4.4, -2.4], [-4.4, 2.4], [4.4, 2.4]]) { const l = box(0.5, 3.2, 0.5, std("#e0243f")); l.position.set(x, 1.6, z); tb.add(l); }
     tb.position.set(2, 0, -2); g.add(shadowed(named(tb, "table"))); W.tableTop = 3.65;
-    W.cake = new THREE.Group(); { const pl = cyl(2.0, 2.0, 0.12, std("#ffffff"), 24); pl.position.y = 0.06; W.cake.add(pl); for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { const st = box(0.42, 0.7, 0.42, std((i + j) % 3 ? "#ffd0e0" : "#fff8f0", { roughness: 0.6 })); st.position.set(-1.25 + i * 0.5, 0.47, -1.25 + j * 0.5); st.rotation.y = (i * j) % 3 * 0.1; W.cake.add(st); }
-      const cd = cyl(0.06, 0.06, 0.6, std("#2f8fff"), 8); cd.position.set(0, 1.12, 0); W.cake.add(cd); const fm = sph(0.1, std("#ffd23f", { emissive: "#ff9a00", emissiveIntensity: 1 }), 8); fm.scale.y = 1.6; fm.position.set(0, 1.52, 0); W.cake.add(fm); }
+    W.cake = new THREE.Group(); { /* the birthday cake cut into fries (owner, 21 Dec 2026: the old 6x6 cubes read as sugar cubes): long sponge sticks with pink frosting standing in a red fries carton, one candle */
+      const ct = box(1.9, 1.25, 1.2, std("#e8202e", { roughness: 0.55 })); ct.position.y = 0.625; W.cake.add(ct);
+      const lb = box(1.0, 0.42, 0.02, std("#ffd23f", { roughness: 0.6 })); lb.position.set(0, 0.7, 0.61); W.cake.add(lb);
+      const sp = std("#f3d39a", { roughness: 0.75 }), fr = std("#ff8fc0", { roughness: 0.5 }), cr = std("#fff6ee", { roughness: 0.6 });
+      for (let i = 0; i < 26; i++) { const st = new THREE.Group(); const L = 2.0 + (i * 37 % 9) * 0.07; const b = box(0.26, L, 0.26, sp); b.position.y = L / 2; st.add(b);
+        const fz = box(0.28, 0.12, 0.28, i % 3 ? fr : cr); fz.position.y = L + 0.02; st.add(fz); const sd = box(0.27, L * 0.55, 0.06, i % 3 ? fr : cr); sd.position.set(0, L * 0.72, 0.11); st.add(sd);
+        if (i === 10) { const cd = cyl(0.06, 0.06, 0.6, std("#2f8fff"), 8); cd.position.y = L + 0.38; st.add(cd); const fm = sph(0.1, std("#ffd23f", { emissive: "#ff9a00", emissiveIntensity: 1 }), 8); fm.scale.y = 1.6; fm.position.y = L + 0.78; st.add(fm); }
+        st.position.set(-0.75 + (i % 7) * 0.25, 0.35, -0.38 + Math.floor(i / 7) * 0.25); st.rotation.set(((i * 53) % 11 - 5) * 0.045, i, ((i * 29) % 11 - 5) * 0.05); W.cake.add(st); }
+    }
     W.cake.position.set(2, W.tableTop, -2); g.add(shadowed(named(W.cake, "cake")));
     W.strip = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1, 1, 12), std("#ffffff", { map: W.wallT, side: THREE.DoubleSide })); W.strip.visible = false; g.add(hide(W.strip));
     W.bare = onTop(new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1), std("#d8ccb2", { roughness: 0.95 })), 2); W.bare.visible = false; g.add(hide(W.bare)); }
@@ -384,7 +391,7 @@ function build(A) {
     const dr = new THREE.Group(); const body = box(7, 2.4, 4, std("#ff8f3a", { roughness: 0.6 })); body.position.y = 1.2; dr.add(body); const lamp = cyl(0.7, 0.9, 1.4, std("#ffd23f", { emissive: "#ffcf2f", emissiveIntensity: 0.9 }), 16); lamp.position.set(2.4, 3.1, -1.2); dr.add(lamp);
     dr.position.set(-6, 0, -9); g.add(shadowed(named(dr, "dresser"))); W.drawerTop = 2.4;
     W.capBed = new THREE.Group(); { const cp = cyl(0.42, 0.42, 0.16, std("#e0243f", { metalness: 0.5, roughness: 0.3 }), 20); cp.position.y = 0.08; W.capBed.add(cp); const bl = box(0.52, 0.05, 0.4, std("#9fdcff")); bl.position.set(0, 0.2, 0.1); W.capBed.add(bl); const pw = box(0.3, 0.07, 0.16, std("#ffffff")); pw.position.set(0, 0.2, -0.22); W.capBed.add(pw); }
-    W.capBed.position.set(-6.8, W.drawerTop, -8.6); g.add(named(W.capBed, "capbed"));
+    W.capBed.position.set(-3.6, W.drawerTop, -7.9); g.add(named(W.capBed, "capbed"));
     const win = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), new THREE.MeshBasicMaterial({ map: tex(256, 192, (c, w, h) => { c.fillStyle = "#1b2650"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffffff"; for (let i = 0; i < 30; i++) c.fillRect((i * 67) % w, (i * 43) % h, 3, 3); c.fillStyle = "#fff4c2"; c.beginPath(); c.arc(190, 50, 26, 0, TAU); c.fill(); c.strokeStyle = "#ffffff"; c.lineWidth = 10; c.strokeRect(0, 0, w, h); c.fillStyle = "#ffffff"; c.fillRect(w / 2 - 4, 0, 8, h); }) }));
     win.position.set(5, 9, -11.4); g.add(win); }
 
@@ -441,7 +448,7 @@ export function shot(f, A) {
   B.stevePup.forEach((q, i) => q.position.set(i ? 0.1 : -0.1, -0.01, 0.06)); B.drop.visible = false; B.bagDot.visible = f >= 2700;
   B.party.visible = false; B.earFry.visible = true; B.frost.visible = true; for (const m of B.mist) m.visible = false;
   B.pile.visible = true; B.onePot.visible = false; B.beam.visible = false; B.beam.scale.set(1, 1, 1); B.beam.material.opacity = 0.22; B.strip.visible = false; B.bare.visible = false; B.menuFace.material[4].map = f >= 3022 && f < 3097 ? B.menuB : B.menuA;
-  B.cake.visible = f >= 811 && f < 860; B.gHead.rotation.set(0, -HP, 0); B.gMouth.scale.set(1, 1, 1); B.dogHead.position.set(185, 392, CAR.side - 70); B.dogHead.rotation.set(0, 0, 0); B.tongue.rotation.x = 0.6;
+  B.cake.visible = f >= 811 && f < 860; B.crags.forEach((m) => { m.visible = !(f >= 3124 && f < 3181); }); B.gHead.rotation.set(0, -HP, 0); B.gMouth.scale.set(1, 1, 1); B.dogHead.position.set(185, 392, CAR.side - 70); B.dogHead.rotation.set(0, 0, 0); B.tongue.rotation.x = 0.6;
   B.freezer.position.set(36, 0, 30); B.freezer.rotation.set(0, -0.4, 0); B.car.position.set(0, 0, 0); B.mound.position.set(0, 0, 0); B.giant.position.set(-120, 0, CAR.side - 120); B.dog.position.set(0, 0, 0);
   const k01 = (a, b) => cl((f - a) / (b - a));
   const P = (x, y, z) => [PX + x, y, PZ + z];
@@ -523,8 +530,9 @@ export function shot(f, A) {
   if (f < 227) { set(0, GZ(140), 30); const kk = 138; put("beard", 0.4, GY(kk), GZ(kk), 0.25, idle(UPCARRY), "laugh"); ct(0, "beard");
     frame(206, 226, [hd("beard"), B.cartons[0]], { ry: 0.25, el: 0.05, push: 0.08 }); return S; }
   // 6 (227-269) "He's been carrying one box up the mountain": from the side: him, and the stairs climbing on past him into the clouds
-  if (f < 270) { set(0, GZ(140), 60); const kk = 140; put("beard", 0.4, GY(kk), GZ(kk), Math.PI, idle(UPCARRY), "smile"); ct(0, "beard");
-    cam(227, 269, [15, GY(kk) + 6, GZ(kk) + 5], [0.4, GY(kk) + 5.5, GZ(kk) - 3], 52, { push: 0.04, drift: 1.5 }); return S; }
+  if (f < 270) { set(0, GZ(140), 60); const kk = 140; put("beard", 0.4, GY(kk), GZ(kk), 0.3, idle(UPCARRY), "smile"); ct(0, "beard");
+    /* he stops, turns to us with his one box; the stairs climb on behind him into the clouds (from his back + side the long hair hid his face) */
+    frame(227, 269, [CH.beard.root, hd("beard")], { ry: 0.65, el: 0.04, band: 0.4, top: 0.2, fov: 50, push: 0.04 }); return S; }
   // 7 (270-314) "since 1996.": the STARTED 1996 sign by the stairs (cobwebs); he shuffles past it
   if (f < 315) { set(0, GZ(146), 30); const kk = 146; put("beard", -3.0, GY(kk), GZ(kk), 0.3, idle(UPCARRY), "smile"); ct(0, "beard");
     frame(270, 314, [hd("beard"), B.sign96], { ry: 0.3, el: 0.05, push: 0.06 }); return S; }
@@ -583,8 +591,8 @@ export function shot(f, A) {
   // 21 (787-810) "Mom cuts.": Mom at a hall table, the knife a blur, sticks flying
   if (f < 811) { momHall(787, 810, 1.1); return S; }
   // 22 (811-859) "She cut my birthday cake into fries.": the cake, in sticks, one candle; Hex in a party hat, deadpan; Mom proud
-  if (f < 860) { set(OX + 300, OZ, 30); B.party.visible = true; put("hex", OX + 302, 0, OZ - 6.4, 0, idle(), "sad"); put("mom", OX + 309.2, 0, OZ - 3.2, -0.6, idle({ shRX: -0.4, elR: -0.9 }), "laugh"); hold(B.knife, "mom", "R");
-    cam(811, 859, [OX + 302.8, 8.6, OZ + 4.6], [OX + 302.4, 4.4, OZ - 5.2], 46, { push: 0.1 }); return S; }
+  if (f < 860) { set(OX + 300, OZ, 30); B.party.visible = true; B.cake.position.x = 4.6; put("hex", OX + 302, 0, OZ - 6.4, 0, idle(), "sad"); put("mom", OX + 313.5, 0, OZ - 5.0, -0.5, idle({ shRX: -0.4, elR: -0.9 }), "laugh"); hold(B.knife, "mom", "R");
+    frame(811, 859, [hd("hex"), B.cake], { ry: 0.1, el: 0.38, band: 0.5, push: 0.08 }); return S; }
   const LK = [-215, 10];
   // 23 (860-883) "We fry them in the lake.": the golden lake, workers on the dock tipping whole boxes in
   const bubbles = (amp = 1) => { const M = new THREE.Matrix4(), Q = new THREE.Quaternion(); for (let i = 0; i < 90; i++) { const a = i * 2.39996, r = 4 + (i * 13) % 58, t = ((f * 0.04 * amp + i * 0.37) % 1); const s = (0.4 + (i % 4) * 0.35) * Math.sin(Math.PI * t) * amp;
@@ -592,10 +600,11 @@ export function shot(f, A) {
   bubbles(f >= 2075 && f < 2105 ? 2.2 : 1);
   if (f < 884) { set(LK[0] + 45, LK[1], 60); const dp = B.dockP;
     ["e2", "e7"].forEach((k, i) => { const x = dp[0] - 4 - i * 5, z = dp[2] + (i ? -1.7 : 1.4); put(k, x, dp[1], z, -HP - 0.2, idle({ shRX: -1.5, shLX: -1.5, elR: -0.3, elL: -0.3, waistX: 0.25 }), "laugh", { feet: false }); H.feet(CH[k], dp[1]); ct(i, k); });
-    cam(860, 883, [dp[0] - 1, 9.5, dp[2] + 15], [dp[0] - 13, 2.0, dp[2] - 2], 52, { push: 0.06, drift: 1 }); return S; }
+    /* from over the oil, facing the workers (owner, 21 Dec 2026: their backs + no lake read as nothing): their faces, the boxes, the bubbling gold below */
+    frame(860, 883, [hd("e2"), hd("e7"), new V3(dp[0] - 14 + PX, 0.1, dp[2] + PZ)], { ry: -HP + 0.15, el: 0.3, band: 0.5, push: 0.06 }); return S; }
   // 24 (884-916) "The lake is oil.": low over the bubbling gold, a worker on the dock sweating
   if (f < 917) { set(LK[0] + 45, LK[1], 40); const dp = B.dockP; put("e5", dp[0] - 6, dp[1], dp[2] - 0.6, -HP - 0.5, idle({ shRX: -0.4, elR: -0.6 }), "worried", { feet: false }); H.feet(CH.e5, dp[1]);
-    cam(884, 916, [dp[0] - 16, 3.6, dp[2] + 3], [dp[0] - 6.5, 3.4, dp[2] - 0.6], 50, { push: 0.1, blur: 0.4 }); return S; }
+    frame(884, 916, [hd("e5"), new V3(dp[0] - 12 + PX, 0.1, dp[2] - 1 + PZ)], { ry: -HP - 0.2, el: 0.2, band: 0.5, push: 0.08 }); return S; }
   // 25 (917-949) "Nobody swims.": the NO SWIMMING sign; a kid in a rubber ring turns away, sad
   if (f < 950) { set(LK[0] + 48, LK[1] + 40, 30); put("e6", LK[0] + 57, 0.05, LK[1] + 50, 0.3 + 1.2 * sm(k01(932, 946)), idle({ shLZ: -0.4, shRZ: 0.4, elL: -1.0, elR: -1.0 }), "teary");
     if (!B.ringE6) { B.ringE6 = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.32, 10, 24), new THREE.MeshStandardMaterial({ color: "#ff6f9c", roughness: 0.4 })); B.ringE6.rotation.x = HP; B.ringE6.position.set(0, 0.3, 0); B.ringE6.userData.nd = "skip"; CH.e6.waist.add(B.ringE6); } B.ringE6.visible = true;
@@ -677,11 +686,12 @@ export function shot(f, A) {
   // 45-46 (1714-1797) "Every night I tell him, "Nobody's making you ketchup, Steve."": Hex's room, night; Steve tucked into a bottle-cap bed
   const RM = [OX + 600, OZ];
   if (f < 1798) { set(RM[0] - 5, RM[1] - 7, 20); const cb = B.capBed.getWorldPosition(new V3());
-    put("hex", RM[0] - 8.2, 0, RM[1] - 5.2, 2.5, idle({ waistX: 0.08, neckX: 0.15, shRX: -0.3, elR: -0.3 }), f < 1747 ? "smile" : "teary", { mouth: f >= 1747 ? talk(f) : null });
-    steveAt(cb.x, cb.y + 0.19, cb.z - 0.08, 0.3); B.steveShut.visible = f > 1770; B.steveEyes.visible = f <= 1770;
+    put("hex", RM[0] - 0.9, 0, RM[1] - 8.0, -HP + 0.3, idle({ waistX: 0.3, neckX: 0.25, shRX: -0.3, elR: -0.3 }), f < 1747 ? "smile" : "teary", { mouth: f >= 1747 ? talk(f) : null });
+    steveAt(cb.x, cb.y + 0.19, cb.z - 0.08, -0.35); B.steveShut.visible = f > 1770; B.steveEyes.visible = f <= 1770;
     const hh = CH.hex.headG.getWorldPosition(new V3()), mx = (hh.x + cb.x) / 2 - PX, my = (hh.y + cb.y) / 2, mz = (hh.z + cb.z) / 2 - PZ;
-    if (f < 1747) frame(1714, 1746, [hd("hex"), B.capBed], { ry: 1.7, el: 0.2, band: 0.42, fov: 52, push: 0.05, mood: "amber" });
-    else frame(1747, 1797, [hd("hex"), B.capBed], { ry: 1.85, el: 0.14, band: 0.46, fov: 52, push: 0.06, mood: "amber" });
+    /* Hex at the dresser's end, leaning over the cap bed, the camera in front of both faces (owner, 21 Dec 2026: Steve read as a red dot, Hex as a back) */
+    if (f < 1747) frame(1714, 1746, [hd("hex"), B.capBed], { ry: -0.25, el: 0.18, band: 0.56, fov: 48, push: 0.05, mood: "amber" });
+    else frame(1747, 1797, [hd("hex"), B.capBed], { ry: -0.45, el: 0.12, band: 0.62, fov: 46, push: 0.06, mood: "amber" });
     S.look = "day"; return S; }
 
   // ======================= 1798-2301: THE LAST POTATO, THREE DAYS, ONE FRY SHORT =======================
@@ -744,10 +754,13 @@ export function shot(f, A) {
   // 65 (2524-2572) "A hand came out of the clouds.": on the deck: Hex looks up; a giant open hand comes down out of the clouds behind him
   const deckHex = (pose, face, o = {}) => put("hex", HD[0], HD[1], HD[2], 0, pose, face, o);
   /* the scale wide (owner, 21 Dec 2026: the hand read as a beige box): from the air in front of the deck, Hex small on its edge, the giant's fingers + palm filling the sky */
-  const giantCam = (a, b, o = {}) => cam(a, b, [3, DK.y + 4, HD[2] + 60], [2, DK.y + 15.2, HD[2] - 52], 62, { push: 0.04, blur: 0, ...o });
+  /* frame 0's look (owner, 21 Dec 2026: from 60 away Hex was a dot and the fingers read as beige blocks): low in front of Hex, his face big, the giant fingers coming down out of the sky above him */
+  const handWide = (a, b, o = {}) => cam(a, b, [2, DK.y + 30, HD[2] + 190], [2, DK.y + 12, HD[2] - 26], 50, { push: 0.05, blur: 0, ...o });
+  const giantCam = (a, b, o = {}) => cam(a, b, [1.5, DK.y + 0.5, HD[2] + 12], [0.8, DK.y + 6.0, HD[2] - 0.5], 64, { push: 0.04, blur: 0, ...o });
   if (f < 2573) { set(0, -360, 80); deckHex(idle({ neckX: -0.5, shLZ: -0.4, shRX: -0.7, shRZ: 0.1, elR: -1.1 }), "horror"); hold(B.bag, "hex"); const k = sm(k01(2524, 2552));
-    handAt([4, lerp(386, 330, k), lerp(-386, -374, k)], [-0.25, 0, 0], 0.08, 0.3);
-    giantCam(2524, 2572); return S; }
+    handAt([4, lerp(380, 336, k), -376], [0, 0, 0], 0.06, 0.32);
+    /* the whole hand needs distance (wrist to fingertips = 160 units, Hex = 5.3): the wide from the town side, four fingers + thumb (nails toward us) coming down out of the cloud bank, Hex small on the deck below */
+    handWide(2524, 2572); return S; }
 
   // ======================= 2573-2872: STEVE, THE CHOICE, CRUNCH =======================
   const handWait = () => handAt([4, 330 + 2 * Math.sin(f * 0.05), -374], [-0.25, 0, 0], 0.1, 0.3);
@@ -778,7 +791,7 @@ export function shot(f, A) {
     const up = sm(k01(2836, 2851)) * 30; handAt([top.x + 0.2, top.y + 2.4 - 1.4 * sm(k) + up, top.z - 1.2], [-0.25, 0, 0], 0.15 + 0.5 * sm(k), 0.05);
     if (f < 2836) hold(B.bag, "hex"); else { const b = B.bag; b.visible = true; b.position.set(top.x + PX, top.y + 0.6 + up, top.z + PZ); b.rotation.set(0, 0, 0); H.actor(b); }
     const hh = c.headG.getWorldPosition(new V3()); const lx = (hh.x - PX + top.x) / 2, ly = (hh.y + top.y) / 2, lz = (hh.z - PZ + top.z) / 2;
-    frame(2816, 2851, [hd("hex"), B.bag, new V3(top.x + PX - 12, top.y + 22, top.z + PZ - 2), new V3(top.x + PX + 12, top.y + 4, top.z + PZ - 2)], { ry: 0.5, el: 0.04, band: 0.5, push: 0.05, blur: 0 }); return S; }
+    handWide(2816, 2851, { push: 0.08 }); return S; }
   // 73 (2852-2872) "Crunch.": up into the clouds, CRUNCH; crumbs rain down on Hex
   if (f < 2873) { set(0, -360, 60); deckHex(idle({ neckX: -0.5 }), "shock"); handAt([4, 330 + 160 * k01(2852, 2866), -374], [-0.25, 0, 0], 0.6, 0.05);
     for (let i = 0; i < 24; i++) { const c = B.crumbs[i]; const t = cl((f - 2856 - (i % 8)) / 14); if (t <= 0 || t >= 1) continue; c.visible = true; c.scale.setScalar(0.9); c.position.set(Math.cos(i * 1.7) * (2 + i * 0.8), lerp(380, DK.y + 0.5, t), HD[2] + Math.sin(i * 1.3) * (2 + i * 0.6)); c.rotation.set(f * 0.1 + i, i, 0); }
@@ -836,8 +849,8 @@ export function shot(f, A) {
     put("mayor", 6, 0, 31.5, -0.15, idle({ shRX: -1.3, shRZ: -0.35, elR: -1.4 }), "smug"); face(3456, 3488, "mayor", 6.8, 1.2, 0.3, 44, { push: 0.1, ly: -0.3 }); return S; }
   // 89-91 (3489-3612) "The other three hundred years of fries? He gave them to his dog. The dog's huge.": the back seat
   if (f < 3613) { set(185, CAR.side, 300); bankMove(1);
-    if (f < 3544) { B.dogHead.position.y = 300; cam(3489, 3543, [190, 392, CAR.side + 235], [188, 372, CAR.side - 120], 58, { push: 0.1, blur: 0, fog: [900, 2950] }); return S; }
-    if (f < 3577) { const k = sm(k01(3546, 3560)); B.dogHead.position.y = lerp(300, 392, k); B.tongue.rotation.x = 0.6 + 0.3 * Math.sin(f * 0.6); cam(3544, 3576, [200, 400, CAR.side + 150], [185, 380, CAR.side - 70], 50, { push: 0.1, fog: [900, 2950] }); return S; }
+    if (f < 3544) { B.dogHead.position.y = 220; cam(3489, 3543, [190, 392, CAR.side + 235], [188, 372, CAR.side - 120], 58, { push: 0.1, blur: 0, fog: [900, 2950] }); return S; }
+    if (f < 3577) { const k = sm(k01(3546, 3560)); B.dogHead.position.y = lerp(220, 392, k); B.tongue.rotation.x = 0.6 + 0.3 * Math.sin(f * 0.6); cam(3544, 3576, [200, 400, CAR.side + 150], [185, 380, CAR.side - 70], 50, { push: 0.1, fog: [900, 2950] }); return S; }
     const k = sm(k01(3578, 3594)); B.dogHead.position.set(185, 392, CAR.side - 70 + 110 * k); B.tongue.rotation.x = 0.4 + 0.4 * Math.sin(f * 0.8);
     cam(3577, 3612, [260, 330, CAR.side + 420], [185, 360, CAR.side], 54, { push: 0.06, fog: [900, 2950] }); return S; }
   // 92-93 (3613-3693) "Grandma said, "Told you. The small ones are the best."": smug on her bench; then a crumb, and a wink
@@ -852,9 +865,9 @@ export function shot(f, A) {
     if (f < 3727) cam(3694, 3726, [w.x - PX + 0.3, w.y + 2.5, w.z - PZ + 1.7], [w.x - PX, w.y + 0.45, w.z - PZ], 34, { push: 0.08, blur: 3 });
     else camAt(3727, 3757, tx, tz, 0.2, 8.4, 0, w.y + 1.3, w.y + 0.9, 42, { push: 0.06 }); return S; }
   // 96 (3758-3790) "And the next car just ordered": the speaker crackles; at its foot the town turns, slowly
-  if (f < 3791) { set(SPK.x, SPK.z, 40); const t = sm(k01(3762, 3784)); const v = 1 + 0.05 * Math.sin(f * 2.2); B.grille.scale.set(v, v, 1);
+  if (f < 3791) { set(SPK.x, SPK.z, 40); const t = sm(k01(3759, 3770)); const v = 1 + 0.05 * Math.sin(f * 2.2); B.grille.scale.set(v, v, 1);
     foot.forEach(([k, x, z], i) => put(k, x * 0.6 - 0.5, 0, z - 6, lerp(Math.PI * 0, (i - 1) * -0.5 + Math.PI, t), idle(), "horror"));
-    cam(3758, 3790, [-0.3, 11.5, -79], [-0.3, 4.8, -50], 48, { push: 0.05 }); return S; }
+    cam(3758, 3790, [-1.1, 11.5, -79], [-1.1, 1.5, -50], 48, { push: 0.05 }); return S; }
   B.grille.scale.set(1, 1, 1);
   // 97 (3791-3821) "a milkshake.": Hex, close, horror; hard cut (loops onto frame 0)
   set(0, -20, 30); put("hex", 0, 0, -20, 0, idle({ neckX: -0.06 }), "horror"); cam(3791, 3821, [0, 4.8, -14.4], [0, 4.6, -20], 44, { push: 0.12 }); return S;
