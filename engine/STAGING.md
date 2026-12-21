@@ -114,3 +114,15 @@ lower vig until the stills' mean luma is ~130, theirs 136; dark only where the s
 - North street road scene (FZ = -127): cam in the road looking west at the kids/houses (X-0.5, 2.5, FZ+0.4) -> (X-12, 2.4, FZ); behind the kids toward an oncoming truck (X-4.2, 2.3, FZ+9) -> (X-6, 3.6, FZ-18);
   from the west lawn toward the road (X-23.6, 4.4, FZ+9) -> (X-12.4, 3.4, FZ+0.2), fov 54 (three people on the sidewalk + the road behind).
 - Three walking abreast: 4.3 apart (3.6 clips the swinging arms).
+
+## Pre-flight from TOWN Ep26 (21 Dec 2026): the gate took 4 rounds (1096 -> 169 -> 81 -> 0 problems). Do these BEFORE the first stills and it takes 1.
+- **Stairs / slopes:** treads >= 1.8 deep as invisible flat ground boxes (`userData.ground`). On a stair a character `idle()`s (a walk cycle puts the front foot into the next riser). Never put the camera uphill of a climber (the steps hide the feet).
+- **Held props:** push the holder's body 0.2-0.7 forward (+z in his own frame) so the prop clears the chest; a bag/box held UP = the forearm forward (`elR` about -0.45, `shRZ` 0.9-1.0) with the prop standing on it, never hugged to the belly. A second hand on a prop = the wrist's Box3 centre, measured per frame.
+- **Close-ups:** `face()` at d >= 6.5-7 (fov 44). The head-cut check uses the head mesh's AABB, which grows when the head tilts or the camera is close: a "head cut" at d 5-6 is usually fixed by d 7 + a small push, not by moving the look point. A negative `ly` (-0.7 to -0.9) lifts the face out of the caption band (0.6-0.72).
+- **Macros on a hand / small prop:** shoot top-down (camera 2.5-3 above, 1.5-2 in front) so the holder's head is entirely out of frame; a side macro half-cuts the head every time.
+- **Crowds / runners:** at most 4 abreast, >= 4 apart, in fixed lanes; no `% length` wrap (a runner jumping back through the others = clips + a pop). Camera inside the street-lamp ring or the lamps cut the frame.
+- **Interiors:** close all 4 walls even if 2 "never show": a camera at d 9 sat inside the wall and the frame went beige.
+- **ExtrudeGeometry holes** (windows): inset them about 15 units from the outline; a hole that touches/crosses the outline is dropped silently. Check with one raycast through the hole (0 hits).
+- **Beyond 3000 units:** the engine camera far is 3000. A wide that sees further sets `cam.far` (and `near` 2-5, else the road/grass flicker from depth precision) per shot in the reset block, adds fog, and a ground RING out to the horizon with no coplanar overlap (`clipcheck` void rays now follow `cam.far`). Put that ground in the room, never under a `hide()` group (the gate skips hidden meshes).
+- **Generated one-liners:** never an inline `//` mid-line (it swallowed `room.add(...)`, the far ground vanished): `/* */` or the comment at the end.
+- **Fast loop:** `bash $E/preview.sh "f1,f2,..." 6` = the frames with captions + UI zones in `work/pv.jpg` (no gate, about 1 min); `FRAMES="..." FACES=1 node $E/clipcheck.mjs .` = the gate on just those frames. Full `stills.sh` / `gate.sh render` only when those are clean.
