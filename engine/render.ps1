@@ -72,7 +72,15 @@ if (-not $NoPush) {
   Step "7/7 save to GitHub" {
     # commit only when out/ has something new: a test's out/ never goes to GitHub, and "git commit" with
     # nothing to save prints a red list of the PC's leftover files that looks like an error (TOWN-TEST 1)
-    if (git status --porcelain out) { git add out; git commit -q -m "$($c.title): final render" }
+    if (git status --porcelain out) {
+      git add out
+      # GitHub refuses the WHOLE push if one file is over 100 MB (TOWN Ep25's 121 MB video blocked every push after it, 21 Dec 2026):
+      # a video that big stays on this PC only, the rest of out/ (checks, QA sheet) still goes up
+      Get-ChildItem out -File | Where-Object { $_.Length -gt 95MB } | ForEach-Object {
+        git rm --cached -q --ignore-unmatch "out/$($_.Name)"
+        Write-Host "kept on this PC only (GitHub takes 100 MB max): out\$($_.Name)" -ForegroundColor Yellow }
+      if (git diff --cached --name-only) { git commit -q -m "$($c.title): final render" }
+    }
     else { Write-Host "nothing new to save (a test's video stays on this PC)" }
     $global:LASTEXITCODE = 0
     git pull --no-edit -q; if ($LASTEXITCODE -ne 0) { return }
