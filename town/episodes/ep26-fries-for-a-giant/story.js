@@ -578,7 +578,7 @@ export function shot(f, A) {
   if (f < 695) { dadHall(671, 694, 1.6); return S; }
   // 17 (695-718) "He can't stop.": at the dinner table at home, still peeling, eyes twitching
   if (f < 719) { set(OX + 300, OZ, 30); put("dad", OX + 302, 0, OZ + 3.6, Math.PI, idle(PEEL(2.2)), (f >> 2) % 2 ? "shock" : "angry"); hold(B.potato, "dad", "L"); hold(B.peeler, "dad", "R");
-    peelFly(B.potato); frame(695, 718, [hd("dad"), B.potato, B.peeler], { ry: Math.PI + 0.15, el: 0.28, push: 0.08, shake: 0.03 }); return S; }
+    peelFly(B.potato); frame(695, 718, [hd("dad"), B.potato, B.peeler], { ry: Math.PI + 1.1, el: 0.2, push: 0.08, shake: 0.03 }); return S; }
   // 18-20 (719-786) "He peels apples, oranges, the wallpaper.": three fast cuts in the kitchen
   if (f < 747) { set(OX + 300, OZ, 30); put("dad", OX + 296, 0, OZ + 4, 0.3, idle(PEEL(1.2)), "laugh"); hold(B.apple, "dad", "L"); hold(B.peeler, "dad", "R");
     frame(719, 746, [hd("dad"), B.apple, B.peeler], { ry: 0.3, el: 0.2, push: 0.1 }); return S; }
