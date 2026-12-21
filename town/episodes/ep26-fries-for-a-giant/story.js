@@ -61,11 +61,11 @@ function build(A) {
     const eyes = Array.from({ length: 6 }, (_, i) => new V3(Math.sin(seed * 7.1 + i * 2.3), Math.cos(seed * 3.7 + i * 1.7), Math.sin(seed * 5.3 + i * 3.1)).normalize());
     for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize();
       const n = 1 + 0.08 * Math.sin(v.x * 3.1 + seed) * Math.cos(v.y * 2.7 + seed * 2) + 0.06 * Math.sin(v.z * 4.3 + seed * 3) + 0.035 * Math.sin((v.x + v.y) * 6 + seed);
-      let e = 0; for (const q of eyes) e = Math.max(e, Math.max(0, v.dot(q) - 0.965) / 0.035);
+      let e = 0; for (const q of eyes) e = Math.max(e, Math.max(0, v.dot(q) - 0.955) / 0.045);
       const r = n * (1 - 0.06 * e); p.setXYZ(i, v.x * r * 1.32, v.y * r * 0.86, v.z * r);
-      const sp = 1 - 0.5 * e - 0.07 * (Math.sin(v.x * 23 + v.z * 17 + seed * 4) > 0.6 ? 1 : 0); col.push(sp, sp * 0.96, sp * 0.9); }
+      const sp = 1 - 0.62 * e - 0.13 * (Math.sin(v.x * 23 + v.z * 17 + seed * 4) > 0.55 ? 1 : 0); col.push(sp, sp * 0.96, sp * 0.9); }
     g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g; };
-  const potSkin = () => std("#c48a4c", { roughness: 0.85, vertexColors: true });
+  const potSkin = () => std("#b9783c", { roughness: 0.8, vertexColors: true });
   const onTop = (m, n) => { for (const x of [].concat(m.material)) { x.polygonOffset = true; x.polygonOffsetFactor = -n; x.polygonOffsetUnits = -n; } return m; };
   const cyl = (rt, rb, h, m, seg = 24) => new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m);
   const sph = (r, m, s = 20) => new THREE.Mesh(new THREE.SphereGeometry(r, s, Math.max(8, s >> 1)), m);
@@ -179,14 +179,38 @@ function build(A) {
   // ======== THE MOUNTAIN = the giant's car under a grassy mound, its cabin in a cloud bank ========
   const moundT = tex(256, 256, (g, w, h) => { g.fillStyle = "#6fcd4c"; g.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { g.fillStyle = ["#5fbd40", "#86dc62", "#4fae36"][i % 3]; g.fillRect((i * 97) % w, (i * 53) % h, 6, 10); } for (let i = 0; i < 14; i++) { g.fillStyle = "#a8a29a"; g.beginPath(); g.ellipse((i * 71) % w, (i * 113) % h, 14, 8, 0, 0, TAU); g.fill(); } }, [40, 12]);
   W.mound = new THREE.Group(); room.add(W.mound);
-  { const s = new THREE.Shape(); s.moveTo(ST.z0, 0); s.lineTo(DK.z0, DK.y - 4); s.lineTo(CAR.side, DK.y); s.lineTo(CZ - 260, DK.y + 2); s.lineTo(CZ - 560, 0); s.lineTo(ST.z0, 0);
+  { const slopeY = (z) => (DK.y - 4) * (ST.z0 - z) / (ST.z0 - DK.z0);
+    /* the rear (behind the car's side): as before */
+    const s = new THREE.Shape(); s.moveTo(CAR.side, 0); s.lineTo(CAR.side, DK.y); s.lineTo(CZ - 260, DK.y + 2); s.lineTo(CZ - 560, 0); s.lineTo(CAR.side, 0);
     const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 1440, bevelEnabled: false }), std("#ffffff", { map: moundT, roughness: 0.95, side: THREE.DoubleSide })); m.rotation.y = -HP; m.position.x = 720; W.mound.add(m);
     for (const sx of [-1, 1]) { const cap = sph(1, std("#ffffff", { map: moundT, roughness: 0.95 }), 32); cap.scale.set(300, DK.y + 2, (CZ - 560 - ST.z0) / -2); cap.position.set(sx * 700, 0, (ST.z0 + CZ - 560) / 2); W.mound.add(cap); }
-    const slopeY = (z) => (DK.y - 4) * (ST.z0 - z) / (ST.z0 - DK.z0);
-    for (let i = 0; i < 70; i++) { const x = ((i * 137) % 1300) - 650, z = ST.z0 - 20 - ((i * 59) % 240); if (Math.abs(x) < 26) continue; const y = slopeY(z);
-      if (i % 3) { const t = new THREE.Group(); const tr = cyl(1.4, 1.8, 12, std("#8a5a2a"), 8); tr.position.y = 6; t.add(tr); const cn = new THREE.Mesh(new THREE.ConeGeometry(7, 18, 10), std(["#2f9a3a", "#3fae32", "#2a8a36"][i % 3], { roughness: 0.9 })); cn.position.y = 17; t.add(cn); t.scale.setScalar(1 + (i % 4) * 0.35); t.position.set(x, y - 1, z); W.mound.add(t); }
+    /* THE MOUNTAIN FACE (owner, 21 Dec 2026: "the mountain is not as good as goopie"): ridges + gullies, grass with rock bands, rockier up high;
+       the stairs corridor (|x| < 14) and the deck ledge stay exactly the measured slope / 296 */
+    const mH = (x, z) => { const base = z > ST.z0 ? 0 : z >= DK.z0 ? slopeY(z) : DK.y - 4, ax = Math.abs(x), cor = cl((ax - (z < DK.z0 + 12 ? 46 : 14)) / 50);
+      const r = Math.sin(x * 0.019 + 0.7) * 0.55 + Math.sin(x * 0.043 + z * 0.011 + 2.1) * 0.3 + Math.sin(x * 0.11 + z * 0.05) * 0.15;
+      return base + cor * cl(base / 70) * cl((z - CAR.side) / 40) * (13 + 15 * r); };
+    { const g = new THREE.PlaneGeometry(1440, 400, 240, 134); g.rotateX(-HP); const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = -230 + p.getZ(i); p.setZ(i, z); p.setY(i, mH(x, z)); }
+      g.computeVertexNormals(); const nr = g.attributes.normal, col = [], C = new THREE.Color();
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), st = 1 - nr.getY(i), pt = 0.5 + 0.5 * Math.sin(x * 0.07 + z * 0.09) * Math.sin(x * 0.031 - z * 0.05);
+        const band = (Math.floor(y / 42) % 3 === 1 ? 1 : 0) * cl((pt - 0.35) / 0.2), rock = (cl((st - 0.3) / 0.1) * 0.9 + band * 0.85 + cl((y - 150) / 110) * 0.7) * cl((Math.abs(x) - 16) / 24);
+        C.set(pt > 0.55 ? "#52c242" : "#64d24e"); const R = new THREE.Color(pt > 0.5 ? "#8f8276" : "#7a6e63"); C.lerp(R, sm(cl(rock * 1.7 - 0.25))); col.push(C.r, C.g, C.b); }
+      g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); const face = new THREE.Mesh(g, std("#ffffff", { roughness: 0.95, vertexColors: true })); face.userData.ground = true; W.mound.add(face); }
+    /* the massif: rocky flanks with snow on top and crags either side of the stairs, the summit itself in the cloud bank */
+    const rockM = std("#ffffff", { roughness: 0.95, vertexColors: true, flatShading: true }), peak = (cx, cy, cz, sx, sy, sz, seed) => {
+      const g = new THREE.IcosahedronGeometry(1, 4), p = g.attributes.position, v = new V3(), col = [], C = new THREE.Color();
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); const n = 1 + 0.16 * Math.sin(v.x * 5.1 + seed) * Math.cos(v.z * 4.3 + seed * 2) + 0.09 * Math.sin(v.y * 9 + v.x * 7 + seed * 3);
+        const top = 1 + 0.35 * Math.max(0, v.y) ** 3; p.setXYZ(i, v.x * n * sx, v.y * n * sy * top, v.z * n * sz); const wy = cy + v.y * n * sy * top;
+        C.set(sy > 100 && wy > cy + sy * 0.78 ? "#f4f8ff" : wy < 130 && sy > 100 ? "#58c445" : (Math.floor(wy / (sy > 100 ? 38 : 6)) % 2 ? "#958a7e" : "#a99e91")); col.push(C.r, C.g, C.b); }
+      g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, rockM); m.position.set(cx, cy, cz); W.mound.add(m); return m; };
+    peak(-1010, -40, -620, 470, 640, 440, 1.3); peak(1010, -40, -600, 470, 600, 440, 2.9);
+    peak(-560, -20, -470, 170, 420, 150, 4.1); peak(560, -20, -480, 160, 400, 150, 5.7); peak(-300, -10, -455, 95, 330, 80, 7.2); peak(320, -10, -455, 90, 320, 80, 8.4);
+    peak(-118, 150, -395, 52, 230, 40, 9.1); peak(124, 150, -398, 48, 215, 40, 10.3); peak(-190, 120, -405, 60, 250, 45, 11.7); peak(200, 110, -410, 62, 240, 45, 12.2);
+    for (let i = 0; i < 16; i++) { const sx = i % 2 ? 1 : -1, z = -120 - (i >> 1) * 30 - (i % 3) * 7, x = sx * (34 + (i * 23) % 70); peak(x, mH(x, z) - 4, z, 9 + (i % 4) * 4, 14 + (i % 3) * 7, 8 + (i % 3) * 3, 20 + i); }
+    for (let i = 0; i < 90; i++) { const x = ((i * 137) % 1300) - 650, z = ST.z0 - 20 - ((i * 59) % 300); if (Math.abs(x) < 26) continue; const y = mH(x, z);
+      if (i % 3) { const t = new THREE.Group(); const tr = cyl(1.4, 1.8, 12, std("#8a5a2a"), 8); tr.position.y = 6; t.add(tr); const cn = new THREE.Mesh(new THREE.ConeGeometry(7, 18, 10), std(["#2f9a3a", "#3fae32", "#2a8a36"][i % 3], { roughness: 0.9 })); cn.position.y = 17; t.add(cn); t.scale.setScalar(1 + (i % 4) * 0.35); t.position.set(x, y - 1.5, z); W.mound.add(t); }
       else { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(6 + (i % 5) * 3, 0), std(["#a8a29a", "#bdb7ae", "#948e86"][i % 3], { roughness: 0.95 })); r.position.set(x, y + 1, z); r.rotation.set(i, i * 2, 0); r.scale.y = 0.7; W.mound.add(r); } }
-    hide(shadowed(W.mound)); W.slopeY = slopeY; }
+    hide(shadowed(W.mound)); W.slopeY = slopeY; W.mH = mH; }
   // the stairs: one solid visible stair mesh (decor) + every step as an invisible box the gate checks (feet + support)
   { const sh = new THREE.Shape(); sh.moveTo(0, 0); for (let k = 0; k < ST.n; k++) { sh.lineTo(k * ST.run, (k + 1) * ST.rise); sh.lineTo((k + 1) * ST.run, (k + 1) * ST.rise); } sh.lineTo(ST.n * ST.run, 0); sh.lineTo(0, 0);
     const sm3 = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: ST.hw * 2, bevelEnabled: false, steps: 1 }), std("#d9a060", { roughness: 0.85 })); sm3.rotation.y = HP; sm3.position.set(-ST.hw, 0, ST.z0); room.add(hide(shadowed(sm3))); W.stairsV = sm3;
@@ -337,9 +361,9 @@ function build(A) {
         const t = 0.82 + rnd() * 0.3; pot.setColorAt(i, C.setRGB(t, t * (0.95 + rnd() * 0.06), t * (0.9 + rnd() * 0.1))); }
       pot.castShadow = pot.receiveShadow = true; W.pile.add(pot); }
     W.pile.position.set(0, 0, -36); g.add(hide(shadowed(W.pile)));
-    W.onePot = new THREE.Mesh(potGeo(4.2), potSkin()); W.onePot.scale.setScalar(1.15); W.onePot.position.set(0, 0.98, 0); g.add(shadowed(named(W.onePot, "potato"))); W.onePot.visible = false;
+    W.onePot = new THREE.Mesh(potGeo(4.2), potSkin()); W.onePot.scale.setScalar(1.15); W.onePot.position.set(0, 0.98, 0); g.add(shadowed(named(W.onePot, "lastpotato"))); W.onePot.visible = false;
     W.beam = new THREE.Mesh(new THREE.CylinderGeometry(4, 14, 62, 24, 1, true), new THREE.MeshBasicMaterial({ color: "#fff4c2", transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide })); W.beam.position.set(0, 31, 0); g.add(hide(W.beam)); W.beam.visible = false;
-    W.dust = []; for (let i = 0; i < 6; i++) { const t = new THREE.Group(); const tb = box(12, 0.5, 6, std("#c98d4c")); tb.position.y = 3.4; t.add(tb); for (const [x, z] of [[-5, -2.4], [5, -2.4], [-5, 2.4], [5, 2.4]]) { const l = box(0.6, 3.2, 0.6, std("#8a5a2a")); l.position.set(x, 1.6, z); t.add(l); } t.position.set(-60 + (i % 3) * 60, 0, 30 + Math.floor(i / 3) * 22); g.add(shadowed(named(t, "table"))); W.dust.push(t); } }
+    W.dust = []; for (let i = 0; i < 6; i++) { const t = new THREE.Group(); const tb = box(12, 0.5, 6, std("#c98d4c")); tb.position.y = 2.65; t.add(tb); for (const [x, z] of [[-5, -2.4], [5, -2.4], [-5, 2.4], [5, 2.4]]) { const l = box(0.6, 2.4, 0.6, std("#8a5a2a")); l.position.set(x, 1.2, z); t.add(l); } t.position.set(-60 + (i % 3) * 60, 0, 30 + Math.floor(i / 3) * 22); g.add(shadowed(named(t, "table"))); W.dust.push(t); } }
   { const g = new THREE.Group(); g.position.set(OX + 300, 0, OZ); room.add(g); W.kitchen = g;
     const flT = tex(128, 128, (c, w, h) => { for (let x = 0; x < 4; x++) for (let y = 0; y < 4; y++) { c.fillStyle = (x + y) % 2 ? "#ffffff" : "#ffd0d6"; c.fillRect(x * 32, y * 32, 32, 32); } }, [8, 6]);
     const fl = new THREE.Mesh(new THREE.BoxGeometry(40, 1, 30), std("#ffffff", { map: flT })); fl.position.y = -0.5; onTop(fl, 4); fl.userData.ground = true; g.add(fl);
@@ -351,7 +375,8 @@ function build(A) {
     W.cake = new THREE.Group(); { const pl = cyl(2.0, 2.0, 0.12, std("#ffffff"), 24); pl.position.y = 0.06; W.cake.add(pl); for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { const st = box(0.42, 0.7, 0.42, std((i + j) % 3 ? "#ffd0e0" : "#fff8f0", { roughness: 0.6 })); st.position.set(-1.25 + i * 0.5, 0.47, -1.25 + j * 0.5); st.rotation.y = (i * j) % 3 * 0.1; W.cake.add(st); }
       const cd = cyl(0.06, 0.06, 0.6, std("#2f8fff"), 8); cd.position.set(0, 1.12, 0); W.cake.add(cd); const fm = sph(0.1, std("#ffd23f", { emissive: "#ff9a00", emissiveIntensity: 1 }), 8); fm.scale.y = 1.6; fm.position.set(0, 1.52, 0); W.cake.add(fm); }
     W.cake.position.set(2, W.tableTop, -2); g.add(shadowed(named(W.cake, "cake")));
-    W.strip = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1, 1, 12), std("#ffffff", { map: W.wallT, side: THREE.DoubleSide })); W.strip.visible = false; g.add(hide(W.strip)); }
+    W.strip = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1, 1, 12), std("#ffffff", { map: W.wallT, side: THREE.DoubleSide })); W.strip.visible = false; g.add(hide(W.strip));
+    W.bare = onTop(new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1), std("#d8ccb2", { roughness: 0.95 })), 2); W.bare.visible = false; g.add(hide(W.bare)); }
   { const g = new THREE.Group(); g.position.set(OX + 600, 0, OZ); room.add(g); W.hexRoom = g; const flT = tex(128, 128, (c, w, h) => { c.fillStyle = "#e0b478"; c.fillRect(0, 0, w, h); c.fillStyle = "#c9985a"; for (let y = 0; y < h; y += 16) c.fillRect(0, y, w, 3); }, [6, 6]);
     const fl = new THREE.Mesh(new THREE.BoxGeometry(30, 1, 24), std("#ffffff", { map: flT })); fl.position.y = -0.5; onTop(fl, 4); fl.userData.ground = true; g.add(fl);
     const wpT = tex(128, 128, (c, w, h) => { c.fillStyle = "#ffd6a8"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffffff"; for (let i = 0; i < 12; i++) { c.beginPath(); c.arc((i * 43) % w, (i * 71) % h, 5, 0, TAU); c.fill(); } }, [4, 2]);
@@ -388,6 +413,12 @@ function build(A) {
   W.peelRib = held((g) => { grip(g, 0.08, 0.2, "#c9925a"); const pl = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 20 }, (_, i) => new V3(Math.sin(i * 0.8) * 0.3, -i * 0.09, Math.cos(i * 0.8) * 0.2))), 60, 0.05, 5, false), std("#a8743e")); g.add(pl); });
   W.scroll = held((g) => { grip(g, 0.16, 0.4, "#c98d4c"); const t = tex(384, 512, (c, w, h) => { c.fillStyle = "#f2e2b0"; c.fillRect(0, 0, w, h); c.strokeStyle = "#c9a060"; c.lineWidth = 10; c.strokeRect(10, 10, w - 20, h - 20); txt(c, "ORDER", w / 2, 80, 70, "#8a5a2a"); txt(c, "ALL THE", w / 2, 210, 84, "#e0243f"); txt(c, "FRIES", w / 2, 320, 110, "#e0243f"); txt(c, "1726", w / 2, 440, 76, "#2a2a30"); });
     const p = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.0, 0.04), [std("#f2e2b0"), std("#f2e2b0"), std("#f2e2b0"), std("#f2e2b0"), new THREE.MeshBasicMaterial({ map: t }), std("#f2e2b0")]); p.position.set(0, 1.5, 0.3); g.add(p); for (const y of [0.5, 2.5]) { const r = cyl(0.09, 0.09, 1.7, std("#8a5a2a"), 8); r.rotation.z = HP; r.position.set(0, y, 0.3); g.add(r); } });
+  for (const [k, n] of [["peeler", "peeler"], ["knife", "knife"], ["icy", "icybox"], ["broom", "broom"], ["bag", "hexbag"], ["fbag", "granbag"], ["potato", "potato"], ["scroll", "scroll"], ["salt", "salt"], ["apple", "apple"], ["orange", "orange"], ["strip", "wallpaper"]]) W[k].userData.name = n;
+  /* flying peel (the peeling reads at a glance) */
+  { const pg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 12 }, (_, i) => new V3(Math.sin(i * 0.9) * 0.18, i * 0.07, Math.cos(i * 0.9) * 0.12))), 30, 0.07, 5, false), pm = std("#9c6a36", { roughness: 0.8 });
+    W.peels = Array.from({ length: 14 }, () => { const m = new THREE.Mesh(pg, pm); m.visible = false; room.add(hide(m)); return m; });
+    W.heap = Array.from({ length: 60 }, () => { const m = new THREE.Mesh(pg, pm); m.visible = false; room.add(hide(m)); return m; }); }
+  W.board = box(3.2, 0.16, 2.0, std("#e8c08a", { roughness: 0.7 })); W.board.visible = false; room.add(named(W.board, "board"));
   return W;
 }
 
@@ -405,11 +436,11 @@ export function shot(f, A) {
   B.mound.visible = !REVEAL; B.after.visible = REVEAL; B.farG.visible = REVEAL; B.car.visible = true; B.giant.visible = true; B.dog.visible = true;
   for (const c of B.bank) { c.m.position.copy(c.base); c.m.visible = !REVEAL; c.m.scale.setScalar(1); }
   B.hg.visible = false; B.bigBox.visible = false; B.bigBox.scale.setScalar(1); B.bigBox.rotation.set(0, 0, 0); B.gap.visible = true; B.hole.visible = false; { const wide = f >= 3233 && f < 3351, fa = wide ? 14000 : 3000, ne = wide ? 5 : f >= 3181 && f < 3208 ? 2 : 0.2; if (B.camObj && (B.camObj.far !== fa || B.camObj.near !== ne)) { B.camObj.far = fa; B.camObj.near = ne; B.camObj.updateProjectionMatrix(); } }   // the two far wides see 14 km: a far plane + a near plane of 5 (no ground flicker)
-  for (const b of B.birds) b.visible = false; B.river.visible = false; for (const c of B.crumbs) { c.visible = false; c.scale.setScalar(1); } B.coin.visible = false; B.ring.visible = false;
+  for (const b of B.birds) b.visible = false; B.river.visible = false; for (const c of B.crumbs) { c.visible = false; c.scale.setScalar(1); } for (const m of B.peels) m.visible = false; B.peeler.scale.setScalar(1); B.salt.scale.setScalar(1); B.ring.rotation.set(0, 0, 0); B.ring.scale.setScalar(1); for (const m of B.heap) m.visible = false; B.board.visible = false; B.coin.visible = false; B.ring.visible = false;
   B.steve.visible = false; B.steve.scale.setScalar(1); B.steve.rotation.set(0, 0, 0); B.steveBody.scale.set(1.7, 0.32, 1.7); B.steveEyes.visible = true; B.steveEyes.scale.set(1, 1, 1); B.steveShut.visible = false; B.steveBrows.visible = false;
   B.stevePup.forEach((q, i) => q.position.set(i ? 0.1 : -0.1, -0.01, 0.06)); B.drop.visible = false; B.bagDot.visible = f >= 2700;
   B.party.visible = false; B.earFry.visible = true; B.frost.visible = true; for (const m of B.mist) m.visible = false;
-  B.pile.visible = true; B.onePot.visible = false; B.beam.visible = false; B.strip.visible = false; B.menuFace.material[4].map = f >= 3022 && f < 3097 ? B.menuB : B.menuA;
+  B.pile.visible = true; B.onePot.visible = false; B.beam.visible = false; B.beam.scale.set(1, 1, 1); B.beam.material.opacity = 0.22; B.strip.visible = false; B.bare.visible = false; B.menuFace.material[4].map = f >= 3022 && f < 3097 ? B.menuB : B.menuA;
   B.cake.visible = f >= 811 && f < 860; B.gHead.rotation.set(0, -HP, 0); B.gMouth.scale.set(1, 1, 1); B.dogHead.position.set(185, 392, CAR.side - 70); B.dogHead.rotation.set(0, 0, 0); B.tongue.rotation.x = 0.6;
   B.freezer.position.set(36, 0, 30); B.freezer.rotation.set(0, -0.4, 0); B.car.position.set(0, 0, 0); B.mound.position.set(0, 0, 0); B.giant.position.set(-120, 0, CAR.side - 120); B.dog.position.set(0, 0, 0);
   const k01 = (a, b) => cl((f - a) / (b - a));
@@ -431,8 +462,8 @@ export function shot(f, A) {
   const SHRUG = { shLZ: -0.55, shRZ: 0.55, shLX: -0.35, shRX: -0.35, elL: -1.5, elR: -1.5, neckX: -0.32 }, LOOKUP = { neckX: -0.55 };
   const PALM = { shRX: -1.05, shRZ: -0.28, elR: -1.25, neckX: 0.32 }, PALM2 = { shRX: -0.8, shRZ: -0.22, elR: -0.5, neckX: 0.4 };
   const ARMS = { shLX: -0.55, shRX: -0.55, shLZ: 0.62, shRZ: -0.62, elL: -1.95, elR: -1.95 }, UPR = { shRX: -2.7, shRZ: -0.2, elR: -0.2 }, UP2 = { shLX: -2.6, shRX: -2.6, shLZ: 0.2, shRZ: -0.2, elL: -0.2, elR: -0.2 };
-  const PEEL = (sp = 0.6) => ({ shLX: -0.8, shLZ: -0.16, elL: -1.0, shRX: -0.95, shRZ: 0.2, elR: -1.28 + 0.3 * Math.sin(f * sp), wrR: 0.3 * Math.sin(f * sp + 1), neckX: 0.35 });
-  const CHOP = (sp = 0.7) => ({ shRX: -1.2 - 0.5 * Math.max(0, Math.sin(f * sp)), elR: -0.6 - 0.6 * Math.max(0, Math.sin(f * sp)), shLX: -0.6, elL: -0.9, neckX: 0.35 });
+  const PEEL = (sp = 0.6) => ({ shLX: -1.0, shLZ: 0.1, elL: -1.4, shRX: -1.05, shRZ: -0.06, elR: -1.45 + 0.3 * Math.sin(f * sp), wrR: 0.3 * Math.sin(f * sp + 1), neckX: 0.22 });   /* hands + potato up in front of the chest: in frame with the face */
+  const CHOP = (sp = 0.7) => ({ shRX: -1.0 - 0.6 * Math.max(0, Math.sin(f * sp)), elR: -0.7 - 0.7 * Math.max(0, Math.sin(f * sp)), shLX: -0.8, shLZ: -0.15, elL: -1.0, neckX: 0.25 });
   const steveAt = (x, y, z, ry = 0) => { B.steve.visible = true; B.steve.position.set(x - PX, y, z - PZ); B.steve.rotation.y = ry; H.actor(B.steve); };
   const steveOn = (key, dy = 0.5) => { const c = CH[key]; c.root.updateMatrixWorld(true); const w = c.R.wr.localToWorld(new V3(0, -0.45, 0.05)); steveAt(w.x, w.y + dy, w.z, c.root.rotation.y); return w; };
   const steveLook = (dx, dy) => { for (const p of B.stevePup) { p.position.x = Math.sign(p.position.x || 1) * 0.1 + dx * 0.035; p.position.y = -0.01 + dy * 0.035; } };
@@ -440,6 +471,21 @@ export function shot(f, A) {
   const front2 = (x, z, ry, d, lat = 0) => [x + Math.sin(ry) * d + Math.cos(ry) * lat, z + Math.cos(ry) * d - Math.sin(ry) * lat];
   const camAt = (a, b, x, z, ry, d, lat, y, ly, fov, o = {}) => { const [cx, cz] = front2(x, z, ry, d, lat); cam(a, b, [cx, y, cz], [x, ly, z], fov, o); };
   // a close face: the camera d in front of `key` (who faces ry), at its eye height + up, looking at the face
+  /* frame (owner, 21 Dec 2026: "cant see the dad peeling / mom cutting"): the camera that shows the ACTION: the face + the hands + the prop together, inside
+     the clear band between the top UI and the captions (top 0.12 .. 0.12 + band of the height); ry = the side the camera stands on (a character's own ry = his front) */
+  const frame = (a, b, objs, o = {}) => { const bx = new THREE.Box3(); for (const ob of objs) { if (!ob) continue; if (ob.isVector3) { bx.expandByPoint(ob); continue; } ob.updateMatrixWorld(true); bx.expandByObject(ob); }
+    const c = bx.getCenter(new V3()), sz = bx.getSize(new V3()), fov = o.fov || 46, vt = 2 * Math.tan(fov * Math.PI / 360), hz = vt * 9 / 16;
+    const ry = o.ry ?? 0, el = o.el ?? 0.22, band = o.band || 0.42, top = o.top ?? 0.13;
+    const across = Math.abs(sz.x * Math.cos(ry)) + Math.abs(sz.z * Math.sin(ry)), along = Math.abs(sz.x * Math.sin(ry)) + Math.abs(sz.z * Math.cos(ry));
+    const d = Math.max((sz.y * Math.cos(el) + along * Math.sin(el)) / (band * vt), across / (0.78 * hz), o.min || 3) + along / 2;
+    const pos = c.clone().add(new V3(Math.sin(ry) * Math.cos(el), Math.sin(el), Math.cos(ry) * Math.cos(el)).multiplyScalar(d));
+    const look = c.clone(); look.y -= (0.5 - (top + band / 2)) * vt * (d - along / 2) / Math.cos(el);
+    if (o.lat) { const sx = Math.cos(ry) * o.lat, sz2 = -Math.sin(ry) * o.lat; pos.x += sx; pos.z += sz2; look.x += sx; look.z += sz2; }
+    cam(a, b, [pos.x - PX, pos.y, pos.z - PZ], [look.x - PX, look.y, look.z - PZ], fov, o); };
+  const hd = (k) => CH[k].headG;
+  /* peel flying off the potato in arcs */
+  const peelFly = (prop) => { const p = prop.children[1].getWorldPosition(new V3()).sub(B.room.position); B.peels.forEach((m, i) => { const t = (f * 0.05 + i * 0.0714) % 1, a = i * 2.4; m.visible = true;
+    m.position.set(p.x + Math.cos(a) * (0.3 + 2.0 * t), p.y + 1.3 * t - 3.6 * t * t, p.z + 0.25 + Math.abs(Math.sin(a)) * 0.9 * t); m.rotation.set(f * 0.2 + i, i, f * 0.13 + i); }); };
   const face = (a, b, key, d, lat = 0, up = 0.2, fov = 44, o = {}) => { const c = CH[key]; c.root.updateMatrixWorld(true); const h = c.headG.getWorldPosition(new V3()); const ry = c.root.rotation.y; const [cx, cz] = front2(h.x - PX, h.z - PZ, ry, d, lat); cam(a, b, [cx, h.y + up, cz], [h.x - PX, h.y - 0.1 + (o.ly || 0), h.z - PZ], fov, o); };
   // the giant hand: the middle fingertip lands on `tip` (room coords); rot = [rx, ry, rz]; c = finger curl
   const handAt = (tip, rot, c = 0.2, spread = 0.1) => { const hg = B.hg; hg.visible = true; hg.rotation.order = "YXZ"; hg.rotation.set(rot[0], rot[1], rot[2]); hg.position.set(0, 0, 0); B.curl(c, spread); hg.updateMatrixWorld(true);
@@ -462,11 +508,11 @@ export function shot(f, A) {
   if (f < 71) { frame0(0, 70, 26 * sm(k01(4, 70))); return S; }
   // 2 (71-116) "He ordered in 1726,": the mayor on the stage holds up the old order: ALL THE FRIES, 1726
   if (f < 117) { set(0, -36, 30); put("mayor", 0, 1.6, -36, 0, idle({ shRX: -1.45, shRZ: 0.6, elR: -0.5, neckY: 0.12 }), "smug"); hold(B.scroll, "mayor");
-    face(71, 116, "mayor", 9.0, 0, 0.3, 46, { push: 0.1, ly: -0.6 }); return S; }
+    frame(71, 116, [hd("mayor"), B.scroll], { ry: 0.1, push: 0.08 }); return S; }
   // 3 (117-160) "and my dad's still peeling.": Dad, tired, peeling, a heap of peel round his feet
   if (f < 161) { set(14, 6, 30); put("dad", 14, 0, 6, -0.25, idle(PEEL(0.9)), "sad"); hold(B.potato, "dad", "L"); hold(B.peeler, "dad", "R");
-    for (let i = 0; i < 40; i++) { const c = B.crumbs[i]; c.visible = true; c.scale.setScalar(0.35); c.position.set(14 + Math.cos(i * 2.4) * (1 + (i % 6) * 0.5), 0.2, 6 + Math.sin(i * 2.4) * (1 + (i % 6) * 0.5)); c.rotation.set(i, i * 2, 0); }
-    face(117, 160, "dad", 6.8, 0.6, 0.3, 44, { push: 0.12, ly: -0.6 }); return S; }
+    B.heap.forEach((m, i) => { const r = 0.9 + (i % 7) * 0.32, a = i * 2.4; m.visible = true; m.scale.setScalar(1.5); m.position.set(14 + Math.cos(a) * r, 0.1 + (i % 3) * 0.12, 6 + Math.sin(a) * r); m.rotation.set(HP + (i % 4) * 0.4, i, 0); });
+    peelFly(B.potato); frame(117, 160, [hd("dad"), B.potato, B.peeler], { ry: -0.25, push: 0.1 }); return S; }
   // 4 (161-205) "Nobody's ever seen his face.": Hex looks up; the hand carries the box up into the clouds
   if (f < 206) { set(0, 300, 60); put("hex", 0, 0, 300, 0, idle({ neckX: -0.45 }), "suspicious"); pickup(26 + 190 * sm(k01(161, 205)), 0.5);
     cam(161, 205, [0.8, 0.5, 311.5], [0, 4.5, 301], 48, { push: 0.04, blur: 0.15 }); return S; }
@@ -474,17 +520,17 @@ export function shot(f, A) {
   // ======================= 206-343: THE 1996 GUY =======================
   const GZ = (k) => stepZ(Math.floor(k / 2)), GY = (k) => stepTop(GZ(k));   // k in half-steps (0..300)
   // 5 (206-226) "See that guy?": an old man with a knee-long beard climbs toward us with one box of fries
-  if (f < 227) { set(0, GZ(140), 30); const kk = 138; put("beard", 0.4, GY(kk), GZ(kk), Math.PI, idle(UPCARRY), "laugh"); ct(0, "beard");
-    face(206, 226, "beard", 4.4, -1.6, 1.5, 54, { push: 0.08, ly: -0.8 }); return S; }
+  if (f < 227) { set(0, GZ(140), 30); const kk = 138; put("beard", 0.4, GY(kk), GZ(kk), 0.25, idle(UPCARRY), "laugh"); ct(0, "beard");
+    frame(206, 226, [hd("beard"), B.cartons[0]], { ry: 0.25, el: 0.05, push: 0.08 }); return S; }
   // 6 (227-269) "He's been carrying one box up the mountain": from the side: him, and the stairs climbing on past him into the clouds
   if (f < 270) { set(0, GZ(140), 60); const kk = 140; put("beard", 0.4, GY(kk), GZ(kk), Math.PI, idle(UPCARRY), "smile"); ct(0, "beard");
     cam(227, 269, [15, GY(kk) + 6, GZ(kk) + 5], [0.4, GY(kk) + 5.5, GZ(kk) - 3], 52, { push: 0.04, drift: 1.5 }); return S; }
   // 7 (270-314) "since 1996.": the STARTED 1996 sign by the stairs (cobwebs); he shuffles past it
-  if (f < 315) { set(0, GZ(146), 30); const kk = 146; put("beard", 0.4, GY(kk), GZ(kk), Math.PI - 0.2, idle(UPCARRY), "smile"); ct(0, "beard");
-    face(270, 314, "beard", 4.0, 2.0, 2.4, 54, { push: 0.08, ly: -1.0 }); return S; }
+  if (f < 315) { set(0, GZ(146), 30); const kk = 146; put("beard", -3.0, GY(kk), GZ(kk), 0.3, idle(UPCARRY), "smile"); ct(0, "beard");
+    frame(270, 314, [hd("beard"), B.sign96], { ry: 0.3, el: 0.05, push: 0.06 }); return S; }
   // 8 (315-343) "He's halfway.": the HALFWAY sign, he gives a happy, wobbly thumbs-up
-  if (f < 344) { set(0, GZ(150), 30); const kk = 149; put("beard", 0.4, GY(kk), GZ(kk), Math.PI + 0.25, idle({ shRX: -1.3, shRZ: -0.4, elR: -1.4 }), "laugh");
-    face(315, 343, "beard", 4.0, -2.2, 2.4, 54, { push: 0.08, ly: -1.0 }); return S; }
+  if (f < 344) { set(0, GZ(150), 30); const kk = 149; put("beard", 3.0, GY(kk), GZ(kk), -0.3, idle({ shRX: -1.3, shRZ: -0.4, elR: -1.4 }), "laugh");
+    frame(315, 343, [hd("beard"), B.half, CH.beard.R.wr], { ry: -0.3, el: 0.05, push: 0.06 }); return S; }
 
   // ======================= 344-547: HEX + 1726 =======================
   // 9 (344-372) "My name is Hex.": Hex, medium, talking; the mountain behind
@@ -511,26 +557,31 @@ export function shot(f, A) {
     cam(548, 630, [40, 72, 190], [196, 30, 10], 54, { push: 0.06, drift: 3 }); return S; }
   const HI = (x, z) => [OX + x, OZ + z];
   // 15 (631-670) "full of potatoes.": inside: a hill of potatoes to the rafters, peelers tiny at their tables
-  if (f < 671) { set(OX, OZ, 120); 
-    cam(631, 670, [OX + 10, 9, OZ + 62], [OX, 18, OZ - 30], 56, { push: 0.06 }); return S; }
+  if (f < 671) { set(OX, OZ, 120); [["e1", -3.0, 47.6, 0.25], ["e3", 3.0, 47.6, 0.1], ["e5", 57.5, 47.6, -0.1], ["e7", 62.5, 47.6, -0.2]].forEach(([k, x, z, ry], i) => put(k, OX + x, 0, OZ + z, ry, idle(PEEL(1.2 + i * 0.2)), i % 2 ? "angry" : "worried"));
+    cam(631, 670, [OX + 22, 4.4, OZ + 70], [OX + 6, 15, OZ - 20], 60, { push: 0.06 }); return S; }
+  const dadHall = (a, b, sp, o = {}) => { set(OX, OZ + 30, 40); put("dad", OX + 0.5, 0, OZ + 25.4, 0, idle(PEEL(sp)), "angry"); hold(B.potato, "dad", "L"); hold(B.peeler, "dad", "R"); peelFly(B.potato);
+    frame(a, b, [hd("dad"), B.potato, B.peeler], { ry: 0.15, el: 0.2, band: 0.46, push: 0.1, ...o }); };
+  const momHall = (a, b, sp, o = {}) => { set(OX + 60, OZ + 30, 40); put("mom", OX + 60.5, 0, OZ + 25.4, 0, idle(CHOP(sp)), "angry"); hold(B.knife, "mom", "R");
+    B.board.visible = true; B.board.position.set(OX + 60.3, 2.98, OZ + 27.6);
+    for (let i = 0; i < 24; i++) { const c = B.crumbs[i]; c.visible = true; c.scale.set(0.13, 0.13, 1.0); if (i < 16) c.position.set(OX + 59.2 + (i % 8) * 0.3, 3.13 + Math.floor(i / 8) * 0.14, OZ + 27.8 + ((i * 7) % 3) * 0.12);
+      else { const t = (f * 0.06 + i * 0.125) % 1; c.position.set(OX + 60.6 + Math.cos(i * 2.4) * 1.6 * t, 3.2 + 2.2 * t - 2.6 * t * t, OZ + 27.6 + Math.sin(i) * 0.8 * t); } c.rotation.set(f * (i >= 16 ? 0.3 : 0), (i % 3) * 0.3, 0); }
+    frame(a, b, [hd("mom"), B.knife, B.board], { ry: -0.15, el: 0.3, band: 0.46, push: 0.1, ...o }); };
   // 16 (671-694) "Dad peels.": Dad at his table, a blur of peel
-  if (f < 695) { set(OX, OZ + 34, 30); put("dad", OX + 0.5, 0, OZ + 35.6, Math.PI, idle(PEEL(1.6)), "angry"); hold(B.potato, "dad", "L"); hold(B.peeler, "dad", "R");
-    face(671, 694, "dad", 6.6, -0.6, 0.4, 42, { push: 0.12, ly: -0.7 }); return S; }
+  if (f < 695) { dadHall(671, 694, 1.6); return S; }
   // 17 (695-718) "He can't stop.": at the dinner table at home, still peeling, eyes twitching
   if (f < 719) { set(OX + 300, OZ, 30); put("dad", OX + 302, 0, OZ + 3.6, Math.PI, idle(PEEL(2.2)), (f >> 2) % 2 ? "shock" : "angry"); hold(B.potato, "dad", "L"); hold(B.peeler, "dad", "R");
-    face(695, 718, "dad", 7.0, 0.8, 0.5, 44, { push: 0.1, ly: -0.6, shake: 0.03 }); return S; }
+    peelFly(B.potato); frame(695, 718, [hd("dad"), B.potato, B.peeler], { ry: Math.PI + 0.15, el: 0.28, push: 0.08, shake: 0.03 }); return S; }
   // 18-20 (719-786) "He peels apples, oranges, the wallpaper.": three fast cuts in the kitchen
   if (f < 747) { set(OX + 300, OZ, 30); put("dad", OX + 296, 0, OZ + 4, 0.3, idle(PEEL(1.2)), "laugh"); hold(B.apple, "dad", "L"); hold(B.peeler, "dad", "R");
-    face(719, 746, "dad", 7.2, 0.4, 0.3, 44, { push: 0.1, ly: -0.5 }); return S; }
+    frame(719, 746, [hd("dad"), B.apple, B.peeler], { ry: 0.3, el: 0.2, push: 0.1 }); return S; }
   if (f < 760) { set(OX + 300, OZ, 30); put("dad", OX + 296, 0, OZ + 4, 0.3, idle(PEEL(1.4)), "laugh"); hold(B.orange, "dad", "L"); hold(B.peeler, "dad", "R");
-    face(747, 759, "dad", 7.2, -0.4, 0.3, 44, { push: 0.08, ly: -0.5 }); return S; }
-  if (f < 787) { set(OX + 300, OZ, 30); const k = sm(k01(762, 786)); put("dad", OX + 289.4, 0, OZ - 10.6, 0.45, idle({ shLX: -2.4, shLZ: -0.3, elL: -0.4, shRX: -0.5, elR: -0.6 }), "laugh");
-    B.strip.visible = true; const L = 2 + 9 * k; B.strip.scale.set(1, L, 1); B.strip.position.set(-13.4, 14.2 - L / 2, -14.3 + 0.25 * k); B.strip.rotation.set(0.12 * k, 0, 0);
-    face(760, 786, "dad", 7.4, -1.8, 0.8, 48, { push: 0.1, ly: -0.3 }); return S; }
+    frame(747, 759, [hd("dad"), B.orange, B.peeler], { ry: 0.1, el: 0.2, push: 0.08 }); return S; }
+  if (f < 787) { set(OX + 300, OZ, 30); const k = sm(k01(760, 786)); put("dad", OX + 291, 0, OZ - 12.4, 0.3, idle({ shLX: -2.5 + 0.8 * k, shLZ: -0.5, elL: -0.2, shRX: -0.3, elR: -0.5 }), "laugh");
+    const g0 = B.strip.parent.getWorldPosition(new V3()), bot = new THREE.Box3().setFromObject(CH.dad.L.wr).getCenter(new V3()).sub(g0), top = new V3(bot.x - 0.3, 9.4, -14.42), dv = new V3().subVectors(top, bot), L = dv.length();
+    B.bare.visible = true; B.bare.scale.set(1, 9.4 - 4.0, 1); B.bare.position.set(top.x, (9.4 + 4.0) / 2, -14.46); B.strip.visible = true; B.strip.scale.set(1, L, 1); B.strip.position.copy(bot).addScaledVector(dv, 0.5); B.strip.quaternion.setFromUnitVectors(new V3(0, 1, 0), dv.normalize());
+    frame(760, 786, [hd("dad"), CH.dad.L.wr, top.clone().add(g0)], { ry: 0.3, el: 0.1, push: 0.08 }); return S; }
   // 21 (787-810) "Mom cuts.": Mom at a hall table, the knife a blur, sticks flying
-  if (f < 811) { set(OX, OZ + 34, 30); put("mom", OX + 60.5, 0, OZ + 35.2, Math.PI, idle(CHOP(1.1)), "angry"); hold(B.knife, "mom", "R");
-    for (let i = 0; i < 24; i++) { const c = B.crumbs[i]; c.visible = true; c.scale.set(0.12, 0.12, 0.9); c.position.set(OX + 57 + (i % 6) * 0.45, 3.72 + Math.floor(i / 12) * 0.14, OZ + 31.6 + ((i * 7) % 5) * 0.2); c.rotation.set(0, (i % 3) * 0.3, 0); }
-    face(787, 810, "mom", 6.2, 1.8, 0.7, 44, { push: 0.12, ly: -0.9 }); return S; }
+  if (f < 811) { momHall(787, 810, 1.1); return S; }
   // 22 (811-859) "She cut my birthday cake into fries.": the cake, in sticks, one candle; Hex in a party hat, deadpan; Mom proud
   if (f < 860) { set(OX + 300, OZ, 30); B.party.visible = true; put("hex", OX + 302, 0, OZ - 6.4, 0, idle(), "sad"); put("mom", OX + 309.2, 0, OZ - 3.2, -0.6, idle({ shRX: -0.4, elR: -0.9 }), "laugh"); hold(B.knife, "mom", "R");
     cam(811, 859, [OX + 302.8, 8.6, OZ + 4.6], [OX + 302.4, 4.4, OZ - 5.2], 46, { push: 0.1 }); return S; }
@@ -541,23 +592,23 @@ export function shot(f, A) {
   bubbles(f >= 2075 && f < 2105 ? 2.2 : 1);
   if (f < 884) { set(LK[0] + 45, LK[1], 60); const dp = B.dockP;
     ["e2", "e7"].forEach((k, i) => { const x = dp[0] - 4 - i * 5, z = dp[2] + (i ? -1.7 : 1.4); put(k, x, dp[1], z, -HP - 0.2, idle({ shRX: -1.5, shLX: -1.5, elR: -0.3, elL: -0.3, waistX: 0.25 }), "laugh", { feet: false }); H.feet(CH[k], dp[1]); ct(i, k); });
-    camAt(860, 883, dp[0] - 7, dp[2] - 0.6, -HP - 0.2, 13, 3.0, 5.4, 4.0, 50, { push: 0.06, drift: 1 }); return S; }
+    cam(860, 883, [dp[0] - 1, 9.5, dp[2] + 15], [dp[0] - 13, 2.0, dp[2] - 2], 52, { push: 0.06, drift: 1 }); return S; }
   // 24 (884-916) "The lake is oil.": low over the bubbling gold, a worker on the dock sweating
   if (f < 917) { set(LK[0] + 45, LK[1], 40); const dp = B.dockP; put("e5", dp[0] - 6, dp[1], dp[2] - 0.6, -HP - 0.5, idle({ shRX: -0.4, elR: -0.6 }), "worried", { feet: false }); H.feet(CH.e5, dp[1]);
-    cam(884, 916, [dp[0] - 24, 2.2, dp[2] + 6], [dp[0] - 6, 4.0, dp[2] - 0.6], 42, { push: 0.1, blur: 2.5 }); return S; }
+    cam(884, 916, [dp[0] - 16, 3.6, dp[2] + 3], [dp[0] - 6.5, 3.4, dp[2] - 0.6], 50, { push: 0.1, blur: 0.4 }); return S; }
   // 25 (917-949) "Nobody swims.": the NO SWIMMING sign; a kid in a rubber ring turns away, sad
   if (f < 950) { set(LK[0] + 48, LK[1] + 40, 30); put("e6", LK[0] + 57, 0.05, LK[1] + 50, 0.3 + 1.2 * sm(k01(932, 946)), idle({ shLZ: -0.4, shRZ: 0.4, elL: -1.0, elR: -1.0 }), "teary");
     if (!B.ringE6) { B.ringE6 = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.32, 10, 24), new THREE.MeshStandardMaterial({ color: "#ff6f9c", roughness: 0.4 })); B.ringE6.rotation.x = HP; B.ringE6.position.set(0, 0.3, 0); B.ringE6.userData.nd = "skip"; CH.e6.waist.add(B.ringE6); } B.ringE6.visible = true;
-    cam(917, 949, [LK[0] + 60.5, 5.2, LK[1] + 58], [LK[0] + 54, 4.8, LK[1] + 46], 48, { push: 0.1 }); return S; }
+    frame(917, 949, [B.nswim, hd("e6")], { ry: 0.45, el: 0.08, band: 0.46, push: 0.08 }); return S; }
   if (B.ringE6) B.ringE6.visible = false;
   // 26 (950-999) "Mr. Lopez sent up frozen fries.": Lopez at the foot of the stairs, proudly holding up an ice-blue box of frozen fries
   if (f < 1000) { set(4, -60, 30); B.frost.visible = false; put("lopez", 4, 0, -50, 0.2, idle({ shRX: -1.55, shRZ: 0.25, elR: -0.7 }), "smug"); hold(B.icy, "lopez");
-    face(950, 999, "lopez", 6.6, 0.4, 0.3, 46, { push: 0.1, ly: -0.9 }); return S; }
+    frame(950, 999, [hd("lopez"), B.icy], { ry: 0.2, push: 0.08 }); return S; }
   // 27 (1000-1019) "He's in jail.": Lopez inside the chest freezer, frosted, shivering
   const FZ = B.freezer, fzy = 0.47;
   const mist = (x, y, z) => B.mist.forEach((m, i) => { const t = ((f * 0.02 + i * 0.125) % 1); m.visible = true; m.position.set(x + Math.cos(i * 2.4) * (1 + 2 * t), y + 3 * t, z + Math.sin(i * 2.4) * (1 + 2 * t)); m.scale.setScalar(0.6 + t); });
   if (f < 1020) { set(36, 30, 30); put("lopez", 36, fzy, 30, -0.4, idle({ shLZ: 0.1, shRZ: -0.1, shLX: -0.5, shRX: -0.5, elL: -1.9, elR: -1.9, bob: 0.03 * Math.sin(f * 2.1) }), "sad", { feet: false }); H.feet(CH.lopez, fzy);
-    face(1000, 1019, "lopez", 7.0, 0.4, 0.4, 44, { push: 0.08, shake: 0.02 }); return S; }
+    frame(1000, 1019, [hd("lopez"), new V3(PX + 36, 1.6, PZ + 32.6)], { ry: -0.4, el: 0.22, band: 0.46, push: 0.06, shake: 0.02 }); return S; }
   // 28 (1020-1054) "Our jail is a freezer.": wider: the freezer, its JAIL sign, Lopez's frosty head over the rim
   if (f < 1055) { set(36, 30, 30); put("lopez", 36, fzy, 30, -0.4, idle({ shLX: -0.5, shRX: -0.5, elL: -1.9, elR: -1.9, bob: 0.03 * Math.sin(f * 2.1) }), "teary", { feet: false }); H.feet(CH.lopez, fzy); mist(36, 4, 30);
     camAt(1020, 1054, 36, 30, -0.4, 17, 1.2, 5.0, 3.2, 44, { push: 0.1 }); return S; }
@@ -587,16 +638,16 @@ export function shot(f, A) {
   if (f < 1351) { set(-30, 20, 30); granSit({ shRX: -1.25, shRZ: 0.95, elR: -0.45, neckX: -0.4 }, "laugh"); hold(B.fbag, "gran", "R");
     const c = CH.gran; c.root.updateMatrixWorld(true); const m = c.headG.localToWorld(new V3(0, -0.35, 0.7));
     for (let i = 0; i < 4; i++) { const cr = B.crumbs[i], t = ((f * 0.06 + i * 0.25) % 1); cr.visible = true; cr.scale.setScalar(0.07); cr.position.set(m.x - PX + 0.5 * (1 - t), m.y + 0.6 * (1 - t), m.z - PZ + 0.15); }
-    face(1285, 1350, "gran", 8.4, -0.4, 0.5, 46, { push: 0.1, ly: 0.1 }); return S; }
+    frame(1285, 1350, [hd("gran"), B.fbag], { ry: 0.5, el: 0.12, band: 0.44, push: 0.08 }); return S; }
   // 36 (1351-1408) "She says the small ones are the best.": she holds up one tiny crumb and winks
   if (f < 1409) { set(-30, 20, 30); granSit({ shRX: -1.6, shRZ: -0.3, elR: -1.3 }, f > 1378 ? "smug" : "smile"); const c = CH.gran; c.root.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(c.R.wr);
-    const cr = B.crumbs[0]; cr.visible = true; cr.scale.setScalar(0.15); cr.position.set((bb.min.x + bb.max.x) / 2 - PX, bb.max.y + 0.08, (bb.min.z + bb.max.z) / 2 - PZ);
-    face(1351, 1408, "gran", 7.6, -0.3, 0.3, 44, { push: 0.1 }); return S; }
+    const cr = B.crumbs[0]; cr.visible = true; cr.scale.setScalar(0.32); cr.position.set((bb.min.x + bb.max.x) / 2 - PX, bb.max.y + 0.08, (bb.min.z + bb.max.z) / 2 - PZ);
+    frame(1351, 1408, [hd("gran"), CH.gran.R.wr], { ry: 0.5, el: 0.1, band: 0.4, push: 0.1 }); return S; }
 
   // ======================= 1409-1797: HEX + STEVE =======================
   // 37 (1409-1425) "And me?": Hex points at himself
-  if (f < 1426) { set(-6, 14, 30); put("hex", -6, 0, 14, 0.15, idle({ shRX: -0.5, shRZ: 0.55, elR: -2.3, neckX: 0.05 }), "worried");
-    face(1409, 1425, "hex", 6.2, 0, 0.3, 44, { push: 0.12, ly: -0.4 }); return S; }
+  if (f < 1426) { set(-6, 14, 30); put("hex", -6, 0, 14, 0.15, idle({ shRX: -1.15, shRZ: -0.62, elR: -1.5, neckX: 0.05 }), "worried");
+    frame(1409, 1425, [hd("hex"), CH.hex.R.wr], { ry: 0.15, el: 0.05, band: 0.4, push: 0.12 }); return S; }
   // 38 (1426-1490) "I'm too small to peel, cut or carry.": Hex strains against a fries box twice his height; it doesn't move
   if (f < 1491) { set(-8, 10, 30); const bb = B.bigBox; bb.visible = true; bb.scale.setScalar(0.2); bb.position.set(-8, 0.03, 8); bb.rotation.y = 0; H.actor(bb);
     put("hex", -5.0, 0, 13.8, 0.1 + 0.04 * Math.sin(f * 1.7), idle({ ...SHRUG, neckX: 0.05 }), "cry");
@@ -605,10 +656,10 @@ export function shot(f, A) {
   if (f < 1547) { set(-8, 10, 30); const sw = Math.sin(f * 0.35); put("hex", -8, 0, 12, 0.4, idle({ shRX: -0.3 + 0.25 * sw, shRZ: 0.34, elR: -0.3, shLX: -0.6, elL: -1.0, waistX: 0.18, neckX: 0.35 }), "smile"); hold(B.broom, "hex");
     { const ch = B.broom.children; ch[2].position.y = -2.3; ch[3].position.y = -1.95; ch[1].scale.y = 1; ch[1].position.y = -0.9; B.broom.updateMatrixWorld(true); const lo = new THREE.Box3().setFromObject(ch[2]).min.y, up = Math.max(0, 0.03 - lo); ch[2].position.y += up; ch[3].position.y += up; const L = 2.0 - up; ch[1].scale.y = L / 2.0; ch[1].position.y = 0.1 - L / 2; }
     crumbsAt(24, -7.0, 0.1, 14.2, 1.4, 0.12);
-    face(1491, 1546, "hex", 7.2, 1.2, -0.2, 46, { push: 0.1, ly: -1.2 }); return S; }
+    frame(1491, 1546, [hd("hex"), B.broom, new V3(PX - 7.0, 0.1, PZ + 14.2)], { ry: 0.55, el: 0.16, top: 0.1, band: 0.48, push: 0.08 }); return S; }
   // 40 (1547-1584) "and I keep them in a bag.": he holds up his bag, HEX'S BITS, proud
   if (f < 1585) { set(-8, 10, 30); put("hex", -8, 0, 12, 0.3, idle({ shRX: -2.1, shRZ: 0.5, elR: -0.9 }), "grin"); hold(B.bag, "hex");
-    face(1547, 1584, "hex", 7.4, 0.6, 0.3, 46, { push: 0.1, ly: 0.2 }); return S; }
+    frame(1547, 1584, [hd("hex"), B.bag], { ry: 0.3, el: 0.08, band: 0.42, push: 0.1 }); return S; }
   // 41 (1585-1615) "And I've got Steve.": Steve on Hex's palm
   if (f < 1616) { set(-6, 18, 20); put("hex", -6, 0, 18, 0.2, idle(PALM2), "smile"); const w = steveOn("hex"); steveLook(0, 1); steveBlink(3);
     { const hh = CH.hex.headG.getWorldPosition(new V3()), mx = (hh.x + w.x) / 2 - PX, my = (hh.y + w.y) / 2 + 0.2, mz = (hh.z + w.z) / 2 - PZ; cam(1585, 1615, [mx + Math.sin(0.2) * 8, my + 0.4, mz + Math.cos(0.2) * 8], [mx, my, mz], 44, { push: 0.06 }); } return S; }
@@ -626,20 +677,22 @@ export function shot(f, A) {
   // 45-46 (1714-1797) "Every night I tell him, "Nobody's making you ketchup, Steve."": Hex's room, night; Steve tucked into a bottle-cap bed
   const RM = [OX + 600, OZ];
   if (f < 1798) { set(RM[0] - 5, RM[1] - 7, 20); const cb = B.capBed.getWorldPosition(new V3());
-    put("hex", RM[0] - 8.6, 0, RM[1] - 4.6, Math.PI - 0.55, idle({ waistX: 0.08, neckX: 0.15, shRX: -0.3, elR: -0.3 }), f < 1747 ? "smile" : "teary", { mouth: f >= 1747 ? talk(f) : null });
+    put("hex", RM[0] - 8.2, 0, RM[1] - 5.2, 2.5, idle({ waistX: 0.08, neckX: 0.15, shRX: -0.3, elR: -0.3 }), f < 1747 ? "smile" : "teary", { mouth: f >= 1747 ? talk(f) : null });
     steveAt(cb.x, cb.y + 0.19, cb.z - 0.08, 0.3); B.steveShut.visible = f > 1770; B.steveEyes.visible = f <= 1770;
     const hh = CH.hex.headG.getWorldPosition(new V3()), mx = (hh.x + cb.x) / 2 - PX, my = (hh.y + cb.y) / 2, mz = (hh.z + cb.z) / 2 - PZ;
-    if (f < 1747) face(1714, 1746, "hex", 6.4, 0, 0.5, 56, { push: 0.05, ly: -0.9, mood: "amber" });
-    else face(1747, 1797, "hex", 6.2, 0, 0.3, 50, { push: 0.05, ly: -0.8, mood: "amber" });
+    if (f < 1747) frame(1714, 1746, [hd("hex"), B.capBed], { ry: 1.7, el: 0.2, band: 0.42, fov: 52, push: 0.05, mood: "amber" });
+    else frame(1747, 1797, [hd("hex"), B.capBed], { ry: 1.85, el: 0.14, band: 0.46, fov: 52, push: 0.06, mood: "amber" });
     S.look = "day"; return S; }
 
   // ======================= 1798-2301: THE LAST POTATO, THREE DAYS, ONE FRY SHORT =======================
   // 47 (1798-1847) "Last week, the hall ran out.": the hall, empty; three workers look round in the echo
-  if (f < 1848) { set(OX, OZ, 120); B.pile.visible = false; [["e1", -12, 6], ["e3", 0, 10], ["e5", 12, 6]].forEach(([k, x, z], i) => put(k, OX + x, 0, OZ + z, Math.PI + (i - 1) * 0.5, idle({ ...SHRUG, neckY: (i - 1) * 0.4 * Math.sin(f * 0.05) }), "shock"));
-    cam(1798, 1847, [OX + 4, 13, OZ - 22], [OX, 3.4, OZ + 6], 52, { push: 0.08 }); return S; }
+  if (f < 1848) { set(OX, OZ + 20, 90); B.pile.visible = false; [["e1", -5, 6, 0.4], ["e5", 7, 3, -0.5], ["e3", -3.4, 35, 0.35]].forEach(([k, x, z, ry], i) => put(k, OX + x, 0, OZ + z, ry, idle({ ...SHRUG, neckY: (i - 1) * 0.4 * Math.sin(f * 0.05) }), "shock"));
+    B.heap.forEach((m, i) => { const a = i * 2.4, r = 6 + (i * 37) % 40; m.visible = i < 30; m.scale.setScalar(2.2); m.position.set(OX + Math.cos(a) * r, 0.15, OZ - 36 + Math.sin(a) * r * 0.6); m.rotation.set(HP, i, 0); });
+    cam(1798, 1847, [2.4 + OX, 7.6, OZ + 46], [OX + 1.5, 3.0, OZ + 10], 52, { push: 0.08 }); return S; }
   // 48 (1848-1901) "One potato left in the whole town.": one potato under a beam of light
-  if (f < 1902) { set(OX, OZ, 40); B.pile.visible = false; B.onePot.visible = true; B.beam.visible = true;
-    cam(1848, 1901, [OX + 0.8, 2.6, OZ + 9], [OX, 1.0, OZ], 40, { push: 0.16, expo: 1.0 }); return S; }
+  if (f < 1902) { set(OX, OZ + 30, 40); B.pile.visible = false; B.onePot.visible = true; B.onePot.position.set(0, 3.86, 30); B.beam.visible = false;
+    [["e1", -4.2, 25.4, 0.35], ["e5", 4.2, 25.4, -0.35]].forEach(([k, x, z, ry]) => put(k, OX + x, 0, OZ + z, ry, idle({ neckX: 0.3 }), "shock"));
+    frame(1848, 1901, [B.onePot, hd("e1"), hd("e5")], { ry: 0, el: 0.14, band: 0.46, push: 0.12, blur: 0 }); return S; }
   // 49-50 (1902-1978) "The mayor said, "That's it. All the fries."": the megaphone; then the shout
   if (f < 1979) { set(0, -40, 40); const sh = f >= 1930; put("mayor", 0, 1.6, -36, 0, idle({ shRX: -1.55, shRZ: -0.1, elR: -1.25, neckX: sh ? -0.2 : 0 }), sh ? "angry" : "suspicious", { mouth: sh ? ((f >> 2) % 2 ? "O" : "A") : null }); hold(B.mega, "mayor");
     if (!sh) cam(1902, 1929, [3.5, 5.6, -24], [0, 5.6, -36], 46, { push: 0.08 }); else face(1930, 1978, "mayor", 7.6, 0.5, 0.2, 44, { push: 0.12, shake: f > 1946 ? 0.06 : 0 }); return S; }
@@ -648,10 +701,8 @@ export function shot(f, A) {
     ["e1", "e2", "e3", "e5", "e7", "e8"].forEach((k, i) => { const z = -26 - Math.floor(i / 2) * 13 - (i % 2) * 6.5 - kk * 14; put(k, i % 2 ? 22 : 28, 0, z, Math.PI, run(f * 0.5 + i, CARRY), "worried"); ct(i, k); });
     cam(1979, 2028, [40, 28, 30], [0, 18, -100], 54, { push: 0.06, drift: 3 }); return S; }
   // 52-54 (2029-2104) "Dad peeled, Mom cut, the lake bubbled.": three fast, shaky cuts
-  if (f < 2054) { set(OX, OZ + 34, 30); put("dad", OX + 0.5, 0, OZ + 35.6, Math.PI, idle({ ...PEEL(2.4), shRZ: 0.36 }), "angry"); hold(B.potato, "dad", "L"); hold(B.peeler, "dad", "R");
-    face(2029, 2053, "dad", 5.8, 0.5, 0.4, 42, { push: 0.14, ly: -0.7, shake: 0.04 }); return S; }
-  if (f < 2075) { set(OX, OZ + 34, 30); put("mom", OX + 60.5, 0, OZ + 35.2, Math.PI, idle(CHOP(2.0)), "angry"); hold(B.knife, "mom", "R");
-    face(2054, 2074, "mom", 5.8, -0.5, 0.4, 42, { push: 0.14, ly: -0.8, shake: 0.04 }); return S; }
+  if (f < 2054) { dadHall(2029, 2053, 2.4, { shake: 0.04, push: 0.14 }); return S; }
+  if (f < 2075) { momHall(2054, 2074, 2.0, { shake: 0.04, push: 0.14 }); return S; }
   if (f < 2105) { set(LK[0], LK[1], 60); for (let i = 0; i < 30; i++) { const c = B.crumbs[i], t = ((f * 0.05 + i * 0.07) % 1); c.visible = true; c.scale.set(0.3, 0.3, 1.6); c.position.set(LK[0] + Math.cos(i * 2.4) * (8 + (i % 7) * 6), 8 * Math.sin(Math.PI * t), LK[1] + Math.sin(i * 2.4) * (8 + (i % 7) * 5)); c.rotation.set(t * 8, i, 0); }
     cam(2075, 2104, [LK[0] + 30, 6, LK[1] + 34], [LK[0], 2, LK[1]], 50, { push: 0.08, shake: 0.12 }); return S; }
   // 55-56 (2105-2193) "For three days, fries went up the mountain like a river.": a golden river up the stairs; the sun races across the sky
@@ -662,7 +713,8 @@ export function shot(f, A) {
   if (f < 2194) { set(0, -200, 400, [Math.cos(f * 0.12) * 60, 70, 40]); river(); cam(2151, 2193, [60, 40, 80], [0, 160, -230], 54, { push: 0.04 }); return S; }
   // 57 (2194-2256) "And the last box was one fry short.": on the deck, the last box; one empty slot; the mayor + Dad stare into it
   if (f < 2257) { set(0, -360, 60); const b = B.bigBox; b.visible = true; b.position.set(0, DK.y, BOXZ); H.actor(b); B.gap.visible = false; B.hole.visible = true;
-    path(2194, 2256, [0.6, DK.y + 150, BOXZ + 26], [0.4, DK.y + 124, BOXZ + 20], [0.2, DK.y + 50, BOXZ + 6], [0.2, DK.y + 50, BOXZ + 8], 40, 34, { blur: 1 }); return S; }
+    B.ring.visible = true; B.ring.scale.setScalar(0.55 + 0.04 * Math.sin(f * 0.5)); B.ring.position.set(0.2, DK.y + 52.5, BOXZ + 10.5); B.ring.rotation.set(-0.62, 0, 0);
+    cam(2194, 2256, [0.2, DK.y + 112, BOXZ + 58], [0.2, DK.y + 54, BOXZ + 2], 48, { push: 0.1, blur: 0 }); return S; }
   // 58 (2257-2301) "Then everybody looked at my bag.": the town's heads turn as one; Hex clutches his bag
   if (f < 2281) { set(0, 0, 30); const t = sm(k01(2258, 2270)); [["e1", -4.2, -2, 0.2], ["dad", 0, -3, 0], ["mom", 4.2, -2, -0.2], ["e7", -2.2, -7, 0.1], ["e2", 2.4, -7.4, -0.1]].forEach(([k, x, z, ry], i) => put(k, x, 0, z, ry - 0.5 * t, idle({ neckY: -0.3 * t }), i % 2 ? "suspicious" : "shock"));
     cam(2257, 2280, [1.2, 6.0, 23], [0.8, 4.4, -4], 52, { push: 0.03 }); return S; }
@@ -675,28 +727,30 @@ export function shot(f, A) {
     cam(2302, 2323, [0.8, 4.6, z - 11], [0, 4.2, z], 48, { push: 0.03, shake: 0.1 }); return S; }
   // 60 (2324-2365) "The whole town ran after me.": a wall of people charging at us
   if (f < 2366) { set(0, -10, 60); const z = lerp(14, -14, k01(2324, 2365));
-    ["e1", "mom", "e3", "cousin"].forEach((k, i) => put(k, -6 + i * 4, 0, z, Math.PI, run(f * 0.5 + i, { shLX: -0.4, shRX: -0.4 }), i % 2 ? "angry" : "shock"));
+    ["e1", "mom", "cousin", "e3", "e5", "e7", "e8"].forEach((k, i) => { const back = i >= 4, x = back ? (i - 5) * 4.4 * 37 / 29 : -6.6 + i * 4.4; put(k, x, 0, z + (back ? 8 : 0), Math.PI, run(f * 0.5 + i, { shLX: -0.4, shRX: -0.4 }), i % 2 ? "angry" : "shock"); });
     cam(2324, 2365, [0, 6.0, z - 29], [0, 4.5, z], 62, { push: 0.02, shake: 0.15 }); return S; }
   // 61-63 (2366-2475) "Dad with his peeler, the mayor with the salt, Mr. Lopez still in his freezer.": three chase cuts
-  if (f < 2396) { set(0, -10, 30); const z = lerp(4, -10, k01(2366, 2395)); put("dad", 0, 0, z, Math.PI, run(f * 0.55, { shRX: -2.6, shRZ: -0.15, elR: -0.3 }), "angry"); hold(B.peeler, "dad");
-    cam(2366, 2395, [0.6, 5.2, z - 9.5], [0, 4.9, z], 46, { push: 0.03, shake: 0.12 }); return S; }
-  if (f < 2428) { set(0, -10, 30); const z = lerp(4, -10, k01(2396, 2427)); put("mayor", 0, 0, z, Math.PI, run(f * 0.5, { shRX: -2.6, shRZ: -0.15, elR: -0.3 }), "angry"); hold(B.salt, "mayor");
-    cam(2396, 2427, [-0.6, 5.2, z - 9.5], [0, 4.5, z], 46, { push: 0.03, shake: 0.12 }); return S; }
+  if (f < 2396) { set(0, -10, 30); const z = lerp(4, -10, k01(2366, 2395)); put("dad", 0, 0, z, Math.PI, run(f * 0.55, { shRX: -2.6, shRZ: -0.15, elR: -0.3 }), "angry"); B.peeler.scale.setScalar(2.4); hold(B.peeler, "dad");
+    frame(2366, 2395, [hd("dad"), B.peeler], { ry: Math.PI, el: 0.05, band: 0.46, push: 0.03, shake: 0.12 }); return S; }
+  if (f < 2428) { set(0, -10, 30); const z = lerp(4, -10, k01(2396, 2427)); put("mayor", 0, 0, z, Math.PI, run(f * 0.5, { shRX: -2.6, shRZ: -0.15, elR: -0.3 }), "angry"); B.salt.scale.setScalar(1.8); hold(B.salt, "mayor");
+    frame(2396, 2427, [hd("mayor"), B.salt], { ry: Math.PI, el: 0.05, band: 0.46, push: 0.03, shake: 0.12 }); return S; }
   if (f < 2476) { set(0, -10, 30); const z = lerp(6, -12, k01(2428, 2475)), hop = 1.6 * Math.abs(Math.sin(f * 0.32)); FZ.position.set(0, hop, z); FZ.rotation.set(0, Math.PI, 0); FZ.updateMatrixWorld(true);
     put("lopez", 0, fzy + hop, z, Math.PI, idle({ shLZ: -0.9, shRZ: 0.9, elL: -0.6, elR: -0.6 }), "angry", { feet: false }); H.feet(CH.lopez, fzy + hop);
-    cam(2428, 2475, [1.2, 4.8, z - 13], [0, 3.6, z], 48, { push: 0.03, shake: 0.12 }); return S; }
+    frame(2428, 2475, [hd("lopez"), FZ], { ry: Math.PI + 0.3, el: 0.12, band: 0.48, push: 0.03, shake: 0.12 }); return S; }
   // 64 (2476-2523) "All the way to the top of the mountain.": Hex bounding up the last stairs, the town far below behind him
   if (f < 2524) { set(0, GZ(270), 80); const s = Math.floor(lerp(262, 292, k01(2476, 2523))), y = GY(s) + 0.3 * Math.abs(Math.sin(f * 0.5));
     put("hex", 0, y, GZ(s), Math.PI, walk(f * 0.5, 0.55, { shRX: -0.7, elR: -1.5 }), "horror", { feet: false }); H.feet(CH.hex, y); hold(B.bag, "hex");
     cam(2476, 2523, [4, B.slopeY(GZ(s) - 14) + 6, GZ(s) - 14], [0, GY(s) + 2.5, GZ(s) + 2], 50, { push: 0.03 }); return S; }
   // 65 (2524-2572) "A hand came out of the clouds.": on the deck: Hex looks up; a giant open hand comes down out of the clouds behind him
   const deckHex = (pose, face, o = {}) => put("hex", HD[0], HD[1], HD[2], 0, pose, face, o);
+  /* the scale wide (owner, 21 Dec 2026: the hand read as a beige box): from the air in front of the deck, Hex small on its edge, the giant's fingers + palm filling the sky */
+  const giantCam = (a, b, o = {}) => cam(a, b, [3, DK.y + 4, HD[2] + 60], [2, DK.y + 15.2, HD[2] - 52], 62, { push: 0.04, blur: 0, ...o });
   if (f < 2573) { set(0, -360, 80); deckHex(idle({ neckX: -0.5, shLZ: -0.4, shRX: -0.7, shRZ: 0.1, elR: -1.1 }), "horror"); hold(B.bag, "hex"); const k = sm(k01(2524, 2552));
-    handAt([4, lerp(410, 330, k), lerp(-452, -392, k)], [-0.25, 0, 0], 0.08, 0.3);
-    cam(2524, 2572, [2.2, DK.y + 2.0, HD[2] + 12], [0, DK.y + 8.0, HD[2] - 18], 58, { push: 0.05 }); return S; }
+    handAt([4, lerp(386, 330, k), lerp(-386, -374, k)], [-0.25, 0, 0], 0.08, 0.3);
+    giantCam(2524, 2572); return S; }
 
   // ======================= 2573-2872: STEVE, THE CHOICE, CRUNCH =======================
-  const handWait = () => handAt([4, 318 + 2 * Math.sin(f * 0.05), -392], [-0.25, 0, 0], 0.1, 0.3);
+  const handWait = () => handAt([4, 330 + 2 * Math.sin(f * 0.05), -374], [-0.25, 0, 0], 0.1, 0.3);
   // 66 (2573-2600) "Steve looked at me.": Steve on Hex's palm looks up
   if (f < 2601) { set(0, -360, 30); handWait(); deckHex(idle(PALM2), "worried"); const w = steveOn("hex"); steveLook(0, 1); steveBlink(5);
     cam(2573, 2600, [w.x - PX - 0.4, w.y + 2.6, w.z - PZ + 2.0], [w.x - PX, w.y + 0.45, w.z - PZ + 0.3], 36, { push: 0.06, blur: 3 }); return S; }
@@ -716,19 +770,19 @@ export function shot(f, A) {
   if (f < 2765) { set(0, -360, 30); handWait(); deckHex(idle({ shRX: -0.9, shRZ: -0.3, elR: -1.2 }), f < 2735 ? "teary" : "smile"); hold(B.bag, "hex");
     face(2713, 2764, "hex", 5.8, 0.4, 0.2, 44, { push: 0.12, ly: -0.4 }); return S; }
   // 71 (2765-2815) "I held up my bag of tiny bits.": arm up, the tiny bag against the giant hand
-  if (f < 2816) { set(0, -360, 40); const k = sm(k01(2766, 2782)); deckHex(idle({ shRX: -2.8 * k, shRZ: -0.15, elR: -0.2, neckX: -0.45 }), "smile"); hold(B.bag, "hex"); handAt([2, 316, -366], [-0.25, 0, 0], 0.1, 0.25);
-    cam(2765, 2815, [1.5, DK.y + 1.2, HD[2] + 14], [0.5, DK.y + 7.6, HD[2] - 16], 56, { push: 0.05 }); return S; }
+  if (f < 2816) { set(0, -360, 40); const k = sm(k01(2766, 2782)); deckHex(idle({ shRX: -2.8 * k, shRZ: -0.15, elR: -0.2, neckX: -0.45 }), "smile"); hold(B.bag, "hex"); handAt([4, 330 + 2 * Math.sin(f * 0.05), -374], [-0.25, 0, 0], 0.1, 0.25);
+    giantCam(2765, 2815, { push: 0.07 }); return S; }
   // 72 (2816-2851) "The hand took it.": a macro: two giant fingertips pinch the tiny bag out of his hand
   if (f < 2852) { set(0, -360, 30); const k = k01(2818, 2840); deckHex(idle({ shRX: -2.8, shRZ: -0.15, elR: -0.2, neckX: -0.45 }), "shock");
     const c = CH.hex; c.root.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(c.R.wr), top = new V3((bb.min.x + bb.max.x) / 2 - PX, bb.max.y, (bb.min.z + bb.max.z) / 2 - PZ);
     const up = sm(k01(2836, 2851)) * 30; handAt([top.x + 0.2, top.y + 2.4 - 1.4 * sm(k) + up, top.z - 1.2], [-0.25, 0, 0], 0.15 + 0.5 * sm(k), 0.05);
     if (f < 2836) hold(B.bag, "hex"); else { const b = B.bag; b.visible = true; b.position.set(top.x + PX, top.y + 0.6 + up, top.z + PZ); b.rotation.set(0, 0, 0); H.actor(b); }
     const hh = c.headG.getWorldPosition(new V3()); const lx = (hh.x - PX + top.x) / 2, ly = (hh.y + top.y) / 2, lz = (hh.z - PZ + top.z) / 2;
-    cam(2816, 2851, [lx + 6, ly - 0.6, lz + 19], [lx, ly - 0.6, lz], 42, { push: 0.06, blur: 2 }); return S; }
+    frame(2816, 2851, [hd("hex"), B.bag, new V3(top.x + PX - 12, top.y + 22, top.z + PZ - 2), new V3(top.x + PX + 12, top.y + 4, top.z + PZ - 2)], { ry: 0.5, el: 0.04, band: 0.5, push: 0.05, blur: 0 }); return S; }
   // 73 (2852-2872) "Crunch.": up into the clouds, CRUNCH; crumbs rain down on Hex
-  if (f < 2873) { set(0, -360, 60); deckHex(idle({ neckX: -0.5 }), "shock"); handAt([2, 360 + 140 * k01(2852, 2866), -380], [-0.25, 0, 0], 0.6, 0.05);
-    for (let i = 0; i < 24; i++) { const c = B.crumbs[i]; const t = cl((f - 2856 - (i % 8)) / 14); if (t <= 0 || t >= 1) continue; c.visible = true; c.scale.setScalar(0.3); c.position.set(Math.cos(i * 1.7) * (2 + i * 0.4), lerp(360, DK.y + 0.3, t), HD[2] + Math.sin(i * 1.3) * (2 + i * 0.3)); c.rotation.set(f * 0.1 + i, i, 0); }
-    cam(2852, 2872, [2.2, DK.y + 2.0, HD[2] + 12], [0, DK.y + 8.5, HD[2] - 18], 60, { push: 0.03, shake: f < 2860 ? 0.3 : 0.08 }); return S; }
+  if (f < 2873) { set(0, -360, 60); deckHex(idle({ neckX: -0.5 }), "shock"); handAt([4, 330 + 160 * k01(2852, 2866), -374], [-0.25, 0, 0], 0.6, 0.05);
+    for (let i = 0; i < 24; i++) { const c = B.crumbs[i]; const t = cl((f - 2856 - (i % 8)) / 14); if (t <= 0 || t >= 1) continue; c.visible = true; c.scale.setScalar(0.9); c.position.set(Math.cos(i * 1.7) * (2 + i * 0.8), lerp(380, DK.y + 0.5, t), HD[2] + Math.sin(i * 1.3) * (2 + i * 0.6)); c.rotation.set(f * 0.1 + i, i, 0); }
+    giantCam(2852, 2872, { push: 0.03, shake: f < 2860 ? 0.3 : 0.08 }); return S; }
 
   // ======================= 2873-3207: SMALL FRIES, THE HONK, THE CAR =======================
   const foot = [["dad", -6, -50, Math.PI + 0.5], ["mom", 0, -48, Math.PI], ["mayor", 6, -50, Math.PI - 0.5]];
@@ -782,14 +836,14 @@ export function shot(f, A) {
     put("mayor", 6, 0, 31.5, -0.15, idle({ shRX: -1.3, shRZ: -0.35, elR: -1.4 }), "smug"); face(3456, 3488, "mayor", 6.8, 1.2, 0.3, 44, { push: 0.1, ly: -0.3 }); return S; }
   // 89-91 (3489-3612) "The other three hundred years of fries? He gave them to his dog. The dog's huge.": the back seat
   if (f < 3613) { set(185, CAR.side, 300); bankMove(1);
-    if (f < 3544) { B.dogHead.position.y = 300; cam(3489, 3543, [210, 420, CAR.side + 120], [185, 350, CZ], 50, { push: 0.1, fog: [900, 2950] }); return S; }
+    if (f < 3544) { B.dogHead.position.y = 300; cam(3489, 3543, [190, 392, CAR.side + 235], [188, 372, CAR.side - 120], 58, { push: 0.1, blur: 0, fog: [900, 2950] }); return S; }
     if (f < 3577) { const k = sm(k01(3546, 3560)); B.dogHead.position.y = lerp(300, 392, k); B.tongue.rotation.x = 0.6 + 0.3 * Math.sin(f * 0.6); cam(3544, 3576, [200, 400, CAR.side + 150], [185, 380, CAR.side - 70], 50, { push: 0.1, fog: [900, 2950] }); return S; }
     const k = sm(k01(3578, 3594)); B.dogHead.position.set(185, 392, CAR.side - 70 + 110 * k); B.tongue.rotation.x = 0.4 + 0.4 * Math.sin(f * 0.8);
     cam(3577, 3612, [260, 330, CAR.side + 420], [185, 360, CAR.side], 54, { push: 0.06, fog: [900, 2950] }); return S; }
   // 92-93 (3613-3693) "Grandma said, "Told you. The small ones are the best."": smug on her bench; then a crumb, and a wink
   if (f < 3694) { set(-30, 20, 30); if (f < 3650) { granSit({}, "smug"); hold(B.fbag, "gran", "R"); face(3613, 3649, "gran", 7.8, 0.3, 0.4, 44, { push: 0.1, ly: -0.3 }); return S; }
     granSit({ shRX: -1.9, shRZ: 0.05, elR: -1.9, neckX: -0.1 }, f > 3672 ? "smug" : "laugh", {}); const c = CH.gran; c.root.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(c.R.wr);
-    const cr = B.crumbs[0]; cr.visible = true; cr.scale.setScalar(0.15); cr.position.set((bb.min.x + bb.max.x) / 2 - PX, bb.max.y + 0.08, (bb.min.z + bb.max.z) / 2 - PZ);
+    const cr = B.crumbs[0]; cr.visible = true; cr.scale.setScalar(0.32); cr.position.set((bb.min.x + bb.max.x) / 2 - PX, bb.max.y + 0.08, (bb.min.z + bb.max.z) / 2 - PZ);
     face(3650, 3693, "gran", 7.6, -0.3, 0.3, 44, { push: 0.1 }); return S; }
   // 94-95 (3694-3757) "Steve's a little smaller now. He's not talking to me.": smaller, on Hex's palm; then he turns his back, brows down
   if (f < 3758) { set(-6, 18, 20); put("hex", -6, 0, 18, 0.2, idle(PALM2), f < 3727 ? "smile" : "worried"); const w = steveOn("hex", 0.5); B.steve.scale.setScalar(0.72);

@@ -5,3 +5,20 @@ star prop:friesbox 0  # frame 0: the house-sized FRIES box is the strange thing
 star prop:gianthand 0  # frame 0: the giant hand taking it
 absent patch all
 nopost "small fries|drive-?thru|drive thru|\bcar\b|milkshake"  # the twist stays out of the post pack
+# owner, 21 Dec 2026 (after the first PC render): "cant see the dad peeling / cant see the mom cutting / you cant see the potatos clearly"
+star prop:potato 117-160 0.05          # Dad peeling: the potato in frame, readable
+star prop:potato 671-694 0.05
+star prop:potato 695-718 0.05
+star prop:potato 2029-2053 0.05
+present prop:peeler 117-160
+present prop:peeler 671-694
+present prop:peeler 695-718
+present prop:peeler 2029-2053
+star prop:knife 787-810 0.04           # Mom cutting: the knife + the board in frame
+star prop:board 787-810 0.03
+star prop:knife 2054-2074 0.04
+star prop:board 2054-2074 0.03
+star prop:scroll 71-116 0.08           # the order itself, readable
+star prop:lastpotato 1848-1901 0.05    # "one potato left": the potato, big
+present prop:gianthand 2524-2572       # "a hand came out of the clouds": the hand in frame
+present prop:gianthand 2765-2815

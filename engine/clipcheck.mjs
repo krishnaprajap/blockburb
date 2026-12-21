@@ -113,7 +113,7 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE, STAR0, BRI
     for (const x of wd) { const t2 = cur ? cur + " " + x : x; if (cur && mw(t2) > maxW) { n++; cur = x; } else cur = t2; }
     const w = Math.max(tw / n, ...wd.map(mw)) + 2 * OL + SH, base = CAPS.PRY - (c.mv || CAPS.MV) - dsc;
     return { s: c.s, e: c.e, t: c.t, n, x0: 0.5 - w / 2 / CAPS.PRX, x1: 0.5 + w / 2 / CAPS.PRX, y0: (base - cap - OL - (n - 1) * CAPS.size) / CAPS.PRY, y1: (base + OL + SH) / CAPS.PRY }; });
-  const lastY = {}, hov = {}, RUN = {}; let prevF = -1e9, hookSeen = null;
+  const lastY = {}, hov = {}, RUN = {}, IMGH = new Map(); let prevF = -1e9, hookSeen = null;
   const persist = (key, on, f, n) => { if (!on) { delete RUN[key]; return false; } const r = RUN[key]; if (r && r.last === prevF) r.last = f; else RUN[key] = { s: f, last: f }; return f - RUN[key].s >= n; };
   window.CLIPDETAIL = DETAIL; window.CLIPFACES = FACES;   // FACES=1: debug, print every face rect (placing cameras by numbers)
   const camLog = [];
@@ -234,7 +234,7 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE, STAR0, BRI
         if (n !== "ephook" && persist("pb" + n, area(clip(R, { x0: 0, y0: 0.6, x1: 1, y1: 0.8 })) / area(R) > 0.15, f, 2)) out.push(`f${f} ${nice} in the caption band (keep panels out of 0.6-0.8)`);
         if (n === "ephook") hookSeen = hookSeen || (f === 0 ? (cv?.__txt || "?") : null); });
       // void: you can see outside the set (indoors: any ray that hits nothing; outdoors: a ray going down that hits no ground)
-      const indoor = ["room", "hall", "dev"].includes(S.look) || !!S.studio || !!S.closedRoom, fogFar = sc.fog ? sc.fog.far : 3000, blobD = Math.min(2.5, ((S.dof && S.dof[1]) || 14) / 4), blobs = new Map(), zf = new Map(), po = (o) => { const m = mat0(o); return m.polygonOffset ? `${m.polygonOffsetFactor || 0}/${m.polygonOffsetUnits || 0}` : "0"; }; let vc = 0;
+      const indoor = ["room", "hall", "dev"].includes(S.look) || !!S.studio || !!S.closedRoom, fogFar = sc.fog ? sc.fog.far : 3000, blobD = Math.min(2.5, ((S.dof && S.dof[1]) || 14) / 4), blobs = new Map(), zf = new Map(), sameImg = (a, b) => { if (a === b) return true; if (!a || !b || a.width !== b.width || a.height !== b.height) return false; const hs2 = (im) => { if (IMGH.has(im)) return IMGH.get(im); let hv = null; try { const c = im.getContext ? im : Object.assign(document.createElement("canvas"), { width: im.width, height: im.height }); if (!im.getContext) c.getContext("2d").drawImage(im, 0, 0); const dd = c.getContext("2d").getImageData(0, 0, im.width, im.height).data; hv = 0; for (let i = 0; i < dd.length; i += 7) hv = (hv * 31 + dd[i]) | 0; } catch (e) { hv = null; } IMGH.set(im, hv); return hv; }; const x = hs2(a); return x !== null && x === hs2(b); }, po = (o) => { const m = mat0(o); return m.polygonOffset ? `${m.polygonOffsetFactor || 0}/${m.polygonOffsetUnits || 0}` : "0"; }; let vc = 0;
       // the rays reach as far as the camera really sees (cam.far): 3000 = the engine default, so identical for every episode that keeps it (TOWN Ep26 sets 14000 for its far wides)
       for (let gy = 0; gy < 16; gy++) for (let gx = 0; gx < 9; gx++) { rc.setFromCamera(new THREE.Vector2(((gx + 0.5) / 9) * 2 - 1, 1 - ((gy + 0.5) / 16) * 2), cam); rc.near = 0; rc.far = cam.far || 3000; const d = rc.ray.direction;
         const hs = rc.intersectObjects(occl, false), h = hs[0];
@@ -244,7 +244,11 @@ const check = ([fs, MIN, DETAIL, LOOK, NF, RULES, CAPS, FACES, STYLE, STAR0, BRI
         if (h && hs[1] && hs[1].object !== h.object && h.face && hs[1].face && mat0(h.object).visible !== false && mat0(hs[1].object).visible !== false && po(h.object) === po(hs[1].object)) {
           const dz = hs[1].distance - h.distance, eps = 4 * h.distance * h.distance / ((cam.near || 0.2) * 16777216);
           if (dz < Math.max(eps, 1e-4)) { const n0 = h.face.normal.clone().transformDirection(h.object.matrixWorld), n1 = hs[1].face.normal.clone().transformDirection(hs[1].object.matrixWorld);
-            if (Math.abs(n0.dot(n1)) > 0.9) { const key = [who(h.object), who(hs[1].object)].sort().join(" / "); zf.set(key, (zf.get(key) || 0) + 1); } } }
+            const wa = who(h.object), wb = who(hs[1].object), ma = mat0(h.object), mb = mat0(hs[1].object);
+            /* a flicker you can SEE: two different objects that look different (a model's own parts, e.g. a face on a head, and two pieces of the same
+               colour + texture, e.g. two sidewalk strips crossing at a corner, flicker invisibly) */
+            const look = ma === mb || (sameImg(ma.map && ma.map.image, mb.map && mb.map.image) && ma.color && mb.color && ma.color.equals(mb.color));
+            if (Math.abs(n0.dot(n1)) > 0.9 && wa !== wb && !look) { const key = [wa, wb].sort().join(" / "); zf.set(key, (zf.get(key) || 0) + 1); } } }
         if (h && h.distance < blobD && !h.object.userData.ground && !flat(h.object)) { const key = who(h.object); blobs.set(key, (blobs.get(key) || 0) + 1); }
         if (indoor ? !h : d.y < -0.03 && cp.y / -d.y < fogFar * 0.85 && (!h || h.distance > cp.y / -d.y + 3)) vc++; }
       for (const [key, n] of blobs) if (persist("bl" + key, n >= 9, f, 3)) out.push(`f${f} ${key} blob in front of the lens (${Math.round(n / 1.44)}% of the frame)`);

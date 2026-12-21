@@ -14,6 +14,7 @@ function build(A) {
   T.wall = box("testwall", 10, 8, 1, "#b08060");
   T.board = box("testboard", 3, 2.4, 0.3, "#5070a0");
   T.blob = box("testblob", 2, 3, 2, "#a05050");
+  T.mat = box("testmat", 6, 0.3, 6, "#d03030");   // TOWN Ep26 (21 Dec 2026): a red mat whose top lies exactly on the sidewalk top = a z-fight the PC flickers
   const sign = (name, text, mirror) => { const c = canvasTex(512, 192); c.g.fillStyle = "#fff8e0"; c.g.fillRect(0, 0, 512, 192); c.g.fillStyle = "#202020"; c.g.font = "bold 120px Anton";
     c.g.textAlign = "center"; c.g.textBaseline = "middle"; c.g.fillText(text, 256, 100); c.tex.needsUpdate = true;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 1.5), new THREE.MeshStandardMaterial({ map: c.tex, roughness: 0.7 })); m.userData.name = name; if (mirror) m.scale.x = -1; m.visible = false; scene.add(m); return m; };
@@ -27,7 +28,7 @@ export function shot(f, A) {
   if (!T.built) build(A);
   const { CH, POSES, placeChar, W } = A;
   const H = begin(f, A), S = H.S, X = H.X, RX = H.RX;
-  for (const k of ["wall", "board", "blob", "mirror", "secret", "bin"]) T[k].visible = false;
+  for (const k of ["wall", "board", "blob", "mat", "mirror", "secret", "bin"]) T[k].visible = false;
   CH.max.root.scale.setScalar(1);
   H.day([40, 60, 30], false);
   const idle = POSES.idle(0), cam0 = () => H.cam([X - 10.8, 5.4, -17.2], [X - 12.3, 4.1, -26], 50, [1.0, 9]);
@@ -38,8 +39,8 @@ export function shot(f, A) {
   if (f < 30) { // B: Patch stands inside a wall
     T.wall.visible = true; T.wall.position.set(X - 13, 4.5, -40); patch(X - 13.5, 0.5, -40);
     H.cam([X - 10.8, 5.4, -31.2], [X - 12.3, 4.1, -40], 50, [1.0, 9]); return S; }
-  if (f < 42) { // C: two characters inside each other
-    placeChar(CH.sam, [X - 13.5, 0.5, -26], 0, idle, "smile", 0); placeChar(CH.ava, [X - 12.7, 0.5, -26.2], 0, idle, "smile", 0); cam0(); return S; }
+  if (f < 42) { // C: two characters inside each other + a mat lying exactly on the sidewalk (z-fight)
+    T.mat.visible = true; T.mat.position.set(X - 12.5, 0.35, -31); placeChar(CH.sam, [X - 13.5, 0.5, -26], 0, idle, "smile", 0); placeChar(CH.ava, [X - 12.7, 0.5, -26.2], 0, idle, "smile", 0); cam0(); return S; }
   if (f < 54) { // D: a moving prop (H.actor) goes through the wall
     T.wall.visible = true; T.wall.position.set(X - 13, 4.5, -40); H.actor(T.bin); T.bin.position.set(X - 12.5, 0.5, -40); patch(X - 15.5, 0.5, -36);
     H.cam([X - 10.8, 5.4, -29.2], [X - 13.3, 3.6, -38], 50, [1.0, 9]); return S; }

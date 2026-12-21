@@ -5,6 +5,7 @@
 ^f0 nothing moves in the first 0\.4 s
 ^f(1[89]|2[0-9]) patch into prop@-4013\.0,4\.5,-40\.0
 ^f(3[0-9]|4[01]) (ava into sam|sam into ava)
+^f(3[0-9]|4[01]) z-fight .*testmat
 ^f(4[2-9]|5[0-3]) testbin into prop@-4013\.0,4\.5,-40\.0
 ^f(5[4-9]|6[0-5]) patch feet in the ground
 ^f(5[4-9]|6[0-5]) sam hovering
