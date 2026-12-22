@@ -4,7 +4,7 @@
 import fs from "fs"; import path from "path"; import { fileURLToPath } from "url";
 const A = path.dirname(fileURLToPath(import.meta.url)), E = path.join(A, ".."), N = path.join(A, "node_modules");
 const GSAP = ["index.js", "gsap-core.js", "CSSPlugin.js", "CustomEase.js", "CustomBounce.js", "CustomWiggle.js", "EasePack.js", "MotionPathPlugin.js", "utils/paths.js", "utils/matrix.js"];
-const files = [...GSAP.map((f) => [path.join(N, "gsap", f), "gsap/" + f]), [path.join(N, "motion/dist/motion.js"), "motion.js"], [path.join(A, "index.js"), "index.js"], [path.join(A, "kit.js"), "kit.js"], [path.join(A, "bake.js"), "bake.js", "web"]];
+const files = [...GSAP.map((f) => [path.join(N, "gsap", f), "gsap/" + f]), [path.join(N, "motion/dist/motion.js"), "motion.js"], [path.join(A, "index.js"), "index.js"], [path.join(A, "kit.js"), "kit.js"], ...["bake.js", "rig.js", "toon.js", "cine.js", "monster.js", "cloth.js"].map((f) => [path.join(A, f), f, "web"])];
 
 // three stays the engine's own r160 (a newer one changes the light and colour of every locked look): the npm copy must be the same file
 const lf = (f) => fs.readFileSync(f, "utf8").replace(/\r/g, "");

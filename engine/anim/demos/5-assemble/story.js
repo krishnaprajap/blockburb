@@ -1,9 +1,11 @@
 // DEMO 5 "Assemble": 174 blocks, staggered. Blocks leap off four pallets and build a tower in a spiral, the crown closes, a flag springs up,
-// a wave runs through it; one block is late.
+// a wave runs through it; one block is late. The camera flies through the swarm, finds the late one, and lets it have its moment.
 import { begin } from "/eplib.js";
 import { roundedBoxGeo, plastic } from "/blocky.js";
 import { track, springAt } from "/anim/index.js";
 import { follow, keys } from "/anim/kit.js";
+import { stage, smooth } from "/anim/toon.js";
+import { film, path, shake, handheld, aim } from "/anim/cine.js";
 export const END = 240; const SEC = END / 30, B = 0.9, G = 0.01, CZ = -33;
 
 // the tower, in building order: rings from the ground up, each ring a spiral; a door, windows, a wider crown with teeth
@@ -27,6 +29,7 @@ const blocks = track(Array.from({ length: N }, () => ({ go: 0, rise: 0, drop: 0,
   const w = 6.25 + (RINGS + 1 - T[i][1]) * 0.05 + 0.02 * Math.abs(T[i][0]); tl.to(o, { wave: 1, duration: 0.14, ease: "sine.out" }, w).to(o, { wave: 0, duration: 0.6, ease: "elastic.out(1,0.4)" }, w + 0.14);
 }));
 const FLAG = 6.05 + 0.1, height = keys([[0.6, { y: 1.5 }], [4.6, { y: 9.4 }], [5.4, { y: 9 }], [SEC, { y: 7.4 }]]), look = follow((t) => height(t).y * 0.62 + 1.1, { seconds: SEC, f: 0.7, z: 1 });
+const HITL = 5.25 + 0.78 * 1.25; film({ impact: (f) => (f === Math.round(HITL * 30) ? { x: 0.5, y: 0.34, k: 0.5, clear: 0.36, n: 50 } : null) });
 let M = null;
 function make(A) {
   const { THREE, scene } = A, im = new THREE.InstancedMesh(roundedBoxGeo(B * 0.985, B * 0.985, B * 0.985, 0.09), plastic({ roughness: 0.32 }), N); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; im.userData.nd = "skip"; im.name = "tower";
@@ -50,7 +53,12 @@ export function shot(f, A) {
   const up = t < FLAG ? 0 : springAt(t - FLAG, 0, 1, { stiffness: 230, damping: 11 }), top = G + (RINGS) * B; M.flag.visible = up > 0.01; M.flag.position.set(X, top - 4.4 * (1 - up), CZ); M.flag.scale.set(1, Math.max(0.05, up), 1);
   const open = Math.min(1, Math.max(0, (t - FLAG - 0.1) / 0.35)), R = M.cloth.userData.rest, C = M.cloth.geometry.attributes.position; for (let i = 0; i < C.count; i++) { const u = (R[i * 3] + 1.25) / 2.5; C.setXYZ(i, 0.08 + u * 2.5 * open, 3.35 + R[i * 3 + 1] * (0.4 + 0.6 * open) - 0.12 * u * u, 0.34 * u * Math.sin(u * 5.2 - t * 8.5) + 0.1 * u * Math.sin(u * 9 - t * 13)); } C.needsUpdate = true; M.cloth.geometry.computeVertexNormals(); M.cloth.geometry.computeBoundingSphere();
   M.lamp.position.set(X, 4.6, CZ); M.lamp.intensity = 46 * Math.min(1, Math.max(0, (t - 5.9) / 0.5));
-  const k = t / SEC, a = 0.25 - 0.5 * k, dist = 25 - 2.4 * k, ly = look(t); S.cam = { pos: [X + Math.sin(a) * dist, 2.4 + ly * 0.62, CZ + Math.cos(a) * dist], look: [X, ly, CZ], fov: 50 }; S.dof = [2.2, dist]; S.center = [X, 0, CZ]; S.shadowR = 16;
+  const fx = (M.fx ??= stage(A)); fx.begin(); const top0 = G + (RINGS + 2) * B, lt = T[LATE]; fx.dust(t - HITL, [X + lt[0] * B, top0 - B, CZ + lt[2] * B], { size: 0.7, n: 12, life: 0.55 }); fx.ring(t - HITL, [X, top0 - B, CZ], { size: 6, life: 0.4, op: 0.5 }); for (let i = 0; i < N; i += 7) { const h = t0(i) + 0.78, q = T[i]; fx.dust(t - h, [X + q[0] * B, G + q[1] * B, CZ + q[2] * B], { size: 0.32, n: 5, life: 0.35, seed: i, op: 0.6 }); }
+  const ly = look(t), ls = S0[LATE], polar = (an, d, y, l, o = {}) => ({ pos: [Math.sin(an) * d, y, Math.cos(an) * d], look: l, fov: 50, ...o }); let c;   // through the swarm - the late one - follow it up - the reveal
+  if (t < 4.3) c = path([[0, polar(0.95, 12.5, 1.1, [2.2, 1.6, 0], { fov: 54, roll: 0.05 })], [1.6, polar(0.42, 11.5, 1.5, [0, 3.2, 0], { fov: 60, roll: -0.04 })], [3.0, polar(-0.35, 14.5, 3.6, [0, 6.0, 0], { fov: 58 })], [4.3, polar(-0.85, 17.5, 8.5, [0, 7.4, 0], { fov: 54 })]])(t);
+  else if (t < 5.42) { const w = t - 4.3; c = { pos: [ls[0] + 4.6 - 0.5 * w, 1.0, ls[2] + 5.4 - 0.7 * w], look: [ls[0], 0.95 + 0.3 * w, ls[2]], fov: 40, roll: 0.03 }; }
+  else c = path([[5.42, { pos: [5.2, 1.4, 11.5], look: [-1, 7.6, 0], fov: 66, roll: -0.07 }], [6.05, { pos: [4.4, 3.4, 12.5], look: [0, 9.6, 0], fov: 60, roll: -0.03 }], [6.7, { pos: [5.5, 7.0, 16.5], look: [0, 8.6, 0], fov: 54 }], [SEC, { pos: [1.5, 10.5, 21.5], look: [0, 7.4, 0], fov: 50 }]])(t);
+  aim(S, { ...c, pos: [X + c.pos[0], c.pos[1], CZ + c.pos[2]], look: [X + c.look[0], c.look[1], CZ + c.look[2]] }, A.camera, [handheld(t, 0.7), shake(t, [[HITL, 0.4], [FLAG + 0.05, 0.2]])]); void ly; void smooth; S.ov.push(fx.end); S.center = [X, 0, CZ]; S.shadowR = 16;
   H.mood("sunset"); S.grade = { expo: 1.0, sat: 1.02, vig: 0.26 }; S.bloom = 0.3; if (M.im) H.actor(M.im);
   return S;
 }
