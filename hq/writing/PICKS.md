@@ -1,16 +1,28 @@
 # Picks: ideas weighed, scripts chosen (newest first)
 
-For every new script (`GUIDE.md` step 8): the premises in a few words each, the three finalists, which one won and why, its biggest weakness, and any habit from section 3 it uses on purpose.
+For every new story (`GUIDE.md` section 4, step 7): the premises in a few words each, the three pitches, the owner's verdict and reason, and any habit from section 3 it uses on purpose.
 Rejected ideas stay here so they don't come back dressed as new ones. The owner's writing notes go in here too, word for word.
 Older notes (3-22 Dec 2026): the log at the bottom of `hq/script-school/PROCESS.md`.
 
+## Verdicts (the only measure of the writing that counts)
+| Date | Script | Owner's verdict | Reason |
+|---|---|---|---|
+| 22 Dec 2026 | My Brother Was on Time Once | rejected | "confusing causality and an unclear final punchline" |
+| 22 Dec 2026 | The Lemonade War | rejected | "The escalation and ending lack convincing causality" |
+| 22 Dec 2026 | The Man Who Ties My Rope | needs a substantial rewrite | "strongest concept" |
+| 22 Dec 2026 | The War Ended Nine Years Ago | needs work | "interesting premise, but character motivations and payoff need improvement" |
+
+Approved as first written: 0 of 4.
+
 ## Owner's notes
+- 22 Dec 2026 | stories | "Do not confuse unusual premises with original storytelling. Do not force every story to have a twist. A genuinely hilarious story can be better than a predictable twist story."
+- 22 Dec 2026 | workflow | "Show me three concise story pitches with their endings before developing the full script. Do not hide the endings from me."
 - 22 Dec 2026 | the overhaul | "The new system must not force: 'In this town' openings, a dad or mom in every story, a particular story structure, emotional endings, a fixed number of twists, a particular genre. Every story must find its own structure."
 - 22 Dec 2026 | the overhaul | "Hex must NOT be the default narrator or a mandatory character. Choose the narrator based on what makes each story strongest."
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
-## 22 Dec 2026 · test script for the new guide · chosen: "My Brother Was on Time Once" (NOT approved, NOT recorded)
+## 22 Dec 2026 · test script for the new guide · chosen: "My Brother Was on Time Once" (REJECTED by the owner; made with the first version of the guide)
 **Premises weighed** (YouTube checked with `ytcheck.py`, titles only: it can miss things)
 1. A man survives because he is late for everything, then promises to be punctual for his wedding. **Finalist.** The broad idea "being late saved my life" exists as true-story Shorts; this story wasn't found.
 2. A couple's car is in free fall and he still says it's a shortcut. **Finalist.** No match found.

@@ -3,7 +3,7 @@
 Made from the scripts in this repo (22 Dec 2026). Used by `GUIDE.md` step 3 and read by `repeatcheck.py`.
 **You don't read all of it.** Run `python3 hq/writing/repeatcheck.py <draft>` and read the cards it names, plus the newest 10.
 
-**Keep it going:** a finalist that wins gets a card at the top of "Cards" (same 7 lines, tags from the lists below). Then run `python3 hq/writing/repeatcheck.py --verify`:
+**Keep it going:** a finished script gets a card at the top of "Cards" (same 7 lines, tags from the lists below). Then run `python3 hq/writing/repeatcheck.py --verify`:
 it checks that every source file exists, that every opening is really in that file, and that no episode script is missing here.
 A new tag is fine when no old one fits: add it to its list. Results are only ever copied from YouTube, Studio or the owner. Not known = `unknown`, never a guess.
 
@@ -41,7 +41,7 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 ## Cards (newest first)
 
 ### test-late-brother
-status: test script for the writing guide (22 Dec 2026), not approved, 15-30 s
+status: rejected by the owner (test script, 22 Dec 2026), 15-30 s
 premise: A man who is late for everything survives because the disasters are always on time, until he promises to be punctual for his wedding.
 opening: "My brother is late for everything."
 conflict: His sister must stop him from being on time; he is in love and won't be stopped. [save-loved-one]
