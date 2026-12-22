@@ -41,7 +41,7 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 ## Cards (newest first)
 
 ### ep30-spare-parts
-status: script only, waiting for the owner's OK, 50-60 s
+status: script only, on hold (22 Dec 2026: "doesn't feel like a Blockburb video"), 50-60 s
 premise: A boy too scared to win a bike by jumping off the world's highest diving board builds one from what three frightened heroes pay him to stay in front of them.
 opening: "I'm not scared. I'm thinking."
 conflict: Milo wants a bike without jumping; the heroes need him to stay first in line, or they are next. [compete]

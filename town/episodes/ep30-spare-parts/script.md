@@ -1,5 +1,5 @@
 # TOWN Ep30 · "Too Scared to Jump, So He Built a Bike" · working title "Spare Parts"
-**STATUS: full script, waiting for the owner's OK (22 Dec 2026).** Pitch approved the same day after five rounds (`hq/writing/PICKS.md`). Standalone, new cast, no Hex.
+**STATUS: ON HOLD (owner, 22 Dec 2026: "it doesn't feel like a Blockburb video"). Don't record or build. It is being rebuilt as a town story: `hq/writing/PICKS.md`.** Pitch approved the same day after five rounds (`hq/writing/PICKS.md`). Standalone, new cast, no Hex.
 **Spine:** Milo builds a bike so he never has to jump, and in the end he jumps so he can keep it.
 **182 words, estimated 58.8 s** (3.4-3.8 words/s while somebody speaks + about 9 s of pure action). Narrator: Milo.
 
