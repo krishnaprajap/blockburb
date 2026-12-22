@@ -2,7 +2,7 @@
 
 **This is the only file that sets creative writing rules for Blockburb, every series.** Ideas, scripts, hooks, structure, narrator, endings.
 If any other file, skill, old script or code comment says a story *must* have something, this file wins. REFERENCE ONLY files are history, never orders.
-Picture, sound, packaging and rendering rules live elsewhere and still hold (gate limits: section 8).
+Picture, sound, packaging and rendering rules live elsewhere and still hold.
 
 ## 1. The standard
 Make the audience unable to stop watching. Merely good is a reason to rewrite. Don't write to please the owner, fit a format or resemble a past hit.
@@ -19,7 +19,7 @@ Weak idea: drop it. Predictable draft: rewrite it. Boring ending: replace it. Sa
 An unusual premise is not yet an original story. Absurd is good; random is not.
 
 ## 2. The series is fixed, the formula is free
-**TOWN is** bizarre towns, strange rules and unusual customs, absurd situations, unexpected consequences, out-of-the-box storytelling (owner, 22 Dec 2026). It comes from the story itself, never from an opening phrase or repeated structure. If it works just as well in a normal place, it isn't TOWN.
+**TOWN is** bizarre towns, strange rules and unusual customs, absurd situations, unexpected consequences, out-of-the-box storytelling. It comes from the story itself, never from an opening phrase or repeated structure. If it works just as well in a normal place, it isn't TOWN.
 **EU, LAB and GAME** keep their own identities (their READMEs): never force TOWN's into them.
 
 No story has to have: the words "In this town", a parent, a monster, a giant, Hex, a twist, a certain number of twists, clues, a warm ending, a moral, a certain genre, a certain beat at a certain second.
@@ -53,8 +53,8 @@ No pitches needed when the owner brings a finished story, asks for a rewrite, or
 **Tools, for when they help (never compulsory):** let the first plan fail and cost something · write several endings and drop the obvious ones · tell the story in about six silent pictures: whatever is flat or unclear there needs work (a test for visual storytelling, not a limit on dialogue, music or any format).
 
 ## 5. Three kinds of story
-Targets, not templates; never stretch 20 seconds into 60. **Lengths the gate accepts: section 8.**
-- **Short absurd comedy, 15-30 s.** One impossible situation, told mostly by what bodies and objects do. Start inside it. Every step makes it worse in a new way, not the same way bigger. End on the best image and cut.
+Targets, not templates; never stretch 20 seconds into 60. **The gate doesn't accept every length here yet: see section 8.**
+- **Short absurd comedy, 15-30 s.** One impossible situation, told mostly by what bodies and objects do. Start inside it. Every step makes it worse in a new way. End on the best image and cut.
 - **Standard story, 30-60 s.** Somebody wants something, chooses, and it costs them. One clear line of events, room for two people to clash, a turn if it helps. No tour of the world first.
 - **Longer mystery or comedy, 90-150 s.** A question worth two minutes. Every answer changes the situation and opens a better question; a new problem, not another gag, about every 15 seconds. The last answer has to be worth the wait.
 
@@ -70,10 +70,10 @@ If a beat needs one of those, change the action, not the idea.
 
 ## 8. What the render gate does today (technical limits, not taste)
 The gate still blocks these. While writing, treat the hook items as **warnings**: write the best version, then tell the owner before recording if it hits one. Never bend a story quietly, never work around a check.
-Its messages (and some comments in `engine/`) still quote the old formula ("state the rule + its consequence"). Read them as "this check failed", never as writing advice.
+Its messages still quote the old formula ("state the rule + its consequence"). Read them as "this check failed", never as writing advice.
 | The gate | So today |
 |---|---|
-| Lengths it accepts | **15-30 s** (`"format": "loop"`), **50-59.5 s** (no format), **100-140 s** (`"format": "long"`). 30-50 s and 60-100 s are NOT supported |
+| Lengths it accepts | **15-30 s** (`"format": "loop"`), **50-59.5 s** (no format), **100-140 s** (`"format": "long"`). 30-50 s and 60-100 s are NOT supported: aim standard stories at 50-59.5 s or under 30 s, longer ones at 100-140 s |
 | TOWN episodes must open with "In this town" | Set `"opener"` in episode.json to the script's own first words |
 | First sentence a question or "If ...", or a question in the first 5 s | Blocked, no clean setting. A "See that ___?" pointer passes |
 | First sentence done by 2.2 s | Keep it short, or ask the owner for a waiver |
@@ -89,7 +89,7 @@ Average % viewed, stayed vs swiped away, subscribers per video, shares, and wher
 - A missing number stays "unknown". Never build the next template from a result.
 
 ## 10. What the owner gets
-Three pitches first (section 4). Then, for the chosen one: 1. **Title.** 2. **Script**, ready to record, with the narrator named. 3. **Visual breakdown**, scene by scene: what we see, what they do. 4. **Ending payoff**, briefly. 5. **Estimated duration** at a natural pace (about 3.3-3.8 words/s).
+For the chosen pitch (section 4, step 5): 1. **Title.** 2. **Script**, ready to record, with the narrator named. 3. **Visual breakdown**, scene by scene: what we see, what they do. 4. **Ending payoff**, briefly. 5. **Estimated duration** at a natural pace (about 3.3-3.8 words/s).
 Then, short: its biggest weakness and any gate limit it hits. No scores, no "this will go viral".
 In `script.md` the narration stands under a `## Voice script` heading.
 
