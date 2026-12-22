@@ -64,3 +64,4 @@ export function shot(f, A) {
 }
 export const info = { N };
 export const things = () => [M.im, M.flag];   // for engine/anim/stress.mjs
+export const cuts = [4.3, 5.42];

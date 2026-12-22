@@ -59,7 +59,7 @@ export function lights({ scene }, { spots = 1, points = 1, map = 1024 } = {}) {
   const sp = Array.from({ length: spots }, () => { const l = new THREE.SpotLight(0xffffff, 0, 80, 0.6, 0.5, 1.2); l.castShadow = true; l.shadow.mapSize.set(map, map); l.shadow.bias = -0.0006; l.shadow.normalBias = 0.05; l.shadow.radius = 4; scene.add(l, l.target); return l; });
   const pt = Array.from({ length: points }, () => { const l = new THREE.PointLight(0xffffff, 0, 40, 1.4); scene.add(l); return l; }), shafts = []; let used = 0;
   return {
-    begin() { for (const l of sp) l.intensity = 0; for (const l of pt) l.intensity = 0; for (const s of shafts) s.visible = false; used = 0; },
+    begin() { for (const l of sp) { l.intensity = 0; l.position.set(0, 50, 0); l.target.position.set(0, 0, 0); l.target.updateMatrixWorld(); l.color.set("#ffffff"); } for (const l of pt) { l.intensity = 0; l.position.set(0, 50, 0); l.color.set("#ffffff"); } for (const s of shafts) s.visible = false; used = 0; },
     spot(i, { from, to, color = "#fff1d8", I = 400, angle = 0.5, soft = 0.5, dist = 90, decay = 1.2 }) { const l = sp[i]; l.position.set(...from); l.target.position.set(...to); l.target.updateMatrixWorld(); l.color.set(color); l.intensity = I; l.angle = angle; l.penumbra = soft; l.distance = dist; l.decay = decay; l.shadow.camera.near = 0.5; return l; },
     point(i, { at, color = "#ffd9a0", I = 40, dist = 30, decay = 1.4 }) { const l = pt[i]; l.position.set(...at); l.color.set(color); l.intensity = I; l.distance = dist; l.decay = decay; return l; },
     // a visible beam from a (radius r0) to b (radius r1): additive, fades towards the end and at its edges

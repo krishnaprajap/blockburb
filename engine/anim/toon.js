@@ -45,8 +45,12 @@ export function chain(root, { n = 4, seconds, f = 3.2, z = 0.35, slower = 0.86, 
 
 // ---- effects ------------------------------------------------------------------------------------------------------------------------------
 // const fx = stage(A) once; fx.begin() at the top of every shot call (hides everything), then ask for what the frame needs. Never checked as solids.
-export function stage({ scene, camera }) {
-  const all = [], pools = {}, V = (a) => new THREE.Vector3(...a);
+export function stage({ scene, camera }, room = {}) {
+  // the town's grass is one 1000 x 1000 rectangle: at some low camera angles the software renderer gets its depth wrong for a frame and it flashes through the road.
+  // Here (only for shots that use this stage) the same grass in small pieces takes its place: same picture, no flash
+  const lawns = []; scene.traverse((o) => { const g = o.isMesh && !o.userData.lawn && o.geometry.type === "PlaneGeometry" && o.geometry.parameters; if (g && g.width >= 400 && g.height >= 400 && g.widthSegments === 1) lawns.push(o); });
+  for (const o of lawns) { const { width: w, height: h } = o.geometry.parameters; o.geometry = new THREE.PlaneGeometry(w, h, Math.ceil(w / 10), Math.ceil(h / 10)); o.userData.lawn = true; }
+  let ready = false; const all = [], pools = {}, V = (a) => new THREE.Vector3(...a);
   const canvas = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
   const puffT = canvas(128, 128, (g) => { for (const [x, y, r] of [[64, 70, 44], [40, 74, 28], [90, 76, 28], [52, 46, 28], [80, 48, 26]]) { const q = g.createRadialGradient(x, y - r * 0.2, r * 0.1, x, y, r); q.addColorStop(0, "rgba(255,255,255,1)"); q.addColorStop(0.72, "rgba(255,255,255,0.85)"); q.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); } });
   const softT = canvas(64, 64, (g) => { const q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, "rgba(255,255,255,1)"); q.addColorStop(0.4, "rgba(255,255,255,0.45)"); q.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = q; g.fillRect(0, 0, 64, 64); });
@@ -54,7 +58,7 @@ export function stage({ scene, camera }) {
   const dropT = canvas(64, 96, (g) => { g.beginPath(); g.moveTo(32, 4); g.bezierCurveTo(44, 34, 58, 48, 58, 64); g.arc(32, 64, 26, 0, Math.PI); g.bezierCurveTo(6, 48, 20, 34, 32, 4); g.fillStyle = "#7fd4ff"; g.fill(); g.lineWidth = 4; g.strokeStyle = "#ffffff"; g.stroke(); g.fillStyle = "rgba(255,255,255,0.9)"; g.beginPath(); g.ellipse(22, 62, 6, 11, 0.3, 0, 7); g.fill(); });
   const crackT = canvas(1024, 1024, (g) => { g.translate(512, 512); g.lineCap = "round"; for (let i = 0; i < 15; i++) { let a = i / 15 * TAU + rnd(i) * 0.3, x = Math.cos(a) * 60, y = Math.sin(a) * 60; const n = 7 + Math.floor(rnd(i + 9) * 4); for (let k = 0; k < n; k++) { const a2 = a + (rnd(i * 31 + k) - 0.5) * 1.1, l = 34 + rnd(i * 7 + k) * 30, x2 = x + Math.cos(a2) * l, y2 = y + Math.sin(a2) * l; g.lineWidth = 15 * (1 - k / n) + 2; g.strokeStyle = "rgba(24,24,32,0.92)"; g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke(); if (k > 1 && rnd(i * 13 + k) > 0.55) { const a3 = a2 + (rnd(k + i) > 0.5 ? 0.9 : -0.9); g.lineWidth = 5; g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 + Math.cos(a3) * 46, y2 + Math.sin(a3) * 46); g.stroke(); } x = x2; y = y2; } } });
   const add = (m) => { m.userData.nd = "skip"; m.frustumCulled = false; m.visible = false; scene.add(m); all.push(m); return m; };
-  const pool = (name, make) => { const p = (pools[name] ??= { L: [], i: 0 }); if (p.i >= p.L.length) p.L.push(add(make())); const m = p.L[p.i++]; m.visible = true; return m; };
+  const pool = (name, make) => { const p = (pools[name] ??= { L: [], i: 0 }); if (ready && p.i >= p.L.length) throw new Error(`stage: more than ${p.L.length} "${name}" sprites at once: stage(A, { ${name}: ${p.L.length * 2} })`); if (p.i >= p.L.length) p.L.push(add(make())); const m = p.L[p.i++]; m.visible = true; return m; };
   const sprite = (tex, blend) => () => new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide, ...(blend ? { blending: THREE.AdditiveBlending } : {}) }));
   const face = []; const bill = (m, p, w, h, rot = 0) => { m.position.set(...p); m.scale.set(w, h, 1); face.push([m, rot]); };
   const X = {
@@ -66,7 +70,7 @@ export function stage({ scene, camera }) {
         const d = size * (0.5 + 2.4 * (1 - Math.exp(-4.5 * k)) * (0.6 + 0.6 * r(3))), s = size * (0.75 + 0.7 * r(4)) * (0.35 + 1.05 * Math.sqrt(k)) * (k > 0.5 ? 1 - 0.55 * ((k - 0.5) / 0.5) : 1);
         const m = pool("puff", sprite(puffT)); m.material.color.set(color); m.material.opacity = op * (1 - k ** 3); bill(m, [at[0] + Math.sin(a) * d, at[1] + s * 0.36 + up * size * k * (0.3 + 0.7 * r(5)), at[2] + Math.cos(a) * d], s, s, r(6) * 6 + k * (r(7) - 0.5) * 2); } },
     // a flat shock ring running out over the ground
-    ring(t, at, { size = 6, life = 0.38, color = "#ffffff", op = 0.8, thick = 0.24 } = {}) { if (t < 0 || t > life) return; const k = t / life, m = pool("ring" + thick, () => { const g = new THREE.RingGeometry(1 - thick, 1, 72); g.rotateX(-Math.PI / 2); return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide })); });
+    ring(t, at, { size = 6, life = 0.38, color = "#ffffff", op = 0.8 } = {}) { if (t < 0 || t > life) return; const k = t / life, m = pool("ring", () => { const g = new THREE.RingGeometry(0.76, 1, 72); g.rotateX(-Math.PI / 2); return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide })); });
       m.position.set(at[0], at[1] + 0.06, at[2]); m.scale.setScalar(size * (0.12 + 0.88 * (1 - (1 - k) ** 3))); m.material.color.set(color); m.material.opacity = op * (1 - k) ** 1.4; },
     // chunks of road flying up (real parabolas, they bounce once)
     debris(t, at, { n = 16, size = 0.3, speed = 11, color = "#565a64", life = 1.5, seed = 0, g = 30, dir = null, spread = 1 } = {}) { if (t < 0 || t > life) return; for (let i = 0; i < n; i++) { const r = (k) => rnd(seed * 23 + i * 3.7 + k), a = dir === null ? r(1) * TAU : dir + (r(1) - 0.5) * 2 * spread, vh = speed * (0.3 + 0.6 * r(2)), vy = speed * (0.6 + 0.7 * r(3)), T1 = 2 * vy / g; let y, h;
@@ -81,6 +85,10 @@ export function stage({ scene, camera }) {
     glow(at, size, color, op = 1) { const m = pool("glow", sprite(softT, true)); m.material.color.set(color); m.material.opacity = op; bill(m, at, size, size); return m; },
     pools,
   };
+  // every sprite is made now, in a fixed order: three draws see-through things of equal depth in the order they were made, so making them on demand would
+  // let a render that starts at frame 300 differ from one that starts at 0
+  const ROOM = { puff: 220, ring: 6, chunk: 60, crack: 6, drop: 24, star: 12, glow: 110, ...room }, fill = { puff: () => X.dust(0.01, [0, 0, 0], { n: 1 }), ring: () => X.ring(0.01, [0, 0, 0]), chunk: () => X.debris(0.01, [0, 0, 0], { n: 1 }), crack: () => X.crack(0.01, [0, 0, 0]), drop: () => X.sweat(0.01, [0, 0, 0], { n: 1 }), star: () => X.stars(0.01, [0, 0, 0], { n: 1 }), glow: () => X.glow([0, 0, 0], 1, "#fff") };
+  for (const n in fill) for (let i = 0; i < ROOM[n]; i++) fill[n](); X.begin(); ready = true;
   X.puffTexture = puffT; X.softTexture = softT; return X;
 }
 

@@ -29,11 +29,11 @@ const D = {
     return { hx: 0.44 * s, hy: -0.18 - 0.2 * d, hrz: -0.17 * s, hry: 0.2 * s, cz: 0.3 * s, cy: -0.34 * s, sz: 0.1 * s, cx: 0.06, ny: 0.3 * s, nz: -0.2 * s, nx: 0.08 * d, st: 1.04 - 0.1 * d,
       hL: [-1.75 + 0.5 * s, 2.15 + 0.75 * Math.max(0, s) - 0.25 * Math.max(0, -s), 1.15], hR: [1.75 + 0.5 * s, 2.15 + 0.75 * Math.max(0, -s) - 0.25 * Math.max(0, s), 1.15], cL: 1, cR: 1,
       fL: foot(-0.95, 0, 0, 0.5 * Math.max(0, s) ** 1.5, -0.25), fR: foot(0.95, 0, 0, 0.5 * Math.max(0, -s) ** 1.5, 0.25), lid: 0.72, low: 0.35, ang: 0.15, brow: 0.35 + 0.3 * up, look: [0.55 * s, 0.1], mouth: { wide: 0.75, smile: 0.95, open: 0.12 + 0.2 * d, teeth: 1 }, jaw: 0.15 + 0.15 * d }; },
-  stomps: (t) => { const b = t / BEAT, i = Math.floor(b), u = b - i, s = i % 2 ? 1 : -1, land = 0.62, k = u < land ? smooth(u / land) : 1, x = -s * 0.95 + 2 * s * 0.95 * k, air = u < land ? Math.sin(PI * u / land) : 0, post = u >= land ? u - land : u + 1 - land, crush = Math.exp(-7 * post) * Math.sin(post * 13 + 0.5);   // leap to the side, land heavy
-    const lead = (sd) => { const on = sd === s; return on ? foot(sd * 1.0 + (x - s * 0.95) * 0 + 0, 0.1, 0, 0, sd * 0.3) : foot(sd * 0.9, 0.1, 0.55 * air, 0.55 * air, sd * 0.3); }; const raise = (sd) => (sd === s ? 1 : 0);
-    const RL = raise(-1) * k + raise(1) * (1 - k), RR = 1 - RL;
-    return { x: x * 1.7, hx: 0.25 * s * k, hy: 0.42 * air - 0.42 * Math.max(0, crush) - 0.1, hrz: -s * (0.24 * k - 0.1), cz: s * (0.34 * k - 0.14), cy: -s * 0.3 * k, nz: s * 0.2 * k, ny: -s * 0.25, st: 1 + 0.14 * air - 0.2 * Math.max(0, crush),
-      hL: [-1.9 - 0.3 * RL, 1.3 + 3.6 * RL, 0.7], hR: [1.9 + 0.3 * RR, 1.3 + 3.6 * RR, 0.7], cL: 0.2, cR: 0.2, fL: lead(-1), fR: lead(1), lid: 1.02, low: 0.2, brow: 0.7, ang: 0.35, look: [-s * 0.4, 0.2], pupil: 0.5, mouth: { open: 0.55 + 0.3 * Math.max(0, crush), wide: 1, smile: 0.9 }, jaw: 0.6 }; },
+  stomps: (t) => { const b = t / BEAT, i = Math.floor(b), u = b - i, s = i % 2 ? 1 : -1, land = 0.62, k = u < land ? smooth(u / land) : 1, x = -s * 0.95 + 2 * s * 0.95 * k, air = u < land ? Math.sin(PI * u / land) : 0, post = u >= land ? u - land : u + 1 - land, crush = 1.3 * Math.exp(-7 * post) * Math.sin(post * 13);   // leap to the side, land heavy
+    const lead = (sd) => { const on = sd === s; return on ? foot(sd * 0.95, 0.1, 0, 0, sd * 0.3) : foot(sd * 0.95, 0.1, 0.55 * air, 0.55 * air, sd * 0.3); }; const raise = (sd) => (sd === s ? 1 : 0);
+    const RL = raise(-1) * k + raise(1) * (1 - k), RR = 1 - RL, kk = 2 * k - 1;   // kk: -1 .. 1, so every beat starts in the pose the last one ended in
+    return { x: x * 1.7, hx: 0.25 * s * kk, hy: 0.42 * air - 0.42 * Math.max(0, crush) - 0.1, hrz: -s * 0.14 * kk, cz: s * 0.24 * kk, cy: -s * 0.3 * kk, nz: s * 0.2 * kk, ny: -s * 0.25 * kk, st: 1 + 0.14 * air - 0.2 * Math.max(0, crush),
+      hL: [-1.9 - 0.3 * RL, 1.3 + 3.6 * RL, 0.7], hR: [1.9 + 0.3 * RR, 1.3 + 3.6 * RR, 0.7], cL: 0.2, cR: 0.2, fL: lead(-1), fR: lead(1), lid: 1.02, low: 0.2, brow: 0.7, ang: 0.35, look: [-s * 0.4 * kk, 0.2], pupil: 0.5, mouth: { open: 0.55 + 0.3 * Math.max(0, crush), wide: 1, smile: 0.9 }, jaw: 0.6 }; },
   spin: (t) => { const b = t / BEAT, s = swing(b, 1.6), w = (i) => Math.sin(PI * b - i * 0.8), go = keys([[0, { r: 0 }], [0.9, { r: 0 }], [1.12, { r: -0.55 }], [1.72, { r: TAU + 0.35 }], [2.0, { r: TAU }]])(t).r, wind = smooth((t - 0.9) / 0.2) * (1 - smooth((t - 1.12) / 0.14)), fast = smooth((t - 1.14) / 0.12) * (1 - smooth((t - 1.6) / 0.2)), wv = 1 - smooth((t - 0.85) / 0.2);
     const hand = (sd) => { const i = sd < 0 ? 0 : 5; return [sd * (2.75 - 1.7 * wind - 0.2 * fast), 3.0 + (0.85 * w(i)) * wv - 1.0 * wind + 1.9 * fast, 0.45 + 0.9 * wind]; };
     return { ry: go, hx: 0.3 * w(2.4) * wv, hy: -0.16 - 0.34 * wind + 0.22 * fast - 0.1 * down(b) * wv, hrz: -0.16 * w(2.4) * wv, cz: 0.3 * w(2) * wv, sz: 0.12 * w(3) * wv, nz: 0.28 * w(2.6) * wv, ny: 0.3 * w(1) * wv - 0.4 * wind, st: 1 - 0.1 * wind + 0.13 * fast, hL: hand(-1), hR: hand(1), poleL: [-0.2, -1, -0.3], poleR: [0.2, -1, -0.3],
@@ -70,7 +70,7 @@ const OUT = {
 let M = null; const FL = [];
 function build(A) {
   const { THREE, scene, PR, makeChar, CH } = A, R = { fx: stage(A), L: lights(A, { spots: 1, points: 1 }) }; const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, ...o });
-  R.mon = makeMonster(A); for (const k in OUT) { CH["t" + k] = makeChar(OUT[k]); scene.add(CH["t" + k].root); }
+  R.mon = makeMonster(A, { ground: G, ground: G }); for (const k in OUT) { CH["t" + k] = makeChar(OUT[k]); scene.add(CH["t" + k].root); }
   const wood = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.userData.nd = "world"; } }); return g; };
   // the judges' table: cloth with a star, three name plates
   const t = new THREE.Group(), cloth = ctex(1024, 256, (g, w, h) => { g.fillStyle = "#d62f4a"; g.fillRect(0, 0, w, h); g.fillStyle = "#ffd84a"; g.fillRect(0, h - 26, w, 12); g.font = "150px Anton"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("JUDGES", w / 2, h / 2 - 4); });
@@ -149,4 +149,4 @@ export function shot(f, A) {
   if (i === 9) { const dk = smooth((t - CUTS[9] - 0.72) / 0.3); S.sunI = 3 - 1.7 * dk; S.grade = { expo: 1.06 - 0.24 * dk, sat: 1.12 - 0.3 * dk, vig: 0.24 + 0.35 * dk }; } if (lean) { const dk = 1 - smooth((u - 2.25) / 0.2); S.sunI = 3 - 1.5 * dk; S.grade = { expo: 1.06 - 0.16 * dk, sat: 1.12 - 0.15 * dk, vig: 0.24 + 0.3 * dk }; }
   S.ov.push(fx.end); return S;
 }
-export const things = () => [M.mon.root, M.table, ...M.bits.map((b) => b.o)]; export const cuts = CUTS;
+export const things = () => [M.mon.root, M.table, ...M.bits.map((b) => b.o)]; export const cuts = [...CUTS, CUTS[10] + 1.15, CUTS[10] + 2.2, HIT];   // HIT: stretched in the air, flat on the next frame, under the ink frame

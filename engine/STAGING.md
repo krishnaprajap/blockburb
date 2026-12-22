@@ -139,7 +139,14 @@ lower vig until the stills' mean luma is ~130, theirs 136; dark only where the s
 - `import { keys, follow, flight, ride, legIK } from "/anim/kit.js";` keys = smooth poses that never pass their values; follow = weight (lag + overshoot, for arms, head, camera);
   flight = a plane/bird on a 3D curve (speed + banking by itself), ride = the same banking for any moving point; legIK = feet stay planted while the hips move.
 - `import { bakeWorld } from "/anim/bake.js";` (3D only) = real physics worked out once, then read in any order. Squash takes 1 frame, never 0.
-- Five worked examples to copy from: `engine/anim/demos/` (1 car arrives + leaves, 2 falling objects, 3 paper planes, 4 a character's jump, 5 a 174-block build). Low camera on the road: `A.camera.near = 1.2`
+- **Acting + cartoon + camera (phase 2, 22 Dec 2026)**, all pure functions of time (options in each file's comments):
+  `/anim/rig.js` = the whole body: `actor(CH.hex).set({ hy, cx, nx, Lx, st, hd, fL, handL ... })`, `perform([[t, pose], ...])` (weight + overshoot on every joint), `gait()` (walks/runs with planted feet), `mixPose`.
+  `/anim/toon.js` = `squash boing elastic take timing` (shock takes, freezes + slow motion) and `stage(A)`: `dust ring debris crack sweat stars glow` (`fx.begin()` first, `S.ov.push(fx.end)` last).
+  `/anim/cine.js` = `film({ blur, impact })` (motion blur on whips only: 7+ samples; ink impact frames), `path cut orbit dollyZoom shake handheld aim`, `lights(A, { spots, points })`.
+  `/anim/monster.js` = `makeMonster(A, { fur, belly, horn, ground })` + `flesh()` (belly, tail, hands trail by themselves); `/anim/cloth.js` = `makeCloak(A)` (hood, folds, the hem follows the feet).
+  An effect needs more sprites than there are = an error that says which number to raise (they are made up front: made on demand, a render that starts mid-video could sort them differently).
+- Worked examples to copy from: `engine/anim/demos/` (1 a car with a character, 2 falling objects, 3 paper planes, 4 a leap that goes wrong, 5 a 174-block build, 6 the talent show, 7 the giant chase, 8 the visitor).
+  With cuts: `export const cuts = [seconds...]`, so the pop test knows a planned cut from a glitch. Low camera on the road: `A.camera.near = 1.2`
   (the grass lies 0.03 under the asphalt; with the default 0.2 the road flickers green).
   A shape whose points you move (ribbon, flag, cloth): `geometry.computeBoundingSphere()` every frame, or see-through layers sort by the first frame that was drawn.
 - 🔴 Frames are drawn in any order: never `gsap.to()` / `Motion.animate()` that plays by itself, never GSAP's `random`. The gate rules (feet, clips, measured surfaces) still apply.

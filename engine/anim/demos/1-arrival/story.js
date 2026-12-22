@@ -45,7 +45,8 @@ export function shot(f, A) {
   const wind = smooth((t - GO + 0.62) / 0.42) * (1 - smooth((t - GO - 0.02) / 0.08)), wheelie = t > GO ? 0.24 * smooth((t - GO) / 0.14) * (1 - smooth((t - GO - 0.45) / 0.35)) : 0, shiver = wind * 0.035 * Math.sin(t * 70), nose = 0.13 * smooth((t - B1 + 0.3) / 0.3) * (1 - smooth((t - B1 - 0.02) / 0.12));
   const len = 1 + 0.1 * Math.min(1, vel(t) / V0) * smooth(2 - t) - 0.16 * nose / 0.13 - boing(t - B1, 0.1, 2.4, 0.22) - 0.13 * wind + (t > GO ? 0.24 * smooth((t - GO) / 0.12) * (1 - smooth((t - GO - 0.5) / 0.5)) : 0), tall = 1 / Math.sqrt(len), look = 0.16 * (smooth((t - 2.75) / 0.18) - 2 * smooth((t - 3.1) / 0.2) + smooth((t - 3.45) / 0.18));
   M.root.position.set(X + xAt(t), 0.01, z(t) + shiver); M.root.rotation.set(0, yaw(t), 0, "YXZ"); { const piv = nose > wheelie ? 4.1 : -4.1, a = nose - wheelie; M.root.rotation.x = a; const back = piv - piv * Math.cos(a); M.root.position.y += Math.abs(piv * Math.sin(a)); M.root.position.z += back; }
-  M.body.scale.set(tall, tall, len); M.body.position.y = heave(t) + 0.5 * boing(t - B1, 0.35, 2.4, 0.25); M.body.rotation.set(pitch(t) - 0.1 * wind, look, roll(t) + 0.35 * look);
+  M.body.scale.set(tall, tall, len); M.body.position.y = heave(t) + 0.5 * boing(t - B1, 0.35, 2.4, 0.25); M.body.rotation.set(pitch(t) * (t > GO ? 0.3 : 1) - 0.1 * wind, look, roll(t) + 0.35 * look);
+  { M.root.updateMatrixWorld(true); const low = new A.THREE.Box3(), b = new A.THREE.Box3(); M.body.traverse((m) => { if (m.isMesh) low.union(b.setFromObject(m, true)); }); M.body.position.y += Math.max(0, 0.12 - low.min.y); }   // the tail squats onto the road, never into it
   for (const w of M.wheels) w.rotation.x = s(t) / 1.25;
   const blink = [2.62, 3.62].some((q) => t > q && t < q + 0.1); M.body.traverse((m) => { if (m.isSpotLight) m.visible = true, m.intensity = blink ? 8 : 260; }); const b = brake(t).on; for (const m of M.red) m.emissiveIntensity = b; M.glow.intensity = b * 26;
   H.actor(M.root);

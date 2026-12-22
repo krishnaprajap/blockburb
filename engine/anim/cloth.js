@@ -19,7 +19,7 @@ export function makeCloak({ scene }, { color = "#262a40", rows = 26, cols = 72, 
         const knee = front * ss((k - 0.42) / 0.3) * (0.8 * Math.max(0, kick * -Math.tanh(X * 2.4)) * Math.min(1, speed)), flap = back * (1.1 - 0.5 * front) * 1.0 * (1 + 0.14 * Math.sin(t * 5.2 - k * 4)), split = open * front * ss((k - 0.15) / 0.4);
         a[q++] = X * w + Math.sign(X || 1) * split * 0.8 * (1 - Math.min(1, Math.abs(X) / rx)); a[q++] = yy + 0.07 * dn * dn * Math.sin(th * 5 + t * 1.3) + 0.12 * Math.max(0, -flap) * (1 - front) * dn; let zz = Z * w + knee + flap + lean * (1 - k) * 4.2; if (co > 0 && k > 0.5) { let need = 0; for (const f of feet) need = Math.max(need, (Math.max(0, f.z || 0) + 1.32 - zz) * ss((1.15 - Math.abs(X - f.x)) / 0.55)); zz += Math.max(0, need) * ss((k - 0.5) / 0.32) * ss(co * 3); }   // a shoe never comes through: the hem is pushed out ahead of it
         a[q++] = zz; } }
-    P.needsUpdate = true; g.computeVertexNormals(); const hz = lean * 4.6, dr = 1 - hd;   // the hood slides off: over the top, down onto the shoulders
+    P.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); const hz = lean * 4.6, dr = 1 - hd;   // the hood slides off: over the top, down onto the shoulders
     hood.position.set(0, 4.72 - crouch - 0.62 * dr, hz - 0.02 - 0.86 * dr); hood.rotation.set(nod - 1.5 * dr, look, 0, "YXZ"); hood.scale.set(1 + 0.12 * dr, 1 - 0.42 * dr, 1 - 0.3 * dr); voidM.position.set(0, 4.7 - crouch, hz - 0.02); voidM.rotation.set(nod, look, 0, "YXZ"); voidM.visible = dark > 0.5; clasp.position.set(0, 3.86 - crouch, hz + 1.04 - 0.2 * open);
     root.updateMatrixWorld(true); return K; };
   return K;

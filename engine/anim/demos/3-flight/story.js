@@ -49,3 +49,4 @@ export function shot(f, A) {
   return S;
 }
 export const things = () => M.planes.flatMap((p) => [p.g, p.rib]);   // for engine/anim/stress.mjs
+export const cuts = [CUT1, CUT2];
