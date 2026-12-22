@@ -40,6 +40,17 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 
 ## Cards (newest first)
 
+### ep30-spare-parts
+status: script only, waiting for the owner's OK, 50-60 s
+premise: A boy too scared to win a bike by jumping off the world's highest diving board builds one from what three frightened heroes pay him to stay in front of them.
+opening: "I'm not scared. I'm thinking."
+conflict: Milo wants a bike without jumping; the heroes need him to stay first in line, or they are next. [compete]
+structure: hook-image > personal-stake > goal > plan > escalation > reveal > all-in > hero-acts > callbacks
+roles: narrator=boy, strongman, stuntman, diving champion, cleaner, fans, friends
+twist: He builds the bike so he never has to jump, and jumps so he can keep it. [none]
+ending: He overtakes the friends he always ran behind: "Wait for us!" "I can't! No brakes!" [callbacks]
+source: town/episodes/ep30-spare-parts/script.md
+
 ### test-late-brother
 status: rejected by the owner (test script, 22 Dec 2026), 15-30 s
 premise: A man who is late for everything survives because the disasters are always on time, until he promises to be punctual for his wedding.

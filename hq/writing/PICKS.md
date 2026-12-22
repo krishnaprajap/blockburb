@@ -27,7 +27,7 @@ Approved as first written: 0 of 4.
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
-## 22 Dec 2026 · *Spare Parts*, last three points · chosen: waiting for the owner
+## 22 Dec 2026 · *Spare Parts*, last three points · PITCH APPROVED (22 Dec 2026) -> full script: `town/episodes/ep30-spare-parts/script.md`, waiting for the owner's verdict
 Same story as the section below, with three changes.
 **Why he rides:** the bike is made of three famous people's things, their names on them. He rolls the front wheel onto the first step and the fans see it: "That's HIS BARBELL!" A hundred hands reach for a souvenir. Down the stairs he gets home and the bike doesn't; drop it in the lake and the same people get it. If he lets go of it, it's gone. (Replaces "the barbell is too wide".)
 **The bike:** a penny-farthing. The show-off barbell has giant plates and small ones: big one in front, small one behind. A crutch is already shaped like a fork: one holds each wheel. The bar = handlebars (far too wide), helmet = seat, medals = pedals fixed straight on the front wheel like a toddler's tricycle (no chain needed), one medal = bell. Test lap round the cleaner's bucket: it works, he laughs, he stops by hitting the railing. No brakes.
