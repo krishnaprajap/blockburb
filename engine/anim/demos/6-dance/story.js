@@ -111,7 +111,7 @@ export function shot(f, A) {
     const desk = scared && u >= 1.15, sl0 = smooth((u - 1.38) / 0.5); if (desk) { const X0 = X + JX.tdad; q.handL = [X0 + 1.95, 3.5, JZ + 0.62]; q.handR = [X0 - 1.95 - 2.6 * (1 - sl0), 3.5, JZ + 0.62]; }
     a.set({ x: X + JX[k] + (fin ? (k === "tmom" ? 2.6 : -6.6) : 0), y: G + ht * 0.8 + (fin ? 0.35 * Math.abs(Math.sin(PI * b)) : 0), z: fin ? -10.5 : JZ + 2.2, ry: fin ? 0 : PI, ...q, face: faceN, blink: H.blink(k.length * 9) }); }
   // ---- the cards: in the fist, facing the monster
-  M.cards.forEach((c, k) => { const who = ["tmom", "grandpa", "tdad", "tdad"][k], zero = k === 3, on = (i === 8 && !zero) || (i === 10 && (zero ? u > 1.15 : k === 2)); c.visible = on; if (!on) return; const a = actor(CH[who]), h = a.hand(k === 2 && i === 10 ? "L" : "R"), at = zero ? ZERO - 0.35 : CARD[k], g = elastic(t - at + 0.05, 0, 1, 2.6, 0.26);
+  M.cards.forEach((c, k) => { const who = ["tmom", "grandpa", "tdad", "tdad"][k], zero = k === 3, on = (i === 8 && !zero) || (i === 10 && u < 2.2 && (zero ? u > 1.15 : k === 2)); c.visible = on; if (!on) return; const a = actor(CH[who]), h = a.hand(k === 2 && i === 10 ? "L" : "R"), at = zero ? ZERO - 0.35 : CARD[k], g = elastic(t - at + 0.05, 0, 1, 2.6, 0.26);
     c.position.set(h[0], h[1] - 0.1, h[2] - 0.35); c.rotation.set(0, PI, (zero ? -0.05 : 0.05) + 0.5 * (1 - g)); c.scale.setScalar(i === 10 ? 0.86 : 1); c.children[1].visible = true;
     if (i === 10 && u >= 1.15) { const s0 = smooth((u - 1.38) / 0.5), j = elastic(u - 1.88, 0, 1, 3, 0.25); c.position.set(X + JX.tdad + (zero ? -0.86 - 2.6 * (1 - s0) : 0.86), 2.72 + G - 0.65 * 0.86, JZ + 0.3); c.rotation.set(-0.06, PI, zero ? 0.05 * (1 - j) * s0 : 0); c.children[1].visible = false; c.visible = true; }   // he slides the 0 over
     H.actor(c); });
@@ -124,23 +124,23 @@ export function shot(f, A) {
   // ---- dust, cracks, sweat
   if (i === 2) STOMP.forEach(([h], k) => { const s = k % 2 ? 1 : -1; fx.dust(t - h, [X + s * 3.2, G, Z0 + 0.6], { size: 1.1, n: 10, seed: k, life: 0.55 }); fx.ring(t - h, [X + s * 3.2, G, Z0 + 0.4], { size: 5, life: 0.3, op: 0.6 }); });
   if (i === 5) { fx.dust(t - AIR0, [X, G, Z0], { size: 1.7, n: 16, life: 0.6 }); } if (i === 6 || i === 7) { fx.crack(t - HIT, [X, G, Z0 + 0.4], { size: 15, op: 0.85 }); fx.dust(t - HIT, [X, G, Z0 + 0.3], { size: 2.5, n: 22, life: 0.95, up: 1.5 }); fx.ring(t - HIT, [X, G, Z0], { size: 17, life: 0.42 }); fx.debris(t - HIT, [X, G, Z0 + 0.5], { n: 20, size: 0.42, speed: 12, from: 3.4 }); }
-  if (i === 10 && u < 2.2) fx.sweat(u - 0.35, actor(CH.tdad).head().map((v, q) => v + (q === 1 ? 0.5 : 0)), { every: 0.7, n: 2, size: 0.42 });
+  if (i === 10 && u >= 1.15 && u < 2.2) fx.sweat(u - 0.35, actor(CH.tdad).head().map((v, q) => v + (q === 1 ? 0.5 : 0)), { every: 0.7, n: 2, size: 0.42 });
   // ---- camera
   const c0 = (a) => path(a)(u), hh = handheld(t, 0.7), fx1 = 0.55 * ((p.x || 0) + 2 * (p.hx || 0));
   const V = [
     () => c0([[0, { pos: [X - 1.4, 3.4, 3.0], look: [X, 8.0, Z0], fov: 33 }], [1.42, { pos: [X - 0.8, 3.6, 0.9], look: [X, 8.2, Z0], fov: 33 }], [1.62, { pos: [X - 0.5, 4.6, 1.6], look: [X, 7.9, Z0], fov: 38, roll: 0.03 }], [2, { pos: [X - 0.45, 4.7, 1.3], look: [X, 7.9, Z0], fov: 38, roll: 0.035 }]]),
-    () => c0([[0, { pos: [X - 8.5, 3.0, 10.5], look: [X, 5.0, Z0], fov: 46 }], [2, { pos: [X + 5.5, 2.4, 9], look: [X, 5.1, Z0], fov: 46 }]]),
-    () => c0([[0, { pos: [X + 1.5, 1.1, 9.5], look: [X, 5.4, Z0], fov: 56, roll: -0.03 }], [2, { pos: [X - 1.0, 1.4, 6.5], look: [X, 5.6, Z0], fov: 58, roll: 0.03 }]]),
-    () => c0([[0, { pos: [X + 9, 8.5, 8], look: [X, 5.3, Z0], fov: 46 }], [1, { pos: [X + 3, 5.2, 9.5], look: [X, 5.4, Z0], fov: 46 }], [2, { pos: [X - 7.5, 2.6, 6.5], look: [X, 5.6, Z0], fov: 48 }]]),
+    () => c0([[0, { pos: [X - 8.5, 3.0, 10.5], look: [X, 5.2, Z0], fov: 51 }], [2, { pos: [X + 5.5, 2.4, 9], look: [X, 5.3, Z0], fov: 53 }]]),
+    () => c0([[0, { pos: [X + 1.5, 1.1, 10.5], look: [X, 6.4, Z0], fov: 66, roll: -0.03 }], [2, { pos: [X - 1.0, 1.4, 8.5], look: [X, 6.6, Z0], fov: 68, roll: 0.03 }]]),
+    () => c0([[0, { pos: [X + 9, 8.5, 8], look: [X, 5.3, Z0], fov: 52 }], [1, { pos: [X + 3, 5.2, 9.5], look: [X, 5.4, Z0], fov: 54 }], [2, { pos: [X - 7.5, 2.6, 7.5], look: [X, 5.7, Z0], fov: 56 }]]),
     () => c0([[0, { pos: [X - 2.5, 3.0, 10.5], look: [X, 5.0, Z0], fov: 46 }], [1.5, { pos: [X - 0.6, 3.4, 7], look: [X, 5.1, Z0], fov: 46 }]]),
-    () => { const y = follow((q) => lift(q + CUTS[5]), { seconds: 2, f: 2.6, z: 0.8, r: 0.1 }); M.cy ??= y; const cy = M.cy(u), a = smooth((u - 0.5) / 0.5); return { pos: [X + 1.5 - 1.5 * a, 1.6 + cy * 1.0, 10.5 - 3.0 * a], look: [X, 4.4 + cy * 1.02 + 0.9 * a, Z0], fov: 48 - 4 * a, roll: 0.05 * a }; },
-    () => c0([[0, { pos: [X, 2.0, 12], look: [X, 5.0, Z0], fov: 50 }], [0.5, { pos: [X, 1.8, 11.4], look: [X, 4.6, Z0], fov: 50 }], [1.7, { pos: [X + 1.0, 2.8, 8.4], look: [X, 5.6, Z0], fov: 48 }]]),
+    () => { const y = follow((q) => lift(q + CUTS[5]), { seconds: 2, f: 2.6, z: 0.8, r: 0.1 }); M.cy ??= y; const cy = M.cy(u), a = smooth((u - 0.5) / 0.5); return { pos: [X + 1.5 - 1.5 * a, 1.6 + cy * 1.0, 10.5 - 3.0 * a], look: [X, 4.4 + cy * 1.02 + 0.9 * a, Z0], fov: 50 + 12 * a, roll: 0.05 * a }; },
+    () => c0([[0, { pos: [X, 2.0, 12], look: [X, 5.0, Z0], fov: 50 }], [0.5, { pos: [X, 1.8, 11.4], look: [X, 4.6, Z0], fov: 50 }], [1.7, { pos: [X + 1.0, 2.8, 8.8], look: [X, 6.0, Z0], fov: 60 }]]),
     () => c0([[0, { pos: [X + 0.6, 6.2, 3.4], look: [X - 0.3, 7.7, Z0], fov: 41 }], [1.1, { pos: [X + 0.5, 6.4, 2.4], look: [X - 0.3, 7.8, Z0], fov: 40 }]]),
-    () => { const g = keys([[0, { x: 4.1 }], [0.42, { x: 4.1 }], [0.6, { x: 0 }], [0.95, { x: 0 }], [1.13, { x: -4.1 }], [2.5, { x: -4.1 }]])(u).x, z2 = smooth((u - 1.85) / 0.12); return { pos: [X + g * 0.9 + 0.3, 5.0, 0.4 + 1.3 * z2 + 0.25 * u], look: [X + g + -0.95, 5.45, JZ + 2], fov: 50 - 2 * z2 }; },
+    () => { const g = keys([[0, { x: JX.tmom }], [0.42, { x: JX.tmom }], [0.6, { x: 0 }], [0.95, { x: 0 }], [1.13, { x: JX.tdad }], [2.5, { x: JX.tdad }]])(u).x, z2 = smooth((u - 1.85) / 0.12); return { pos: [X + g * 0.9 + 0.3, 5.0, 0.4 + 1.3 * z2 + 0.25 * u], look: [X + g + -0.95, 5.45, JZ + 2], fov: 50 + 3 * z2 }; },
     () => c0([[0, { pos: [X + 0.3, 6.6, 1.6], look: [X + 0.1, 7.7, Z0], fov: 38 }], [1.5, { pos: [X + 0.1, 5.4, -0.6], look: [X, 7.9, Z0], fov: 37 }]]),
-    () => { const D0 = X + JX.tdad; if (u < 1.15) { const k = smooth(u / 0.9); return { pos: [D0 - 2.0 + 0.2 * k, 5.2 - 0.3 * k, 18.2 - 0.9 * k], look: [D0 + 0.1, 7.0, 5], fov: 50 }; }   // over Dad's shoulder: how big it is
-      if (u < 2.2) return { pos: [D0 + 0.2, 6.3 - 0.3 * (u - 1.15), 5.4 + 0.5 * (u - 1.15)], look: [D0, 4.85, JZ + 2], fov: 58 };   // what it sees: Dad, a 1, and an idea
-      const k = smooth((u - 2.2) / 0.5); return { pos: [D0 + 1.5, 4.9, 15.9 - 0.8 * k], look: [D0 + 0.1, 7.6, 5], fov: 46 }; },
+    () => { const D0 = X + JX.tdad; if (u < 1.15) { const k = smooth(u / 0.9); return { pos: [D0 - 3.1 + 0.2 * k, 5.4 - 0.3 * k, 18.2 - 0.9 * k], look: [D0 + 0.3, 7.0, 5], fov: 54 }; }   // over Dad's shoulder: how big it is
+      if (u < 2.2) return { pos: [D0 + 0.2, 6.3 - 0.3 * (u - 1.15), 5.4 + 0.5 * (u - 1.15)], look: [D0, 4.85, JZ + 2], fov: 66 };   // what it sees: Dad, a 1, and an idea
+      const k = smooth((u - 2.2) / 0.5); return { pos: [D0 + 1.5, 6.1, 15.9 - 0.8 * k], look: [D0 + 0.1, 8.0, 5], fov: 50 }; },
     () => c0([[0, { pos: [X, 5.4, 6], look: [X, 5.4, -4], fov: 54 }], [0.4, { pos: [X + 0.5, 3.4, 11.5], look: [X + fx1, 5.6, -4], fov: 57 }], [3, { pos: [X - 3.5, 3.0, 11], look: [X + fx1, 5.8, -4], fov: 55, roll: -0.03 }]]),
   ];
   aim(S, V[i](), camera, [hh, shake(t, HITS.map(([h, k]) => [h, k * (h === HIT ? 0.75 : 0.42)]))]);
