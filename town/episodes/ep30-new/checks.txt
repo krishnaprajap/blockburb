@@ -7,3 +7,4 @@
 nosay "update"            # EU format (owner, 3 Dec 2026): no spoken update line
 star edad 0               # frame 0: the reacting face
 star prop:monster 0    # frame 0: the strange thing
+nopost "lonely|crying|forty years|40 years"   # the twist stays in the video

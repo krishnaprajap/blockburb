@@ -1,2 +1,2 @@
-audio no voice.wav (run voice.py on the owner's voice first)
-1 problems
+note: mix -16.71 LUFS -> gain +2.71 dB; final -14.01 LUFS, true peak -1.20 dBTP, limiter max GR -0.69 dB, 0.2% of the time over 0.5 dB, largest gain step 0.001 dB
+0 problems

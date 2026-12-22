@@ -10,7 +10,7 @@ import numpy as np
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, colored, fades, phase, modal, pan, place, make_ir, convolve_st, write_wav
 from music import bed, in_key, gated_db, downbeats   # the channel's music library
 
-NF = 600; DUR = NF / 30.0; N = ns(DUR); F = lambda f: f / 30.0; R = rng(13)   # NF = episode.json "frames"
+NF = 620; DUR = NF / 30.0; N = ns(DUR); F = lambda f: f / 30.0; R = rng(13)   # NF = episode.json "frames"
 mid = lambda m: 440.0 * 2 ** ((m - 69) / 12)
 mus = np.zeros((2, N)); sfx = np.zeros((2, N))
 def M(x, t, g=1.0, p=0.0):   # a synth sting into the music stem at t seconds
@@ -34,7 +34,7 @@ def glock(m, a=1.0): f = mid(m); return a * fades(modal(1.2, [(f, 1, 0.6), (f * 
 # Where the track plays, in video seconds. Example (v1.03): from frame 0 to just after a line ends, silent for the sad beat,
 # back on its first downbeat with the next big line: [(0.0, 16.34), (21.08, DUR)]. One stretch = [(0.0, DUR)].
 TRACK = "numbers"   # the song that suits THIS script (README: mood + sections by bar); say which + why in script.md
-music_bed = bed(DUR, [(0.0, DUR)], TRACK)
+music_bed = bed(DUR, [(0.0, 8.0), (332 / 30, DUR)], TRACK)   # stops for "Dad froze", back on its downbeat with "And waved back."
 # optional stings, ONLY where music_bed is silent (keys clash otherwise), e.g. a lone sad piano:
 #   for t, m in [(16.5, 57), (16.5, 64), (17.2, 60)]: M(piano(m, 0.4, 2.2), t, p=-0.1)
 if np.abs(mus).max() > 0:
@@ -89,10 +89,15 @@ def crash(a=1.0):   # roof + ceiling breaking: big hit, wood crack, plaster rubb
 def bedthump(a=1.0): t = tt(0.5); return a * (np.sin(phase(75 * (1 + 0.3 * np.exp(-t / 0.03)))) * np.exp(-t / 0.12) + 0.3 * lp(R.standard_normal(len(t)), 400) * np.exp(-t / 0.08))
 
 # ---------------------------------------------------------------- cues (frame numbers)
-# FRAME 0 needs a sound hit in the first 0.5 s (hook rule), e.g. a whistle into a crunch:
-S(whistle(1800, 900, 0.2, 0.25), 0); S(crunch(1.0), 5)
-# pitched SFX over the music: S(ding(0.25, in_key(1568, F(404), music_bed)), 404)
-S(ding(0.35, in_key(1397, F(NF - 28), music_bed)), NF - 28)   # end card
+S(thunk(1.0, 50, 0.9), 0); S(whoosh(0.4, 200, 1800, 0.7), 1, 1.0, 0.2)            # frame 0: the giant's stomp + its arm swings
+S(whoosh(0.22, 500, 2600, 0.3), 78); S(whoosh(0.22, 500, 2600, 0.3), 92)            # Dad waves
+for f, g in [(156, 0.6), (170, 0.8), (184, 1.0), (196, 1.0)]: S(thunk(g, 46, 0.8), f); S(puff(0.4 * g), f + 1)   # its steps
+S(tick(0.6), 243); S(squeak(0.35, 0.25), 246)                                      # Dad freezes
+S(creak(0.55, 1.4), 276); S(whoosh(0.9, 150, 900, 0.5), 288, 1.0, 0.2)             # the hand goes up
+S(boing(0.5, 230), 333); S(ding(0.3, in_key(1397, F(340), music_bed)), 340)        # the little wave
+for k, f in enumerate([386, 394, 401, 409, 417, 428, 440, 450]): S(drop(0.3), f, 1.0, 0.3 * (-1) ** k)   # tears
+S(ding(0.35, in_key(1568, F(490), music_bed)), 490); S(cymbal(0.5), 531); S(kick(0.8), 531)          # Sunday / the dance battle
+S(whistle(620, 300, 0.55, 0.35), 594)                                              # "never won"
 
 mus = mus[:, :N]; sfx = sfx[:, :N]
 write_wav("work/music.wav", mus / (np.abs(mus).max() + 1e-9) * 0.8)

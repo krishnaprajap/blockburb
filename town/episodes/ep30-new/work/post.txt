@@ -1,2 +1,2 @@
-note: no post.md yet (write the post pack, then run: python3 engine/postcheck.py <episode>)
+note: title 27 characters: "My Dad Waved at the Monster"
 0 problems
