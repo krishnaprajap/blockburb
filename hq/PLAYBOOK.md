@@ -1,6 +1,8 @@
 # PLAYBOOK: the owner's viral script playbook (7 Dec 2026)
+> **REFERENCE ONLY since 22 Dec 2026 (owner).** Nothing in this file is a rule for new scripts any more, whatever its wording says. The one authority on ideas, hooks, structure, narrator and endings is `hq/writing/GUIDE.md`.
+> Kept for: the owner's playbook of 7 Dec 2026, word for word.
 
-**Read this before pitching ideas, outlining or writing ANY episode.** CLAUDE.md GO VIRAL rule 11 and `.claude/skills/blockburb/SKILL.md` point here.
+(Until 22 Dec 2026 this was required reading before every script.)
 Below the line is the owner's playbook, word for word. The source is `blockburb_viral_script_playbook_fresh_scripts_for_claude.md`; the .docx
 "Original Blockburb Viral Script Strategy" has the same text. This header is what I checked against the repo on 7 Dec 2026.
 **Where this header and the playbook disagree, the header wins. Where the gate disagrees with either one, the gate wins.**

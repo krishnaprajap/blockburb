@@ -1,4 +1,6 @@
 # 8 viral blocky story reels: what they do (owner's zip, 6 Dec 2026)
+> **REFERENCE ONLY since 22 Dec 2026 (owner).** Nothing in this file is a rule for new scripts any more, whatever its wording says. The one authority on ideas, hooks, structure, narrator and endings is `hq/writing/GUIDE.md`.
+> Kept for: the measurements. The picture lessons live in `hq/STYLE-GUIDE.md`.
 
 Reels: rearend_stories (Words), stickman.deadzone x3 (Soulmate = Death, Russian crush, Headphones), craftee_films x2 (Zombie bridge bus, Moon),
 goopie.yt (Aura farming), blackbunnystudioss (Reincarnated in a superpower world). Transcribed (whisper) + frames checked. Inspiration only: never copy a story, character or look.

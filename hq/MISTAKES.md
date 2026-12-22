@@ -125,23 +125,25 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 **🔴 E5.** A story.js that failed to load (a duplicate name, `geo`, TOWN-TEST 1) made main.js quietly draw the old v1.01 story, and every later check passed on those wrong frames (the video check compares the video with frames/). Fix: `render.mjs` (stills + the PC render) re-imports `/ep/story.js` once the page is ready and stops with "STORY DID NOT LOAD" when the episode's story.js fails.
 
 ## 🔴 F. HOOKS (views)
+**(22 Dec 2026: these stay as history + the frame-0 rules. How stories are written: only `hq/writing/GUIDE.md`. The hook test, the 95+ scores, "every script opens with a plain fact" and the STORY/PROCESS boxes below are retired as rules.
+The newest mistake: I turned one hit into a template (Ep25-29 = Ep24 again) and scored my own scripts 95+; those scores predicted nothing.)**
 **🔴 F1. v1.02 got 21.7% stayed-to-watch (v1.01: 60.7%).**
 - Why: frame 0 was a calm two-shot with number tags, and the voice opened with "If your...".
 - Fix: niche research (`eu/research-2026-12-03.md`) and the GO VIRAL rules in CLAUDE.md.
-- Rule: **frame 0 = the strange thing already happening. Every new script passes the HOOK TEST 3/3 (owner, 10 Dec 2026, CLAUDE.md Scores; it replaced hookscore 95+, see F4). Never hand over a weak hook; say where it is weak.**
+- Rule: **frame 0 = the strange thing already happening. Never hand over a weak opening; say where it is weak.**
 **🔴 F2. v1.04 (You Laugh, You Lose, Part 1) got 1.4K views (v1.03: 6.5K in 24 h). My mistakes:**
 - I trusted hookscore's 96 for a riddle ("You laughed? You lost your powers. All 300."): a stranger can't tell who, what or why. hookscore doesn't predict our results (`hq/ANALYTICS.md`, "v1.04 flop").
 - I knew frame 0 broke the v1.03 lesson (five small things, no big face) and wrote it in post.md as a risk instead of fixing it.
 - The hook's question was never answered (cliffhanger), the ending switched to a second story (clock + monster), and the premise line played over an empty clock tower.
 - Fix: hookcheck "hook first sentence is a question / condition" (planted in the selftest; it flags exactly v1.02 + v1.04). CLAUDE.md GO VIRAL point 7.
-- Rule: **open with the strange thing as a plain fact; frame 0 = ONE idea, big; the picture shows what the voice says; every video pays off its own question; a risk I can name before posting gets fixed, never noted.**
+- Rule: **never lose a cold viewer; frame 0 = ONE idea, big; the picture shows what the voice says; every video pays off its own question; a risk I can name before posting gets fixed, never noted.**
 **🔴 F3. TOWN Ep05 (Mom's Battery) got 65.6% stayed-to-watch, our best, but 34.4% still swiped (owner wants 90%, 10 Dec 2026).**
 - Why: frame 0 = Mom asleep at the table (eyes shut, still). Her 1% battery, the whole premise, was not on screen (its overlay projected off the top
   of the frame); the script said "1% blinking" and nothing checked it. The voice spent 2 s on the world rule; "Mom's almost dead" came at 5 s. One shot for 3+ s.
 - Fix: the 2-SECOND TEST (`hq/script-school/PROCESS.md`, CLAUDE.md GO VIRAL 13) + clipcheck's `star` rule (frame 0's strange thing + reacting face: in frame,
   big, not under the hook text or the app UI, eyes open; required from TOWN ep06; planted in the selftest; on Ep05 it flags both problems).
   Also fixed: clipcheck never saw the expressions of a cast the episode builds itself (TOWN), so `noexpr` was blind to them.
-- Rule: **every script carries its 2-second package; frame 0 shows the strange thing itself + a face reacting with open eyes; the gate proves it.**
+- Rule: **frame 0 shows the story's strongest image itself, on screen and big; a face in it has open eyes; the gate proves it.**
 **🔴 F4. The owner, 10 Dec 2026: "yours feels very boring, AI-ish, not entertaining; other people's scripts are on another level."**
 - Why: I wrote from titles + view counts and graded myself with hookscore, which rewards "you", curiosity words and riddles. Transcribed, the
   42 viral hits score a median 39 on it (none reaches 65), while our flop v1.04 scored 96. Our takes ran 2.9 words/s in choppy 4-5-word
@@ -149,8 +151,7 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 - Fix: the viral bank (`.\research.cmd`, `hq/script-school/outliers.md` VIRAL BANK + WHAT THE 42 HITS SAY), the HOOK TEST in place of hookscore
   (CLAUDE.md Scores; hookcheck: no "?" in the first 5 s + 3.4+ words/s from TOWN ep07 / EU v1.05, both planted in the selftest),
   200-220 words at ElevenLabs speed 1.15, and the PROCESS pre-flight boxes "Real scripts first", "Proofs that earn their place", "Entertainment pass".
-- Rule: **read the closest real hits before outlining; judge a script by what the hits do, never by a score I can game; every beat is a laugh,
-  a gasp or an ache.**
+- Rule: **never judge a script by a score I can game: compare full drafts with each other.**
 - Story (owner, same day: "the storyline is on another level; ours is very plain"): 5 of our 6 TOWN twists were one engine, a family member
   secretly suffering for Hex, inside one house. The hits run a town-sized rule, a goal the town shares, a hero who acts and a twist that reframes
   the world. Fix: `hq/script-school/STORY.md` + the PROCESS "Story pass" box + the TOWN Twist score line.
@@ -158,7 +159,7 @@ Still look at every sheet yourself (captions are burned in, UI zones drawn in re
 **🔴 F5. A "unique" script the owner found already on YouTube (TOWN Ep07 We Live in a Piñata, 12 Dec 2026).**
 - Why: I scored uniqueness 96 without searching YouTube for the exact premise ("in this town we live in a piñata"); the "we live inside a ___" frame is
   crowded (a toilet, a volcano, a giant, a giant's hand, bunkers, a box).
-- Rule: **before a uniqueness score, search YouTube for "in this town" + the exact premise noun (and "we live in a ___"); any hit with the same premise = not unique, whatever the twist.
+- Rule: **before pitching a premise, search YouTube for "in this town" + the exact premise noun (and "we live in a ___"); any hit with the same premise = not unique, whatever the twist.
   Say what was searched in the hand-over line. A web search that finds nothing is not proof: say so, and the owner's YouTube check wins.**
 - 20 Dec 2026, again: 3 pitches (Piggy Bank, Instructions, Recess) passed a web search and were ALL already on YouTube (the Piggy Bank's line 1 word for word).
   Fix: **`python3 engine/research/ytcheck.py "in this town <premise>" ...`** reads YouTube's own search page (free, no key, no vidIQ credits; it found all 7
@@ -231,6 +232,6 @@ Patch's pointing arm; a lower camera hid the landing behind a plant. After every
 **🔴 J3. A promise never kept: You Laugh, You Lose said "Part 1 of 3"; Parts 2-3 were never made.** 99% of viewers are new: parts lose them.
 - Fix: rule 9 (no parts) is now checked in the post pack too ("Part 2", "1 of 3", "next part" = RED); the posted text is fixed (`hq/METADATA-FIXES.md`).
 **🔴 J4. Kept making the weakest format.** 9 of 16 Shorts were 50-60 s "strange rule" statements (avg 1.9K views) while the 17-29 s loops averaged 5.6K.
-- Fix: CLAUDE.md rule 17: two formats only (LONG + LOOP, `town/FORMAT-LOOP.md`); the gate checks `"format": "loop"`. Every pitch names its format.
+- Fix then: two formats only (20-22 Dec 2026). Now: length follows the story (CLAUDE.md rule 9); what was weak was the "strange rule" statement without escalation, not the minute.
 **🔴 J5. Pinned questions nobody answers (~1 comment per 1,000 views).** "Did you spot it…?" asks for effort.
 - Fix: the pinned comment = a one-tap choice ("Ketchup or mayo?"), written with the script; postcheck checks it.

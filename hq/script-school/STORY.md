@@ -1,4 +1,7 @@
 # STORY: how the viral "In this town" stories are built (owner, 10 Dec 2026: "the storyline is on another level; ours is plain")
+> **REFERENCE ONLY since 22 Dec 2026 (owner).** Nothing in this file is a rule for new scripts any more, whatever its wording says. The one authority on ideas, hooks, structure, narrator and endings is `hq/writing/GUIDE.md`.
+> Kept for: a record of what 37 reels of ONE other channel did. Building from it made our scripts look like theirs, then like each other.
+
 Binding from TOWN Ep07 (and EU v1.05). Source: all 37 goopie.yt reels read in full (`viral/local/`, ~500K views each) + the 42 hits (`outliers.md`).
 `outliers.md` has HOW they write a line; this file is WHAT story they tell. Patterns only: never their worlds, twists, characters or lines.
 **Everything learned from the reels, in one place:** the story = this file; the formula + the line craft = `outliers.md` ("GOOPIE.YT: THE HOUSE FORMULA",

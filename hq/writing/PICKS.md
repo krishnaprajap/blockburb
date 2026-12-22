@@ -1,0 +1,83 @@
+# Picks: ideas weighed, scripts chosen (newest first)
+
+For every new script (`GUIDE.md` step 8): the premises in a few words each, the three finalists, which one won and why, its biggest weakness, and any habit from section 3 it uses on purpose.
+Rejected ideas stay here so they don't come back dressed as new ones. The owner's writing notes go in here too, word for word.
+Older notes (3-22 Dec 2026): the log at the bottom of `hq/script-school/PROCESS.md`.
+
+## Owner's notes
+- 22 Dec 2026 | the overhaul | "The new system must not force: 'In this town' openings, a dad or mom in every story, a particular story structure, emotional endings, a fixed number of twists, a particular genre. Every story must find its own structure."
+- 22 Dec 2026 | the overhaul | "Hex must NOT be the default narrator or a mandatory character. Choose the narrator based on what makes each story strongest."
+- 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
+- 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
+
+## 22 Dec 2026 · test script for the new guide · chosen: "My Brother Was on Time Once" (NOT approved, NOT recorded)
+**Premises weighed** (YouTube checked with `ytcheck.py`, titles only: it can miss things)
+1. A man survives because he is late for everything, then promises to be punctual for his wedding. **Finalist.** The broad idea "being late saved my life" exists as true-story Shorts; this story wasn't found.
+2. A couple's car is in free fall and he still says it's a shortcut. **Finalist.** No match found.
+3. A bored goalkeeper has built a house in his own goal. **Finalist.** Sleepy-goalkeeper Shorts exist; the house and its ending weren't found.
+4. The world's greatest detective declares a living man murdered; he is never wrong, so he comes back to fix that. Best ending of the rest, but the "dead man talks back to the detective" skit exists.
+5. Death waits thirty years for a man to finish a phone call. Taken ("Even Death Is Stuck on Hold").
+6. An alien invasion is stopped by a receptionist. Taken in part (aliens put on hold).
+7. A lie about a dead goldfish grows into a state funeral, and the fish ends up running the school. Taken in part (a goldfish runs a school and gives detention).
+8. A burglar walks into a stranger's surprise party and keeps the man's life. The party half is taken several times.
+9. A reporter live from "the quietest town" never looks behind him. One joke, seen before.
+10. Two polite men hold one door for each other for forty years; a child walks through. Lovely last line, no pictures until then.
+11. A babysitter hired for two children has put three to bed. Too close to our own doubles (`eu-option-found-you`, `ep02-1111-rule`).
+12. Bank robbers jump into a car in the middle of a driving test. Good engine, but one location gag at a time; a known film scene is near it.
+13. Everyone in the bakery street is an undercover spy, until a real customer comes in. Needs too much explaining for its length.
+14. The man paid to be the unhappy "before" picture falls in love. Jokes about bodies.
+15. An extra gives acting notes to a real monster. Slides back to "the monster is nice".
+16. A pizza must reach the moon in thirty minutes; wrong moon. All in the last two words.
+17. A dog is on trial and his lawyer is a cat. Talky, and we have no animals to act it.
+18. The hide-and-seek final is in its ninth year; nobody told the last player. Ends sad, nothing to escalate.
+19. Two neighbours trim their hedges into bigger and bigger beasts. No ending worth the build.
+20. A villain's helper works his last day and lets the hero in. Two people talking.
+
+**The two that lost, in full**
+
+*My Husband Says It's a Shortcut* (narrator: his wife; the car is falling the whole time)
+> My husband says it's a shortcut. We left the road about a minute ago. I told him to ask somebody. A man with a parachute waved a map. My husband closed the window. He doesn't need directions. He has a feeling.
+> He put his turn signal on. For the geese. The sat nav just said, "Good luck." Then I saw my mother's house. It was getting bigger. Straight through the roof. Straight to the table. My mother looked at the clock. "You're early."
+> He was right. Thirty years, and he was right. I'd rather have hit the mountain.
+
+Funniest last line of the three. Lost because the parachute, the geese and the sat nav are the same joke three times: nothing can change until they land. I'd scroll away around the geese. The end is only in the words.
+
+*Our Goalkeeper Lives in the Goal* (narrator: a defender)
+> Our goalkeeper lives in the goal. We're so good, he's never touched the ball. So he brought a chair. Then a sofa. Then a kitchen. He got married on the penalty spot.
+> Then came the final. Last minute, one striker got past all of us. Our goalkeeper was in the bath. The striker shot. It hit the front door. Best save of the season.
+> The ball rolled back to him. He looked at it. He looked at the house. Then he wiped his feet, and rang the doorbell.
+
+Most original picture, works best with the sound off. Lost because nothing is at stake for the first twelve seconds. **Worth its own turn.**
+
+**Why the winner won:** it is the only one where two people want opposite things and act on it (she fights to keep him late, he runs barefoot to be on time), the danger comes from the premise itself, and halfway through I guessed wrong: the bell doesn't hit him.
+**Rewritten after the comparison:** a piano fell from the sky (random, and older than television) -> the wedding bell, striking three; the bus joke was told and shown -> only shown; the last line was "They're perfect for each other", which every viewer is already thinking -> the baby.
+**Its biggest weakness:** the idea that a late man gets lucky is not new, so it lives or dies on speed and pictures: four places and one big crash in under thirty seconds. Nobody has laughed at it yet except on paper.
+**Section 3 habits used on purpose:** none.
+
+### Voice script: "My Brother Was on Time Once" (narrator: his sister)
+> My brother is late for everything.
+> It's the only reason he's alive.
+> He was late for his job interview. The meteor wasn't.
+> "Is this a bad time?"
+> Then he swore he'd be on time for his wedding.
+> So I hid his shoes. I stole his car. He ran.
+> Three o'clock. For once in his life, he was exactly where he should be.
+> Everybody looked up.
+> Nothing.
+> Then the bell came down. Right where the bride should have been.
+> Five minutes later, she ran in. "Sorry I'm late!"
+> Their baby was due in March.
+> It's August.
+
+### Pictures
+1. **0-3 s.** A sunny street. A bus is tipping nose-first into a huge hole. In front of it, close, a man strolls towards us in a tie and one shoe, toast in his mouth. He hasn't noticed. He reaches the stop, checks the timetable, sits down to wait. (Passengers climb out, dusty and cross.)
+2. **3-7 s.** Three interviewers, black with soot, hair smoking. In his chair sits a glowing meteor; the name card says TOM, 9:00. The door opens and he leans in, toast in his mouth.
+3. **7-10 s.** He shows his sister a brand-new watch, glowing with love. Her face falls.
+4. **10-13 s.** His shoes fly over a hedge. She drives off in his car. He sprints past the car, barefoot, in his wedding suit.
+5. **13-17 s.** A wedding arch with a giant bell on top. It strikes three. He stands on his mark, out of breath, exactly on time. The mark next to him is empty.
+6. **17-19 s.** Every guest looks at the sky. An old lady opens an umbrella; the vicar puts on a helmet. Blue sky, one small bird.
+7. **19-23 s.** The bell drops onto the empty mark, a hand's width from him. His hair blows sideways. Dust.
+8. **23-26 s.** The bride at full sprint: veil on backwards, one shoe, toast in her mouth. He looks at her as if he had never seen anything so beautiful.
+9. **26-28 s.** The sister asleep under sagging balloons, a calendar on AUGUST. Push in on the scan of the baby: completely relaxed, toast in its mouth. Cut.
+
+The toast is never mentioned by anyone.

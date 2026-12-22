@@ -7,16 +7,11 @@ Audience: mainly US. Owner is in India (IST). Cadence: **daily**.
   then post them daily at 6 PM ET.
 - After launch, always keep **at least 5 finished** in reserve.
 
-## Weekly mix (7 a week): 3 LONG + 4 LOOP (owner, 20 Dec 2026, CLAUDE.md rule 17; replaces the 2 Dec EU/TOWN split)
-| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|---|---|---|---|---|---|---|
-| LONG | LOOP | LOOP | LONG | LOOP | LONG | LOOP (experiment) |
-- **LONG** = TOWN, the Ep24 recipe (`town/FORMAT-LONG.md`, 1:55-2:10). **LOOP** = any series (TOWN, EU, LAB), 17-26 s (`town/FORMAT-LOOP.md`).
-- Why: the 17-29 s loops averaged 5.6K views, the long one 9.2K in a day (and the most subs per view), the retired 50-60 s stories 1.9K
-  (`hq/CHANNEL_ANALYSIS-2026-12-20.md`). A loop is a small build (8-14 shots, one set), so one Short a day stays doable while the long ones are made.
-- **4 proven + 2 returning + 1 experiment:** most slots reuse a formula that already hit (creature + family loop, giant-object long world);
-  ~2 a week bring back a breakout star or world in a NEW standalone story (the 17-foot monster, the ketchup world; never "Part 2");
-  Sunday's loop = the week's experiment (a new idea type), logged in `hq/ANALYTICS.md` (test log).
+## Weekly mix (owner, 22 Dec 2026: no format quota, no "reuse a formula" slots)
+- Post the best finished stories, in the length each one needs (the gate accepts 15-30 s, 50-59.5 s, 100-140 s). Plan the week so neighbours differ in genre, narrator and structure
+  (`python3 hq/writing/repeatcheck.py --recent 10` shows what we keep repeating). Short ones are quicker to build, so they usually keep the days filled.
+- At least one a week tries something we have never done, logged in `hq/ANALYTICS.md` (test log).
+- A character or world may return when a new standalone story is better for it; never "Part 2".
 - **No Christmas/Santa premise after 25 Dec 2026** (demand drops; the monster loses his Santa hat).
 - Never post a weak one: a slot with no GREEN video moves; the mix bends, the quality doesn't.
 
@@ -29,7 +24,7 @@ Audience: mainly US. Owner is in India (IST). Cadence: **daily**.
 
 ## Every post (updated 20 Dec 2026, CLAUDE.md rule 17; `engine/postcheck.py` checks post.md, gate step 1c)
 - Same video on YouTube Shorts + Instagram Reels, same day, same time.
-- **Title:** 60 characters max, no hashtags in it (the Santa title got cut off by them). LONG titles start "In This Town, ...".
+- **Title:** 60 characters max, no hashtags in it (the Santa title got cut off by them). Titles of 100-140 s videos start "In This Town, ..." (the gate's postcheck; packaging only, it never decides the script's first line).
 - **Description:** the first 2-3 lines of the story, then the standard footer, then 1-3 hashtags spelled right (`engine/hashtags.txt`):
   `In This Town: blocky animated stories from Blockburb, where every town has one strange rule.`
 - **Pinned comment = the ONE ask, a one-tap choice** ("Ketchup 🍅 or mayo 🥚?", "Would your dad win? Yes or no?"). Comments ran ~1 per 1,000 views

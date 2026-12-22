@@ -1,4 +1,6 @@
 # How I write every script (script school, 7 Dec 2026)
+> **REFERENCE ONLY since 22 Dec 2026 (owner).** Nothing in this file is a rule for new scripts any more, whatever its wording says. The one authority on ideas, hooks, structure, narrator and endings is `hq/writing/GUIDE.md`.
+> Kept for: the owner's script notes log at the bottom (new notes go in `hq/writing/PICKS.md`) and the frame-0 history.
 
 Every series, every script, in this order. Never one-shot. Why: `ANALYSIS.md` (3 videos on writing scripts with AI).
 The owner only sees the final script (steps 4-6 happen on my side). CLAUDE.md rules 1-11 still decide the shape (11 = the owner's playbook, `hq/PLAYBOOK.md`: its header first).

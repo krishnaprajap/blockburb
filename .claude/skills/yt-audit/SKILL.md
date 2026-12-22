@@ -27,8 +27,8 @@ An audit that lists twenty problems is a way of avoiding the one that matters. T
    title is the same shape has a format problem, not a title problem.
 2. **The thumbnails, at feed size.** Shrink them. What survives? If three of them are unreadable at
    that size, that is the fix and nothing else matters yet.
-3. **The first fifteen seconds of the three most recent.** Transcribe them and score with
-   `../yt-script/hookscore.py`. This is where most channels lose.
+3. **The first fifteen seconds of the three most recent.** Transcribe them and say where a stranger
+   would leave, with the measured drop-offs when we have them (no hook scores: `hq/writing/GUIDE.md`). This is where most channels lose.
 4. **Upload rhythm.** Not frequency - CONSISTENCY. Six videos in one week and then nothing for a
    month is worse than one a fortnight forever.
 5. **The retention shape**, if they can export it. `/yt-retention`.

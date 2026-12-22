@@ -17,74 +17,63 @@ Everything free and local (ElevenLabs is the one approved exception). Nothing fr
 **The owner's own steps = `STEPS.txt` (repo root).** When they ask "what do I do / steps", point to it (`notepad STEPS.txt`) instead of rewriting them; keep it updated.
 Detailed locked facts + all older rules: `hq/RULES.md` (binding; grep the section you need). Past mistakes: `hq/LESSONS.md` (read it once per chat).
 
-## GO VIRAL (owner, 2 Dec 2026): ALWAYS, ABOVE EVERYTHING
-Target "Stayed to watch" **90%** (owner, 10 Dec 2026; best so far **TOWN Ep24 78.5%** (the long format, rule 16), Ep05 65.6%, v1.01 60.7%). Decided in the first 1-2 s, so every episode has:
+## 🔴 WRITING: `hq/writing/GUIDE.md` is the ONLY authority (owner, 22 Dec 2026)
+**Before any idea, hook, script or rewrite, in every series: read `hq/writing/GUIDE.md` in full and follow its steps** (ledger check, ~20 different premises, three full drafts, a head-to-head comparison, no self-scores).
+It wins over every other file, skill and old script. Nothing else may make a story use "In this town", a rule, a parent, Hex, a set structure or number of twists, a warm ending or a genre.
+The numbered rules below cover picture, sound, length limits, packaging and the algorithm. A rule number that says "moved" is kept because engine messages still name it.
+Old formula files (`hq/script-school/PROCESS.md`, `STORY.md`, `outliers.md`, `hq/PLAYBOOK.md`, the story parts of `town/FORMAT-LONG.md` + `FORMAT-LOOP.md`, `hq/research-2026-12-06-viral-reels.md`) are REFERENCE ONLY.
+
+## GO VIRAL (owner, 2 Dec 2026): picture, sound, packaging
+Aim: "Stayed to watch" **90%** (owner, 10 Dec 2026; best so far TOWN Ep24 78.7%). An aim, not a promise and not something a script can be "designed for". The first 1-2 s matter most:
 1. Frame 0 = the most intriguing image (the strange thing already happening / a strong face). No establishing shots, fades, logos, slow pans.
-2. Voice from frame 0; first 3-5 words carry the hook; first sentence done by ~2 s.
+2. Voice from frame 0; first sentence done by ~2 s (gate: 2.2 s).
 3. Motion + a sound hit in the first 0.5 s. (Big 3-6 word hook text at frame 0 until 12 Dec 2026; from 13 Dec no hook-text box over the picture: rule 15.)
-4. A question only the last line answers; twist planted early (rewatch pays); end on the twist (no CTA).
-5. (owner, 3 Dec 2026) Standalone, out-of-the-box, absurd stories; no series knowledge needed, sense optional, the hook is everything.
-   **Hex narrates in first person in EU + TOWN; Patch = his goofy best friend in EU** (owner, 6 Dec 2026); no spoken update line; end card 1 s max. Research: `eu/research-2026-12-03.md`.
+4. Every video pays off what it sets up and ends there: a hard cut, no CTA. (How = the writing guide.)
+5. (owner, 3 Dec 2026) Every video stands alone: one complete story, no series knowledge needed. No spoken update line; end card 1 s max.
+   Narrator + cast = whoever makes this story strongest (owner, 22 Dec 2026). **Hex is never the default narrator and never required.** Research: `eu/research-2026-12-03.md`.
 6. (owner, 5 Dec 2026) Shorts algorithm (`hq/research-2026-12-05-shorts-algorithm.md`): retention beats every other stat (smallest first dip, flattest line).
    Every idea passes the "anyone test" (zero interest in the topic still gets it at frame 0). No call to action in the video (gate: hookcheck `cta`);
    post pack = ONE ask, the pinned comment = a one-tap choice (rule 17); never reward/require subscribing. One Short every day, never a weak one
-   (keep 1-2 GREEN videos ready). Same cast back. Never delete/re-upload a Short that stalls.
-7. (6 Dec 2026, v1.04 got 1.4K: `hq/MISTAKES.md` F2) Open with the strange thing as a plain fact a stranger gets with zero context: no question,
-   no "If" first sentence (gate: hookcheck), no "you" riddle. Cold-viewer test before any script: write what a stranger knows after 2 s;
-   not the premise = rewrite (hookscore alone rewards riddles). Frame 0 = ONE idea, big. The picture shows what the voice says.
-   Every video pays off its own question before the end. One story per video.
-8. (owner, 6 Dec 2026) **Learned from 8 viral reference reels: `hq/STYLE-GUIDE.md` (lighting, camera, faces, sets) + `hq/research-2026-12-06-viral-reels.md` (script formula).
-   Read both before any script or staging.** Rule + "mine" by 4 s, 3-4 funny proofs of the rule, exact numbers, a day-by-day countdown, clues disguised as details,
-   payoff lists them back and flips them, last line echoes the first. Every shot: one motivated light + rim, darker background, the camera always moving.
-   Tropes from anime/movies/shows are fine; never name, recreate or copy a specific show, film or character.
-9. (owner, 6 Dec 2026) **Length: ONE complete story per video, no series / no parts. Two formats only (rule 17): LONG = TOWN, 1:55-2:10 (rule 16); LOOP = any series, 17-26 s (`town/FORMAT-LOOP.md`). The 55-59 s length is retired (20 Dec 2026).** Music = one of the owner's 6 songs (loops under 60 s because they're copyrighted; TOWN long: see Must-check).
-   **Narrator voice (Hex) = ElevenLabs "Adam" in EU + TOWN** (owner, 6 Dec 2026; posted EU v1.01-v1.04 keep Patch's own voice, voice.py leaves them as they are), made young + fast by `python3 engine/voice.py <file>` (auto pitch to ~165 Hz like the reference narrators, x1.15 speed; `--pitch 5`
-   to force semitones, `--raw` for the owner's own voice). **LOOP: 50-90 words in 17-26 s (2.8+ words/s); LONG: 430-500 words in 1:55-2:10 (3.6+)** (owner, 10 Dec 2026: the short viral hits speak 3.8 words/s, ours were 2.9): ElevenLabs speed slider 1.15 + flowing ~9-word sentences, never a stretch of the take; the gate checks each format's pace.
+   (keep 1-2 GREEN videos ready). Never delete/re-upload a Short that stalls.
+7. (6 Dec 2026, v1.04: `hq/MISTAKES.md` F2) **Never lose a cold viewer:** write what a stranger knows after 2 s. Intrigued is good, lost is not. Frame 0 = ONE idea, big. The picture shows what the voice says.
+   One story per video. (The gate still blocks a question or "If ..." as the first sentence: a technical limit, guide section 8, not a taste rule.)
+8. (owner, 6 Dec 2026) **Picture lessons from 8 reference reels: `hq/STYLE-GUIDE.md`** (lighting, camera, faces, sets). Read it before staging. Every shot: one motivated light + rim, darker background, the camera always moving.
+   Tropes from anime/movies/shows are fine; never name, recreate or copy a specific show, film or character. (The script formula that stood here: moved out, reference only.)
+9. (owner, 6 Dec 2026; lengths checked against the gate 22 Dec 2026) **ONE complete story per video, no series / no parts. Lengths the gate accepts: 15-30 s (`"format": "loop"`), 50-59.5 s (no format), 100-140 s (`"format": "long"`).** 30-50 s and 60-100 s are not supported.
+   Music = one of the owner's 6 songs (under 60 s because they're copyrighted; over 60 s: see Must-check).
+   **When Hex narrates, his voice = ElevenLabs "Adam"** (owner, 6 Dec 2026; posted EU v1.01-v1.04 keep Patch's own voice, voice.py leaves them as they are), made young + fast by `python3 engine/voice.py <file>` (auto pitch to ~165 Hz, x1.15 speed; `--pitch 5`
+   to force semitones, `--raw` for the owner's own voice or any other narrator). Another narrator gets a voice picked for that story (free voices only, `hq/script-school/voices.md`).
+   The gate's pace floors: 2.8 words/s (15-30 s), 3.4 (50-59.5 s), 3.6 (100-140 s). ElevenLabs speed slider 1.15, never a stretch of the take.
    Or the owner does it in `Kokoro_Voice_Studio.html` (repo root) -> Voice FX tab: voice.py sees its marker (or 150+ Hz) and never shifts twice (`--force` overrides).
 10. (owner, 6 Dec 2026) **Visual style 2** (engine): every shot `H.move` (camera always moving, auto background blur) + `H.mood` (night | mystery | fear | amber | sunset | day:
    one motivated light, rim, grade, glow); faces act on every emotional line (`cry`, `teary`); episode.json `"style": 2` (gate flags a still camera > 1 s). `engine/STAGING.md`.
    **TOWN from Ep07 (owner, 11 Dec 2026): bright, saturated daylight by default (`H.day()` + `H.mood("day")`, graded up until the stills measure ~130 luma like the reels the owner studies); a dark look only where
-   the story itself goes dark (a basement, a night spectacle). Our 3-6 word frame-0 hook text stays.** The picture lessons: `hq/STYLE-GUIDE.md` "goopie.yt: the picture".
-   **Per-story models (owner, 11 Dec 2026, like goopie):** every story dresses its cast for its world + genre (Hex keeps his face + hair, only new clothes: the owner's choice; a new family/side cast; extras in the story's palette)
+   the story itself goes dark (a basement, a night spectacle).** The picture lessons: `hq/STYLE-GUIDE.md` "goopie.yt: the picture".
+   **Per-story models (owner, 11 Dec 2026, like goopie):** every story dresses its cast for its world + genre (if Hex is in it he keeps his face + hair, only new clothes: the owner's choice; new side cast; extras in the story's palette)
    and takes the world's big object from a CC0 model or the kit: data, not new model code (`hq/STYLE-GUIDE.md` 4, models list in `engine/STAGING.md`).
-11. (owner, 7 Dec 2026) **Playbook: `hq/PLAYBOOK.md`. Read it before pitching ideas, outlining or writing any script** (its header = the repo fixes and wins over the text under it).
-   The cold-viewer test decides first; then the HOOK TEST, quality 95+ and uniqueness 95+ (Scores, below). Stories start from `hq/script-school/STORY.md` (owner, 10 Dec 2026: one of its 5 engines, a twist that reframes the world, its 9 story tests, told the way the reels tell it); outlines use the outlier bank (`hq/script-school/outliers.md`; read its VIRAL BANK = 42 real transcribed hits first); lines match the voice sheet (`hq/script-school/voices.md`);
-   the pre-flight checklist in `hq/script-school/PROCESS.md` passes before a script reaches the owner. The format's word count (rule 9). Prefer a hard cut on the last beat (it loops) to an end card.
-12. (owner, 10 Dec 2026) **TOWN = the anchor rule** (`town/README.md`, Format): the voice opens with exactly **"In this town,"** (the gate checks it from ep06)
-   + the strange thing as a plain fact, then ONE anchor (a question, threat or promise) by ~4 s that only the end answers, a new beat every 5-8 s, and the end lands on the payoff.
-   Any idea, story, genre, structure or twist is fine: rule 8's formula is a toolbox in TOWN, not the template. Rules 1-3 + 6-7, the length, the scores and the cast split still hold.
-13. (owner, 10 Dec 2026, the 90% target) **The 2-SECOND TEST** (`hq/script-school/PROCESS.md`, 8 boxes): a script = its first 2 s as ONE package. Frame 0 shows the strange thing itself, big,
-   + a face reacting to it (eyes open, strong expression); an on-topic sound at 0.0 s; 3-6 words of hook text = the danger; the rule + its danger in the first sentence (by 2 s),
-   personal by ~3.5 s; with the sound off a stranger still gets it. `checks.txt` names frame 0's stars (`star <who> 0`): the gate checks they are in frame, big, uncovered,
-   eyes open (required from TOWN ep06; other series set `"star0": true` in episode.json). Ep05 lost 34%: Mom asleep at frame 0, her battery off screen (`hq/MISTAKES.md` F3).
-14. (owner, 10 Dec 2026) **Parents win views:** our two most-viewed videos put a parent at the heart (EU v1.03 It Rained 300 Dads Today 8.3K, 6.5K in 24 h;
-   TOWN Ep05 Mom's Battery 3.6K; the rest 1.4K-2.4K). Put a mom or dad at the heart of the premise or the payoff (`hq/ANALYTICS.md`).
-15. (owner, 13 Dec 2026: "from the next video apply all this, i want to see near 80 to 90"; every video so far sat at 61-67%) **DESIGNED FOR 80-90% STAYED TO WATCH:**
-   every video from now (every series, tests too; the 14 locked TOWN scripts get it at their build) changes the first second, `hq/MISTAKES.md` F6 + `hq/ANALYTICS.md` "The 61-67% wall":
-   **the BRIGHT FRAME 0** = the first 2 s bright + saturated, measured by the gate (mean luma 130+, near-black (luma < 40) 8% or less, colourfulness 70+; the 38 viral frame 0s: 153 / 0% / 87),
-   never a night or empty sky unless the story is a basement-type dark place; ONE character close + centred, eyes open, dressed bright for the story's world (Hex: face + hair stay, no black hoodie at frame 0);
-   the premise filling every pixel behind them; **no hook-text box over the picture** (the burned-in line-1 caption or an in-world sign carries the words; goopie: 13 of 16 frame 0s have none).
-   Every script.md opens with a section **"DESIGNED FOR 80-90% STAYED TO WATCH"** listing how it does each of these; the 2-SECOND TEST is 9 boxes now (`hq/script-school/PROCESS.md`).
-16. (owner, 20 Dec 2026: "change the rules so this same consistent quality comes out") **TOWN's long videos = the Ep24 LONG FORMAT, every one: `town/FORMAT-LONG.md`.**
-   Ep24 (2:07, goopie-style) = our best ever on every number: 78.5% stayed, 8.7K YouTube in 21 h, +24 subs, 8K Instagram. Read FORMAT-LONG.md before any TOWN idea, script, shot plan or post pack:
-   1:55-2:10, 430-500 words at 3.7-4.0 words/s, 75-85 shots, its beat map (rule by 2.2 s, anchor by 6 s, first character gag by 0:15, 6-8 family/town gags, Hex's small stake,
-   the crisis one short, the chase, the sacrifice, a 2-layer world reveal + frame-0 replay, callbacks, a last twist echoing line 1, hard cut), its frame 0 (Hex low-angle + the giant object
-   with its name readable), its sound (`numbers`, stops for the big beats) and its cover + post pack (upload Private first, read the copyright Checks).
-   Ep24's retention lost viewers only in the first 32 s: setup ≤ 15 s, a close face in every shot of the first 10 s, never "here's how it works" (pre-flight box, `hq/script-school/PROCESS.md`).
-   episode.json `"format": "long"` (the gate checks 100-140 s and 3.6+ words/s). Every other video = the LOOP (rule 17).
-17. (owner, 20 Dec 2026, "yes do all 9": `hq/CHANNEL_ANALYSIS-2026-12-20.md`) **TWO FORMATS, THE HIT RATE, CLEAN PACKAGING.**
-   **LOOP** (`town/FORMAT-LOOP.md`): 17-26 s, ONE absurd picture with a mom or dad, 3-4 escalating beats, a hard cut ON the payoff (episode.json `"format": "loop"`: the gate checks 15-30 s,
-   ≤ 0.6 s after the last word, 2.8+ words/s; `"music": true` = music-led). The 17-29 s Shorts averaged 5.6K views, the 50-60 s ones 1.9K: 55-59 s is retired everywhere.
-   **Week = 3 LONG + 4 LOOP**, 1 of the 7 a logged experiment (`hq/POSTING.md`). Breakout cast + worlds come back in NEW standalone stories (the 17-foot monster, the ketchup world),
-   never a "Part 2". **No Christmas/Santa premise after 25 Dec** (the monster loses his Santa hat). **Post pack = `engine/postcheck.py` GREEN** (gate step 1c): title ≤ 60 characters,
+11. (moved 22 Dec 2026) Ideas, outlines and scripts: `hq/writing/GUIDE.md`. `hq/PLAYBOOK.md` and `hq/script-school/` = reference only (`voices.md` still says how characters sound). `slopcheck.py` clean.
+12. (moved 22 Dec 2026) TOWN has no story template. "In This Town" is the public series name, not a sentence every script must open with: when a TOWN script opens another way,
+   set `"opener"` in episode.json to its own first words (the gate's existing setting).
+13. (owner, 10 Dec 2026) **Frame 0 is staged, not found:** the story's strongest image, big and already moving, with an on-topic sound at 0.0 s; if a face is in it, eyes open and acting; with the sound off a stranger still gets something strange.
+   `checks.txt` names frame 0's stars (`star <who> 0` or `star prop:<thing> 0`): the gate checks they are in frame, big, uncovered, eyes open (required from TOWN ep06; other series set `"star0": true` in episode.json). Ep05: Mom asleep at frame 0, her battery off screen (`hq/MISTAKES.md` F3).
+14. (moved 22 Dec 2026) Parents are never required. That our most-viewed videos have a dad in them is an observation from a small sample; so do many of our weak ones.
+15. (owner, 13 Dec 2026) **BRIGHT FRAME 0** (every series, tests too): the first 2 s bright + saturated, measured by the gate when episode.json has `"bright0": true` (mean luma 130+, near-black (luma < 40) 8% or less, colourfulness 70+),
+   never a night or empty sky unless the story itself is dark (then leave `bright0` out and say so); one clear subject close + centred, dressed bright for the story's world (Hex, if used: face + hair stay, no black hoodie at frame 0);
+   the story's world filling the frame behind it; **no hook-text box over the picture** (the burned-in line-1 caption or an in-world sign carries the words).
+   script.md has a short **"FRAME 0"** section saying how. Measured since: brightness alone did not move stayed-to-watch (`hq/ANALYTICS.md`).
+16. (owner, 20 Dec 2026; story part moved 22 Dec) **Videos of 100-140 s:** picture, sound, cover and post-pack know-how = `town/FORMAT-LONG.md` (many short shots, music stops for the big beats, upload Private first and read the copyright Checks).
+   Its beat map is how ONE script (Ep24) went, not a plan for the next: five scripts copied it and became the same story. episode.json `"format": "long"` (the gate checks 100-140 s and 3.6+ words/s).
+17. (owner, 20 Dec 2026, `hq/CHANNEL_ANALYSIS-2026-12-20.md`; quota dropped 22 Dec) **LENGTH FOLLOWS THE STORY; THE HIT RATE; CLEAN PACKAGING.**
+   15-30 s videos: episode.json `"format": "loop"` (the gate checks 15-30 s, ≤ 0.6 s after the last word, 2.8+ words/s; `"music": true` = music-led; build tips in `town/FORMAT-LOOP.md`). No weekly quota of formats.
+   Popular characters may return in a new standalone story when that story is better for it, never as a "Part 2". **No Christmas/Santa premise after 25 Dec.** **Post pack = `engine/postcheck.py` GREEN** (gate step 1c): title ≤ 60 characters,
    no hashtag in it, 1-3 hashtags spelled right, the standard footer, the pinned comment = a one-tap choice ("Ketchup or mayo?"), no parts, no subscribe ask, `nopost` lines in checks.txt for the twist.
-   **The main number = the hit rate** (3 of 16 on 20 Dec; target 1 in 3): every video gets a test-log row in `hq/ANALYTICS.md` (48 h + 7 days). Every idea pitch names its format and the hit it builds on.
-**Scores (owner, 10 Dec 2026, the hook part replaces hookscore 95+ of 8 Dec): every new script = the HOOK TEST 3/3, script quality 95+, uniqueness 95+.** HOOK TEST (from the 42 transcribed viral hits, `hq/script-school/outliers.md` "WHAT THE 42 HITS SAY"): (1) the first sentence = the rule + its consequence as plain facts, done by ~2 s; (2) a personal stake by ~5 s ("mine", a mom or dad, an exact deadline); (3) no question in the first 5 s, except a short "See that ___?" pointer at something on screen (41 of the 42 hits ask none; owner, 11 Dec 2026: 28 of the 37 goopie.yt reels point like that). hookscore.py is retired for scripts: it gave the hits a median 39 and rewards riddles (v1.04 scored 96 and flopped). Quality + uniqueness = the rubric in `hq/script-school/PROCESS.md` ("Scores"), scored honestly, never rounded up. A missed hook-test box or under 95 = rewrite before the owner sees it; "hook test 3/3", both scores + "2-sec 9/9" (rules 13 + 15) go in the hand-over line. The cold-viewer test still comes first: a plain-fact first sentence (14 words or fewer), never a riddle; say honestly where it is weak. The render gate (`hookcheck.py`) checks the "?" and the pace from TOWN ep07 / EU v1.05; episodes already in production keep the hookscore 65 floor they were written to (never lowered).
-Pitch only ideas with a real viral angle. After each post, log "stayed to watch" % in `hq/ANALYTICS.md`.
+   **The main number = the hit rate** (3 of 16 on 20 Dec; target 1 in 3): every video gets a test-log row in `hq/ANALYTICS.md` (48 h + 7 days) and its card + results in `hq/writing/LEDGER.md`.
+**No self-scores (owner, 22 Dec 2026):** the hook test 3/3, quality 95+, uniqueness 95+ and hookscore are retired. Scripts are compared with each other, and the winner comes with its biggest weakness named (guide section 4).
+After each post, log stayed %, average % viewed, subs, shares and drop-offs in `hq/ANALYTICS.md`.
 
 ## Episode workflow (owner, 3 Dec 2026): ALWAYS, in this order
-1. Research the niche's top videos (`/yt-viral`). 2. Owner asks for ideas -> list with scores from that research (+ the slate in the series README, `hq/PLAYBOOK.md`). 3. Owner picks one.
-4. Owner asks for the script. 5. Script in chat (cold-viewer test + hook test 3/3 + quality 95+ + uniqueness 95+ + the pre-flight checklist), written by `hq/script-school/PROCESS.md` (outline -> draft -> review pass -> `slopcheck.py` clean; owner notes go in its log). After the OK: ask for any model too hard to build (the owner downloads it: free, CC0, .glb; or says make it). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
+1-4. Ideas and script = `hq/writing/GUIDE.md` section 4 (the owner's seed first; ideas asked = the three strongest premises, script asked = the winner of three full drafts). No scores.
+5. Script in chat in the guide's output format (title, script, visual breakdown, payoff, duration, why it won + its biggest weakness, any gate limit). After the OK: ask for any model too hard to build (the owner downloads it: free, CC0, .glb; or says make it). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
 7. Stills (`bash engine/stills.sh "frames"`), and **fix every problem yourself first** (clipping, framing, hidden faces, overlays covering things,
    weak frame 0, lighting). If something can be better, improve it without asking. Show only the best version.
 8. After the stills ask only: "Do you want to change anything, or should I go on?" When the owner OKs: `bash ../../../engine/approve.sh` (saves what they approved; the gate then lists every later change).
@@ -105,7 +94,7 @@ Pitch only ideas with a real viral angle. After each post, log "stayed to watch"
 - Commit + push important work to `main` (not re-rendered frames or temp files).
 
 ## Codewords (ask if none is given)
-EU = Earth Update (narrator Hex + his best friend Patch), main series, `eu/` | TOWN = In This Town (standalone stories inspired by web series/shows/anime/movies; its face = **Hex**, also used in EU (owner, 6 Dec 2026), + its own cast; otherwise never mixed with EU), `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
+EU = Earth Update (cast: Hex, his best friend Patch and the EU cast), main series, `eu/` | TOWN = In This Town (standalone stories with their own cast; Hex may appear, never has to; otherwise never mixed with EU), `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
 Each folder's `README.md` has format, rules, status and the next step. Tests: EU-TEST 1, TOWN-TEST 1 (no version numbers).
 
 ## Engine (shared, never copy into an episode) `engine/`

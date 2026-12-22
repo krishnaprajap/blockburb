@@ -1,6 +1,6 @@
 # GAME: Game Series + the Blockburb Roblox game
 
-Every episode is written to also be part of a Roblox game. Shorts end with "be part of the story, play it on Roblox", and the game link goes in the description.
+Every episode is written to also be part of a Roblox game; the game link goes in the description. (The spoken "be part of the story, play it on Roblox" ending is dropped: the gate allows no call to action in a video, and endings follow `hq/writing/GUIDE.md`.)
 
 ## Rules
 - Never use "Roblox" in video titles, tags or the channel name. "Our Roblox game" only in descriptions, once the game exists.

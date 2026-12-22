@@ -1,7 +1,7 @@
 # STYLE GUIDE: what viral blocky story reels do vs. us (6 Dec 2026)
 Source: the owner's 8 reference reels (rearend_stories, stickman.deadzone x3, craftee_films x2, goopie.yt, blackbunnystudioss),
-transcribed + measured frame by frame, vs. our v1.01, v1.03, v1.04, TOWN ep01. Script formula: `hq/research-2026-12-06-viral-reels.md`.
-Read this before writing a script or staging an episode. Inspiration only: never copy a story, character, scene or look.
+transcribed + measured frame by frame, vs. our v1.01, v1.03, v1.04, TOWN ep01. 
+Read this before staging an episode. Inspiration only: never copy a story, character, scene or look.
 
 ## Measured (same tool for both)
 | | Theirs (8 reels) | Ours (4 videos) |
@@ -14,10 +14,8 @@ Read this before writing a script or staging an episode. Inspiration only: never
 | Dark frames | 20-47% | 0-3% (v1.01: 17%) |
 Our best video (v1.01, 60.7% stayed) is the one that's darkest and closest to their lighting.
 
-## 1. Script (full formula in the research file)
-Rule as a plain fact + "and mine..." within 4 s -> 3-4 funny proofs of the rule (10-30 s) -> exact numbers -> a day-by-day countdown ->
-clues disguised as character details -> the payoff lists the clues back and flips them -> a loving sacrifice / inversion -> the last line echoes the first.
-Every noun gets its own picture. About 1 in 4 shots is an insert of something with readable text (note, tag, sign, notebook, screen).
+## 1. Script: not here
+Stories are written by `hq/writing/GUIDE.md` only (owner, 22 Dec 2026). For the picture: every noun gets its own shot. About 1 in 4 shots is an insert of something with readable text (note, tag, sign, notebook, screen).
 
 ## 2. Lighting (biggest gap)
 - Theirs: a **motivated key light** (window, lamp, streetlight, moon, sunset) from one side, a **dark shadow side**, a **rim light** separating hair/shoulders
@@ -84,13 +82,13 @@ How they shoot a story (frame 0 of all 37 + the full shot sheets of 07, 26 and 3
 2. **Every line = its own literal shot**, mostly a new place or person: "vault" = the vault door, "forty million" = a counter on screen, "nobody" = a crowd,
    "my name is Eli" = a medium shot of the hero, centered, facing the lens.
 3. **The clue is in the picture from the first seconds:** in 07 the hill sign reads "SH RED" with a gap at 1.3 s, the pet sits on the fallen A in the grass,
-   and the twist shots go back to that sign. Put the twist's object in frame by 2 s, in the open but off-center; script.md says where.
+   and the twist shots go back to that sign. If a story has such an object, put it in frame early, in the open but off-center; script.md says where.
 4. **Sound off still works:** signs in the world ("YOU MUST BE THIS TALL", "FIND THE GOLDEN BALL"), counters, UI panels; one-word captions.
 5. **Full sets + crowds:** every place dressed (awnings, bunting, tiled bathrooms, classrooms with clocks), extras filling every wide.
 6. **The payoff is a spectacle, then a joke:** thousands of the thing (a stadium of glowing eggs, a sky of storks), a light burst on the key word ("crack"),
    then a comic close-up into the lens as the last shot (Grandpa winks out of his egg; the pet's huge eyes).
 7. **The pet is a mascot:** big round cartoon eyes, close-ups at the clue and at the end.
 **For TOWN Ep07+ (unless the owner says otherwise):** ~36 shots, none over 3 s but frame 0's reveal; `H.move` push-in by default, a pull-out only for scale;
-the clue object in frame by 2 s; a spectacle wide + a light burst on the payoff word + a comic close-up last; dressed sets and extras in every wide; signs or
+a clue object (if the story has one) in frame early; a spectacle wide + a light burst on the payoff word + a comic close-up last; dressed sets and extras in every wide; signs or
 counters that tell the gag with the sound off. **DECIDED (owner, 11 Dec 2026):** TOWN from Ep07 = bright, saturated daylight by
-default (`H.day()` + `H.mood("day")` graded up to ~130 mean luma; theirs: 136), a dark look only where the story goes dark; our 3-6 word frame-0 hook text stays, plus their in-world signs.
+default (`H.day()` + `H.mood("day")` graded up to ~130 mean luma; theirs: 136), a dark look only where the story goes dark; no hook-text box (CLAUDE.md rule 15), in-world signs.

@@ -22,12 +22,10 @@ ever disagrees with `CLAUDE.md`, `CLAUDE.md` wins.
 ## The 4 series
 | Code | Series | Job | Details |
 |---|---|---|---|
-| EU | Earth Update | Channel identity. Update, then Patch's loophole, then a "Known issue" twist. Under 30 s. | `eu/README.md` |
-| TOWN | In This Town | Grab views from a proven format. Strange rule plus a twist. | `town/README.md` |
-| LAB | More Concepts | One-off world-rule ideas; winners become series. | `lab/README.md` |
+| EU | Earth Update | Channel identity: standalone stories in Patch and Hex's world. | `eu/README.md` |
+| TOWN | In This Town | Standalone stories, each with its own world and cast. | `town/README.md` |
+| LAB | More Concepts | New formats, genres and looks; winners become series. | `lab/README.md` |
 | GAME | Game series | Episodes that also work as parts of a Roblox game. **Concept not chosen yet.** | `game/README.md` |
 
 ## Script rules (all series)
-- Hook in the first 2 s; warning-rule hooks work best for spooky ideas.
-- Mystery/paranormal + someone you love beats scary-for-its-own-sake (niche data).
-- Series-specific length and format: see the series README.
+`hq/writing/GUIDE.md` (owner, 22 Dec 2026): the one authority. A series decides its cast and world, never how a story has to go.
