@@ -134,7 +134,13 @@ lower vig until the stills' mean luma is ~130, theirs 136; dark only where the s
 `import { track, springAt, gsap } from "/anim/index.js";` in story.js. Opt-in: an episode that doesn't import it is unchanged (same frames, same gate hash).
 - `track({ y: 20 }, (tl, s) => tl.to(s, { y: 0, duration: 0.6, ease: "bounce.out" }))` once at the top of the file, then `const s = drop((f - F0) / 30)` in the shot and copy `s.y` onto the prop.
   Also: CustomEase, CustomBounce, CustomWiggle, EasePack, `motionPath` (a curve through points).
+  Many objects: `track([{...}, {...}], (tl, all) => ...)` gives an array back.
 - `springAt(t, from, to, { stiffness, damping })` = a Motion spring at t seconds.
+- `import { keys, follow, flight, ride, legIK } from "/anim/kit.js";` keys = smooth poses that never pass their values; follow = weight (lag + overshoot, for arms, head, camera);
+  flight = a plane/bird on a 3D curve (speed + banking by itself), ride = the same banking for any moving point; legIK = feet stay planted while the hips move.
+- `import { bakeWorld } from "/anim/bake.js";` (3D only) = real physics worked out once, then read in any order. Squash takes 1 frame, never 0.
+- Five worked examples to copy from: `engine/anim/demos/` (1 car arrives + leaves, 2 falling objects, 3 paper planes, 4 a character's jump, 5 a 200-block build). Low camera on the road: `A.camera.near = 1.2`
+  (the grass lies 0.03 under the asphalt; with the default 0.2 the road flickers green).
 - 🔴 Frames are drawn in any order: never `gsap.to()` / `Motion.animate()` that plays by itself, never GSAP's `random`. The gate rules (feet, clips, measured surfaces) still apply.
-- Source + versions: `engine/anim/` (`npm ci && npm run build && npm test` after a change; the PC needs no npm). three stays r160: a newer one changes the locked looks.
+- Source + versions: `engine/anim/` (`npm ci && npm run build && npm test && npm run stress` after a change; the PC needs no npm). three stays r160: a newer one changes the locked looks.
   Not installed: `@gsap/react`, `lottie-react` (both need React; this project has none).

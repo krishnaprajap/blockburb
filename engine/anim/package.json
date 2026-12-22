@@ -4,7 +4,8 @@
   "description": "Animation libraries for the engine. npm is only needed to update them: build.mjs copies the browser files into web/anim + flat/anim, which are committed.",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node test.mjs"
+    "test": "node test.mjs",
+    "stress": "node stress.mjs"
   },
   "dependencies": {
     "gsap": "3.15.1",
