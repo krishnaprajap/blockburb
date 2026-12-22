@@ -70,7 +70,7 @@ const OUT = {
 let M = null; const FL = [];
 function build(A) {
   const { THREE, scene, PR, makeChar, CH } = A, R = { fx: stage(A), L: lights(A, { spots: 1, points: 1 }) }; const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, ...o });
-  R.mon = makeMonster(A, { ground: G, ground: G }); for (const k in OUT) { CH["t" + k] = makeChar(OUT[k]); scene.add(CH["t" + k].root); }
+  R.mon = makeMonster(A, { ground: G }); for (const k in OUT) { CH["t" + k] = makeChar(OUT[k]); scene.add(CH["t" + k].root); }
   const wood = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.userData.nd = "world"; } }); return g; };
   // the judges' table: cloth with a star, three name plates
   const t = new THREE.Group(), cloth = ctex(1024, 256, (g, w, h) => { g.fillStyle = "#d62f4a"; g.fillRect(0, 0, w, h); g.fillStyle = "#ffd84a"; g.fillRect(0, h - 26, w, 12); g.font = "150px Anton"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("JUDGES", w / 2, h / 2 - 4); });
@@ -89,7 +89,7 @@ function build(A) {
 const STOMP = [0, 1, 2, 3].map((i) => [CUTS[2] + (i + 0.62) * BEAT, 0.5]), HITS = [...STOMP, [HIT, 1.6], ...[1, 2, 3, 4, 5].map((i) => [CUTS[11] + i * BEAT, 0.5])];
 const hop = (t, k, dly = 0) => HITS.reduce((y, [h, s]) => { const u = t - h - dly, v = 7.5 * Math.sqrt(s) * k, T = 2 * v / 32; return y + (u > 0 && u < T ? v * u - 16 * u * u : u >= T && u < T * 1.35 ? 0.35 * v * (u - T) * (1 - (u - T) / (T * 0.35)) : 0); }, 0);
 // judges: bored -> amazed -> the scores
-const JX = { tmom: 4.1, grandpa: 0, tdad: -4.1 };   // they face -z, so Mom is on the left of the picture
+const JX = { tmom: 4.55, grandpa: 0, tdad: -4.55 };   // they face -z, so Mom is on the left of the picture
 const judge = (up, extra = []) => perform([[0, { Rx: -0.35, Rz: 0.1, Re: -1.0, Lx: -0.5, Lz: 0.25, Le: -1.1, cx: 0.06, nx: 0.05, nz: 0, st: 1, cz: 0 }], [up - 0.22, { Rx: -0.2, Re: -1.5, cx: 0.16, nx: 0.14, st: 0.95 }], [up, { Rx: -1.55, Rz: 0.5, Re: -1.1, cx: -0.1, nx: -0.1, st: 1.07 }], [up + 0.35, { Rx: -1.3, Rz: 0.5, Re: -1.25, cx: -0.02, nx: 0, st: 1 }], ...extra, [9, { nz: 0 }]], { seconds: 10, snap: 1.25 });
 const JP = { tmom: judge(CARD[0] - 14.2 + 1), grandpa: judge(CARD[1] - 14.2 + 1), tdad: judge(CARD[2] - 14.2 + 1, [[4.2, { nz: 0.08 }]]), tdad2: ((j) => (t) => { const p = j(t), q = { ...p }; for (const [a, b] of [["Rx", "Lx"], ["Re", "Le"]]) { q[a] = p[b]; q[b] = p[a]; } q.Rz = -p.Lz; q.Lz = -p.Rz; return q; })(judge(CARD[2] - 14.2 + 1, [[4.2, { nz: 0.08 }]])) };   // seen by the monster the 1 has to stand LEFT of the 0
 

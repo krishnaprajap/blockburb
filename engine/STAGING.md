@@ -131,6 +131,7 @@ lower vig until the stills' mean luma is ~130, theirs 136; dark only where the s
 - **Fast loop:** `bash $E/preview.sh "f1,f2,..." 6` = the frames with captions + UI zones in `work/pv.jpg` (no gate, about 1 min); `FRAMES="..." FACES=1 node $E/clipcheck.mjs .` = the gate on just those frames. Full `stills.sh` / `gate.sh render` only when those are clean.
 
 ## GSAP + Motion (22 Dec 2026, optional, 3D + Flat Animation)
+**The complete guide (every API, a starter to copy, rig, presets, new episode, limits): `engine/anim/GUIDE.md`.**
 `import { track, springAt, gsap } from "/anim/index.js";` in story.js. Opt-in: an episode that doesn't import it is unchanged (same frames, same gate hash).
 - `track({ y: 20 }, (tl, s) => tl.to(s, { y: 0, duration: 0.6, ease: "bounce.out" }))` once at the top of the file, then `const s = drop((f - F0) / 30)` in the shot and copy `s.y` onto the prop.
   Also: CustomEase, CustomBounce, CustomWiggle, EasePack, `motionPath` (a curve through points).
@@ -145,7 +146,7 @@ lower vig until the stills' mean luma is ~130, theirs 136; dark only where the s
   `/anim/cine.js` = `film({ blur, impact })` (motion blur on whips only: 7+ samples; ink impact frames), `path cut orbit dollyZoom shake handheld aim`, `lights(A, { spots, points })`.
   `/anim/monster.js` = `makeMonster(A, { fur, belly, horn, ground })` + `flesh()` (belly, tail, hands trail by themselves); `/anim/cloth.js` = `makeCloak(A)` (hood, folds, the hem follows the feet).
   An effect needs more sprites than there are = an error that says which number to raise (they are made up front: made on demand, a render that starts mid-video could sort them differently).
-- Worked examples to copy from: `engine/anim/demos/` (1 a car with a character, 2 falling objects, 3 paper planes, 4 a leap that goes wrong, 5 a 174-block build, 6 the talent show, 7 the giant chase, 8 the visitor).
+- Worked examples to copy from: `engine/anim/demos/` (1 a car with a character, 2 falling objects, 3 paper planes, 4 a leap that goes wrong, 5 a 174-block build, 6 the talent show, 7 the giant chase, 8 the visitor, 9 the same tools on other characters indoors).
   With cuts: `export const cuts = [seconds...]`, so the pop test knows a planned cut from a glitch. Low camera on the road: `A.camera.near = 1.2`
   (the grass lies 0.03 under the asphalt; with the default 0.2 the road flickers green).
   A shape whose points you move (ribbon, flag, cloth): `geometry.computeBoundingSphere()` every frame, or see-through layers sort by the first frame that was drawn.
