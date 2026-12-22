@@ -129,3 +129,12 @@ lower vig until the stills' mean luma is ~130, theirs 136; dark only where the s
 - **Small props read as themselves:** a potato = a lumpy brown body with dark eyes (Ep26 `potGeo`), a pile = hundreds of instanced ones on a dome, never a smooth ellipsoid; a hero prop in a wide is scaled up (x1.8-2.4) until it reads.
 - **Generated one-liners:** never an inline `//` mid-line (it swallowed `room.add(...)`, the far ground vanished): `/* */` or the comment at the end.
 - **Fast loop:** `bash $E/preview.sh "f1,f2,..." 6` = the frames with captions + UI zones in `work/pv.jpg` (no gate, about 1 min); `FRAMES="..." FACES=1 node $E/clipcheck.mjs .` = the gate on just those frames. Full `stills.sh` / `gate.sh render` only when those are clean.
+
+## GSAP + Motion (22 Dec 2026, optional, 3D + Flat Animation)
+`import { track, springAt, gsap } from "/anim/index.js";` in story.js. Opt-in: an episode that doesn't import it is unchanged (same frames, same gate hash).
+- `track({ y: 20 }, (tl, s) => tl.to(s, { y: 0, duration: 0.6, ease: "bounce.out" }))` once at the top of the file, then `const s = drop((f - F0) / 30)` in the shot and copy `s.y` onto the prop.
+  Also: CustomEase, CustomBounce, CustomWiggle, EasePack, `motionPath` (a curve through points).
+- `springAt(t, from, to, { stiffness, damping })` = a Motion spring at t seconds.
+- 🔴 Frames are drawn in any order: never `gsap.to()` / `Motion.animate()` that plays by itself, never GSAP's `random`. The gate rules (feet, clips, measured surfaces) still apply.
+- Source + versions: `engine/anim/` (`npm ci && npm run build && npm test` after a change; the PC needs no npm). three stays r160: a newer one changes the locked looks.
+  Not installed: `@gsap/react`, `lottie-react` (both need React; this project has none).

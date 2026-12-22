@@ -13,6 +13,9 @@ const files = [
 // Flat Animation episodes (episode.json "renderer": "flat2d"): the 2D renderer + its check + the episode's own scene files are part of what the owner sees
 let flat = false; try { flat = JSON.parse(fs.readFileSync(path.join(ep, "episode.json"), "utf8")).renderer === "flat2d"; } catch {}
 if (flat && !engineOnly) files.push(...ls(path.join(E, "flat"), /\.(js|mjs|html)$/), ...ls(path.join(E, "flat", "fonts"), /\.otf$/), ...ls(ep, /\.js$/).filter((f) => !/story\.js$/.test(f)));
+// GSAP + Motion (engine/anim): only for an episode whose own scripts import /anim/, so the others keep their hash
+const anim = path.join(E, flat ? "flat" : "web", "anim");
+if (!engineOnly && ls(ep, /\.js$/).some((f) => fs.readFileSync(f, "utf8").includes("/anim/"))) files.push(...ls(anim, /\.js$/), ...ls(path.join(anim, "gsap"), /\.js$/), ...ls(path.join(anim, "gsap/utils"), /\.js$/));
 const h = crypto.createHash("sha256");
 for (const f of files) {
   let b; try { b = fs.readFileSync(f); } catch { b = Buffer.from("-missing-"); }

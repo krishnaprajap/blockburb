@@ -1,0 +1,14 @@
+{
+  "name": "blockburb-anim",
+  "private": true,
+  "description": "Animation libraries for the engine. npm is only needed to update them: build.mjs copies the browser files into web/anim + flat/anim, which are committed.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "motion": "15.0.3",
+    "three": "0.160.0"
+  }
+}
