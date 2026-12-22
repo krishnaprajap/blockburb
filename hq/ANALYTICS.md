@@ -24,6 +24,7 @@ Update this line every week: `hits / videos posted` + the week's own rate.
 | T3 | The pinned one-tap choice lifts comments above 1 per 1,000 views | every video from 21 Dec | | | |
 | T4 | Christmas demand drops after 25 Dec (H6): loops after vs before | the first 3 loops after 25 Dec | | | |
 | T5 | The standard footer + clean packaging lifts subs per 1,000 views (H4) | every video from 21 Dec | | | |
+| T6 | Ep30 Never Wave at the Monster (LOOP 20.7 s, narrated; first video on the animation toolkit; a new giant monster + dad, dance-battle ending: also counts for T1 + T2) | Ep30, scheduled 22 Dec 2026 | | | |
 Not tested: subtitles (H5): our captions are burned in; Studio's "94% no subtitles" only means viewers didn't turn CC on.
 
 | Episode | Posted | Stayed to watch | Swiped away | Notes |
