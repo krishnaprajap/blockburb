@@ -29,7 +29,7 @@ ONE TIME (20 Dec 2026, about 10 minutes): fix the text of the 16 posted Shorts
 EVERY EPISODE
   1. New chat in Claude: type  /blockburb EU   (or TOWN, LAB, GAME, HQ)
      Claude's first message says if the model fits the next step:
-       Research, ideas, script:  model menu -> Opus 5.5, then type  /effort max  (strongest; type it in EVERY script chat).
+       Research, ideas, script:  model menu -> Opus 5.6, then type  /effort max  (strongest; type it in EVERY script chat).
        Voice, stills, render:    a NEW chat, model menu -> Sonnet 5.5 (fewer tokens; Opus still checks the shots and stills).
        Always pick the model in the menu. Don't type /model sonnet: the app calls that "Unsupported model".
   2. Say "give me ideas"      -> Claude sends a scored list. Pick one.
