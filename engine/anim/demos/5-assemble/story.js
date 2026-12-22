@@ -17,7 +17,7 @@ ring(7).forEach(([x, z], i) => { if (i % 2 === 0) T.push([x, RINGS + 1, z, RINGS
 const N = T.length, COL = ["#1d4fae", "#2259bd", "#2965cc", "#3273d8", "#3f83e0", "#5095e6", "#66a8ea", "#80bbee", "#9ccdf1", "#f3efe6", "#e8453c"];
 // four pallets, taken from the top
 const S0 = Array.from({ length: N }, (_, i) => { const p = i % 4, k = Math.floor(i / 4), last = Math.ceil(N / 4) - 1, q = last - k, y = Math.floor(q / 16), c = q % 16; return [(p % 2 ? 4.75 : -4.75) + (c % 4 - 1.5) * B, y, (p < 2 ? 2.2 : -3.4) + (Math.floor(c / 4) - 1.5) * B]; });
-const LATE = N - 1, t0 = (i) => (i === LATE ? 5.25 : 0.35 + 3.75 * (i / N) ** 0.86);
+const LATE = N - 1, t0 = (i) => (i === LATE ? 5.25 : 0.02 + 4.08 * (i / N) ** 0.86);
 // each block: dips, springs up, sails over (its own arc), drops in, squashes, rings out. Many overlap at any moment.
 const blocks = track(Array.from({ length: N }, () => ({ go: 0, rise: 0, drop: 0, turn: 0, sq: 0, wave: 0, hop: 0 })), (tl, all) => all.forEach((o, i) => {
   if (i === LATE) for (const w of [4.35, 4.72]) tl.to(o, { hop: 0.55, duration: 0.13, ease: "power2.out" }, w).to(o, { hop: 0, duration: 0.13, ease: "power2.in" }, w + 0.13);   // the late one notices
@@ -55,7 +55,7 @@ export function shot(f, A) {
   M.lamp.position.set(X, 4.6, CZ); M.lamp.intensity = 46 * Math.min(1, Math.max(0, (t - 5.9) / 0.5));
   const fx = (M.fx ??= stage(A)); fx.begin(); const top0 = G + (RINGS + 2) * B, lt = T[LATE]; fx.dust(t - HITL, [X + lt[0] * B, top0 - B, CZ + lt[2] * B], { size: 0.7, n: 12, life: 0.55 }); fx.ring(t - HITL, [X, top0 - B, CZ], { size: 6, life: 0.4, op: 0.5 }); for (let i = 0; i < N; i += 7) { const h = t0(i) + 0.78, q = T[i]; fx.dust(t - h, [X + q[0] * B, G + q[1] * B, CZ + q[2] * B], { size: 0.32, n: 5, life: 0.35, seed: i, op: 0.6 }); }
   const ly = look(t), ls = S0[LATE], polar = (an, d, y, l, o = {}) => ({ pos: [Math.sin(an) * d, y, Math.cos(an) * d], look: l, fov: 50, ...o }); let c;   // through the swarm - the late one - follow it up - the reveal
-  if (t < 4.3) c = path([[0, polar(0.95, 12.5, 1.1, [2.2, 1.6, 0], { fov: 54, roll: 0.05 })], [1.6, polar(0.42, 11.5, 1.5, [0, 3.2, 0], { fov: 60, roll: -0.04 })], [3.0, polar(-0.35, 14.5, 3.6, [0, 6.0, 0], { fov: 58 })], [4.3, polar(-0.85, 17.5, 8.5, [0, 7.4, 0], { fov: 54 })]])(t);
+  if (t < 4.3) c = path([[0, polar(0.5, 13.5, 1.3, [1.0, 2.2, 0], { fov: 56, roll: 0.05 })], [1.6, polar(0.2, 12.5, 1.5, [0, 3.2, 0], { fov: 60, roll: -0.04 })], [3.0, polar(-0.2, 15, 3.6, [0, 6.0, 0], { fov: 58 })], [4.3, polar(-0.4, 18.5, 8.0, [0, 7.4, 0], { fov: 54 })]])(t);
   else if (t < 5.42) { const w = t - 4.3; c = { pos: [ls[0] + 4.6 - 0.5 * w, 1.0, ls[2] + 5.4 - 0.7 * w], look: [ls[0], 0.95 + 0.3 * w, ls[2]], fov: 40, roll: 0.03 }; }
   else c = path([[5.42, { pos: [5.2, 1.4, 11.5], look: [-1, 7.6, 0], fov: 66, roll: -0.07 }], [6.05, { pos: [4.4, 3.4, 12.5], look: [0, 9.6, 0], fov: 60, roll: -0.03 }], [6.7, { pos: [5.5, 7.0, 16.5], look: [0, 8.6, 0], fov: 54 }], [SEC, { pos: [1.5, 10.5, 21.5], look: [0, 7.4, 0], fov: 50 }]])(t);
   aim(S, { ...c, pos: [X + c.pos[0], c.pos[1], CZ + c.pos[2]], look: [X + c.look[0], c.look[1], CZ + c.look[2]] }, A.camera, [handheld(t, 0.7), shake(t, [[HITL, 0.4], [FLAG + 0.05, 0.2]])]); void ly; void smooth; S.ov.push(fx.end); S.center = [X, 0, CZ]; S.shadowR = 16;

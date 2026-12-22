@@ -46,7 +46,8 @@ export const handheld = (t, k = 1) => ({ x: k * (0.05 * Math.sin(t * 2.3) + 0.03
 // aim(S, cam, ...moves): writes the camera into the shot, adds shakes in the camera's own axes, and rolls it (the engine's camera has no roll of its own)
 export function aim(S, cam, camera, moves = [], dof = null) {
   const d = [0, 1, 2].map((i) => cam.look[i] - cam.pos[i]), n = Math.hypot(d[0], d[2]) || 1, right = [-d[2] / n, 0, d[0] / n]; let x = 0, y = 0, roll = cam.roll || 0; for (const m of moves) { x += m.x; y += m.y; roll += m.roll || 0; }
-  const put = (v, k) => v.map((q, i) => q + right[i] * x * k + (i === 1 ? y * k : 0)); S.cam = { pos: put(cam.pos, 1), look: put(cam.look, 0.55), fov: cam.fov ?? 50 }; const dist = Math.hypot(...d); S.dof = dof ?? [dist < 9 ? 6 : dist < 18 ? 3.5 : 1.4, dist];
+  const put = (v, k) => v.map((q, i) => q + right[i] * x * k + (i === 1 ? y * k : 0)); S.cam = { pos: put(cam.pos, 1), look: put(cam.look, 0.55), fov: cam.fov ?? 50 }; S.cam.pos[1] = Math.max(Math.min(cam.pos[1], 0.8), S.cam.pos[1]);   // a hard shake never digs the camera into the road
+  const dist = Math.hypot(...d); S.dof = dof ?? [dist < 9 ? 6 : dist < 18 ? 3.5 : 1.4, dist];
   if (Math.abs(roll) > 1e-6) S.ov.unshift(() => { camera.rotateZ(roll); camera.updateMatrixWorld(); });
   return S;
 }
