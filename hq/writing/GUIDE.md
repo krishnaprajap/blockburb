@@ -54,7 +54,7 @@ Series still keep their own casts apart (series READMEs), and Max stays hidden.
 
 ## 7. Written to be seen
 Blockburb is animation. Each important beat is an action you could follow with the sound off, big enough to read across a room. Nobody stands and talks for long.
-Our engine is great at giant things, monsters and fur, chases, falls, crashes, dances, crowds, big faces and moving cameras. It is slow or weak at fingers and small hand work, long hugs and wrestling, stairs and slopes, several furry creatures at once.
+Already built and working in our own episodes: giant objects and hands, a dancing monster model, chases, falls and tumbles, crowds, big faces, moving cameras. Slow or risky so far: small hand work, tiny props, stairs and slopes, bodies pressed together (the gate flags contact). Current details: `engine/STAGING.md`.
 When a beat needs something weak, change the action, not the idea. Things "huge" or "gone" need a person or a last one in the same shot.
 
 ## 8. What the render gate does today (technical limits, not taste)

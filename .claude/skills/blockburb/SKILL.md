@@ -52,7 +52,7 @@ Before staging any shot, read `hq/STYLE-GUIDE.md` (lighting, camera, faces, sets
 
 ## Working rules
 - Making an episode: read `engine/STAGING.md` (not the big engine files) and copy v1.02's story.js. One stills round, then show the owner.
-- Videos of 100-140 s: the picture, sound, cover and post-pack parts of `town/FORMAT-LONG.md`; 15-30 s: the same parts of `town/FORMAT-LOOP.md`. Build examples: `town/episodes/ep24-ketchup-bottle/` (long), `ep30-new/` (short, animation toolkit).
+- Videos of 100-140 s: the picture, sound, cover and post-pack parts of `town/FORMAT-LONG.md`; 15-30 s: the same parts of `town/FORMAT-LOOP.md`. Build examples: `town/episodes/ep24-ketchup-bottle/` (long), `town/tests/town-test-2-santas-son/` (short).
 - Owner preferences: see "Owner preferences" in `CLAUDE.md`.
 - Locked work (town, props, characters, motion, physics, indoor sets, v1.01 Town) never changes without the owner's OK.
 - Every new render: match or beat v1.01 (Town) quality; run `engine/clipcheck.mjs` and fix every clip before the full render.

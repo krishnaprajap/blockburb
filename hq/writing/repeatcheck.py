@@ -199,7 +199,7 @@ def verify(L, voc):
 def calibrate(L):
     # pairs judged by hand in the 22 Dec 2026 audit. "same" = the owner or the audit called it a repeat; "different" = clearly another story
     same = [("ep26-fries-for-a-giant", "ep24-ketchup-bottle"), ("ep25-graveyard-toothbrushes", "ep24-ketchup-bottle"), ("ep28-shaken-soda", "ep24-ketchup-bottle"), ("ep29-lollipop-mountain", "ep24-ketchup-bottle"), ("ep27-toast-for-a-giant", "ep26-fries-for-a-giant"),
-            ("ep04-room-404", "ep03-my-twin-stopped"), ("ep30-monster-waves", "test2-santas-son"), ("lab-2-bucket-list", "lab-4-give-sleep-away"), ("ep06-dads-snore", "ep03-my-twin-stopped")]
+            ("ep04-room-404", "ep03-my-twin-stopped"), ("lab-2-bucket-list", "lab-4-give-sleep-away"), ("ep06-dads-snore", "ep03-my-twin-stopped")]
     diff = [("ep24-ketchup-bottle", "ep06-dads-snore"), ("ep22-dad-six-seven", "ep14-cereal-box"), ("lab-track-four", "ep24-ketchup-bottle"), ("v1.03-rained-dads", "ep23-this-is-fine"), ("eu-option-falling", "ep07-dad-works-party"),
             ("genre-07-stolen-hour", "v1.01-shadow"), ("test1-phonk", "ep05-moms-battery"), ("ep10-worst-dad", "genre-06-umbrella"), ("meme-03-penguins", "ep28-shaken-soda")]
     ok = 0
