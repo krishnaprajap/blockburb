@@ -15,6 +15,7 @@ Older notes (3-22 Dec 2026): the log at the bottom of `hq/script-school/PROCESS.
 Approved as first written: 0 of 4.
 
 ## Owner's notes
+- 22 Dec 2026 | *I'm Not Scared, I'm Thinking* | "Make the escalation increasingly ridiculous but logically connected. Give the main character an actual personality and motivation. Avoid predictable empty-pool jokes. [...] Make the endings surprising but immediately understandable. Keep the animation requirements realistic for our existing engine."
 - 22 Dec 2026 | stories | "Do not confuse unusual premises with original storytelling. Do not force every story to have a twist. A genuinely hilarious story can be better than a predictable twist story."
 - 22 Dec 2026 | workflow | "Show me three concise story pitches with their endings before developing the full script. Do not hide the endings from me."
 - 22 Dec 2026 | the overhaul | "The new system must not force: 'In this town' openings, a dad or mom in every story, a particular story structure, emotional endings, a fixed number of twists, a particular genre. Every story must find its own structure."
@@ -22,7 +23,16 @@ Approved as first written: 0 of 4.
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
-## 22 Dec 2026 · three pitches (owner: "completely original ... genuinely unpredictable, visually hilarious and have excellent endings") · chosen: waiting for the owner
+## 22 Dec 2026 · "I'm Not Scared, I'm Thinking": three new versions (the empty-pool ending is out: predictable) · chosen: waiting for the owner
+Same start in all three: a boy on the world's highest diving board who won't jump. Different boy, engine and ending.
+A. *Too Cold* (50-59 s; narrator: the TV host). Pip is never wrong and won't say "I'm scared", so he complains; the host promised the world a live jump, so he fixes it. Cold: fires round the lake. Fires make steam: giant fans blow it up into one cloud. Fans make wind: a wall round the lake. The cloud bursts, the wall holds the rain, the lake fills to the boy's toes. Ending: one small step, plop, 10-10-10. He comes up shivering: "Told you it was cold."
+B. *First in Line* (50-59 s; narrator: the boy). First to jump wins a bike. Five dollars to go in front of him, ten to get back behind him, because every loudmouth looks down and changes his mind (bodybuilder, stuntman, world champion). The cleaner mopping behind them all day ends her shift and dives: it's her way home. Ending: nobody has an excuse left, so the whole queue pays to stay behind him. "I'm not scared. I'm working."
+C. *Thinking About What?* (50-59 s; narrator: the boy). Too shy to ask the queue to let him past. "He's thinking" becomes "he won't come down until it's fixed", everyone fills in their own complaint and climbs onto something in support, the country stops, the president begs for his demands. "I just want to go home." So everybody is sent home, and the stairs are empty. Ending: "How was swimming?" "Didn't go in."
+**My pick:** A. **Repeat check:** no close match for any. New conflict tag needed for A: [fear].
+**YouTube (ytcheck, titles only):** scared-on-the-diving-board Shorts are common right now, none seen with these turns. B first had the boy selling excuses: dropped, that exists ("My Classmate Sells Excuses. One Dollar Each"). C: the accidental leader is an old comic shape (Chaplin's *Modern Times*, *Life of Brian*).
+**Build notes:** the queue stands on deep flat steps, never a ladder; no hugging or pushing (contact); fire, steam and fog exist in Ep23/24/26, crowds are instanced or idle extras; new in all three: the tower. A also needs wall, fans and a rising water plane.
+
+## 22 Dec 2026 · three pitches (owner: "completely original ... genuinely unpredictable, visually hilarious and have excellent endings") · chosen: 3, to be reworked into three new versions (section above)
 **Pitched**
 1. *I Only See Her When We Crash* (about 58 s, romance comedy; narrator: him). A crash-test dummy meets the girl he loves for half a second per head-on test ("Hi." "Duck." He doesn't duck). He brakes to get longer; the car hasn't a scratch, the company calls it the safest ever and stops testing; she is sent to airplanes ("airplanes only crash once"). At the launch he drives head-on at her plane. Ending: the safest car is a pancake on live TV, tests start again, they sit side by side facing the wall. "She says I've changed. I duck now."
 2. *They Threw Me Out of Prison* (about 58 s, or 100-140 s; narrator: him). Freed one move before beating his cellmate at chess after thirty years of losing, the winning queen still in his fist; the cell is cleared on Friday. Every crime makes the town love him more, until they make him judge and he gives himself life. Ending: checkmate; the cellmate is freed and hangs onto the bars: "Rematch!"
