@@ -1,0 +1,1 @@
+# one regex per line = an INTENDED contact (also write it in script.md notes). Everything else must be 0.

@@ -1,0 +1,2 @@
+audio no voice.wav (run voice.py on the owner's voice first)
+1 problems
