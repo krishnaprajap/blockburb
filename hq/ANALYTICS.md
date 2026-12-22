@@ -1,5 +1,7 @@
 # Analytics log
-Target: "Stayed to watch" **90%** (owner, 10 Dec 2026; was 75-80%+): GO VIRAL in CLAUDE.md + the 2-SECOND TEST in `hq/script-school/PROCESS.md`.
+**How to read this file (owner, 22 Dec 2026):** the numbers are facts. Every "why", "lesson", "what wins views" and "do next" below is a guess made at the time from one or a few videos, and none of it is a writing rule
+(`hq/writing/GUIDE.md` section 9). Fewer than about five comparable videos = a hint. For each video log: average % viewed, stayed vs swiped away, subs, shares, where people leave. Short table: `hq/writing/LEDGER.md`.
+Target: "Stayed to watch" **90%** (owner, 10 Dec 2026; was 75-80%+): an aim, see GO VIRAL in CLAUDE.md.
 TOWN rows: start Notes with the group [anime] / [movie-tv] / [original] (owner's 15-video test, `town/README.md`).
 
 ## 20 Dec 2026: snapshot, the HIT RATE, the TEST LOG (CLAUDE.md rule 17; full data: `hq/CHANNEL_ANALYSIS-2026-12-20.md`)
@@ -154,7 +156,7 @@ Share of viewers still watching (over 100% = replays):
   where the script explains the world (proofs, setup) instead of moving the story. The first story event starts by ~5 s; world facts ride
   inside events, never as a list (PROCESS.md pre-flight "Proofs that earn their place", first named "No setup stretch"; the viral bank showed fast named gags with a callback work).
 
-## What wins views (owner, 10 Dec 2026): a parent at the heart
+## A parent at the heart? (owner, 10 Dec 2026; an observation, not a rule since 22 Dec)
 "The mom and the dad rained video got more views than the usual other ones." Our two most-viewed videos put a parent at the heart:
 EU v1.03 It Rained 300 Dads Today (**8,330 views**, 92.9% average viewed; 6,548 in its first 24 h) and TOWN Ep05 Mom's Battery
 (**3.6K**, our best stayed-to-watch, 65.6%). Every other video: 1.4K-2.4K (v1.02 2,369 · Ep03 1,678 · v1.04 1,561 · v1.01 1,393; the

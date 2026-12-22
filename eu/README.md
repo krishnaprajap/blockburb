@@ -1,13 +1,12 @@
 # EU: Earth Update (main series, the channel's identity)
 
 ## Format
-**NEW (owner, 3 Dec 2026, after v1.02 got 21.7%):** every video is a STANDALONE, out-of-the-box, absurd story that makes a random
-viewer stop. No series knowledge needed; it does not have to make sense, it has to hook. Approved changes:
-- Hex narrates in FIRST person ("I / my"), Adam voice (owner, 6 Dec 2026); Patch is his goofy best friend, on screen (posted v1.01-v1.04 keep Patch as narrator). No spoken "Earth update one point zero X".
-- Frame 0 = the strangest image, close, already happening (research: `eu/research-2026-12-03.md`). Hook text 3-6 words.
-- Update / known issue / Developer are OPTIONAL (use only if they make it better). End on the twist; end card 1 s max; the question goes in the pinned comment.
-- Length: **the LOOP format** (owner, 20 Dec 2026, CLAUDE.md rule 17, `../town/FORMAT-LOOP.md`): 17-26 s, 50-90 words, a hard cut on the payoff, no end card
-  (v1.03 It Rained 300 Dads = 0:26, 8.4K: the model). The 50-59 s length is retired. Numbers as words in the voice, digits in captions.
+**NEW (owner, 3 Dec 2026, after v1.02 got 21.7%):** every video is a STANDALONE, out-of-the-box story, in any genre, that makes a random
+viewer stop. No series knowledge needed. **Ideas and scripts: `hq/writing/GUIDE.md` (owner, 22 Dec 2026), the one authority.** What is EU's own:
+- The narrator is chosen per story; Hex is not the default (owner, 22 Dec 2026). When Hex narrates: first person, Adam voice; Patch is his goofy best friend (posted v1.01-v1.04 keep Patch as narrator). No spoken "Earth update one point zero X".
+- Frame 0 = the strangest image, close, already happening (research: `eu/research-2026-12-03.md`). No hook-text box (CLAUDE.md rule 15).
+- Update / known issue / Developer are OPTIONAL (use only if they make it better). End card 1 s max; the question goes in the pinned comment.
+- Length: what the story needs, within what the gate accepts (15-30 s, 50-59.5 s, 100-140 s). Numbers as words in the voice, digits in captions.
 - **Series: RETIRED (owner, 20 Dec 2026, rule 9: no parts).** You Laugh, You Lose stops at v1.04; Parts 2-3 are never made (its post text is fixed in `hq/METADATA-FIXES.md`). Was (5 Dec 2026): You Laugh, You Lose (v1.04-v1.06) = 3 parts of 50-59 s each (~150-160 words). **Hooks 90+** on hookscore, 14 words or fewer (the gate scores only the first 5 s).
 
 Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses it → a "Known issue" backfires → the Developer closes it.
@@ -33,7 +32,7 @@ Old format (v1.01-v1.02): Earth gets a software update → Patch notices or uses
 
 **Launch batch: 3 of 7 posted** (v1.01 60.7%, v1.02 21.7%, v1.03 58.9% stayed-to-watch; v1.03 6.5K views in 24 h). The old v1.03 (Night Shift) and v1.04 (Fourth Heart) were DELETED (owner, 3 Dec 2026: not good enough). v1.03 is being rewritten from new research.
 **Next video (make 9 Dec 2026): Screenshot Pixels** = `episodes/screenshot-pixels/script.md`, **SCRIPT LOCKED** by the owner 8 Dec 2026 (hook 95, quality 96, uniqueness 95). Next: the owner records the voice. Aura drafts parked:
-**Aura Points** = `episodes/aura-points/outline.md` (picked, hook 85; script not written: owner said hold). Write the script via `hq/script-school/PROCESS.md` when the owner says go.
+**Aura Points** = `episodes/aura-points/outline.md` (picked, hook 85; script not written: owner said hold). Write the script via `hq/writing/GUIDE.md` when the owner says go.
 
 **Older next step:** v1.04 (Part 1) POSTED: 1.4K views = flop (`hq/MISTAKES.md` F2). Get the owner's Studio screenshot (stayed to watch, average % viewed, retention, traffic, copyright) into `hq/ANALYTICS.md`. Part 2's locked hook is a riddle too ("Not the monster."): propose the rewrite (plain-fact opener, its own payoff, shorter) and wait for the owner's OK. Then v1.05 (Part 2): the owner records its voice. Frame 0 lesson from v1.03 (41% swiped in the first second): one big subject with a face, already moving, bright, big words (`hq/ANALYTICS.md`). 🔴 Every episode: `engine/gate.sh` GREEN before the owner sees anything (`hq/MISTAKES.md`).
 
@@ -74,6 +73,6 @@ Next:
 - The Last Person Awake Gets Deleted (needs sibling; known issue: only counted from the group chat)
 - Mom Can See Your Search History Over Your Head (needs Mom; known issue: it works both ways)
 Older pitches: The Moon Was a FREE TRIAL; Your Reflection Is 1 Second Ahead; Gravity Checkpoints; Lies Loading Bar; NPC After 30 Days; Pets Leave Reviews.
-Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` Part 6, which fail the gate's 65 hook floor until reworked through PROCESS.md):
+Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` Part 6, reference only; a picked idea starts again from `hq/writing/GUIDE.md`):
 - **Patch's Price Tag** (9.5): everyone has a floating price tag; Patch's says $0.01 -> it's what he charges a friend. 173 words: cut 5+. Nothing new to build.
 - **Gravity Costs $1 a Minute** (8.9): stop paying and you float; Patch has 12 cents -> he lassos rich people to make gravity free. Needs rope + broom props.

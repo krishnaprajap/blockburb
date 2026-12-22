@@ -1,38 +1,34 @@
 # Character voice sheet (owner's playbook, 7 Dec 2026, Part 7 upgrade 3)
 
-PROCESS.md step 6 checks every line and every action against this sheet. When the owner changes how a character talks,
-update this sheet and log the note in PROCESS.md.
+**How our characters SOUND when they are in a story. Not who has to be in it:** the narrator and the cast are chosen per story (`hq/writing/GUIDE.md` section 6). Hex is never the default and never required.
+When the owner changes how a character talks, update this sheet and log the note in `hq/writing/PICKS.md`.
 
-## Hex: narrator + face (EU + TOWN)
-- First person (I / my). He narrates every EU and TOWN video.
-- **Dry, punchy, fast.** Sentences of 4-10 words, nearly all of them statements. One short question at most, and never the first sentence (in TOWN a "See that ___?" pointer at something on screen is fine, owner 11 Dec 2026).
-- He's the one who spots the flaw in the rule. In EU he's the deadpan straight man next to Patch. In TOWN he's the sharp, slightly
-  rebellious outsider who notices when the town's rule stops making sense.
-- He gives facts with exact numbers. His feeling comes in a short line after the fact, not in adjectives: "Five days. Alone."
-- Other characters' lines come out in Hex's own voice ("Patch said, '...'"). We only ever hear Hex.
-- Never: "Earth update one point zero X" out loud (EU), slop words (`slopcheck.py`), a CTA.
-- Never US-only kid slang a viewer elsewhere may not know (owner, 11 Dec 2026: "what is dibs?"): "mine" not "dibs", "no take-backs" not
-  "no backsies". The rule word must be one a kid anywhere already says.
+## Any narrator
+- Free voices only (no lock, no $). Written for the ear: contractions, sentences a person would really say, a full stop only where a beat lands. `slopcheck.py` clean, no CTA.
+- Never US-only kid slang a viewer elsewhere may not know (owner, 11 Dec 2026: "what is dibs?"): "mine" not "dibs", "no take-backs" not "no backsies".
+- Give them an opinion, a blind spot and a way of talking nobody else in the story has. Write it here once they return.
+
+## Hex (when he is in a story, EU or TOWN)
+- First person when he narrates. **Dry, punchy, fast**, mostly statements. He notices the flaw in things; next to Patch he is the deadpan one.
+- His feeling comes in a short line after the fact, not in adjectives: "Five days. Alone."
+- When he narrates, he can quote the others in his own voice, or they can have their own.
+- Never: "Earth update one point zero X" out loud (EU).
 - Sound: ElevenLabs Adam (speed slider 1.15 from TOWN ep07 / EU v1.05) through `engine/voice.py` (about 165 Hz, x1.15). At slider 1.0 he spoke
-  2.88 words/s (ep03); at 1.15 with ~9-word sentences he runs ~3.7, so 200-220 words fill 55-59 s (the short viral hits: 3.8).
-- He tells it like a story to a friend: flowing sentences chained with and / so / but, contractions, a full stop only where a beat lands.
-- Faces (14): smile, grin, laugh, shock, horror, sad, cry, teary, angry, smug, suspicious, wink, worried, sleep. He acts on every emotional line.
+  2.88 words/s (ep03); at 1.15 with ~9-word sentences he runs ~3.7.
+- Faces (14): smile, grin, laugh, shock, horror, sad, cry, teary, angry, smug, suspicious, wink, worried, sleep.
 
 ## Patch: Hex's goofy best friend (EU only, never TOWN)
 - **Earnest, goofy, literal, big-hearted.** He takes the rule at its word, or breaks it by accident. The comedy and the heart both come from him.
 - He's on screen, not narrating (since 6 Dec 2026). His lines are short, and Hex quotes them. EU v1.01-v1.04 are posted and keep Patch's own voice.
 - His feelings show with his whole body. He's never sarcastic: Hex is the dry one.
 
-## The EU pair
-Hex spots the flaw; Patch takes the rule literally or breaks it. That gives every EU episode comedy and heart for free.
-Example (playbook): Patch's price tag says $0.01, because that's what he charges a friend.
+## Hex and Patch together (only if a story wants both)
+Hex spots the flaw; Patch takes things literally or breaks them. Useful friction, not a formula.
 
-## TOWN: Hex + that story's own new characters
-- Told like the reels (from Ep07, `STORY.md` "How the story is told"): Hex gives a stranger the tour in the present tense ("See that guy?", "Here's how
-  it works."), "Last week," turns it into the past; the town reacts as one ("Nobody said a word."); no feeling words; 1-3 quoted lines from
-  Grandma, the mayor or a rival, each a punchline or a clue.
-- Never EU's other cast or rooms. Every new character (Mom, a classmate, a clerk, a rival...) gets ONE trait that a single line can show,
+## TOWN characters
+- Never EU's other cast or rooms. A new character (a clerk, a rival, a mom, a thief...) gets one trait a single line or action can show,
   e.g. "Mr. Doyle's twin has mowed an upside-down lawn for forty years."
+- Mr. Doyle, the mayor, Grandma, Mr. Lopez and Steve have been used a lot (`hq/writing/LEDGER.md`): new people first.
 
 ## EU supporting cast (only what's on record)
 - Grandpa (+ his shadow): warm and protective, and gone. His hat is his sign: "He promised he'd always keep watching over him." (v1.01)

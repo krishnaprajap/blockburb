@@ -1,10 +1,11 @@
 # HQ: channel level
 
 - Channel: **Blockburb**. YouTube https://www.youtube.com/@blockburb · Instagram https://www.instagram.com/blockburb.tv/ (accounts created 2 Dec 2026; Instagram = Creator account, Video creator). Blocky-style story Shorts, YouTube Shorts + Instagram Reels, general audience (not made for kids).
-- Full bible: `CHANNEL.md` (Patch's look, series, script rules).
+- **Writing (every series): `writing/GUIDE.md`** = the one authority; `writing/LEDGER.md` = every script we've told, `writing/PICKS.md` = ideas weighed, `writing/repeatcheck.py` = are we repeating ourselves?
+- Full bible: `CHANNEL.md` (Patch's look, series).
 - Patch: `patch/patch_v3_APPROVED.jpg` is the locked look. `patch/patch_reference.png` was the owner's original sheet. `patch/old/` holds rejected versions.
 - Cadence: **daily** (posting plan: `POSTING.md`). Launch batch = 7 episodes, 2 of 7 posted (v1.01 2 Dec, v1.02 3 Dec 2026), 5 to make; 6 PM US Eastern = 4:30 AM IST (3:30 AM in US summer).
-- Voice: owner records (Kokoro is free and local; ElevenLabs is the one approved paid exception). Young, fast, "In this town" style.
+- Voice: owner records (Kokoro is free and local; ElevenLabs is the one approved paid exception). Young + fast when Hex narrates; otherwise whatever voice the story needs.
 - Money: YouTube Partner Program (1,000 subs + 10M Shorts views in 90 days), Instagram for reach, the Roblox game (see `game/README.md`).
 - Done (2 Dec 2026): town, props, characters, motion pack and physics are all locked (see CLAUDE.md).
 - Logo LOCKED (2 Dec 2026): option K, split face. Patch (sunset) | Max as a dark silhouette with one glowing eye (night), golden glitch crack between. `hq/logo/blockburb_logo_APPROVED.png` (2160, from 2x plates: `RAW=work/raw2 python3 split.py`), `blockburb_logo_800.png` (upload size); built by `hq/logo/split.py`. Old logo C kept as `blockburb_logo_C_old*.png`.
@@ -18,7 +19,7 @@
 - Future work and the owner's decisions on suggestions: `ROADMAP.md`.
 
 ## Cast plan (decided 2 Dec 2026)
-- **Main (owner, 6 Dec 2026)**: **Hex** narrates EU + TOWN (Adam voice); **Patch** is his goofy best friend in EU (posted v1.01-v1.04 keep Patch as narrator). **The Developer** closes every EU episode.
+- **Main**: **Hex** (EU + TOWN) and **Patch** (EU, his goofy best friend; narrator of the posted v1.01-v1.04). Neither is a default narrator or required: each story picks its own (owner, 22 Dec 2026). The Developer: EU, optional.
 - **Cast upgrade (6 Dec 2026, owner: "upgrade everything")**: anime eyes for everyone in Hex's style + clump hair (Patch's fringe, Ava's bangs, Dev/Boss combed, Grandpa's wisps); Hex unchanged. **LOCKED (owner OK 6 Dec 2026).**
   Review sheets: `hq/cast/sheet_cast.jpg`, `hq/cast/sheet_faces.jpg`. Town detail pass: `hq/town/sheet_town.jpg` (`engine/web/detail.js`).
 - **Recurring side cast (approved, NOT designed yet)**: Patch's **Mom**, a **sibling**, a **best friend**, a **neighbour**.

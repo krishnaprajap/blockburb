@@ -1,4 +1,5 @@
 # Blockburb YouTube Channel: Analysis and Optimization Brief
+> **22 Dec 2026 (owner):** the numbers here are facts; the story, format and weekly-mix advice is no longer a rule. Scripts follow `hq/writing/GUIDE.md` only.
 
 > **Saved 20 Dec 2026. The owner approved all 9 changes ("yes do all 9"):** CLAUDE.md rule 17 (LONG + LOOP formats, 55-59 s retired, 3 LONG + 4 LOOP a week,
 > returning stars without "Part 2", no Christmas after 25 Dec), `town/FORMAT-LOOP.md`, `engine/postcheck.py` (gate step 1c), `hq/POSTING.md`,

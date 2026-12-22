@@ -1,4 +1,6 @@
 # Strategy research, 21 Dec 2026 (TOWN chat, Opus)
+> **22 Dec 2026 (owner):** the numbers here are facts; the story, format and weekly-mix advice is no longer a rule. Scripts follow `hq/writing/GUIDE.md` only.
+
 Six template prompts from the owner (strategist, names, ideas, titles, script, thumbnail), answered for the In This Town niche.
 All YouTube data pulled live on 21 Dec 2026. Our own numbers: `hq/CHANNEL_ANALYSIS-2026-12-20.md` + `hq/ANALYTICS.md`.
 How it was pulled (free, no key): channel RSS feeds `https://www.youtube.com/feeds/videos.xml?channel_id=<UC...>` (last 15 uploads, dates, views),

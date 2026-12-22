@@ -1,8 +1,11 @@
 # TOWN LONG FORMAT: the Ep24 recipe = the TOWN default (owner, 20 Dec 2026)
+> **The STORY parts of this file are REFERENCE ONLY since 22 Dec 2026 (owner):** the beat map, the word and gag targets, "copy its rhythm", "every TOWN video follows this file". The beat map is what one script (Ep24) did; the five scripts that copied it became the same story. Nothing here decides a story's opening, structure, cast, twist or ending: that is `hq/writing/GUIDE.md`, and it wins over any wording below.
+> **Still in use:** the length and pace numbers the gate checks, the picture, the sound, the cover, the post pack and what to log.
+
 The owner: "change the rules according to this so this same consistent quality videos come out".
 Proof: Ep24 "Nobody Has Ever Tasted Ketchup" (2:07) = **78.5% stayed to watch, 8.7K YouTube in 21 h (3.5x usual), +24 subs, 8K Instagram**,
 all our records at once (`hq/ANALYTICS.md` "Ep24 lesson"). Reference episode: `episodes/ep24-ketchup-bottle/` (script.md, story.js, audio_ep24.py, post.md, cover.jpg).
-Every TOWN video now follows this file. The anchor rule (`README.md` Format), the HOOK TEST, the 2-SECOND TEST and the scores in `CLAUDE.md` still apply.
+(Until 22 Dec 2026 every TOWN video had to follow this file.)
 
 ## The numbers (episode.json `"format": "long"`: the gate checks them)
 | | Target | Ep24 |
@@ -13,9 +16,9 @@ Every TOWN video now follows this file. The anchor rule (`README.md` Format), th
 | Shots | **75-85**, a cut every ~1.5-1.7 s, the camera always moving | 79 |
 | Frame 0 | luma 130+, near-black ≤ 8%, colourfulness 70+ (gate) | 168 / 1.9% / 139 |
 
-## The beat map (Ep24's timings, plus the fixes its retention curve asked for)
+## The beat map of Ep24 (REFERENCE ONLY: how one script went)
 Ep24 lost viewers ONLY in the first 32 s (100% at 0:03 -> 83% at 0:08 -> 55% at 0:32), then the line was flat to 2:05.
-So the first 30 s is where every new script must beat Ep24; from 0:30 on, copy its rhythm.
+(One video's curve: a question to ask of the next long story, not a plan for it.)
 | Time | Beat | Ep24 | Fix for the next one |
 |---|---|---|---|
 | 0:00-0:02 | **The rule as a plain fact**: "In this town, there's a [giant everyday thing] [as big as X]." | "a ketchup bottle as tall as a mountain" | ≤ 2.2 s, ≤ 14 words |
@@ -31,8 +34,8 @@ So the first 30 s is where every new script must beat Ep24; from 0:30 on, copy i
 | 1:52-2:07 | **Callbacks + the last twist**: 3+ gags paid off fast, then a final twist that echoes line 1, a deadpan last line, a hard cut | mayor "a little salty", a fry as big as a bus, Steve's flat, "Got any mayo?", "a mayo jar as tall as a mountain. It's empty." | No end card, no CTA |
 
 ## The picture (what made Ep24 look like goopie.yt)
-- **Frame 0:** Hex (new clothes for the story's world, face + hair kept) close, centred, shocked, eyes open, in a LOW hero angle, with the giant
-  object behind him and **its name readable** (Ep24: the KETCHUP label). The reveal object hides in plain sight in the same shot.
+- **Frame 0 in Ep24:** Hex close, centred, shocked, in a LOW hero angle, with the giant object behind him and its name readable (the KETCHUP label).
+  Another story shows its own strongest image just as big and just as clear (CLAUDE.md rules 13 + 15); no Hex and no giant needed.
 - **One shot per line, and the picture shows exactly the noun the voice says** (a calendar for "1996", one cup, a SOLD sign, a jail).
 - Bright saturated day (`H.mood("day")` + the grade); wides for scale (tiny town vs the giant thing), medium close-ups for every reaction.
 - **Every shot in the first 10 s has a close face.** Faces out of the caption band (0.6-0.72) and the app UI, in-world text above the captions.
@@ -42,16 +45,16 @@ So the first 30 s is where every new script must beat Ep24; from 0:30 on, copy i
   the two subjects, put held/tiny props (Steve on a palm) at 0.25-0.45 of the way from the face to the prop.
 
 ## The sound
-- Voice: Hex, 430-500 words, recorded in parts if needed and joined (Ep24: 6 fish.audio parts); never a whole-take stretch.
+- Voice: the story's own narrator, recorded in parts if needed and joined (Ep24: Hex, 485 words, 6 fish.audio parts); never a whole-take stretch.
 - **Music: `numbers`** (the channel's own song; 175 s, so it covers 2 min without a loop; Ep24 was NOT blocked). Other songs long enough:
   `comfort_chain` (~157 s), `7_weeks_3_days` (~146 s); never `hey_kids` under the voice. The music stops dead for 2-3 big beats (the sacrifice
   sound, the crunch, the last line) and comes back on a downbeat. Keep Ep24's `USE_SONG` switch: `False` = the original loop (never claimed).
 - A sound effect on every action (squelch, boing, crunch, whoosh on every cut that moves), pitched bits through `in_key()`, a hit at 0.0 s.
 
 ## The cover + the post pack
-- **Cover** (custom render, 1080x1920): Hex shocked at the foot of the giant object (its name readable) + **2-4 words with a number** on top
-  in yellow/white Anton with a black outline ("300 YEARS / TO FILL IT"). Never the twist.
-- Title "In This Town, [the rule]". The description repeats the first 2-3 lines. Tags: the object, the town, the family, "blocky animation", "in this town".
+- **Cover** (custom render, 1080x1920): the story's clearest strong picture + **2-4 words** in yellow/white Anton with a black outline
+  (Ep24: Hex at the foot of the bottle, "300 YEARS / TO FILL IT"). Never the twist.
+- Title: starts "In This Town, ..." (postcheck asks it of 100-140 s videos; packaging only). The description repeats the first 2-3 lines. Tags: what is in the story, "blocky animation", "in this town".
   The description ends with the standard footer (`hq/POSTING.md`). **The pinned comment = a one-tap choice about the story** ("Ketchup 🍅 or mayo 🥚? 👇"):
   Ep24's "Did you spot it…?" got ~1 comment per 1,000 views (owner, 20 Dec 2026, CLAUDE.md rule 17). No CTA anywhere. `engine/postcheck.py` checks the pack (gate step 1c).
 - **Upload Private first and read YouTube's copyright "Checks"** (the song over 60 s). Claimed = `USE_SONG = False` + `.\render.cmd <ep> -FinishOnly`,

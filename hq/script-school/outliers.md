@@ -1,4 +1,6 @@
 # Outlier bank (owner's playbook, 7 Dec 2026, Part 7 upgrade 2)
+> **REFERENCE ONLY since 22 Dec 2026 (owner).** Nothing in this file is a rule for new scripts any more, whatever its wording says. The one authority on ideas, hooks, structure, narrator and endings is `hq/writing/GUIDE.md`.
+> Kept for: transcribed hits of other channels. Read one to learn why a moment works, never to match its beats or timing.
 
 Winning blocky story Shorts, stripped to their beats. The point is to learn the pacing, not to keep raw transcripts.
 **Use it at PROCESS.md step 4:** pick 1-2 entries whose pacing fits the new idea and match their beat timing.

@@ -1,63 +1,33 @@
 ---
 name: yt-script
 description: >-
-  Write a YouTube video script from a raw idea - hook options off 21
-  formulas, scored, then the full spoken script with the retention beats
-  marked. Use whenever the user wants a video script, a hook, an opening
-  line, "what should I say", "write my next video", or is about to record
-  and does not have the first fifteen seconds yet.
+  Write a Blockburb video script: about 20 genuinely different premises, a repeat
+  check against every script we've made, three full drafts compared head to head,
+  one winner with its biggest weakness named. Use whenever the user wants a video
+  script, a hook, an opening line, story ideas, "what should I say", "write my next
+  video", or feedback on a script.
 model: claude-opus-5-6
 effort: max
 ---
 
-# yt-script
+# yt-script (Blockburb)
 
-One idea into a script somebody finishes.
+**1. Read `hq/writing/GUIDE.md` now, in full, before anything else.** It is the only authority on ideas, hooks, structure, narrator and endings (owner, 22 Dec 2026).
+Can't read it? Say so and stop; don't write from memory. This skill adds no writing rules of its own.
 
-Three tools live in this folder and all of them actually run. Use them. Do not eyeball the hook.
+**2. Follow the guide's section 4, step by step.** The commands it uses:
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your hook options
-python3 hookscore.py --hook "one line"      # score a single one
-python3 slopcheck.py script.md              # AI-slop ban list; must say "clean"
+python3 hq/writing/repeatcheck.py --recent 10     # what we keep repeating
+python3 hq/writing/repeatcheck.py draft.md        # is this one of our old stories? (then READ the cards it names)
+python3 .claude/skills/yt-script/slopcheck.py draft.md   # AI phrases; must say "clean"
+python3 engine/research/ytcheck.py "<premise>"    # is the premise all over YouTube already?
 ```
 
-In Blockburb, the order of work is `hq/script-school/PROCESS.md` (outline -> draft -> review pass -> slopcheck).
+**3. Hand over in the guide's section 10 format:** title, script (narrator named), visual breakdown, ending payoff, estimated duration, why it won + its biggest weakness, any gate limit it hits. Then ask: record it, or change it?
 
-## Before you write
+**4. Log it:** `hq/writing/PICKS.md` (premises, three finalists, the decision), and the winner's card in `hq/writing/LEDGER.md` (then `--verify`).
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
-
-## The shape
-
-**The first 15 seconds is the whole job.** It does three things or the video leaks: confirm the
-click the title promised, open a question the viewer cannot close, and prove the payoff exists.
-
-1. **Hook.** Write FIVE against [the 21 formulas](hooks.json), run them through `hookscore.py`,
-   keep the top two, and show the user both with their scores. Never hand over one hook.
-2. **The turn** (0:15-0:45). Say what the video is going to do, in one sentence, and start doing it.
-   No channel intro, no "before we get started", no subscribe pitch. Those are the single most
-   common cause of the 0:30 cliff.
-3. **The body.** One idea per beat. Mark each beat with what is ON SCREEN, not just what is said -
-   a talking head with nothing to look at is a podcast.
-4. **The payoff.** Deliver the thing the hook promised, explicitly, and say that you are delivering
-   it: "that is the prompt, it is in the description".
-5. **The close.** One ask. Not three.
-
-## What to hand back
-
-- the two best hooks with their scored panels
-- the script, beat by beat, with `[ON SCREEN: ...]` on every beat
-- the runtime estimate at 150 words per minute
-- one line naming which formula the winning hook used and why it fits this idea
-
-## The gate
-
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Never here: hook formulas, hook scores, quality scores, "this will go viral".
+`hookscore.py` and `hooks.json` stay in this folder only because the render gate's old episodes still call hookscore. **Don't use them to write or judge a script.**
+Nothing here publishes. Don't invent a number, a result or a source.

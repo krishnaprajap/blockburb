@@ -3,56 +3,28 @@
 Job: take a share of the views from a proven viral format.
 
 ## What TOWN is (owner, 6 Dec 2026)
-- Independent "In this town..." videos: every video one complete standalone story, inspired by a web series, TV show, anime or movie.
+- Independent videos published under the name **In This Town**: every video one complete standalone story. It may start from a trope of a web series, show, anime or movie.
   Use the trope or premise people feel (a time loop, a notebook of deaths, a chosen one, a game with one rule); never name, recreate or copy
   a specific show, film or character: our own story, characters and look (copyright + the anyone test, CLAUDE.md rule 8).
-- **Never mixed with EU, except Hex** (owner, 6 Dec 2026). TOWN's face is **Hex** (`characters/hex/`, `CH.hex`, outfit `hex`): he narrates in
-  first person and stars in every TOWN video, whatever show, anime or movie inspired it, and the owner uses him in EU too. Plus new characters
-  each story needs. Never EU's other cast (Patch, the Developer, Grandpa + shadow, Ava, Sam, the Boss), EU's world (Earth updates, patch notes)
+- **Never mixed with EU, except Hex** (owner, 6 Dec 2026). **Hex** (`characters/hex/`, `CH.hex`, outfit `hex`) is available in TOWN and EU, but he is not the default
+  narrator and not required (owner, 22 Dec 2026): each story picks its own narrator and characters. Never EU's other cast (Patch, the Developer, Grandpa + shadow, Ava, Sam, the Boss), EU's world (Earth updates, patch notes)
   or EU's rooms (Patch's room, the dev office). Shared and fine: Hex, the engine, the locked town, props, the hallway set, the motion pack.
   EU ideas stay in EU, TOWN ideas stay in TOWN.
 
-## Format: THE LONG FORMAT (owner, 20 Dec 2026) -> `FORMAT-LONG.md`
-Every TOWN video = Ep24's recipe: 1:55-2:10, 430-500 words, its beat map, frame 0, sound, cover and post pack (Ep24 = 78.5% stayed, 8.7K in 21 h, our best ever).
-The anchor rule below still holds inside it.
-
-## Format: THE LOOP (owner, 20 Dec 2026) -> `FORMAT-LOOP.md`
-17-26 s, ONE absurd picture with a mom or dad, a hard cut on the payoff (the dance Short 14K, Monster Eats One Dad 4.9K). The week = 3 LONG + 4 LOOP (CLAUDE.md rule 17).
-
-## Format: the ANCHOR RULE (owner, 10 Dec 2026; replaces the 6 Dec "rule + but mine + twist" template)
-Owner: "Not limited to In this town with a twist and an ending. Any idea in the niche that works and is unique: any story, any twist.
-It just has to start with In this town and be viral: it has to hook people like an anchor to the video."
-- **Fixed, every TOWN video:**
-  1. The voice opens with **"In this town,"**: exactly these words (the series name = the brand; not "In my town" / "In this world").
-     The gate checks it from ep06 on (`hookcheck.py`). Then the strange thing as a plain fact a stranger gets at 2 s
-     (no question, no "If", no riddle; the first sentence done by ~2 s).
-  2. **The anchor**, dropped by ~4 s: ONE question, threat or promise the viewer needs answered (why is Mom on 1%? what did she spend her
-     no on? why didn't I wake up 40?). Nothing before the last beat answers it, and it is always answered (no cliffhanger, no Part 2).
-  3. Every 5-8 s a new beat pulls the anchor tighter (a bigger proof, a step closer, a clue, a turn, a scare). No flat stretch.
-  4. The end lands ON the payoff and hard-cuts (it loops). The payoff can be anything: a twist, a punchline, a reveal, a gut-punch,
-     a reunion, as long as it answers the anchor and is fair on a rewatch.
-- **Free:** the premise (a rule, an object, a person, a place, a job, an event), the genre and tone (absurd comedy, family heart, horror,
-  anime / movie / TV tropes), the structure, the twist or no twist. The reel formula (rule + "mine", 3-4 proofs, countdown, clues listed
-  back, echo) is now ONE toolbox, not the template: a one-night race, a search, a real-time countdown, a whodunit or an escalation all work.
-- **Still law (our numbers proved it):** GO VIRAL 1-3 (frame 0 = the strange thing + a strong face + 3-6 words of hook text + an SFX hit;
-  voice from frame 0), the picture shows what the voice says, LONG 1:55-2:10 or LOOP 17-26 s (55-59 s retired 20 Dec 2026), ONE complete story, no CTA (the question goes in the pinned comment),
-  Hex narrates in first person and stars, TOWN cast only, hook test 3/3 + quality / uniqueness 95+ (`hq/script-school/PROCESS.md`, TOWN rubric), the format's word count,
-  uniqueness checked by a fresh search of the niche, style 2 visuals (`hq/STYLE-GUIDE.md`).
-- **Aim (data, 10 Dec 2026, `research-2026-12-10.md`):** our best result (Ep05, 65.6% stayed) = a family stake a stranger feels at once +
-  a visible number + everyday comedy + a heart payoff. The niche's biggest outliers right now (0.8-5.5M) = ONE absurd everyday law a kid's
-  life already has, said in 3-6 words. Best bet: both at once. Saturated (skip unless the angle is new): crush rules, powers at 13,
-  body changes at 10, "everyone has X except me", float rules, lies come true, paying with years, faces at 13.
-- **Target: 90% stayed to watch (owner, 10 Dec 2026).** Ep05 lost 34.4% in the first second: Mom asleep at frame 0, her battery off screen,
-  "Mom's almost dead" spoken only at 5 s. Every TOWN script passes the **2-SECOND TEST** (`hq/script-school/PROCESS.md`) and names
-  frame 0's stars in checks.txt (`star <who> 0`; the gate demands it from ep06).
-- **Parents win views (owner, 10 Dec 2026):** our two most-viewed videos put a parent at the heart (EU v1.03 Rained Dads 8.3K, 6.5K of it
-  in 24 h; Ep05 Mom's Battery 3.6K; the rest 1.4K-2.4K). Every TOWN script puts a mom or dad at the heart of the premise or the payoff.
-- Voice: ElevenLabs Adam, made young + fast by `engine/voice.py` (TOWN + new EU episodes) or by the owner in the Voice FX tab of `Kokoro_Voice_Studio.html`.
+## Writing: `hq/writing/GUIDE.md` (owner, 22 Dec 2026)
+The one authority for every TOWN idea and script. TOWN has **no story template**: no required opening, parent, Hex, rule, structure, twist or ending. (The long format's beat map, the loop recipe and the anchor rule
+that stood here are retired as rules; what they were: `FORMAT-LONG.md`, `FORMAT-LOOP.md`, git history before 22 Dec 2026.)
+- Lengths the gate accepts: 15-30 s, 50-59.5 s, 100-140 s. Length follows the story.
+- A TOWN episode folder (`town/episodes/epNN-...`) that doesn't open with "In this town": set `"opener"` in episode.json to the script's own first words.
+- Frame 0, brightness, sound, packaging: CLAUDE.md rules 1-3, 13, 15-17. Frame 0's stars go in checks.txt (`star <who> 0`; the gate demands it from ep06).
+- **Scripts written before 22 Dec 2026 and not built yet** (the locked ones too) are not changed, but each goes through `python3 hq/writing/repeatcheck.py` and an honest second look with the owner before it is built.
+- Premises the niche has worn out (10 Dec 2026, `research-2026-12-10.md`): crush rules, powers at 13, body changes at 10, "everyone has X except me", float rules, lies come true, paying with years, faces at 13.
+- Voice when Hex narrates: ElevenLabs Adam, made young + fast by `engine/voice.py` (TOWN + new EU episodes) or by the owner in the Voice FX tab of `Kokoro_Voice_Studio.html`.
 - Same quality bar as EU (`eu/README.md` -> Quality checklist).
-- Warning: the format is crowded (many tutorials teach people to make it), so every rule must be fresh. Avoid ideas a big channel already did (e.g. VoidCast's "worry turns Mom's hair grey", so drop "Grey Hair").
+- Warning: the format is crowded (many tutorials teach people to make it), so every premise must be fresh. Avoid ideas a big channel already did (e.g. VoidCast's "worry turns Mom's hair grey", so drop "Grey Hair").
 - 5 Dec 2026 (`hq/research-2026-12-05-shorts-algorithm.md`): in a crowded format YouTube favours the most trusted channels, so a new channel needs a premise nobody has done.
 
-## Content plan (owner, 6 Dec 2026)
+## Content plan (owner, 6 Dec 2026; history, not a rule for new scripts)
 First 15 videos = 3 groups of 5, then keep what wins:
 - **Anime-inspired**: powers, emotional sacrifices, betrayals, tournament arcs, impossible battles.
 - **Movie / TV-inspired**: time loops, mind-bending mysteries, survival games, alternate realities, supernatural mysteries,
@@ -66,15 +38,15 @@ writes my name in my handwriting; something under the town says every kid's name
 and breathes; the school game's one rule; I woke up and everyone remembered a different, nicer me.
 **Slate 10 Dec 2026** (Quit Santa was scripted as Ep06 on 10 Dec; the owner didn't like it, so it's dropped: `rejected/quit-santa-script.md`. Ep06 = Dad's Snore, a new idea; full pitches + the research: `research-2026-12-10.md`; hook · uniqueness · idea score):
 Mom's One No 95 · 89 · 9.6 | Quit Santa 96 · 90 · 9.5 (dropped 10 Dec) | Last Pickup 76 · 92 · 9.2 | Rent-a-Grandma 83 · 93 · 9.1 |
-Hiccups 84 · 91 · 9.0 | Hide-and-Seek Mayor 81 · 94 · 8.8. Hooks under 95 get pushed to 95+ in the script, or the idea is dropped.
-Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` Part 6, which fail the gate's 65 hook floor until reworked through PROCESS.md):
+Hiccups 84 · 91 · 9.0 | Hide-and-Seek Mayor 81 · 94 · 8.8. (Old self-scores: they predicted nothing.)
+Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` Part 6, reference only; a picked idea starts again from `hq/writing/GUIDE.md`):
 - (owner, 7 Dec 2026: build new sets when the picked script needs them; the rest stays unchanged.)
 - **The 10-Second Borrow** (9.4): snap to borrow 10 s from tomorrow; Hex owes 400 hours -> he gave them to Mom. Needs a hospital room interior + Mom (a new TOWN character).
 - **Room 404 Doesn't Exist** (9.1, MADE as Ep04 in our own version): the hallway ends at 403; 3 rules for door 404 -> a future, missing Hex warns him. Needs a school corridor (new set on empty land).
 - Proposed reusable TOWN extras: a grumpy `clerk` and a chaotic `rival` (new characters: owner's OK first).
 
 ## Status
-- **20 Dec 2026 (owner, "yes do all 9", CLAUDE.md rule 17, `hq/CHANNEL_ANALYSIS-2026-12-20.md`):** two formats: LONG (`FORMAT-LONG.md`) + LOOP (`FORMAT-LOOP.md`); the 55-59 s length is retired.
+- **20 Dec 2026 (owner, "yes do all 9", CLAUDE.md rule 17, `hq/CHANNEL_ANALYSIS-2026-12-20.md`):** (replaced 22 Dec 2026 by `hq/writing/GUIDE.md`) two formats: LONG (`FORMAT-LONG.md`) + LOOP (`FORMAT-LOOP.md`); the 55-59 s length is retired.
   **Ep21 Santa's Sleigh = SHELVED** (Christmas + the old length; no Santa premise after 25 Dec). **Ep22 My Dad Is Six-Seven** was written for 55-59 s: cut it to a LOOP
   before the voice is recorded (the owner OKs the cut). **Slate:** the 17-foot monster comes back (no Santa hat) + a new story in the ketchup-bottle world, both standalone (never "Part 2").
   Every pitch names its format (LONG / LOOP) and the hit it builds on.
@@ -163,7 +135,7 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
 - **Ep29 Lollipop = VOICE IN, COMPLETE (22 Dec 2026):** 6 fish.audio parts + the re-recorded line ("Grandma's words. And the teeth went away.") joined by `episodes/ep29-lollipop-mountain/fit_voice.py` (124.9 s, 3.89 words/s, line 1 ends 1.76 s; Whisper: every line present). **The owner (22 Dec): build + render BOTH Ep28 and Ep29, then wait.** A NEW Sonnet chat builds each (Ep29 needs a CC0 giraffe .glb).
 - **Ep28 Soda Can = PICKED, VOICE IN (22 Dec 2026):** 6 fish.audio parts joined by `episodes/ep28-shaken-soda/fit_voice.py` (125.8 s, 3.85 words/s, line 1 ends 1.80 s, no stretch). Next: a NEW Sonnet chat runs voice.py (`--raw`) + builds it (no model to download). Ep29 Lollipop waits.
 - **Ep28 + Ep29 (22 Dec 2026, the owner: "write me two absolute banger scripts that can outperform the ketchup video ... near 80% ... don't use any previous script"): 2 fresh LONG scripts for the owner's pick.** **Ep28 "In This Town, Somebody Shook the Soda Can"** (`episodes/ep28-shaken-soda/script.md`; 484 words; a THREAT engine: the town tiptoes round a shaken giant can; twist: the town is luggage in the back of a family car, "Are we there yet?" from the sky, the baby shook it; hook 3/3 · Q 96 · U 95 · 2-sec 9/9). **Ep29 "In This Town, Our Mountain Is a Lollipop"** (`episodes/ep29-lollipop-mountain/script.md`; 486 words; Ep24's quest engine: 300 years licking toward the middle; twist: a tiny town inside our lollipop and we're inside somebody else's, the voice outside the sky says Grandma's "Make it last"; hook 3/3 · Q 96 · U 95 · 2-sec 9/9). Both ytcheck-clean (~45 premises checked on 22 Dec: tug of war, claw/gumball/vending machine, couch, cookie jar, band-aid, puzzle, Rubik's cube, doorbell, seesaw, dominoes, block tower, hourglass, snooze, red button, laundry/clothes chair and more are all taken). Neither reuses Ep24-27's lines (no Steve, no nod, no "everybody looked at my pocket"). Recommended order: the soda can first (not a giant-food story after Ep26). After the owner picks: they record it (ElevenLabs Adam, speed 1.15), a NEW Sonnet chat runs voice.py + builds it (Ep29 needs one model: a CC0 giraffe).
-- **Next step (13 Dec 2026):** **every video from now is DESIGNED FOR 80-90% STAYED TO WATCH (CLAUDE.md rule 15: a bright, measured frame 0, ONE character close,
+- **Older next step (13 Dec 2026; its script heading is retired):** **every video from now is DESIGNED FOR 80-90% STAYED TO WATCH (CLAUDE.md rule 15: a bright, measured frame 0, ONE character close,
   no hook-text box). The snow globe (`tests/town-test-2-snow-globe/`) was OK'd + render gate GREEN on 13 Dec in the OLD night look, before rule 15:
   asked the owner (13 Dec) whether to render it as is or restage it bright first (the bright redesign is drafted in commit 393b992). The next NEW script
   opens with "DESIGNED FOR 80-90% STAYED TO WATCH"; before its stills a Sonnet chat builds the gate's frame-0 check (MISTAKES F6).** Older notes: **TOWN-TEST 3: build it (script OK'd, voice in; a new Sonnet chat)** (does it replace TEST 2's snow globe? asked 12 Dec 2026); **TOWN-TEST 2 snow globe first** (owner, 12 Dec 2026: script OK'd, Santa painted, **the owner's voice is in** (`work/voice_owner_original.mp3`, matches TEST 2's lines, not TEST 3's); a new Sonnet chat builds it), then **the 14-day plan `PLAN-14-DAYS.md` (Ep07-Ep20 = the 10 genre-test scripts + the 4 world stories, all LOCKED, interleaved), waiting for the owner's OK.** Then make videos 1 + 2 before day 1: Ep07 = OPEN (the piñata is rejected), Ep08 Two Notes From Mom (the owner makes the voice in ElevenLabs, Adam, speed 1.15; a NEW Sonnet chat runs voice.py + staging in `episodes/ep07-pinata/`). **TOWN-TEST 1 v2:** RENDERED on the PC (VIDEO CHECK GREEN, 11 Dec 2026), post pack ready (`tests/town-test-1-jingle-phonk/post.md`,

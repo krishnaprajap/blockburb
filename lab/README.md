@@ -1,8 +1,8 @@
 # LAB: More Concepts
 
-A slot for testing new formats. One-off "world rule" stories (the kind that got VoidCast 80x their usual views: one strange rule, five words or fewer in the title, hitting someone close: Mom, a crush, a friend, your own body).
+A slot for testing new formats: genres, looks, narrators and structures the main series don't use. (It began with one-off "world rule" stories.)
 
-**Length (owner, 20 Dec 2026, CLAUDE.md rule 17):** LAB tests use the LOOP format (17-26 s, `../town/FORMAT-LOOP.md`) unless the test itself is about length. The 55-59 s length is retired.
+**Writing (owner, 22 Dec 2026): `hq/writing/GUIDE.md`**, the one authority. LAB is the best place to try a genre, narrator or structure we never use. Length follows the story, within what the gate accepts (15-30 s, 50-59.5 s, 100-140 s).
 A LAB idea that does well gets promoted to a full series.
 
 ## Status
