@@ -51,17 +51,6 @@ twist: The danger was real, but the wedding bell lands on the bride's empty plac
 ending: Their baby was due in March and it is August. [final-joke]
 source: hq/writing/PICKS.md
 
-### ep30-monster-waves
-status: scheduled 2026-12-22, loop
-premise: A town forbids waving at the giant monster; Dad waves by mistake.
-opening: "In this town, never wave at the monster."
-conflict: Dad has broken the rule and the monster walks up to him. [misjudged-stranger]
-structure: rule > personal-stake > threat > scare > reveal > callbacks > dance > button
-roles: narrator=kid, dad, monster, town
-twist: The monster was only lonely; nobody had waved back in 40 years. [gentle-monster]
-ending: It comes every Sunday for a dance battle Dad never wins. [final-joke]
-source: town/episodes/ep30-new/script.md
-
 ### ep29-lollipop-mountain
 status: voice in, not built, long
 premise: The town's mountain is a lollipop they have licked for 300 years to reach the middle.
