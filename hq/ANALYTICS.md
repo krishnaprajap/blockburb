@@ -39,6 +39,7 @@ Not tested: subtitles (H5): our captions are burned in; Studio's "94% no subtitl
 | TOWN Ep11 We Live in a Mom's Purse | 14-15 Dec 2026 | (not sent yet) | (not sent yet) | [original/world] **Instagram 7.3K views = our best Instagram video so far; YouTube 1.5K** (owner, 15 Dec 2026, first read). First video built to rule 15 (bright measured frame 0, one character close, no hook-text box) + a world story (a town inside Mom's purse) + a mom at the heart + the owner's giant-hand model. Same video, ~5x more views on Instagram than YouTube: see "Ep11 lesson" below. Log stayed-to-watch % (YouTube Engagement tab + Instagram Insights retention/avg watch time) when the owner sends it. |
 | TOWN Ep24 Nobody Has Ever Tasted Ketchup (2:07) | 19 Dec 2026 | **78.5%** | 21.5% | [original/world, goopie-style LONG] **Our best ever on every number** (owner's Studio, 21 h, 20 Dec 2026): **8.7K views** ("3.5x your other Shorts", "shared more"), **avg view 1:19 = 62.5% of 2:07** (the Engagement card says 1:32, "0:52 more than usual"), **+24 subs** (usual +0 to +6), **Instagram 8K**. Stayed-to-watch broke the 61-67% wall (old best 66.7%). ~191 watch hours (8.7K x 1:19) vs Ep07's 9.9 h. Music: the owner's `numbers` over 60 s, not blocked. Full read: "Ep24 lesson" below. **Update (owner, 20 Dec 2026): 25K views at 1 day 11 h.** |
 | TOWN Ep25 We Clean Graveyards With Toothbrushes (LONG) | 20 Dec 2026 | (pending) | (pending) | [original, LONG] **1.3K views at 5 h** (owner, 20 Dec 2026). Too early to judge: Ep24 sat at ~1.7K for its first ~9 h, then YouTube's second push took it to ~6K in an hour (judge at 12 h+). Log stayed %, the curve and 24/48 h views when the owner sends them. |
+| TOWN Ep26 In This Town, We Make Fries for a Giant (2:08) | 21 Dec 2026 13:00 | **65.1%** | 34.9% | [original/world, LONG] Owner's Studio at ~22 h (22 Dec 2026): **1.5K views** (flat after hour ~3, under the "typical" band; ketchup had 8.7K at 21 h), 15.7 watch hours, +1 sub, 23 likes, Shorts feed 96%, India 100%. Posted = the FIRST render (the one the owner rejected: actions not visible, floor flicker); the redo was never rendered. Curve: ~120% at 0:00, then a steady slide to ~45% by 1:03 and ~40% at 2:07 (ketchup: flat from 0:32). Back inside the 61-67% wall. Read: "Ep26 lesson" below. |
 
 ## The 61-67% wall (13 Dec 2026, after TOWN-TEST 2)
 Every video we measured lands in one band whatever the story: v1.01 60.7%, channel 61.3% (28 days), TEST 2 63.6%, Ep05 65.6%, TEST 1 66.7%
@@ -75,6 +76,15 @@ Hex, and the first line says only that ("a ketchup bottle as tall as a mountain"
 - **No "here's how it works" lines.** The system is shown through character gags, never explained.
 - **First character gag by ~0:15** (Ep24's came at 0:27). From there a new named gag every 4-6 s, as Ep24's middle did.
 - The fair repeat: one more long story with these fixes. If it holds ~75%+ stayed and a flat line, 2 min becomes the TOWN default (owner decides).
+
+## Ep26 lesson (22 Dec 2026, owner's Studio at ~22 h): same format as ketchup, back to the wall (65.1% stayed, 1.5K)
+**Frame 0 side by side** (ep24 work/f0/f0000.jpg vs ep26's posted f0): ketchup's bottle fills half the frame behind Hex with KETCHUP readable in letters as tall as his head; fries' strange thing is a small FRIES sign + a hand in the top corner, far away. The gate's `star prop:friesbox 0` passed at a tiny size: "in frame" is not "big".
+**The premise:** the hook object was a GIANT nobody may see (the twist hides him), so frame 0 could only show a hand and a box. Ketchup's object IS the premise ("a ketchup bottle as tall as a mountain" = the picture). "We make fries for a giant" needs the viewer to imagine the giant: thinking, not seeing.
+**The middle:** ketchup went flat at 0:32; fries kept sliding to 2:07. The posted render was the one with the action shots that didn't show the action (faces only, no hands/props) + floor flicker: a viewer who can't see the gag has no reason to stay.
+**Do next:**
+- Frame 0's strange object fills 40%+ of the frame behind the star with its WORD readable (gate: a size floor on frame 0's prop stars, e.g. `star prop:x 0 0.35`).
+- The premise passes the "say it = see it" test: the first sentence names ONE thing the camera can show whole at frame 0. A hidden giant / an unseen force fails it.
+- Action lines show the hands + the prop (engine/STAGING.md "ACTION LINES"); never post a render the owner flagged.
 
 ## Ep11 lesson (15 Dec 2026): Mom's Purse = 7.3K on Instagram, 1.5K on YouTube
 What we know: Instagram 7.3K (our highest Instagram ever) vs YouTube 1.5K (an ordinary YouTube number: Ep03-06 sat at 1.2-3.6K). Same cut, same day.
