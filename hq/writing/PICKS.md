@@ -22,6 +22,34 @@ Approved as first written: 0 of 4.
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
+## 22 Dec 2026 · three pitches (owner: "completely original ... genuinely unpredictable, visually hilarious and have excellent endings") · chosen: waiting for the owner
+**Pitched**
+1. *I Only See Her When We Crash* (about 58 s, romance comedy; narrator: him). A crash-test dummy meets the girl he loves for half a second per head-on test ("Hi." "Duck." He doesn't duck). He brakes to get longer; the car hasn't a scratch, the company calls it the safest ever and stops testing; she is sent to airplanes ("airplanes only crash once"). At the launch he drives head-on at her plane. Ending: the safest car is a pancake on live TV, tests start again, they sit side by side facing the wall. "She says I've changed. I duck now."
+2. *They Threw Me Out of Prison* (about 58 s, or 100-140 s; narrator: him). Freed one move before beating his cellmate at chess after thirty years of losing, the winning queen still in his fist; the cell is cleared on Friday. Every crime makes the town love him more, until they make him judge and he gives himself life. Ending: checkmate; the cellmate is freed and hangs onto the bars: "Rematch!"
+3. *I'm Not Scared, I'm Thinking* (about 27 s; narrator: the boy). A boy freezes on the world's highest diving board with the whole city on the ladder behind him; the lifeguard he thinks is cheering is shouting that there's no water. Ending: "I told you. I was thinking."
+
+**Repeat check:** no close match for any of them. The ending of 2 is [new-cycle], our most worn-out one (6 of the newest 10): kept on purpose, because the loser takes the hero's place in the exact shot the video opened with, instead of a giant asking for the next thing. 3 needs a new conflict tag, [fear].
+**YouTube (ytcheck, titles only, it can miss things):** 1: a dummy couple exists as spies ("Mr. & Mrs. Smith, But Crash Test Dummies"), not this story. 2: nothing close; "man tries to get arrested and can't" is an old setup (O. Henry, "The Cop and the Anthem"). 3: empty-pool gags exist ("He Jumped Into an Empty Pool. Then It Bounced"), none seen with a queue or a lifeguard.
+
+**Also weighed, and why they lost**
+4. A bus driver shuts the door on an old lady, and she's at every stop before him: they're both going to his wedding, she's the bride's grandma. "If anyone objects..." Her hand goes up. Strong button, but "rude to a stranger, then it's your in-law" is all over YouTube, and it's a wedding straight after the late brother.
+5. Same old lady, but she's the surgeon and he crashes. "Where's the doctor?" "She missed her bus." Best last line of the losers; lesson-learned drama Shorts own this shape.
+6. A living statue tries to out-still the bronze one that gets all the coins, until the town casts him in bronze and the coins go there. Good irony, but he only stands still: the middle is one joke.
+7. A man climbs into a vending machine after his stuck snack, and a kid buys him. One joke; maybe a 15 s loop.
+8. A dragon burns villages because of toothache; the toothache is a knight in the cavity, hammering because the dragon burns villages. Ends as the monster that was only in pain (section 3), and an anime called The Dragon Dentist exists.
+9. A pianist plays his big concert while movers take the piano away piece by piece. Best single picture; needs its own piano performance, and our music is the 6 songs.
+10. A fisherman hooks a submarine and won't cut the line. He only gets dragged.
+11. A robber in a mask of the bank manager gets stuck running the bank. The impostor who's better than the original: known film shape.
+12. Two burglars in one house, each sure the other lives there. No ending except growing old together.
+13. A master of disguise needs a mask of his own face to get home. Great last image, too much to explain first.
+14. A road-line painter whose crooked line every car obeys. Chaos, but nobody wants anything.
+15. An ice cream truck that can't stop, chased by kids who are now grandparents. A rule, then the same joke bigger.
+16. Robbers flee in an ice cream truck whose jingle won't switch off. A crowd chase again.
+17. Two strangers fight over a plane armrest; they're the pilots. Can't be fair, the uniforms give it away.
+18. A birthday clown is sent to a mafia boss's funeral. Only ends if the boss faked his death, and that needs explaining.
+19. A kid sells the whole street at a yard sale to buy one bike. One joke with a bigger price tag.
+20. A traffic warden clamps a UFO. The alien receptionist again, in a uniform.
+
 ## 22 Dec 2026 · test script for the new guide · chosen: "My Brother Was on Time Once" (REJECTED by the owner; made with the first version of the guide)
 **Premises weighed** (YouTube checked with `ytcheck.py`, titles only: it can miss things)
 1. A man survives because he is late for everything, then promises to be punctual for his wedding. **Finalist.** The broad idea "being late saved my life" exists as true-story Shorts; this story wasn't found.
