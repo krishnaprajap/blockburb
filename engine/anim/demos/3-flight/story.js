@@ -32,7 +32,7 @@ export function shot(f, A) {
     const P = pose(k, t); z.set(...P.dir).normalize(); y.set(...P.up); y.addScaledVector(z, -y.dot(z)).normalize(); x.crossVectors(y, z); g.quaternion.setFromRotationMatrix(m.makeBasis(x, y, z)); g.position.set(X + P.p[0], P.p[1], P.p[2]); g.scale.setScalar(k ? 1.45 : 1.9); g.visible = true;
     const pos = rib.geometry.attributes.position; rib.position.set(X, 0, 0);   // ribbon points stay small numbers (no jitter from the town's x = -4000)
     for (let i = 0; i < N; i++) { const Q = pose(k, t - 0.05 - LEN * i / (N - 1)), d = new THREE.Vector3(...Q.dir).normalize(), r = new THREE.Vector3().crossVectors(new THREE.Vector3(...Q.up), d).normalize(), w = (k ? 0.34 : 0.5) * (1 - 0.8 * i / N); pos.setXYZ(i * 2, Q.p[0] - r.x * w, Q.p[1] - r.y * w, Q.p[2] - r.z * w); pos.setXYZ(i * 2 + 1, Q.p[0] + r.x * w, Q.p[1] + r.y * w, Q.p[2] + r.z * w); }
-    pos.needsUpdate = true; rib.visible = true;
+    pos.needsUpdate = true; rib.geometry.computeBoundingSphere(); rib.visible = true;
   });
   const L = cam.map((c) => c(t)), P = lead(t + T0).p, cp = [1.9 - 0.16 * t, 3.0 + 0.3 * t, -9.5 - 0.1 * t];
   S.cam = { pos: [X + cp[0], cp[1], cp[2]], look: [X + L[0], L[1], L[2]], fov: 60 }; S.dof = [2.5, Math.max(7, Math.hypot(P[0] - cp[0], P[1] - cp[1], P[2] - cp[2]))];

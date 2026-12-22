@@ -18,11 +18,15 @@ const world = bakeWorld({ seconds: SEC + 0.2, ground: G, bodies, each: ({ t, bod
     b.velocity.x += (b.position.x - B[4].position.x) / d * v * 0.035; b.velocity.z += (b.position.z - B[4].position.z) / d * v * 0.025; b.angularVelocity.x += v * 0.12 * (i % 2 ? 1 : -1); b.angularVelocity.z += v * 0.16 * (i % 3 ? -1 : 1); });
 } });
 const HITS = bodies.map((_, i) => world.hits.filter((h) => h.i === i));
-// rubber: stretch with speed, squash on the hit (in 1 frame, never instantly), ring out; volume stays the same
-const rubber = (i, t, soft, n = HITS[i].filter((q) => q.t <= t).length - 1) => {
-  const fast = Math.min(0.16, Math.abs(world.at(i, t).v[1]) * 0.007) * soft; if (n < 0) return fast;
-  const h = HITS[i][n], u = t - h.t, now = fast * Math.min(1, u / 0.12) - Math.min(0.29, h.speed * 0.019) * soft * Math.exp(-u * 11) * Math.cos(u * 26), s = Math.min(1, u / 0.03), q = s * s * (3 - 2 * s);
-  return q < 1 ? rubber(i, h.t - 1 / 240, soft, n - 1) * (1 - q) + now * q : now;
+// rubber: a soft ball stays pressed on the road for 2-3 frames (soft hits barely squash; time stands still at the hit, and the seconds around it make up for it),
+// squashes while it touches, stretches with speed, rings out in the air; volume stays the same
+const PRESS = HITS.map((L, i) => L.filter((h) => h.speed > 4).map((h, k, A) => { const w = Math.min(0.2, ...[A[k - 1], A[k + 1]].filter(Boolean).map((q) => Math.abs(q.t - h.t) / 2));
+  return { t: h.t, w, c: Math.min(0.045, w * 0.35), a: Math.min(0.34, (h.speed - 4) * 0.028) * (i ? 0.8 : 1) }; }));
+const rubber = (i, t) => {
+  let at = t, press = 0, free = 1, last = null;
+  for (const h of PRESS[i]) { const u = t - h.t, d = Math.abs(u) - h.c; if (u > h.c) last = h; if (Math.abs(u) >= h.w) continue; at = h.t + Math.sign(u) * Math.max(0, d) * h.w / (h.w - h.c); press = d < 0 ? h.a * Math.cos(Math.PI * u / 2 / h.c) : 0; free = Math.min(1, Math.max(0, d) / Math.min(0.06, h.w - h.c)); }
+  const v = last ? t - last.t - last.c : 0, ring = last ? last.a * 0.3 * Math.exp(-9 * v) * Math.sin(26 * v) : 0;
+  return { at, k: 1 + (Math.min(0.16, Math.abs(world.at(i, at).v[1]) * 0.007) * (i ? 0.8 : 1) + ring) * free - press };
 };
 
 let M = null;
@@ -45,8 +49,8 @@ const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; 
 export function shot(f, A) {
   const { THREE } = A, H = begin(f, A), S = H.S, X = H.X, t = f / 30; M = M || make(A); H.day([26, 60, 34], false); A.camera.near = 1.2;
   const q = new THREE.Quaternion();
-  M.items.forEach((o, i) => { const b = world.at(i, t); o.visible = t >= (bodies[i].start || 0); o.position.set(X + b.p[0], b.p[1], b.p[2]); q.set(...b.q);
-    if (o.sq) { const k = 1 + rubber(i, t, i ? 0.8 : 1), low = b.p[1] - o.r - G; o.m.quaternion.copy(q); o.sq.scale.set(1 / Math.sqrt(k), k, 1 / Math.sqrt(k)); o.position.y += Math.max(0, -low) + Math.max(0, o.r * k - o.r - Math.max(low, 0)) - (k < 1 ? o.r * (1 - k) * Math.max(0, 1 - Math.max(low, 0) / 0.6) : 0); }
+  M.items.forEach((o, i) => { const ru = o.sq ? rubber(i, t) : null, b = world.at(i, ru ? ru.at : t); o.visible = t >= (bodies[i].start || 0); o.position.set(X + b.p[0], b.p[1], b.p[2]); q.set(...b.q);
+    if (o.sq) { const k = ru.k, low = b.p[1] - o.r - G; o.m.quaternion.copy(q); o.sq.scale.set(1 / Math.sqrt(k), k, 1 / Math.sqrt(k)); o.position.y += Math.max(0, -low) + Math.max(0, o.r * k - o.r - Math.max(low, 0)) - (k < 1 ? o.r * (1 - k) * Math.max(0, 1 - Math.max(low, 0) / 0.6) : 0); }
     else o.quaternion.copy(q); if (o.visible) H.actor(o); });
   // dust: a ring from the slam, a small kick under each wooden landing; stones flicked up by the safe
   let n = 0; const puff = (x, z, u, life, size, col) => { const p = M.puffs[n++]; if (!p) return; const k = u / life; p.visible = k > 0 && k < 1; if (!p.visible) return; const s = size * (0.45 + 0.9 * Math.sqrt(k)); p.scale.set(s, s * 0.8, 1); p.position.set(X + x, G + s * 0.3 + 0.7 * k, z); p.material.opacity = 0.62 * (1 - k) ** 1.6; p.material.color.set(col); };

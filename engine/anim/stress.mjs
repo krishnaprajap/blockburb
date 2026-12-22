@@ -66,11 +66,12 @@ if (suite === "frames") {
     // a pop = the jump is still there when the time step is 1/1000 of a frame. Biggest steps of every object, bisected
     const best = new Map(); for (const c of cand.sort((x, y) => y[0] - x[0])) { const l = best.get(c[2]) || []; if (l.length < 2) { l.push(c); best.set(c[2], l); } } const pops = []; const t0 = performance.now(); let tried = 0;
     for (const [d, f0, k] of [...best.values()].flat().sort((x, y) => y[0] - x[0])) { if (performance.now() - t0 > 25000) break; tried++; let a = f0, b = f0 + step, A = at(a), B = at(b); for (let n = 0; n < 9; n++) { const m = (a + b) / 2, C = at(m); if (gap(A, C, k) > gap(C, B, k)) { b = m; B = C; } else { a = m; A = C; } } const j = gap(A, B, k); if (j > 0.03) pops.push(`${k} f${a.toFixed(2)} jumps ${j.toFixed(2)}`); }
+    let stale = 0; for (const f of [N - 1, 3, N >> 1]) { window.renderFrame(f); for (const r of things()) r.traverse((o) => { if (!o.isMesh || o.isInstancedMesh || !(o.geometry.attributes.position.version > 0)) return; const s = o.geometry.boundingSphere, c = o.geometry.clone(); c.computeBoundingSphere(); if (s && s.center.distanceTo(c.boundingSphere.center) > 1e-6) stale++; }); }
     let left = 0; for (const r of things()) r.traverse((o) => { for (const x of [o, o.position, o.rotation, o.scale, ...[].concat(o.material || [])]) if (x._gsap || x._gsTransform) left++; });
-    return { pops: pops.length, list: pops.slice(0, 6), tried, low, lowF, left };
+    return { pops: pops.length, list: pops.slice(0, 6), tried, low, lowF, left, stale };
   }, N);
   ok("no pops between frames", !M.pops, `${M.tried} fastest moves checked, ${M.pops} pops ${M.list.join("; ")}`); ok("nothing sinks into the road", M.low > -0.05, `lowest point ${M.low.toFixed(3)} at f${M.lowF}, road 0.01`);
-  ok("no gsap leftovers on the objects", M.left === 0, M.left); ok("no page errors", !page.errs.length && !p2.errs.length, page.errs.concat(p2.errs).join(" | "));
+  ok("shapes that change keep their bounds up to date (three sorts see-through layers by them)", M.stale === 0, M.stale); ok("no gsap leftovers on the objects", M.left === 0, M.left); ok("no page errors", !page.errs.length && !p2.errs.length, page.errs.concat(p2.errs).join(" | "));
 }
 
 if (suite === "gsap") {

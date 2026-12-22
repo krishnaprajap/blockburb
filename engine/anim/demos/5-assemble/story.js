@@ -1,4 +1,4 @@
-// DEMO 5 "Assemble": 200+ objects, staggered. Blocks leap off four pallets and build a tower in a spiral, the crown closes, a flag springs up,
+// DEMO 5 "Assemble": 174 blocks, staggered. Blocks leap off four pallets and build a tower in a spiral, the crown closes, a flag springs up,
 // a wave runs through it; one block is late.
 import { begin } from "/eplib.js";
 import { roundedBoxGeo, plastic } from "/blocky.js";
@@ -48,7 +48,7 @@ export function shot(f, A) {
   }
   M.im.instanceMatrix.needsUpdate = true; M.im.visible = true; M.im.computeBoundingSphere();
   const up = t < FLAG ? 0 : springAt(t - FLAG, 0, 1, { stiffness: 230, damping: 11 }), top = G + (RINGS) * B; M.flag.visible = up > 0.01; M.flag.position.set(X, top - 4.4 * (1 - up), CZ); M.flag.scale.set(1, Math.max(0.05, up), 1);
-  const open = Math.min(1, Math.max(0, (t - FLAG - 0.1) / 0.35)), R = M.cloth.userData.rest, C = M.cloth.geometry.attributes.position; for (let i = 0; i < C.count; i++) { const u = (R[i * 3] + 1.25) / 2.5; C.setXYZ(i, 0.08 + u * 2.5 * open, 3.35 + R[i * 3 + 1] * (0.4 + 0.6 * open) - 0.12 * u * u, 0.34 * u * Math.sin(u * 5.2 - t * 8.5) + 0.1 * u * Math.sin(u * 9 - t * 13)); } C.needsUpdate = true; M.cloth.geometry.computeVertexNormals();
+  const open = Math.min(1, Math.max(0, (t - FLAG - 0.1) / 0.35)), R = M.cloth.userData.rest, C = M.cloth.geometry.attributes.position; for (let i = 0; i < C.count; i++) { const u = (R[i * 3] + 1.25) / 2.5; C.setXYZ(i, 0.08 + u * 2.5 * open, 3.35 + R[i * 3 + 1] * (0.4 + 0.6 * open) - 0.12 * u * u, 0.34 * u * Math.sin(u * 5.2 - t * 8.5) + 0.1 * u * Math.sin(u * 9 - t * 13)); } C.needsUpdate = true; M.cloth.geometry.computeVertexNormals(); M.cloth.geometry.computeBoundingSphere();
   M.lamp.position.set(X, 4.6, CZ); M.lamp.intensity = 46 * Math.min(1, Math.max(0, (t - 5.9) / 0.5));
   const k = t / SEC, a = 0.25 - 0.5 * k, dist = 25 - 2.4 * k, ly = look(t); S.cam = { pos: [X + Math.sin(a) * dist, 2.4 + ly * 0.62, CZ + Math.cos(a) * dist], look: [X, ly, CZ], fov: 50 }; S.dof = [2.2, dist]; S.center = [X, 0, CZ]; S.shadowR = 16;
   H.mood("sunset"); S.grade = { expo: 1.0, sat: 1.02, vig: 0.26 }; S.bloom = 0.3; if (M.im) H.actor(M.im);
