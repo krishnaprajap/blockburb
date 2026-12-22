@@ -18,7 +18,7 @@ Everything free and local (ElevenLabs is the one approved exception). Nothing fr
 Detailed locked facts + all older rules: `hq/RULES.md` (binding; grep the section you need). Past mistakes: `hq/LESSONS.md` (read it once per chat).
 
 ## 🔴 WRITING: `hq/writing/GUIDE.md` is the ONLY authority (owner, 22 Dec 2026)
-**Before any idea, hook, script or rewrite, in every series: read `hq/writing/GUIDE.md` in full and follow its steps** (ledger check, ~20 different premises, three full drafts, a head-to-head comparison, no self-scores).
+**Before any idea, hook, script or rewrite, in every series: read `hq/writing/GUIDE.md` in full and follow its steps** (real motives, cause and effect, ~20 different premises, ledger check, weak ones thrown out, **three short pitches with their endings before any full script**, no self-scores).
 It wins over every other file, skill and old script. Nothing else may make a story use "In this town", a rule, a parent, Hex, a set structure or number of twists, a warm ending or a genre.
 The numbered rules below cover picture, sound, length limits, packaging and the algorithm. A rule number that says "moved" is kept because engine messages still name it.
 Old formula files (`hq/script-school/PROCESS.md`, `STORY.md`, `outliers.md`, `hq/PLAYBOOK.md`, the story parts of `town/FORMAT-LONG.md` + `FORMAT-LOOP.md`, `hq/research-2026-12-06-viral-reels.md`) are REFERENCE ONLY.
@@ -68,12 +68,12 @@ Aim: "Stayed to watch" **90%** (owner, 10 Dec 2026; best so far TOWN Ep24 78.7%)
    Popular characters may return in a new standalone story when that story is better for it, never as a "Part 2". **No Christmas/Santa premise after 25 Dec.** **Post pack = `engine/postcheck.py` GREEN** (gate step 1c): title ≤ 60 characters,
    no hashtag in it, 1-3 hashtags spelled right, the standard footer, the pinned comment = a one-tap choice ("Ketchup or mayo?"), no parts, no subscribe ask, `nopost` lines in checks.txt for the twist.
    **The main number = the hit rate** (3 of 16 on 20 Dec; target 1 in 3): every video gets a test-log row in `hq/ANALYTICS.md` (48 h + 7 days) and its card + results in `hq/writing/LEDGER.md`.
-**No self-scores (owner, 22 Dec 2026):** the hook test 3/3, quality 95+, uniqueness 95+ and hookscore are retired. Scripts are compared with each other, and the winner comes with its biggest weakness named (guide section 4).
+**No self-scores (owner, 22 Dec 2026):** the hook test 3/3, quality 95+, uniqueness 95+ and hookscore are retired. Stories are compared with each other, all of them may be rejected, and every pitch names its weakest point (guide section 4).
 After each post, log stayed %, average % viewed, subs, shares and drop-offs in `hq/ANALYTICS.md`.
 
 ## Episode workflow (owner, 3 Dec 2026): ALWAYS, in this order
-1-4. Ideas and script = `hq/writing/GUIDE.md` section 4 (the owner's seed first; ideas asked = the three strongest premises, script asked = the winner of three full drafts). No scores.
-5. Script in chat in the guide's output format (title, script, visual breakdown, payoff, duration, why it won + its biggest weakness, any gate limit). After the OK: ask for any model too hard to build (the owner downloads it: free, CC0, .glb; or says make it). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
+1-4. Ideas and script = `hq/writing/GUIDE.md` section 4 (the owner's seed first; a story or script asked = three short pitches, endings included -> the owner picks -> the full script). No scores.
+5. Script in chat in the guide's output format (title, script, visual breakdown, payoff, duration, its biggest weakness, any gate limit). After the OK: ask for any model too hard to build (the owner downloads it: free, CC0, .glb; or says make it). 6. Owner sends the voice -> `python3 engine/voice.py <file>` in the episode folder.
 7. Stills (`bash engine/stills.sh "frames"`), and **fix every problem yourself first** (clipping, framing, hidden faces, overlays covering things,
    weak frame 0, lighting). If something can be better, improve it without asking. Show only the best version.
 8. After the stills ask only: "Do you want to change anything, or should I go on?" When the owner OKs: `bash ../../../engine/approve.sh` (saves what they approved; the gate then lists every later change).

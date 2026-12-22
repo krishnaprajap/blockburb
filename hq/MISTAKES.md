@@ -151,7 +151,7 @@ The newest mistake: I turned one hit into a template (Ep25-29 = Ep24 again) and 
 - Fix: the viral bank (`.\research.cmd`, `hq/script-school/outliers.md` VIRAL BANK + WHAT THE 42 HITS SAY), the HOOK TEST in place of hookscore
   (CLAUDE.md Scores; hookcheck: no "?" in the first 5 s + 3.4+ words/s from TOWN ep07 / EU v1.05, both planted in the selftest),
   200-220 words at ElevenLabs speed 1.15, and the PROCESS pre-flight boxes "Real scripts first", "Proofs that earn their place", "Entertainment pass".
-- Rule: **never judge a script by a score I can game: compare full drafts with each other.**
+- Rule: **never judge a script by a score I can game: compare the stories with each other, and let the owner's verdict be the measure.**
 - Story (owner, same day: "the storyline is on another level; ours is very plain"): 5 of our 6 TOWN twists were one engine, a family member
   secretly suffering for Hex, inside one house. The hits run a town-sized rule, a goal the town shares, a hero who acts and a twist that reframes
   the world. Fix: `hq/script-school/STORY.md` + the PROCESS "Story pass" box + the TOWN Twist score line.

@@ -39,6 +39,7 @@ here all along, without wasting time or tokens.
 **Before any idea, hook, script, rewrite or script feedback, in any series: read `hq/writing/GUIDE.md` in full, then follow its section 4.** It is the only authority on what a story is, who tells it and how it ends; it beats every other file and skill.
 - Start with `python3 hq/writing/repeatcheck.py --recent 10` and the results table + newest 10 cards in `hq/writing/LEDGER.md`. Check the serious ideas and the final draft with `python3 hq/writing/repeatcheck.py <draft>`. Log in `hq/writing/PICKS.md`.
 - **REFERENCE ONLY, never load them to write by:** `hq/PLAYBOOK.md`, `hq/script-school/PROCESS.md`, `STORY.md`, `outliers.md`, `hq/research-2026-12-06-viral-reels.md`, the story parts of `town/FORMAT-LONG.md` and `town/FORMAT-LOOP.md`. Other writing skills (`reels-script`, ...) don't decide our stories either.
+- **A new story or script asked = three short pitches with their endings first** (guide section 4, step 5), then stop until the owner picks.
 - Can't read the guide = say so and stop. Don't write from memory.
 
 ## Picture
@@ -58,5 +59,5 @@ Before staging any shot, read `hq/STYLE-GUIDE.md` (lighting, camera, faces, sets
 - Every new render: match or beat v1.01 (Town) quality; run `engine/clipcheck.mjs` and fix every clip before the full render.
 - **Save to GitHub** after anything important (approved script, code change, new look, final video, voice):
   commit and push to `main`. Update the series README's Status and Next step when things change.
-- Follow the 10-step episode workflow in CLAUDE.md (ideas + script by the writing guide, three drafts compared -> script in chat -> voice -> self-fixed stills -> "change anything or go on?" -> PC render steps -> push).
+- Follow the 10-step episode workflow in CLAUDE.md (three pitches with endings by the writing guide -> the owner picks -> script in chat -> voice -> self-fixed stills -> "change anything or go on?" -> PC render steps -> push).
 - New tools (3 Dec 2026): `engine/template/story.js` + `engine/web/eplib.js` (write only shots), `engine/voice.py`, `engine/stills.sh`, owner renders with `.\render.cmd eu\episodes\<id>`. Read `hq/LESSONS.md` once.
