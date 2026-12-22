@@ -2,7 +2,9 @@
 
 Job: take a share of the views from a proven viral format.
 
-## What TOWN is (owner, 6 Dec 2026)
+## What TOWN is (owner, 6 Dec 2026; identity 22 Dec 2026)
+- **TOWN's identity: bizarre towns, strange rules and unusual customs, absurd situations, unexpected consequences, out-of-the-box storytelling.** It comes from the actual story, not from a mandatory opening phrase or a repetitive structure.
+  If the story would work just as well in a normal place, it isn't TOWN. This is TOWN's only: the other series keep their own identities.
 - Independent videos published under the name **In This Town**: every video one complete standalone story. It may start from a trope of a web series, show, anime or movie.
   Use the trope or premise people feel (a time loop, a notebook of deaths, a chosen one, a game with one rule); never name, recreate or copy
   a specific show, film or character: our own story, characters and look (copyright + the anyone test, CLAUDE.md rule 8).
@@ -12,7 +14,7 @@ Job: take a share of the views from a proven viral format.
   EU ideas stay in EU, TOWN ideas stay in TOWN.
 
 ## Writing: `hq/writing/GUIDE.md` (owner, 22 Dec 2026)
-The one authority for every TOWN idea and script. TOWN has **no story template**: no required opening, parent, Hex, rule, structure, twist or ending. (The long format's beat map, the loop recipe and the anchor rule
+The one authority for every TOWN idea and script. TOWN has an identity (above) and **no story template**: no required opening phrase, parent, Hex, structure, twist or ending. (The long format's beat map, the loop recipe and the anchor rule
 that stood here are retired as rules; what they were: `FORMAT-LONG.md`, `FORMAT-LOOP.md`, git history before 22 Dec 2026.)
 - Lengths the gate accepts: 15-30 s, 50-59.5 s, 100-140 s. Length follows the story.
 - A TOWN episode folder (`town/episodes/epNN-...`) that doesn't open with "In this town": set `"opener"` in episode.json to the script's own first words.

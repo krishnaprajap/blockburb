@@ -19,7 +19,7 @@ Detailed locked facts + all older rules: `hq/RULES.md` (binding; grep the sectio
 
 ## 🔴 WRITING: `hq/writing/GUIDE.md` is the ONLY authority (owner, 22 Dec 2026)
 **Before any idea, hook, script or rewrite, in every series: read `hq/writing/GUIDE.md` in full and follow its steps** (real motives, cause and effect, ~20 different premises, ledger check, weak ones thrown out, **three short pitches with their endings before any full script**, no self-scores).
-It wins over every other file, skill and old script. Nothing else may make a story use "In this town", a rule, a parent, Hex, a set structure or number of twists, a warm ending or a genre.
+It wins over every other file, skill and old script. Every story belongs to its series (TOWN's identity: rule 12; the others: their own READMEs). Nothing else may make a story use the words "In this town", a parent, Hex, a set structure or number of twists, a warm ending or a genre.
 The numbered rules below cover picture, sound, length limits, packaging and the algorithm. A rule number that says "moved" is kept because engine messages still name it.
 Old formula files (`hq/script-school/PROCESS.md`, `STORY.md`, `outliers.md`, `hq/PLAYBOOK.md`, the story parts of `town/FORMAT-LONG.md` + `FORMAT-LOOP.md`, `hq/research-2026-12-06-viral-reels.md`) are REFERENCE ONLY.
 
@@ -52,7 +52,8 @@ Aim: "Stayed to watch" **90%** (owner, 10 Dec 2026; best so far TOWN Ep24 78.7%)
    **Per-story models (owner, 11 Dec 2026, like goopie):** every story dresses its cast for its world + genre (if Hex is in it he keeps his face + hair, only new clothes: the owner's choice; new side cast; extras in the story's palette)
    and takes the world's big object from a CC0 model or the kit: data, not new model code (`hq/STYLE-GUIDE.md` 4, models list in `engine/STAGING.md`).
 11. (moved 22 Dec 2026) Ideas, outlines and scripts: `hq/writing/GUIDE.md`. `hq/PLAYBOOK.md` and `hq/script-school/` = reference only (`voices.md` still says how characters sound). `slopcheck.py` clean.
-12. (moved 22 Dec 2026) TOWN has no story template. "In This Town" is the public series name, not a sentence every script must open with: when a TOWN script opens another way,
+12. (owner, 22 Dec 2026) **TOWN = bizarre towns, strange rules and unusual customs, absurd situations, unexpected consequences, out-of-the-box storytelling** (`town/README.md`). It comes from the story itself, not from an opening phrase or a repeated structure:
+   TOWN has no story template. EU, LAB and GAME keep their own identities; never force the TOWN concept into them. "In This Town" is the public series name, not a sentence every script must open with: when a TOWN script opens another way,
    set `"opener"` in episode.json to its own first words (the gate's existing setting).
 13. (owner, 10 Dec 2026) **Frame 0 is staged, not found:** the story's strongest image, big and already moving, with an on-topic sound at 0.0 s; if a face is in it, eyes open and acting; with the sound off a stranger still gets something strange.
    `checks.txt` names frame 0's stars (`star <who> 0` or `star prop:<thing> 0`): the gate checks they are in frame, big, uncovered, eyes open (required from TOWN ep06; other series set `"star0": true` in episode.json). Ep05: Mom asleep at frame 0, her battery off screen (`hq/MISTAKES.md` F3).
@@ -94,7 +95,7 @@ After each post, log stayed %, average % viewed, subs, shares and drop-offs in `
 - Commit + push important work to `main` (not re-rendered frames or temp files).
 
 ## Codewords (ask if none is given)
-EU = Earth Update (cast: Hex, his best friend Patch and the EU cast), main series, `eu/` | TOWN = In This Town (standalone stories with their own cast; Hex may appear, never has to; otherwise never mixed with EU), `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
+EU = Earth Update (cast: Hex, his best friend Patch and the EU cast), main series, `eu/` | TOWN = In This Town (standalone stories about bizarre towns, with their own cast; Hex may appear, never has to; otherwise never mixed with EU), `town/` | LAB = new formats, `lab/` | GAME = game series + Roblox game, `game/` | HQ = channel-level, `hq/`.
 Each folder's `README.md` has format, rules, status and the next step. Tests: EU-TEST 1, TOWN-TEST 1 (no version numbers).
 
 ## Engine (shared, never copy into an episode) `engine/`
