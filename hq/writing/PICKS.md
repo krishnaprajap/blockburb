@@ -7,6 +7,7 @@ Older notes (3-22 Dec 2026): the log at the bottom of `hq/script-school/PROCESS.
 ## Verdicts (the only measure of the writing that counts)
 | Date | Script | Owner's verdict | Reason |
 |---|---|---|---|
+| 23 Dec 2026 | I Stole Gary's Face (TOWN Ep30) | script v1 waiting | picked over "We Put the Rain on Trial" |
 | 22 Dec 2026 | My Brother Was on Time Once | rejected | "confusing causality and an unclear final punchline" |
 | 22 Dec 2026 | The Lemonade War | rejected | "The escalation and ending lack convincing causality" |
 | 22 Dec 2026 | The Man Who Ties My Rope | needs a substantial rewrite | "strongest concept" |
@@ -22,7 +23,7 @@ Approved as first written: 0 of 4.
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
-## 23 Dec 2026 · TOWN idea (owner: "give me idea for town episode") · two pitches, waiting for the owner's pick
+## 23 Dec 2026 · TOWN idea (owner: "give me idea for town episode") · two pitches · the owner picked A ("Write Gary's Face"): Ep30 script v1
 **Premises weighed** (every one checked with `engine/research/ytcheck.py`, titles only: it can miss things). The "In this town + rule" space is full: 16 of 23 were already on YouTube.
 1. Every front door opens only for the face in its portrait; an envious neighbour copies Gary's face. **Pitched.** Not found (photo premises that exist: school photos, photos of tomorrow, "look like anyone").
 2. The town puts its one rain cloud on trial. **Pitched.** The exact premise was not found, but "you can sue anything" and personal rain clouds are crowded, so the rule is never said out loud.
