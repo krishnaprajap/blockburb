@@ -97,6 +97,7 @@ lower vig until the stills' mean luma is ~130, theirs 136; dark only where the s
 - CC0 models: per episode `/ep/<name>.glb` via `GLTFLoader` (TOWN-TEST 1: monster.glb); shared ones in `engine/web/models/` + LICENSE.txt. List each here
   (name, source, scale to 1 m = 3.1 units). None shared yet. The owner downloads them when the script chat asks (after the script's OK); simple shapes
   are built as kit pieces instead.
+  - TOWN Ep30 `dog.glb` (episode folder): "Beagle" by Poly by Google, **CC-BY 3.0 (credit in post.md)**, poly.pizza/m/0BnDT3T1wTE; static (no rig), faces +z, scale ~0.0198 = 0.5 m tall.
 - Kit pieces (new code, reused; e.g. pile, printed box, shell, bag): none yet. Add each here (name + its one-line call).
 
 ## Token-saving workflow (every episode)

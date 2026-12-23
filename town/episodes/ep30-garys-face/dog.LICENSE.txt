@@ -1,0 +1,5 @@
+dog.glb = "Beagle" by Poly by Google, downloaded by the owner from Poly Pizza (https://poly.pizza/m/0BnDT3T1wTE), 23 Dec 2026.
+Licence: CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/), as Poly by Google's models are; NOT CC0. Free to use, also commercially, WITH credit.
+Credit line for post.md (YouTube description + Instagram caption): Dog model: "Beagle" by Poly by Google (CC-BY 3.0) via Poly Pizza
+Model facts (checked 23 Dec 2026): 712 triangles, 1 mesh, 1 texture, 50 KB, no rig, no animations (one standing pose, head up).
+Raw size 30 x 78 x 102 (x, y up, z); the dog faces +z. Real beagle at 1 m = 3.1 units: total height ~0.5 m = 1.55 units -> scale ~0.0198.
