@@ -34,7 +34,7 @@ Approved as first written: 0 of 4.
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
-## 23 Dec 2026 · *Would Otto Get Up for It?*, four fixes · "the strongest version so far", only continuity left (fixed below) · chosen: waiting for the go for the full script
+## 23 Dec 2026 · *Would Otto Get Up for It?*, four fixes · "the strongest version so far", only continuity left (fixed below) · PITCH APPROVED (23 Dec 2026) -> full script: `town/episodes/ep31-would-otto-get-up/script.md`, waiting for the owner's verdict
 Same story as the section below, with these changes.
 **Seats:** only two ever matter: Otto's, and the empty one next to it with PIM painted on the back. When the town brings the armchair, Pim's chair goes to the one place nobody uses: his assembly point on the hill. No bench.
 **Friendship:** every morning for eleven years Pim brings the pudding and Otto says "Sit down, Pim." "Tomorrow." On the hill Pim finds his chair and can't sit in it without Otto next to it. He goes back, gives up arguing: "It's tomorrow, Otto," and sits down in the water. Otto stands up: "Not there. You'll get wet."

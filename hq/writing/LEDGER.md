@@ -40,6 +40,17 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 
 ## Cards (newest first)
 
+### ep31-would-otto-get-up
+status: script only, waiting for the owner's OK, long
+premise: A town's only alarm is Otto, the laziest man alive: it runs only if he stands up, and he only gets up if the town does, so nobody moves while the dam cracks.
+opening: "This is Otto."
+conflict: Pim finds a real crack, but his fourteen false alarms are why the town watches Otto instead, and everything he tries makes Otto more comfortable. [fix-own-mistake]
+structure: hook-image > goal > backfire > escalation > backfire > sacrifice > hero-acts > button
+roles: narrator=dam inspector, lazy man, town, radio
+twist: Otto stands up because Pim sits down at last, in the water. [none]
+ending: Whenever Otto sits, the whole town walks back towards the flood, so he has to stay on his feet: "Sit down, Otto." "Tomorrow." [echo-line]
+source: town/episodes/ep31-would-otto-get-up/script.md
+
 ### ep30-spare-parts
 status: script only, on hold (22 Dec 2026: "doesn't feel like a Blockburb video"), 50-60 s
 premise: A boy too scared to win a bike by jumping off the world's highest diving board builds one from what three frightened heroes pay him to stay in front of them.
