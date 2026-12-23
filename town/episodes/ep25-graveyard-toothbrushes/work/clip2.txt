@@ -1,0 +1,169 @@
+168 problems
+f757 prop into kitchen@-40000.0,0.0,0.0 depth 0.47
+f757 prop into kitchen@-40000.0,0.0,0.0 depth 0.34
+f761 prop into kitchen@-40000.0,0.0,0.0 depth 0.66
+f761 prop into kitchen@-40000.0,0.0,0.0 depth 0.48
+f761 prop into kitchen@-40000.0,0.0,0.0 depth 0.29
+f765 prop into kitchen@-40000.0,0.0,0.0 depth 0.83
+f765 prop into kitchen@-40000.0,0.0,0.0 depth 0.60
+f765 prop into kitchen@-40000.0,0.0,0.0 depth 0.32
+f769 prop into kitchen@-40000.0,0.0,0.0 depth 0.70
+f769 prop into kitchen@-40000.0,0.0,0.0 depth 0.65
+f773 prop into kitchen@-40000.0,0.0,0.0 depth 0.33
+f781 prop into kitchen@-40000.0,0.0,0.0 depth 0.43
+f901 e1 into cushion@-40000.0,0.0,0.0 depth 0.43
+f901 hairbrush into e1 depth 0.30
+f905 e1 into cushion@-40000.0,0.0,0.0 depth 0.54
+f905 hairbrush into e1 depth 0.29
+f925 washer into lopez depth 0.30
+f929 washer into lopez depth 0.34
+f933 washer into lopez depth 0.30
+f937 washer into lopez depth 0.37
+f941 washer into lopez depth 0.32
+f945 washer into lopez depth 0.32
+f949 washer into lopez depth 0.35
+f953 washer into lopez depth 0.33
+f957 washer into lopez depth 0.35
+f961 washer into lopez depth 0.35
+f965 washer into lopez depth 0.35
+f969 washer into lopez depth 0.34
+f973 washer into lopez depth 0.34
+f977 washer into lopez depth 0.30
+f981 washer into lopez depth 0.30
+f981 lopez head cut by the frame edge (11% in frame)
+f985 washer into lopez depth 0.30
+f985 lopez head cut by the frame edge (24% in frame)
+f989 washer into lopez depth 0.30
+f989 lopez head cut by the frame edge (30% in frame)
+f993 washer into lopez depth 0.30
+f993 lopez head cut by the frame edge (29% in frame)
+f993 lopez body cut at the side of the frame (69% outside)
+f997 washer into lopez depth 0.30
+f997 lopez head cut by the frame edge (21% in frame)
+f997 lopez body cut at the side of the frame (76% outside)
+f1001 washer into lopez depth 0.30
+f1001 lopez head cut by the frame edge (9% in frame)
+f1005 washer into lopez depth 0.30
+f1009 washer into lopez depth 0.30
+f1013 washer into lopez depth 0.30
+f1017 washer into lopez depth 0.30
+f1021 washer into lopez depth 0.30
+f1025 washer into lopez depth 0.30
+f1029 washer into lopez depth 0.30
+f1033 washer into lopez depth 0.30
+f1157 gran sitting
+f1161 gran sitting
+f1165 gran sitting
+f1169 prop into gran depth 0.16
+f1169 gran sitting
+f1173 gran into rocker@-40000.0,0.0,0.0 depth 0.13
+f1173 prop into gran depth 0.15
+f1173 gran sitting
+f1177 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1177 prop into gran depth 0.14
+f1177 gran sitting
+f1181 gran into rocker@-40000.0,0.0,0.0 depth 0.18
+f1181 prop into gran depth 0.15
+f1181 gran sitting
+f1185 gran into rocker@-40000.0,0.0,0.0 depth 0.17
+f1185 prop into gran depth 0.18
+f1185 gran sitting
+f1189 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1189 gran sitting
+f1193 gran sitting
+f1197 gran sitting
+f1201 gran sitting
+f1205 gran into rocker@-40000.0,0.0,0.0 depth 0.13
+f1205 gran sitting
+f1209 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1209 gran sitting
+f1213 gran into rocker@-40000.0,0.0,0.0 depth 0.15
+f1213 gran sitting
+f1217 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1217 gran sitting
+f1221 gran into rocker@-40000.0,0.0,0.0 depth 0.15
+f1221 gran sitting
+f1225 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1225 gran sitting
+f1229 gran into rocker@-40000.0,0.0,0.0 depth 0.12
+f1229 prop into gran depth 0.15
+f1229 gran sitting
+f1233 gran into rocker@-40000.0,0.0,0.0 depth 0.13
+f1233 prop into gran depth 0.15
+f1233 gran sitting
+f1237 gran into rocker@-40000.0,0.0,0.0 depth 0.15
+f1237 prop into gran depth 0.14
+f1237 gran sitting
+f1241 gran into rocker@-40000.0,0.0,0.0 depth 0.17
+f1241 prop into gran depth 0.14
+f1241 gran sitting
+f1245 gran into rocker@-40000.0,0.0,0.0 depth 0.17
+f1245 prop into gran depth 0.15
+f1245 gran sitting
+f1249 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1249 prop into gran depth 0.15
+f1249 gran sitting
+f1253 cookie into gran depth 0.26
+f1257 cookie into gran depth 0.27
+f1261 cookie into gran depth 0.27
+f1265 cookie into gran depth 0.18
+f1269 cookie into gran depth 0.29
+f1273 cookie into gran depth 0.30
+f1277 cookie into gran depth 0.30
+f1281 cookie into gran depth 0.30
+f1285 cookie into gran depth 0.30
+f1289 cookie into gran depth 0.30
+f1293 cookie into gran depth 0.30
+f1313 e10 head cut by the frame edge (67% in frame)
+f1317 e10 head cut by the frame edge (45% in frame)
+f1321 mayor feet hidden behind tomb
+f1321 e10 head cut by the frame edge (22% in frame)
+f1321 e10 body cut at the side of the frame (72% outside)
+f1325 mayor feet hidden behind tomb
+f1333 e9 head cut by the frame edge (71% in frame)
+f1337 e9 head cut by the frame edge (55% in frame)
+f1341 mayor face under the captions (20% covered)
+f1341 e9 head cut by the frame edge (44% in frame)
+f1341 e9 body cut at the side of the frame (54% outside)
+f1345 mayor face under the captions (23% covered)
+f1345 e9 head cut by the frame edge (38% in frame)
+f1345 e9 body cut at the side of the frame (59% outside)
+f1349 mayor face under the captions (51% covered)
+f1349 e9 head cut by the frame edge (7% in frame)
+f1353 mayor face under the captions (51% covered)
+f1357 bristlestack in the ground depth 0.18
+f1357 mayor face under the captions (46% covered)
+f1361 bristlestack into mayor depth 0.27
+f1361 mayor face under the captions (35% covered)
+f1365 bristlestack into mayor depth 0.34
+f1365 mayor face under the captions (28% covered)
+f1369 cookie into mayor depth 0.16
+f1373 cookie into mayor depth 0.17
+f1373 tomb blob in front of the lens (18% of the frame)
+f1377 cookie into mayor depth 0.18
+f1377 tomb blob in front of the lens (11% of the frame)
+f1381 cookie into mayor depth 0.21
+f1385 cookie into mayor depth 0.21
+f1389 cookie into mayor depth 0.22
+f1393 cookie into mayor depth 0.22
+f1397 cookie into mayor depth 0.21
+f1401 cookie into mayor depth 0.21
+f1405 cookie into mayor depth 0.19
+f1577 prop into hex depth 0.12
+f1581 prop into hex depth 0.12
+f1585 prop into hex depth 0.12
+f1589 prop into hex depth 0.12
+f1593 prop into hex depth 0.12
+f1597 prop into hex depth 0.12
+f1601 prop into hex depth 0.12
+f1605 prop into hex depth 0.12
+f1609 prop into hex depth 0.13
+f1613 prop into hex depth 0.13
+f1617 prop into hex depth 0.13
+f1621 prop into hex depth 0.13
+f1625 prop into hex depth 0.22
+f1629 prop into hex depth 0.32
+f1633 prop into hex depth 0.30
+f1637 prop into hex depth 0.31
+f1641 prop into hex depth 0.32
+f1645 prop into hex depth 0.32

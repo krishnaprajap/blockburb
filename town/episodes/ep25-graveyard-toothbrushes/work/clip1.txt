@@ -1,0 +1,1728 @@
+1727 problems
+f72 hex face hidden behind jail
+f72 jail blob in front of the lens (69% of the frame)
+f76 hex face hidden behind jail
+f76 hex feet hidden behind jail
+f76 e15 feet hidden behind jail
+f76 e19 feet hidden behind jail
+f76 e20 feet hidden behind jail
+f76 jail blob in front of the lens (100% of the frame)
+f144 mom face hidden behind board
+f148 mom face hidden behind board
+f152 mom face hidden behind board
+f572 e9 feet hidden behind cushion
+f576 e9 feet hidden behind cushion
+f580 e9 feet hidden behind cushion
+f584 e9 feet hidden behind cushion
+f588 e9 feet hidden behind cushion
+f592 e9 feet hidden behind cushion
+f596 e9 feet hidden behind cushion
+f600 e9 feet hidden behind cushion
+f604 e9 feet hidden behind cushion
+f608 e9 feet hidden behind cushion
+f612 electric into dad depth 0.35
+f612 prop in the ground depth 0.08
+f616 electric into dad depth 0.35
+f616 prop in the ground depth 0.08
+f616 dad head cut by the frame edge (76% in frame)
+f620 electric into dad depth 0.35
+f620 prop in the ground depth 0.08
+f624 electric into dad depth 0.36
+f624 prop in the ground depth 0.08
+f628 prop in the ground depth 0.08
+f632 prop in the ground depth 0.08
+f636 prop in the ground depth 0.08
+f640 prop in the ground depth 0.08
+f664 dad face under the captions (16% covered)
+f744 mom head cut by the frame edge (82% in frame)
+f748 mom head cut by the frame edge (64% in frame)
+f752 mom head cut by the frame edge (71% in frame)
+f752 mom body cut at the side of the frame (29% outside)
+f756 prop into kitchen@-40000.0,0.0,0.0 depth 0.42
+f756 mom head cut by the frame edge (81% in frame)
+f756 mom body cut at the side of the frame (24% outside)
+f760 prop into kitchen@-40000.0,0.0,0.0 depth 0.61
+f760 prop into kitchen@-40000.0,0.0,0.0 depth 0.45
+f760 mom head cut by the frame edge (67% in frame)
+f760 mom body cut at the side of the frame (34% outside)
+f764 prop into kitchen@-40000.0,0.0,0.0 depth 0.79
+f764 prop into kitchen@-40000.0,0.0,0.0 depth 0.57
+f764 prop into kitchen@-40000.0,0.0,0.0 depth 0.35
+f764 mom head cut by the frame edge (78% in frame)
+f764 mom body cut at the side of the frame (29% outside)
+f768 prop into kitchen@-40000.0,0.0,0.0 depth 0.75
+f768 prop into kitchen@-40000.0,0.0,0.0 depth 0.68
+f768 mom head cut by the frame edge (72% in frame)
+f768 mom body cut at the side of the frame (34% outside)
+f772 prop into kitchen@-40000.0,0.0,0.0 depth 0.44
+f772 mom head cut by the frame edge (73% in frame)
+f772 mom body cut at the side of the frame (34% outside)
+f776 mom head cut by the frame edge (69% in frame)
+f776 mom body cut at the side of the frame (37% outside)
+f780 prop into kitchen@-40000.0,0.0,0.0 depth 0.46
+f780 mom head cut by the frame edge (69% in frame)
+f780 mom body cut at the side of the frame (37% outside)
+f784 prop into kitchen@-40000.0,0.0,0.0 depth 0.43
+f784 mom head cut by the frame edge (69% in frame)
+f784 mom body cut at the side of the frame (37% outside)
+f796 hex body cut at the side of the frame (30% outside)
+f796 e9 feet hidden behind board
+f800 hex head cut by the frame edge (86% in frame)
+f800 hex body cut at the side of the frame (34% outside)
+f800 e9 feet hidden behind board
+f804 hex head cut by the frame edge (78% in frame)
+f804 hex body cut at the side of the frame (39% outside)
+f804 e9 feet hidden behind board
+f808 hex head cut by the frame edge (68% in frame)
+f808 hex body cut at the side of the frame (44% outside)
+f808 e9 feet hidden behind board
+f812 hex head cut by the frame edge (61% in frame)
+f812 hex body cut at the side of the frame (49% outside)
+f812 e9 feet hidden behind board
+f816 hex head cut by the frame edge (54% in frame)
+f816 hex body cut at the side of the frame (53% outside)
+f816 e9 feet hidden behind board
+f820 hex head cut by the frame edge (48% in frame)
+f820 hex body cut at the side of the frame (56% outside)
+f820 e9 feet hidden behind board
+f824 hex head cut by the frame edge (45% in frame)
+f824 hex body cut at the side of the frame (58% outside)
+f824 e9 feet hidden behind board
+f888 e14 feet hidden behind cushion
+f892 e3 head cut by the frame edge (78% in frame)
+f892 e14 feet hidden behind cushion
+f896 e2 feet hidden behind cushion
+f896 e3 head cut by the frame edge (94% in frame)
+f896 e14 feet hidden behind cushion
+f900 e2 feet hidden behind cushion
+f900 e3 body cut at the side of the frame (22% outside)
+f900 e14 feet hidden behind cushion
+f904 cousin face hidden behind e3
+f904 e2 feet hidden behind cushion
+f904 e3 body cut at the side of the frame (27% outside)
+f904 e14 feet hidden behind cushion
+f908 cousin face hidden behind e3
+f908 e2 feet hidden behind cushion
+f908 e3 body cut at the side of the frame (33% outside)
+f908 e14 feet hidden behind cushion
+f912 e2 feet hidden behind cushion
+f912 e3 body cut at the side of the frame (39% outside)
+f912 e14 feet hidden behind cushion
+f916 e1 body cut at the side of the frame (40% outside)
+f916 e2 feet hidden behind cushion
+f916 e3 body cut at the side of the frame (43% outside)
+f916 e14 feet hidden behind cushion
+f920 e1 body cut at the side of the frame (44% outside)
+f920 e2 feet hidden behind cushion
+f920 e3 body cut at the side of the frame (46% outside)
+f920 e14 feet hidden behind cushion
+f924 e1 body cut at the side of the frame (46% outside)
+f924 e2 feet hidden behind cushion
+f924 e3 body cut at the side of the frame (47% outside)
+f924 e14 feet hidden behind cushion
+f928 washer into lopez depth 0.31
+f932 washer into lopez depth 0.33
+f936 washer into lopez depth 0.39
+f940 washer into lopez depth 0.30
+f944 washer into lopez depth 0.34
+f948 washer into lopez depth 0.34
+f952 washer into lopez depth 0.34
+f956 washer into lopez depth 0.35
+f960 washer into lopez depth 0.35
+f964 washer into lopez depth 0.35
+f968 washer into lopez depth 0.35
+f972 washer into lopez depth 0.34
+f976 washer into lopez depth 0.34
+f980 washer into lopez depth 0.30
+f984 washer into lopez depth 0.30
+f984 lopez head cut by the frame edge (22% in frame)
+f988 washer into lopez depth 0.30
+f988 lopez head cut by the frame edge (30% in frame)
+f992 washer into lopez depth 0.30
+f992 lopez head cut by the frame edge (30% in frame)
+f992 lopez body cut at the side of the frame (68% outside)
+f996 washer into lopez depth 0.30
+f996 lopez head cut by the frame edge (24% in frame)
+f996 lopez body cut at the side of the frame (74% outside)
+f1000 washer into lopez depth 0.30
+f1000 lopez head cut by the frame edge (13% in frame)
+f1000 lopez body cut at the side of the frame (84% outside)
+f1004 washer into lopez depth 0.30
+f1008 washer into lopez depth 0.30
+f1012 washer into lopez depth 0.30
+f1016 washer into lopez depth 0.30
+f1020 washer into lopez depth 0.30
+f1024 washer into lopez depth 0.30
+f1028 washer into lopez depth 0.30
+f1032 washer into lopez depth 0.30
+f1072 e9 feet hidden behind tomb
+f1072 e10 feet hidden behind tomb
+f1072 e11 feet hidden behind tomb
+f1072 e14 feet hidden behind tomb
+f1072 e15 feet hidden behind tomb
+f1076 e10 feet hidden behind tomb
+f1076 e11 feet hidden behind tomb
+f1080 e10 feet hidden behind tomb
+f1080 e11 feet hidden behind tomb
+f1080 e15 head cut by the frame edge (11% in frame)
+f1084 e10 feet hidden behind tomb
+f1084 e11 feet hidden behind tomb
+f1088 e11 feet hidden behind tomb
+f1088 e12 feet hidden behind tomb
+f1092 e11 feet hidden behind tomb
+f1092 e12 feet hidden behind tomb
+f1096 e12 feet hidden behind tomb
+f1100 e13 head cut by the frame edge (7% in frame)
+f1112 e9 feet hidden behind tomb
+f1112 e12 head cut by the frame edge (8% in frame)
+f1116 e9 feet hidden behind tomb
+f1120 e9 feet hidden behind tomb
+f1120 e10 feet hidden behind tomb
+f1124 e9 feet hidden behind tomb
+f1124 e10 feet hidden behind tomb
+f1124 e11 head cut by the frame edge (84% in frame)
+f1156 gran sitting
+f1160 gran sitting
+f1164 gran sitting
+f1168 prop into gran depth 0.14
+f1168 gran sitting
+f1172 prop into gran depth 0.16
+f1172 gran sitting
+f1176 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1176 prop into gran depth 0.14
+f1176 gran sitting
+f1180 gran into rocker@-40000.0,0.0,0.0 depth 0.17
+f1180 prop into gran depth 0.15
+f1180 gran sitting
+f1184 gran into rocker@-40000.0,0.0,0.0 depth 0.17
+f1184 prop into gran depth 0.17
+f1184 gran sitting
+f1188 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1188 gran sitting
+f1192 gran sitting
+f1196 gran sitting
+f1200 gran sitting
+f1204 gran sitting
+f1208 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1208 gran sitting
+f1212 gran into rocker@-40000.0,0.0,0.0 depth 0.15
+f1212 gran sitting
+f1216 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1216 gran sitting
+f1220 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1220 gran sitting
+f1224 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1224 gran sitting
+f1228 gran into rocker@-40000.0,0.0,0.0 depth 0.12
+f1228 prop into gran depth 0.15
+f1228 gran sitting
+f1232 gran into rocker@-40000.0,0.0,0.0 depth 0.13
+f1232 prop into gran depth 0.15
+f1232 gran sitting
+f1236 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1236 prop into gran depth 0.14
+f1236 gran sitting
+f1240 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1240 prop into gran depth 0.14
+f1240 gran sitting
+f1244 gran into rocker@-40000.0,0.0,0.0 depth 0.17
+f1244 prop into gran depth 0.15
+f1244 gran sitting
+f1248 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1248 prop into gran depth 0.15
+f1248 gran sitting
+f1252 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1252 prop into gran depth 0.16
+f1252 gran sitting
+f1256 cookie into gran depth 0.27
+f1260 cookie into gran depth 0.27
+f1264 cookie into gran depth 0.18
+f1268 cookie into gran depth 0.29
+f1272 cookie into gran depth 0.29
+f1276 cookie into gran depth 0.30
+f1280 cookie into gran depth 0.30
+f1284 cookie into gran depth 0.30
+f1288 cookie into gran depth 0.30
+f1292 cookie into gran depth 0.30
+f1296 cookie into gran depth 0.30
+f1312 e10 head cut by the frame edge (72% in frame)
+f1316 e10 head cut by the frame edge (50% in frame)
+f1320 mayor feet hidden behind tomb
+f1320 e10 head cut by the frame edge (27% in frame)
+f1320 e10 body cut at the side of the frame (69% outside)
+f1324 mayor feet hidden behind tomb
+f1324 mayor face under the captions (50% covered)
+f1324 e10 head cut by the frame edge (3% in frame)
+f1328 mayor feet hidden behind tomb
+f1328 mayor face under the captions (63% covered)
+f1332 mayor face under the captions (69% covered)
+f1332 e9 head cut by the frame edge (73% in frame)
+f1336 mayor face under the captions (63% covered)
+f1336 e9 head cut by the frame edge (56% in frame)
+f1340 mayor face under the captions (59% covered)
+f1340 e9 head cut by the frame edge (44% in frame)
+f1340 e9 body cut at the side of the frame (54% outside)
+f1344 mayor face under the captions (51% covered)
+f1344 e9 head cut by the frame edge (36% in frame)
+f1344 e9 body cut at the side of the frame (61% outside)
+f1348 mayor face under the captions (50% covered)
+f1348 e9 head cut by the frame edge (8% in frame)
+f1352 mayor face under the captions (51% covered)
+f1356 bristlestack in the ground depth 0.22
+f1356 mayor face under the captions (48% covered)
+f1360 mayor face under the captions (36% covered)
+f1364 bristlestack into mayor depth 0.26
+f1364 mayor face under the captions (29% covered)
+f1368 cookie into mayor depth 0.20
+f1372 cookie into mayor depth 0.22
+f1376 cookie into mayor depth 0.23
+f1380 cookie into mayor depth 0.23
+f1384 cookie into mayor depth 0.23
+f1388 cookie into mayor depth 0.22
+f1392 cookie into mayor depth 0.23
+f1396 cookie into mayor depth 0.20
+f1396 mayor head cut by the frame edge (95% in frame)
+f1400 cookie into mayor depth 0.21
+f1400 mayor head cut by the frame edge (92% in frame)
+f1404 cookie into mayor depth 0.24
+f1404 mayor head cut by the frame edge (85% in frame)
+f1408 cookie into mayor depth 0.22
+f1408 mayor head cut by the frame edge (91% in frame)
+f1432 e2 face hidden behind hex
+f1432 e3 head cut by the frame edge (95% in frame)
+f1436 e2 face hidden behind hex
+f1436 e3 head cut by the frame edge (92% in frame)
+f1436 e3 body cut at the side of the frame (23% outside)
+f1440 e2 face hidden behind hex
+f1440 e3 head cut by the frame edge (92% in frame)
+f1440 e3 body cut at the side of the frame (24% outside)
+f1444 e2 face hidden behind hex
+f1444 e3 head cut by the frame edge (84% in frame)
+f1444 e3 body cut at the side of the frame (29% outside)
+f1448 e2 face hidden behind hex
+f1448 e2 face under the captions (18% covered)
+f1448 e3 head cut by the frame edge (82% in frame)
+f1448 e3 body cut at the side of the frame (30% outside)
+f1452 e2 face hidden behind hex
+f1452 e2 face under the captions (19% covered)
+f1452 e3 head cut by the frame edge (79% in frame)
+f1452 e3 body cut at the side of the frame (33% outside)
+f1456 e2 face hidden behind hex
+f1456 e2 face under the captions (20% covered)
+f1456 e3 head cut by the frame edge (75% in frame)
+f1456 e3 body cut at the side of the frame (36% outside)
+f1460 e2 face hidden behind hex
+f1460 e2 face under the captions (20% covered)
+f1460 e3 head cut by the frame edge (72% in frame)
+f1460 e3 body cut at the side of the frame (38% outside)
+f1464 e2 face hidden behind hex
+f1464 e2 face under the captions (21% covered)
+f1464 e3 head cut by the frame edge (69% in frame)
+f1464 e3 body cut at the side of the frame (40% outside)
+f1468 e2 face hidden behind hex
+f1468 e2 face under the captions (21% covered)
+f1468 e3 head cut by the frame edge (67% in frame)
+f1468 e3 body cut at the side of the frame (41% outside)
+f1472 e2 face hidden behind hex
+f1472 e3 head cut by the frame edge (66% in frame)
+f1472 e3 body cut at the side of the frame (42% outside)
+f1480 hex head cut by the frame edge (5% in frame)
+f1484 hex head cut by the frame edge (5% in frame)
+f1488 hex head cut by the frame edge (4% in frame)
+f1492 hex head cut by the frame edge (3% in frame)
+f1496 hex head cut by the frame edge (3% in frame)
+f1500 hex head cut by the frame edge (3% in frame)
+f1504 hex head cut by the frame edge (19% in frame)
+f1508 hex head cut by the frame edge (20% in frame)
+f1512 hex head cut by the frame edge (21% in frame)
+f1512 hex body cut at the side of the frame (69% outside)
+f1516 hex head cut by the frame edge (22% in frame)
+f1516 hex body cut at the side of the frame (68% outside)
+f1520 hex head cut by the frame edge (24% in frame)
+f1520 hex body cut at the side of the frame (68% outside)
+f1524 hex head cut by the frame edge (27% in frame)
+f1524 hex body cut at the side of the frame (66% outside)
+f1528 hex head cut by the frame edge (29% in frame)
+f1528 hex body cut at the side of the frame (65% outside)
+f1532 hex head cut by the frame edge (31% in frame)
+f1532 hex body cut at the side of the frame (64% outside)
+f1536 hex head cut by the frame edge (33% in frame)
+f1536 hex body cut at the side of the frame (64% outside)
+f1580 hex head cut by the frame edge (28% in frame)
+f1584 hex head cut by the frame edge (27% in frame)
+f1584 hex body cut at the side of the frame (66% outside)
+f1588 hex head cut by the frame edge (26% in frame)
+f1592 hex head cut by the frame edge (24% in frame)
+f1596 hex head cut by the frame edge (23% in frame)
+f1600 hex head cut by the frame edge (21% in frame)
+f1604 hex head cut by the frame edge (19% in frame)
+f1608 hex head cut by the frame edge (18% in frame)
+f1612 hex head cut by the frame edge (17% in frame)
+f1616 hex head cut by the frame edge (16% in frame)
+f1620 hex head cut by the frame edge (15% in frame)
+f1624 hex head cut by the frame edge (38% in frame)
+f1628 prop into hex depth 0.15
+f1628 hex head cut by the frame edge (37% in frame)
+f1632 prop into hex depth 0.15
+f1632 hex head cut by the frame edge (35% in frame)
+f1632 hex body cut at the side of the frame (59% outside)
+f1636 prop into hex depth 0.15
+f1636 hex head cut by the frame edge (33% in frame)
+f1636 hex body cut at the side of the frame (61% outside)
+f1640 prop into hex depth 0.14
+f1640 hex head cut by the frame edge (31% in frame)
+f1640 hex body cut at the side of the frame (62% outside)
+f1644 prop into hex depth 0.14
+f1644 hex head cut by the frame edge (30% in frame)
+f1648 prop into hex depth 0.14
+f1648 hex head cut by the frame edge (30% in frame)
+f1664 hex hovering 2.64 above the surface
+f1668 hex hovering 2.65 above the surface
+f1672 hex hovering 2.65 above the surface
+f1676 hex into bedroom@-40000.0,0.0,0.0 depth 1.16
+f1680 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f1680 hex sitting
+f1684 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f1684 hex hovering 0.40 above the surface
+f1684 hex sitting
+f1688 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f1688 hex hovering 0.40 above the surface
+f1688 hex sitting
+f1692 hex into bedroom@-40000.0,0.0,0.0 depth 1.18
+f1692 hex hovering 0.40 above the surface
+f1692 hex sitting
+f1696 hex into bedroom@-40000.0,0.0,0.0 depth 1.18
+f1696 hex hovering 0.40 above the surface
+f1696 hex sitting
+f1700 hex into bedroom@-40000.0,0.0,0.0 depth 1.19
+f1700 hex hovering 0.40 above the surface
+f1700 hex sitting
+f1704 hex into bedroom@-40000.0,0.0,0.0 depth 1.19
+f1704 hex hovering 0.40 above the surface
+f1704 hex head cut by the frame edge (94% in frame)
+f1704 hex sitting
+f1708 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1708 hex sitting
+f1712 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1712 hex sitting
+f1716 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1716 hex sitting
+f1720 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1720 hex hovering 0.40 above the surface
+f1720 hex sitting
+f1724 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1724 hex hovering 0.40 above the surface
+f1724 hex sitting
+f1728 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1728 hex hovering 0.40 above the surface
+f1728 hex sitting
+f1732 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1732 hex hovering 0.40 above the surface
+f1732 hex sitting
+f1736 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1736 hex hovering 0.40 above the surface
+f1736 hex sitting
+f1740 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1740 hex hovering 0.40 above the surface
+f1740 hex sitting
+f1744 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1744 hex head cut by the frame edge (94% in frame)
+f1744 hex sitting
+f1748 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1748 hex head cut by the frame edge (93% in frame)
+f1748 hex sitting
+f1752 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1752 hex hovering 0.40 above the surface
+f1752 hex head cut by the frame edge (92% in frame)
+f1752 hex sitting
+f1760 e7 head cut by the frame edge (39% in frame)
+f1764 e7 head cut by the frame edge (45% in frame)
+f1764 e7 body cut at the side of the frame (56% outside)
+f1768 e4 head cut by the frame edge (16% in frame)
+f1768 e7 head cut by the frame edge (59% in frame)
+f1768 e7 body cut at the side of the frame (46% outside)
+f1772 e7 head cut by the frame edge (87% in frame)
+f1772 e7 body cut at the side of the frame (27% outside)
+f1776 e5 head cut by the frame edge (9% in frame)
+f1836 e2 head cut by the frame edge (68% in frame)
+f1836 e3 head cut by the frame edge (61% in frame)
+f1836 e13 face hidden behind e7
+f1836 e14 face hidden behind e8
+f1836 e15 head cut by the frame edge (83% in frame)
+f1840 prop into mayor depth 0.10
+f1840 e2 head cut by the frame edge (51% in frame)
+f1840 e2 body cut at the side of the frame (51% outside)
+f1840 e3 head cut by the frame edge (62% in frame)
+f1840 e3 body cut at the side of the frame (40% outside)
+f1840 e13 face hidden behind e7
+f1840 e13 feet hidden behind e2
+f1840 e14 face hidden behind e8
+f1840 e14 feet hidden behind e3
+f1840 e15 head cut by the frame edge (76% in frame)
+f1844 prop into mayor depth 0.11
+f1844 e2 head cut by the frame edge (27% in frame)
+f1844 e2 body cut at the side of the frame (68% outside)
+f1844 e3 head cut by the frame edge (65% in frame)
+f1844 e3 body cut at the side of the frame (38% outside)
+f1844 e13 feet hidden behind e2
+f1844 e14 face hidden behind e8
+f1844 e14 feet hidden behind e3
+f1844 e15 head cut by the frame edge (66% in frame)
+f1844 e15 body cut at the side of the frame (37% outside)
+f1848 prop into mayor depth 0.12
+f1848 e3 head cut by the frame edge (68% in frame)
+f1848 e3 body cut at the side of the frame (35% outside)
+f1848 e14 face hidden behind e8
+f1848 e14 feet hidden behind e3
+f1848 e15 head cut by the frame edge (54% in frame)
+f1848 e15 body cut at the side of the frame (46% outside)
+f1852 prop into mayor depth 0.12
+f1852 e3 head cut by the frame edge (72% in frame)
+f1852 e3 body cut at the side of the frame (32% outside)
+f1852 e13 face hidden behind prop@-39967.3,4.8,38.8
+f1852 e14 face hidden behind e8
+f1852 e14 feet hidden behind e3
+f1852 e15 head cut by the frame edge (41% in frame)
+f1852 e15 body cut at the side of the frame (57% outside)
+f1856 prop into mayor depth 0.13
+f1856 e3 head cut by the frame edge (76% in frame)
+f1856 e3 body cut at the side of the frame (29% outside)
+f1856 e7 head cut by the frame edge (75% in frame)
+f1856 e14 face hidden behind e8
+f1856 e14 feet hidden behind e3
+f1856 e15 head cut by the frame edge (28% in frame)
+f1856 e15 body cut at the side of the frame (67% outside)
+f1860 prop into mayor depth 0.13
+f1860 e3 head cut by the frame edge (80% in frame)
+f1860 e3 body cut at the side of the frame (26% outside)
+f1860 e7 head cut by the frame edge (58% in frame)
+f1860 e7 body cut at the side of the frame (45% outside)
+f1860 e8 face hidden behind e3
+f1860 e14 face hidden behind e8
+f1860 e15 head cut by the frame edge (17% in frame)
+f1860 e15 body cut at the side of the frame (76% outside)
+f1864 prop into mayor depth 0.14
+f1864 e3 head cut by the frame edge (83% in frame)
+f1864 e3 body cut at the side of the frame (24% outside)
+f1864 e7 head cut by the frame edge (48% in frame)
+f1864 e7 body cut at the side of the frame (52% outside)
+f1864 e8 face hidden behind e3
+f1864 e14 face hidden behind e8
+f1864 e15 head cut by the frame edge (8% in frame)
+f1864 e15 body cut at the side of the frame (83% outside)
+f1868 prop into mayor depth 0.14
+f1868 e3 head cut by the frame edge (84% in frame)
+f1868 e3 body cut at the side of the frame (23% outside)
+f1868 e7 head cut by the frame edge (44% in frame)
+f1868 e7 body cut at the side of the frame (54% outside)
+f1868 e8 face hidden behind e3
+f1868 e14 face hidden behind e8
+f1868 e15 head cut by the frame edge (5% in frame)
+f1876 mayor face hidden behind mayor
+f1880 mayor face hidden behind mayor
+f1884 mayor face hidden behind mayor
+f1888 mayor face hidden behind mayor
+f1892 mayor face hidden behind mayor
+f1904 e23 feet hidden behind cushion
+f1968 mom into board@-40000.0,0.0,0.0 depth 0.21
+f1972 prop into mom depth 0.45
+f1972 mom sitting
+f1976 mom sitting
+f1980 prop into mom depth 0.36
+f1984 mom into cushion@-40000.0,0.0,0.0 depth 0.76
+f1988 mom into cushion@-40000.0,0.0,0.0 depth 0.46
+f1988 prop into mom depth 0.36
+f2000 prop into lopezJ depth 0.38
+f2004 prop into lopezJ depth 0.38
+f2008 prop into lopezJ depth 0.31
+f2012 prop into lopezJ depth 0.43
+f2068 dog into e20 depth 0.40
+f2068 dog into e17 depth 0.46
+f2072 dog into e20 depth 0.40
+f2072 dog into e17 depth 0.45
+f2072 e19 face hidden behind e18
+f2072 e20 head cut by the frame edge (22% in frame)
+f2072 e21 head cut by the frame edge (25% in frame)
+f2076 dog into e20 depth 0.40
+f2076 dog into e17 depth 0.43
+f2076 e19 face hidden behind e18
+f2076 e20 head cut by the frame edge (14% in frame)
+f2076 e21 head cut by the frame edge (14% in frame)
+f2080 dog into e20 depth 0.40
+f2080 dog into e17 depth 0.43
+f2080 e17 head cut by the frame edge (38% in frame)
+f2080 e19 face hidden behind e18
+f2080 e20 head cut by the frame edge (6% in frame)
+f2084 dog into e20 depth 0.40
+f2084 dog into e17 depth 0.46
+f2084 e19 face hidden behind e18
+f2088 dog into e20 depth 0.40
+f2088 dog into e17 depth 0.45
+f2088 e18 face under the captions (33% covered)
+f2088 e19 face hidden behind e18
+f2092 dog into e20 depth 0.40
+f2092 dog into e17 depth 0.42
+f2092 e18 face under the captions (21% covered)
+f2092 e19 face hidden behind e18
+f2092 e19 face under the captions (47% covered)
+f2096 dog into e20 depth 0.40
+f2096 dog into e17 depth 0.43
+f2096 e19 face hidden behind e18
+f2096 e19 face under the captions (62% covered)
+f2100 dog into e20 depth 0.40
+f2100 dog into e17 depth 0.45
+f2100 e19 face under the captions (59% covered)
+f2104 dog into e20 depth 0.40
+f2104 dog into e17 depth 0.44
+f2104 e19 face under the captions (51% covered)
+f2148 gran head cut by the frame edge (82% in frame)
+f2152 gran head cut by the frame edge (77% in frame)
+f2152 gran body cut at the side of the frame (31% outside)
+f2204 e1 into board@-40000.0,0.0,0.0 depth 0.70
+f2208 e1 into board@-40000.0,0.0,0.0 depth 0.69
+f2212 e1 into board@-40000.0,0.0,0.0 depth 0.68
+f2216 e1 into board@-40000.0,0.0,0.0 depth 0.68
+f2220 e1 into board@-40000.0,0.0,0.0 depth 0.67
+f2224 e1 into board@-40000.0,0.0,0.0 depth 0.67
+f2224 e8 face under the Shorts/Reels buttons
+f2228 e1 into board@-40000.0,0.0,0.0 depth 0.66
+f2228 e8 face under the Shorts/Reels buttons
+f2232 e1 into board@-40000.0,0.0,0.0 depth 0.67
+f2236 e1 into board@-40000.0,0.0,0.0 depth 0.71
+f2236 e4 head cut by the frame edge (83% in frame)
+f2236 e8 head cut by the frame edge (83% in frame)
+f2240 e1 into board@-40000.0,0.0,0.0 depth 0.87
+f2240 e4 head cut by the frame edge (75% in frame)
+f2240 e4 body cut at the side of the frame (33% outside)
+f2240 e8 head cut by the frame edge (75% in frame)
+f2240 e8 body cut at the side of the frame (33% outside)
+f2244 e1 into board@-40000.0,0.0,0.0 depth 1.03
+f2244 e4 head cut by the frame edge (68% in frame)
+f2244 e4 body cut at the side of the frame (38% outside)
+f2244 e8 head cut by the frame edge (68% in frame)
+f2244 e8 body cut at the side of the frame (38% outside)
+f2248 e1 into board@-40000.0,0.0,0.0 depth 1.06
+f2248 e4 head cut by the frame edge (63% in frame)
+f2248 e4 body cut at the side of the frame (41% outside)
+f2248 e8 head cut by the frame edge (63% in frame)
+f2248 e8 body cut at the side of the frame (41% outside)
+f2252 e1 into board@-40000.0,0.0,0.0 depth 1.07
+f2252 e4 head cut by the frame edge (59% in frame)
+f2252 e4 body cut at the side of the frame (44% outside)
+f2252 e8 head cut by the frame edge (59% in frame)
+f2252 e8 body cut at the side of the frame (44% outside)
+f2256 e1 into board@-40000.0,0.0,0.0 depth 1.07
+f2256 prop in the ground depth 0.08
+f2256 prop in the ground depth 0.10
+f2256 e4 head cut by the frame edge (57% in frame)
+f2256 e4 body cut at the side of the frame (45% outside)
+f2256 e8 head cut by the frame edge (57% in frame)
+f2256 e8 body cut at the side of the frame (45% outside)
+f2260 e1 into board@-40000.0,0.0,0.0 depth 1.06
+f2260 e4 head cut by the frame edge (56% in frame)
+f2260 e4 body cut at the side of the frame (46% outside)
+f2260 e8 head cut by the frame edge (56% in frame)
+f2260 e8 body cut at the side of the frame (46% outside)
+f2264 e1 into tomb@-40000.0,0.0,0.0 depth 0.92
+f2264 e2 into tomb@-40000.0,0.0,0.0 depth 1.14
+f2264 e3 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2264 e4 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2264 e5 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2264 e6 into tomb@-40000.0,0.0,0.0 depth 0.99
+f2264 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2264 e8 into tomb@-40000.0,0.0,0.0 depth 0.64
+f2264 e10 into arch@-40000.0,0.0,0.0 depth 0.66
+f2264 e11 into arch@-40000.0,0.0,0.0 depth 0.56
+f2264 e14 into arch@-40000.0,0.0,0.0 depth 0.74
+f2268 e1 into tomb@-40000.0,0.0,0.0 depth 0.95
+f2268 e2 into tomb@-40000.0,0.0,0.0 depth 1.14
+f2268 e3 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2268 e4 into tomb@-40000.0,0.0,0.0 depth 1.06
+f2268 e5 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2268 e6 into tomb@-40000.0,0.0,0.0 depth 0.98
+f2268 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2268 e8 into tomb@-40000.0,0.0,0.0 depth 0.63
+f2268 e10 into arch@-40000.0,0.0,0.0 depth 0.64
+f2268 e11 into arch@-40000.0,0.0,0.0 depth 0.54
+f2268 e14 into arch@-40000.0,0.0,0.0 depth 0.74
+f2268 e6 head cut by the frame edge (10% in frame)
+f2268 e13 face hidden behind tomb
+f2272 e1 into tomb@-40000.0,0.0,0.0 depth 0.92
+f2272 e2 into tomb@-40000.0,0.0,0.0 depth 1.13
+f2272 e3 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2272 e4 into tomb@-40000.0,0.0,0.0 depth 0.99
+f2272 e5 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2272 e6 into tomb@-40000.0,0.0,0.0 depth 0.97
+f2272 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2272 e8 into tomb@-40000.0,0.0,0.0 depth 0.62
+f2272 e10 into arch@-40000.0,0.0,0.0 depth 0.63
+f2272 e11 into arch@-40000.0,0.0,0.0 depth 0.53
+f2272 e14 into arch@-40000.0,0.0,0.0 depth 0.74
+f2272 e6 head cut by the frame edge (4% in frame)
+f2272 e11 head cut by the frame edge (88% in frame)
+f2272 e13 face hidden behind tomb
+f2272 e13 feet hidden behind e5
+f2276 e1 into tomb@-40000.0,0.0,0.0 depth 0.93
+f2276 e2 into tomb@-40000.0,0.0,0.0 depth 1.13
+f2276 e3 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2276 e4 into tomb@-40000.0,0.0,0.0 depth 0.95
+f2276 e5 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2276 e6 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2276 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2276 e8 into tomb@-40000.0,0.0,0.0 depth 0.61
+f2276 e10 into arch@-40000.0,0.0,0.0 depth 0.63
+f2276 e11 into arch@-40000.0,0.0,0.0 depth 0.53
+f2276 e14 into arch@-40000.0,0.0,0.0 depth 0.73
+f2276 e11 head cut by the frame edge (78% in frame)
+f2276 e13 face hidden behind tomb
+f2276 e13 feet hidden behind e5
+f2280 e1 into tomb@-40000.0,0.0,0.0 depth 0.94
+f2280 e2 into tomb@-40000.0,0.0,0.0 depth 1.12
+f2280 e3 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2280 e4 into tomb@-40000.0,0.0,0.0 depth 0.95
+f2280 e5 into tomb@-40000.0,0.0,0.0 depth 0.90
+f2280 e6 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2280 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2280 e8 into tomb@-40000.0,0.0,0.0 depth 0.60
+f2280 e10 into arch@-40000.0,0.0,0.0 depth 0.62
+f2280 e11 into arch@-40000.0,0.0,0.0 depth 0.52
+f2280 e14 into arch@-40000.0,0.0,0.0 depth 0.73
+f2280 e11 head cut by the frame edge (68% in frame)
+f2280 e13 face hidden behind tomb
+f2280 e13 feet hidden behind e5
+f2284 e1 into tomb@-40000.0,0.0,0.0 depth 0.94
+f2284 e2 into tomb@-40000.0,0.0,0.0 depth 1.12
+f2284 e3 into tomb@-40000.0,0.0,0.0 depth 0.90
+f2284 e4 into tomb@-40000.0,0.0,0.0 depth 0.95
+f2284 e5 into tomb@-40000.0,0.0,0.0 depth 0.90
+f2284 e6 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2284 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2284 e8 into tomb@-40000.0,0.0,0.0 depth 0.60
+f2284 e10 into arch@-40000.0,0.0,0.0 depth 0.61
+f2284 e11 into arch@-40000.0,0.0,0.0 depth 0.52
+f2284 e14 into arch@-40000.0,0.0,0.0 depth 0.73
+f2284 e11 head cut by the frame edge (58% in frame)
+f2284 e11 body cut at the side of the frame (44% outside)
+f2284 e13 face hidden behind tomb
+f2284 e13 feet hidden behind e5
+f2288 e1 into tomb@-40000.0,0.0,0.0 depth 0.94
+f2288 e2 into tomb@-40000.0,0.0,0.0 depth 1.12
+f2288 e3 into tomb@-40000.0,0.0,0.0 depth 0.90
+f2288 e4 into tomb@-40000.0,0.0,0.0 depth 0.95
+f2288 e5 into tomb@-40000.0,0.0,0.0 depth 0.90
+f2288 e6 into tomb@-40000.0,0.0,0.0 depth 0.94
+f2288 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2288 e8 into tomb@-40000.0,0.0,0.0 depth 0.60
+f2288 e10 into arch@-40000.0,0.0,0.0 depth 0.61
+f2288 e11 into arch@-40000.0,0.0,0.0 depth 0.52
+f2288 e14 into arch@-40000.0,0.0,0.0 depth 0.73
+f2288 e11 head cut by the frame edge (49% in frame)
+f2288 e11 body cut at the side of the frame (52% outside)
+f2288 e13 face hidden behind tomb
+f2292 e1 into tomb@-40000.0,0.0,0.0 depth 0.94
+f2292 e2 into tomb@-40000.0,0.0,0.0 depth 1.12
+f2292 e3 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2292 e4 into tomb@-40000.0,0.0,0.0 depth 0.95
+f2292 e5 into tomb@-40000.0,0.0,0.0 depth 0.90
+f2292 e6 into tomb@-40000.0,0.0,0.0 depth 0.94
+f2292 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2292 e8 into tomb@-40000.0,0.0,0.0 depth 0.60
+f2292 e10 into arch@-40000.0,0.0,0.0 depth 0.62
+f2292 e11 into arch@-40000.0,0.0,0.0 depth 0.52
+f2292 e14 into arch@-40000.0,0.0,0.0 depth 0.74
+f2292 e4 head cut by the frame edge (83% in frame)
+f2292 e11 head cut by the frame edge (38% in frame)
+f2292 e11 body cut at the side of the frame (60% outside)
+f2292 e13 face hidden behind tomb
+f2296 e1 into tomb@-40000.0,0.0,0.0 depth 0.93
+f2296 e2 into tomb@-40000.0,0.0,0.0 depth 1.12
+f2296 e3 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2296 e4 into tomb@-40000.0,0.0,0.0 depth 0.95
+f2296 e5 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2296 e6 into tomb@-40000.0,0.0,0.0 depth 0.93
+f2296 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2296 e8 into tomb@-40000.0,0.0,0.0 depth 0.60
+f2296 e10 into arch@-40000.0,0.0,0.0 depth 0.62
+f2296 e11 into arch@-40000.0,0.0,0.0 depth 0.52
+f2296 e14 into arch@-40000.0,0.0,0.0 depth 0.68
+f2296 e4 head cut by the frame edge (76% in frame)
+f2296 e11 head cut by the frame edge (32% in frame)
+f2296 e11 body cut at the side of the frame (65% outside)
+f2296 e13 face hidden behind tomb
+f2300 e1 into tomb@-40000.0,0.0,0.0 depth 0.92
+f2300 e2 into tomb@-40000.0,0.0,0.0 depth 1.11
+f2300 e3 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2300 e4 into tomb@-40000.0,0.0,0.0 depth 0.94
+f2300 e5 into tomb@-40000.0,0.0,0.0 depth 0.91
+f2300 e6 into tomb@-40000.0,0.0,0.0 depth 0.93
+f2300 e7 into tomb@-40000.0,0.0,0.0 depth 1.07
+f2300 e8 into tomb@-40000.0,0.0,0.0 depth 0.61
+f2300 e10 into arch@-40000.0,0.0,0.0 depth 0.63
+f2300 e11 into arch@-40000.0,0.0,0.0 depth 0.53
+f2300 e14 into arch@-40000.0,0.0,0.0 depth 0.72
+f2300 e4 head cut by the frame edge (73% in frame)
+f2300 e4 body cut at the side of the frame (35% outside)
+f2300 e11 head cut by the frame edge (29% in frame)
+f2300 e11 body cut at the side of the frame (67% outside)
+f2300 e13 face hidden behind tomb
+f2304 e8 into tomb@-40000.0,0.0,0.0 depth 0.27
+f2304 e10 into tomb@-40000.0,0.0,0.0 depth 0.43
+f2304 e13 into tomb@-40000.0,0.0,0.0 depth 0.46
+f2308 e8 into tomb@-40000.0,0.0,0.0 depth 0.28
+f2308 e10 into tomb@-40000.0,0.0,0.0 depth 0.44
+f2308 e13 into tomb@-40000.0,0.0,0.0 depth 0.47
+f2308 e4 face hidden behind hex
+f2308 e5 head cut by the frame edge (12% in frame)
+f2308 e10 face hidden behind tomb
+f2312 e8 into tomb@-40000.0,0.0,0.0 depth 0.29
+f2312 e10 into tomb@-40000.0,0.0,0.0 depth 0.45
+f2312 e13 into tomb@-40000.0,0.0,0.0 depth 0.48
+f2312 e4 face hidden behind hex
+f2312 e5 head cut by the frame edge (21% in frame)
+f2312 e5 body cut at the side of the frame (71% outside)
+f2312 e10 face hidden behind tomb
+f2316 e8 into tomb@-40000.0,0.0,0.0 depth 0.30
+f2316 e10 into tomb@-40000.0,0.0,0.0 depth 0.45
+f2316 e13 into tomb@-40000.0,0.0,0.0 depth 0.49
+f2316 e4 face hidden behind hex
+f2316 e5 head cut by the frame edge (36% in frame)
+f2316 e5 body cut at the side of the frame (61% outside)
+f2316 e10 face hidden behind tomb
+f2320 e8 into tomb@-40000.0,0.0,0.0 depth 0.31
+f2320 e10 into tomb@-40000.0,0.0,0.0 depth 0.46
+f2320 e13 into tomb@-40000.0,0.0,0.0 depth 0.50
+f2320 e4 face hidden behind hex
+f2320 e5 head cut by the frame edge (55% in frame)
+f2320 e5 body cut at the side of the frame (47% outside)
+f2320 e10 face hidden behind tomb
+f2324 e8 into tomb@-40000.0,0.0,0.0 depth 0.31
+f2324 e10 into tomb@-40000.0,0.0,0.0 depth 0.45
+f2324 e13 into tomb@-40000.0,0.0,0.0 depth 0.49
+f2324 e3 head cut by the frame edge (44% in frame)
+f2324 e4 face hidden behind hex
+f2324 e5 head cut by the frame edge (81% in frame)
+f2324 e5 body cut at the side of the frame (29% outside)
+f2324 e10 face hidden behind hex
+f2324 e10 feet hidden behind hex
+f2324 e12 head cut by the frame edge (47% in frame)
+f2328 e8 into tomb@-40000.0,0.0,0.0 depth 0.30
+f2328 e10 into tomb@-40000.0,0.0,0.0 depth 0.44
+f2328 e13 into tomb@-40000.0,0.0,0.0 depth 0.49
+f2328 e3 head cut by the frame edge (71% in frame)
+f2328 e3 body cut at the side of the frame (36% outside)
+f2328 e4 face hidden behind hex
+f2328 e10 face hidden behind hex
+f2328 e10 feet hidden behind hex
+f2328 e11 feet hidden behind hex
+f2328 e12 head cut by the frame edge (89% in frame)
+f2328 e12 body cut at the side of the frame (23% outside)
+f2332 e8 into tomb@-40000.0,0.0,0.0 depth 0.29
+f2332 e10 into tomb@-40000.0,0.0,0.0 depth 0.44
+f2332 e13 into tomb@-40000.0,0.0,0.0 depth 0.48
+f2332 e3 head cut by the frame edge (92% in frame)
+f2332 e3 body cut at the side of the frame (22% outside)
+f2332 e4 face hidden behind hex
+f2332 e5 face hidden behind hex
+f2332 e9 head cut by the frame edge (67% in frame)
+f2332 e10 face hidden behind hex
+f2332 e10 feet hidden behind hex
+f2332 e11 feet hidden behind hex
+f2340 hexbrush into hex depth 0.48
+f2340 hex sitting
+f2352 hexbrush into hex depth 0.38
+f2360 dad into tomb@-40000.0,0.0,0.0 depth 0.62
+f2360 mom into tomb@-40000.0,0.0,0.0 depth 0.85
+f2360 mayor into arch@-40000.0,0.0,0.0 depth 0.32
+f2360 e4 into tomb@-40000.0,0.0,0.0 depth 0.88
+f2360 hexbrush into hex depth 0.44
+f2360 prop into lopezJ depth 0.43
+f2360 hex sitting
+f2364 mom into tomb@-40000.0,0.0,0.0 depth 0.49
+f2364 mayor into tomb@-40000.0,0.0,0.0 depth 0.99
+f2364 lopezJ into tomb@-40000.0,0.0,0.0 depth 0.39
+f2364 e3 into arch@-40000.0,0.0,0.0 depth 0.38
+f2364 prop into e3 depth 0.43
+f2364 dad face hidden behind hex
+f2364 dad sitting
+f2364 mom face hidden behind hex
+f2364 lopezJ sitting
+f2364 e1 face hidden behind hex
+f2364 e2 face hidden behind hex
+f2364 e3 face hidden behind lopezJ
+f2364 e3 sitting
+f2364 e4 face hidden behind mayor
+f2364 e5 face hidden behind mom
+f2368 lopezJ into tomb@-40000.0,0.0,0.0 depth 0.53
+f2368 e3 into arch@-40000.0,0.0,0.0 depth 0.69
+f2368 e4 into arch@-40000.0,0.0,0.0 depth 1.11
+f2368 prop into mayor depth 0.34
+f2368 prop into lopezJ depth 0.36
+f2368 dad face hidden behind hex
+f2368 dad sitting
+f2368 mom face hidden behind hex
+f2368 lopezJ sitting
+f2368 lopezJ face under the Shorts/Reels buttons
+f2368 e1 face hidden behind hex
+f2368 e1 feet hidden behind hex
+f2368 e2 face hidden behind hex
+f2368 e2 feet hidden behind hex
+f2368 e3 face hidden behind lopezJ
+f2368 e3 sitting
+f2368 e3 face under the Shorts/Reels buttons
+f2368 e4 face hidden behind mayor
+f2368 e4 feet hidden behind mayor
+f2368 e5 face hidden behind hex
+f2368 e5 feet hidden behind mom
+f2372 e2 into tomb@-40000.0,0.0,0.0 depth 0.55
+f2372 e3 into arch@-40000.0,0.0,0.0 depth 0.26
+f2372 hexbrush into hex depth 0.41
+f2372 prop into e2 depth 0.38
+f2372 prop into e3 depth 0.31
+f2372 dad face hidden behind hex
+f2372 mayor sitting
+f2372 lopezJ face under the Shorts/Reels buttons
+f2372 e1 face hidden behind hex
+f2372 e1 feet hidden behind hex
+f2372 e2 face hidden behind hex
+f2372 e3 face hidden behind lopezJ
+f2372 e3 sitting
+f2372 e3 face under the Shorts/Reels buttons
+f2372 e4 face hidden behind mayor
+f2372 e4 feet hidden behind mayor
+f2372 e5 face hidden behind mom
+f2376 e2 into tomb@-40000.0,0.0,0.0 depth 0.59
+f2376 e3 into tomb@-40000.0,0.0,0.0 depth 0.77
+f2376 e4 into tomb@-40000.0,0.0,0.0 depth 0.58
+f2376 prop into e5 depth 0.40
+f2376 prop into mayor depth 0.43
+f2376 dad face hidden behind hex
+f2376 mayor sitting
+f2376 lopezJ face under the Shorts/Reels buttons
+f2376 e1 face hidden behind hex
+f2376 e1 feet hidden behind hex
+f2376 e2 face hidden behind hex
+f2376 e2 sitting
+f2376 e3 face hidden behind lopezJ
+f2376 e3 face under the Shorts/Reels buttons
+f2376 e4 face hidden behind mayor
+f2376 e4 feet hidden behind mayor
+f2376 e5 face hidden behind hex
+f2376 e5 sitting
+f2380 e5 into tomb@-40000.0,0.0,0.0 depth 1.06
+f2380 hexbrush into hex depth 0.43
+f2380 prop into e2 depth 0.43
+f2380 dad face hidden behind hex
+f2380 mayor sitting
+f2380 lopezJ face under the Shorts/Reels buttons
+f2380 e1 face hidden behind hex
+f2380 e1 feet hidden behind hex
+f2380 e2 face hidden behind hex
+f2380 e2 sitting
+f2380 e3 face hidden behind lopezJ
+f2380 e3 face under the Shorts/Reels buttons
+f2380 e4 face hidden behind mayor
+f2380 e4 feet hidden behind mayor
+f2380 e5 face hidden behind mom
+f2380 e5 sitting
+f2384 e5 into tomb@-40000.0,0.0,0.0 depth 0.88
+f2384 prop into e5 depth 0.42
+f2384 prop into mom depth 0.35
+f2384 prop into mayor depth 0.35
+f2384 dad face hidden behind hex
+f2384 mayor sitting
+f2384 lopezJ face under the Shorts/Reels buttons
+f2384 e1 face hidden behind hex
+f2384 e1 feet hidden behind hex
+f2384 e2 face hidden behind hex
+f2384 e2 sitting
+f2384 e3 face hidden behind lopezJ
+f2384 e3 feet hidden behind lopezJ
+f2384 e3 face under the Shorts/Reels buttons
+f2384 e4 face hidden behind mayor
+f2384 e4 feet hidden behind mayor
+f2384 e5 face hidden behind mom
+f2384 e5 sitting
+f2388 prop into e1 depth 0.38
+f2388 prop into e2 depth 0.30
+f2388 dad face hidden behind hex
+f2388 mom face hidden behind hex
+f2388 mom sitting
+f2388 lopezJ face under the Shorts/Reels buttons
+f2388 e1 face hidden behind hex
+f2388 e2 face hidden behind hex
+f2388 e3 face hidden behind board
+f2388 e3 feet hidden behind lopezJ
+f2388 e3 face under the Shorts/Reels buttons
+f2388 e4 face hidden behind mayor
+f2388 e5 face hidden behind mom
+f2388 e5 sitting
+f2392 hexbrush into hex depth 0.44
+f2392 prop into mom depth 0.43
+f2392 prop into e4 depth 0.40
+f2392 dad face hidden behind hex
+f2392 mom face hidden behind hex
+f2392 mom sitting
+f2392 lopezJ face hidden behind board
+f2392 lopezJ face under the Shorts/Reels buttons
+f2392 e1 face hidden behind hex
+f2392 e1 sitting
+f2392 e2 face hidden behind hex
+f2392 e3 face hidden behind board
+f2392 e3 feet hidden behind lopezJ
+f2392 e3 face under the Shorts/Reels buttons
+f2392 e4 face hidden behind mayor
+f2392 e4 sitting
+f2392 e5 face hidden behind hex
+f2396 dad face hidden behind shop
+f2396 mom face hidden behind shop
+f2400 prop into mom depth 0.34
+f2400 prop into mayor depth 0.45
+f2400 dad face hidden behind shop
+f2400 dad sitting
+f2400 mom face hidden behind shop
+f2400 mayor face hidden behind shop
+f2400 shop blob in front of the lens (6% of the frame)
+f2404 dad face hidden behind shop
+f2404 mom face hidden behind shop
+f2404 mom sitting
+f2404 mayor face hidden behind shop
+f2404 mayor feet hidden behind shop
+f2404 shop blob in front of the lens (6% of the frame)
+f2408 prop into mom depth 0.38
+f2408 prop into mayor depth 0.39
+f2408 dad face hidden behind shop
+f2408 mom face hidden behind shop
+f2408 mom sitting
+f2408 mayor face hidden behind shop
+f2408 mayor feet hidden behind shop
+f2408 shop blob in front of the lens (6% of the frame)
+f2412 dad face hidden behind shop
+f2412 dad feet hidden behind shop
+f2412 mom face hidden behind shop
+f2412 mom sitting
+f2412 mayor face hidden behind shop
+f2412 mayor feet hidden behind shop
+f2412 shop blob in front of the lens (6% of the frame)
+f2416 prop into mom depth 0.40
+f2416 prop into mayor depth 0.32
+f2416 dad feet hidden behind shop
+f2416 mom sitting
+f2416 mayor face hidden behind shop
+f2416 mayor feet hidden behind shop
+f2416 shop blob in front of the lens (6% of the frame)
+f2420 mayor face hidden behind shop
+f2420 mayor feet hidden behind shop
+f2424 dad into tomb@-40000.0,0.0,0.0 depth 0.26
+f2424 prop into mom depth 0.36
+f2436 dad sitting
+f2440 dad sitting
+f2444 prop into mom depth 0.47
+f2444 dad sitting
+f2452 hexbrush into hex depth 0.38
+f2456 hex sitting
+f2460 hexbrush into hex depth 0.26
+f2472 hexbrush into hex depth 0.38
+f2484 hexbrush into hex depth 0.35
+f2492 hexbrush into hex depth 0.37
+f2500 hex into laststone@-40000.0,0.0,0.0 depth 0.63
+f2504 hex into laststone@-40000.0,0.0,0.0 depth 0.92
+f2504 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.58
+f2508 hex into laststone@-40000.0,0.0,0.0 depth 0.77
+f2508 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.57
+f2512 hex into laststone@-40000.0,0.0,0.0 depth 0.77
+f2512 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.57
+f2512 hex hovering 15.65 above the surface
+f2516 hex into laststone@-40000.0,0.0,0.0 depth 0.95
+f2516 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.59
+f2532 hex hovering 15.50 above the surface
+f2552 hex hovering 15.47 above the surface
+f2556 hex hovering 15.47 above the surface
+f2560 hex hovering 15.47 above the surface
+f2564 hex hovering 15.47 above the surface
+f2572 hex hovering 15.47 above the surface
+f2576 hex hovering 15.47 above the surface
+f2592 hex hovering 15.47 above the surface
+f2596 hex hovering 15.47 above the surface
+f2600 hex hovering 15.47 above the surface
+f2604 hex hovering 15.47 above the surface
+f2608 hex hovering 15.47 above the surface
+f2612 hex hovering 15.47 above the surface
+f2628 hex hovering 15.47 above the surface
+f2632 hex hovering 15.47 above the surface
+f2636 hex hovering 15.47 above the surface
+f2640 hex hovering 15.47 above the surface
+f2668 prop into hex depth 0.10
+f2672 prop into hex depth 0.10
+f2672 hex hovering 15.47 above the surface
+f2676 prop into hex depth 0.10
+f2676 hex hovering 15.47 above the surface
+f2680 prop into hex depth 0.10
+f2680 hex hovering 15.47 above the surface
+f2684 prop into hex depth 0.11
+f2684 hex hovering 15.47 above the surface
+f2688 prop into hex depth 0.30
+f2692 prop into hex depth 0.30
+f2696 prop into hex depth 0.31
+f2696 hex hovering 15.47 above the surface
+f2700 prop into hex depth 0.32
+f2700 hex hovering 15.47 above the surface
+f2704 prop into hex depth 0.33
+f2704 hex hovering 15.47 above the surface
+f2708 prop into hex depth 0.34
+f2708 hex hovering 15.47 above the surface
+f2712 prop into hex depth 0.35
+f2712 hex hovering 15.47 above the surface
+f2716 prop into hex depth 0.12
+f2716 hex hovering 15.47 above the surface
+f2720 prop into hex depth 0.12
+f2720 hex hovering 15.47 above the surface
+f2728 prop into hex depth 0.12
+f2732 hex hovering 15.47 above the surface
+f2736 prop into hex depth 0.12
+f2736 hex hovering 15.47 above the surface
+f2740 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2748 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2752 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2756 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2760 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2764 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2768 prop into laststone@-40000.0,0.0,0.0 depth 0.08
+f2772 prop into laststone@-40000.0,0.0,0.0 depth 0.08
+f2776 prop into laststone@-40000.0,0.0,0.0 depth 0.08
+f2780 prop into laststone@-40000.0,0.0,0.0 depth 0.08
+f2800 hex hovering 15.47 above the surface
+f2804 hex hovering 15.47 above the surface
+f2808 hex hovering 15.47 above the surface
+f2812 hex hovering 15.47 above the surface
+f2816 hex hovering 15.47 above the surface
+f2820 hex hovering 15.47 above the surface
+f2880 dad into mom depth 0.37
+f2880 mom into mayor depth 0.37
+f2880 mayor into lopezJ depth 0.37
+f2880 lopezJ into e1 depth 0.37
+f2880 e1 into e2 depth 0.37
+f2880 e2 into e3 depth 0.37
+f2880 e3 into e4 depth 0.37
+f2880 e5 into e6 depth 0.37
+f2880 e6 into e7 depth 0.37
+f2880 e7 into e8 depth 0.37
+f2880 e8 into e9 depth 0.37
+f2880 e9 into e10 depth 0.37
+f2880 e10 into e11 depth 0.37
+f2880 e11 into e12 depth 0.37
+f2884 dad into mom depth 0.37
+f2884 mom into mayor depth 0.37
+f2884 mayor into lopezJ depth 0.37
+f2884 lopezJ into e1 depth 0.42
+f2884 e1 into e2 depth 0.39
+f2884 e2 into e3 depth 0.37
+f2884 e3 into e4 depth 0.37
+f2884 e5 into e6 depth 0.37
+f2884 e6 into e7 depth 0.37
+f2884 e7 into e8 depth 0.37
+f2884 e8 into e9 depth 0.37
+f2884 e9 into e10 depth 0.37
+f2884 mayor head cut by the frame edge (46% in frame)
+f2884 e2 head cut by the frame edge (45% in frame)
+f2884 e10 head cut by the frame edge (65% in frame)
+f2888 dad into mom depth 0.37
+f2888 mom into mayor depth 0.37
+f2888 mayor into lopezJ depth 0.37
+f2888 lopezJ into e1 depth 0.28
+f2888 e3 into e4 depth 0.37
+f2888 e5 into e6 depth 0.37
+f2888 e6 into e7 depth 0.37
+f2888 e7 into e8 depth 0.37
+f2888 e8 into e9 depth 0.37
+f2888 e9 into e10 depth 0.37
+f2888 e10 into e11 depth 0.29
+f2888 e11 into e12 depth 0.41
+f2888 mayor head cut by the frame edge (30% in frame)
+f2888 mayor body cut at the side of the frame (65% outside)
+f2888 e2 head cut by the frame edge (35% in frame)
+f2888 e2 body cut at the side of the frame (63% outside)
+f2888 e8 feet hidden behind lopezJ
+f2888 e9 feet hidden behind e1
+f2888 e10 head cut by the frame edge (43% in frame)
+f2888 e10 body cut at the side of the frame (55% outside)
+f2892 mayor into lopezJ depth 0.37
+f2892 lopezJ into e1 depth 0.27
+f2892 e1 into e2 depth 0.54
+f2892 e2 into e3 depth 0.41
+f2892 e6 into e7 depth 0.39
+f2892 e9 into e10 depth 0.37
+f2892 e10 into e11 depth 0.27
+f2892 e11 into e12 depth 0.41
+f2892 mayor head cut by the frame edge (12% in frame)
+f2892 mayor body cut at the side of the frame (78% outside)
+f2892 e2 head cut by the frame edge (18% in frame)
+f2892 e2 body cut at the side of the frame (74% outside)
+f2892 e9 feet hidden behind e1
+f2892 e10 head cut by the frame edge (14% in frame)
+f2892 e10 body cut at the side of the frame (77% outside)
+f2896 mom into mayor depth 0.40
+f2896 e1 into e2 depth 0.52
+f2896 e2 into e3 depth 0.46
+f2896 e3 into e4 depth 0.29
+f2896 e8 into e9 depth 0.40
+f2896 e9 into e10 depth 0.37
+f2896 e9 feet hidden behind e1
+f2900 dad into mom depth 0.51
+f2900 lopezJ into e1 depth 0.51
+f2900 e1 into e2 depth 0.51
+f2900 e2 into e3 depth 0.26
+f2900 e5 into e6 depth 0.50
+f2900 e6 into e7 depth 0.55
+f2900 e7 into e8 depth 0.51
+f2900 e8 into e9 depth 0.41
+f2900 e9 into e10 depth 0.41
+f2900 e11 into e12 depth 0.51
+f2900 e7 feet hidden behind lopezJ
+f2900 e9 feet hidden behind e1
+f2904 dad into mom depth 0.49
+f2904 mom into mayor depth 0.49
+f2904 mayor into lopezJ depth 0.49
+f2904 lopezJ into e1 depth 0.49
+f2904 e1 into e2 depth 0.49
+f2904 e2 into e3 depth 0.49
+f2904 e3 into e4 depth 0.49
+f2904 e5 into e6 depth 0.49
+f2904 e6 into e7 depth 0.49
+f2904 e7 into e8 depth 0.49
+f2904 e11 into e12 depth 0.49
+f2904 e7 feet hidden behind lopezJ
+f2908 dad into mom depth 0.48
+f2908 mom into mayor depth 0.48
+f2908 mayor into lopezJ depth 0.48
+f2908 lopezJ into e1 depth 0.48
+f2908 e1 into e2 depth 0.48
+f2908 e2 into e3 depth 0.48
+f2908 e3 into e4 depth 0.48
+f2908 e5 into e6 depth 0.48
+f2908 e6 into e7 depth 0.48
+f2908 e7 into e8 depth 0.48
+f2908 e8 into e9 depth 0.48
+f2908 e9 into e10 depth 0.48
+f2908 e10 into e11 depth 0.48
+f2908 e11 into e12 depth 0.48
+f2908 e7 face hidden behind lopezJ
+f2908 e7 feet hidden behind lopezJ
+f2912 dad into mom depth 0.47
+f2912 mom into mayor depth 0.47
+f2912 mayor into lopezJ depth 0.47
+f2912 lopezJ into e1 depth 0.47
+f2912 e1 into e2 depth 0.47
+f2912 e2 into e3 depth 0.47
+f2912 e3 into e4 depth 0.47
+f2912 e5 into e6 depth 0.47
+f2912 e6 into e7 depth 0.47
+f2912 e7 into e8 depth 0.47
+f2912 e8 into e9 depth 0.47
+f2912 e9 into e10 depth 0.47
+f2912 e10 into e11 depth 0.47
+f2912 e11 into e12 depth 0.47
+f2912 e7 face hidden behind lopezJ
+f2912 e7 feet hidden behind lopezJ
+f2916 dad into mom depth 0.47
+f2916 mom into mayor depth 0.47
+f2916 mayor into lopezJ depth 0.47
+f2916 lopezJ into e1 depth 0.47
+f2916 e1 into e2 depth 0.47
+f2916 e2 into e3 depth 0.47
+f2916 e3 into e4 depth 0.47
+f2916 e5 into e6 depth 0.47
+f2916 e6 into e7 depth 0.47
+f2916 e7 into e8 depth 0.47
+f2916 e8 into e9 depth 0.47
+f2916 e9 into e10 depth 0.47
+f2916 e10 into e11 depth 0.47
+f2916 e11 into e12 depth 0.47
+f2916 e7 face hidden behind lopezJ
+f2916 e7 feet hidden behind lopezJ
+f2916 e8 feet hidden behind e1
+f2916 e9 head cut by the frame edge (70% in frame)
+f2924 cookie into shop@-40000.0,0.0,0.0 depth 0.30
+f2928 cookie into shop@-40000.0,0.0,0.0 depth 0.30
+f2932 cookie into shop@-40000.0,0.0,0.0 depth 0.26
+f2936 cookie into shop@-40000.0,0.0,0.0 depth 0.32
+f2940 cookie into shop@-40000.0,0.0,0.0 depth 0.34
+f2944 cookie into shop@-40000.0,0.0,0.0 depth 0.28
+f2948 cookie into shop@-40000.0,0.0,0.0 depth 0.34
+f2952 cookie into shop@-40000.0,0.0,0.0 depth 0.34
+f2956 cookie into shop@-40000.0,0.0,0.0 depth 0.28
+f2956 gran face under the captions (21% covered)
+f2960 cookie into shop@-40000.0,0.0,0.0 depth 0.33
+f2960 gran face under the captions (24% covered)
+f2964 cookie into shop@-40000.0,0.0,0.0 depth 0.32
+f2964 gran face under the captions (26% covered)
+f2968 cookie into shop@-40000.0,0.0,0.0 depth 0.26
+f2968 gran face under the captions (27% covered)
+f3048 gran into cake@-40000.0,0.0,0.0 depth 0.55
+f3052 gran into cake@-40000.0,0.0,0.0 depth 0.57
+f3056 gran into cake@-40000.0,0.0,0.0 depth 0.54
+f3060 gran into cake@-40000.0,0.0,0.0 depth 0.55
+f3064 gran into cake@-40000.0,0.0,0.0 depth 0.55
+f3068 gran into cake@-40000.0,0.0,0.0 depth 0.54
+f3072 gran into cake@-40000.0,0.0,0.0 depth 0.55
+f3076 gran into cake@-40000.0,0.0,0.0 depth 0.54
+f3076 gran head cut by the frame edge (80% in frame)
+f3080 gran into cake@-40000.0,0.0,0.0 depth 0.54
+f3080 gran head cut by the frame edge (70% in frame)
+f3080 gran body cut at the side of the frame (36% outside)
+f3084 gran into cake@-40000.0,0.0,0.0 depth 0.54
+f3084 gran head cut by the frame edge (63% in frame)
+f3084 gran body cut at the side of the frame (40% outside)
+f3088 gran head cut by the frame edge (93% in frame)
+f3092 gran head cut by the frame edge (90% in frame)
+f3096 gran head cut by the frame edge (84% in frame)
+f3100 gran head cut by the frame edge (79% in frame)
+f3104 gran head cut by the frame edge (75% in frame)
+f3104 gran body cut at the side of the frame (30% outside)
+f3108 gran head cut by the frame edge (68% in frame)
+f3108 gran body cut at the side of the frame (35% outside)
+f3112 gran head cut by the frame edge (61% in frame)
+f3112 gran body cut at the side of the frame (40% outside)
+f3116 gran head cut by the frame edge (54% in frame)
+f3116 gran body cut at the side of the frame (46% outside)
+f3120 gran head cut by the frame edge (47% in frame)
+f3120 gran body cut at the side of the frame (51% outside)
+f3124 gran head cut by the frame edge (40% in frame)
+f3124 gran body cut at the side of the frame (57% outside)
+f3128 gran head cut by the frame edge (33% in frame)
+f3128 gran body cut at the side of the frame (63% outside)
+f3132 gran head cut by the frame edge (26% in frame)
+f3132 gran body cut at the side of the frame (68% outside)
+f3136 gran head cut by the frame edge (20% in frame)
+f3136 gran body cut at the side of the frame (73% outside)
+f3140 gran head cut by the frame edge (14% in frame)
+f3140 gran body cut at the side of the frame (77% outside)
+f3144 gran head cut by the frame edge (9% in frame)
+f3148 gran head cut by the frame edge (5% in frame)
+f3164 prop into hex depth 0.75
+f3168 hex face under the captions (30% covered)
+f3172 hex face under the captions (39% covered)
+f3176 hex face under the captions (49% covered)
+f3180 hex face under the captions (52% covered)
+f3184 hex face under the captions (27% covered)
+f3188 hex face under the captions (31% covered)
+f3192 hex face under the captions (36% covered)
+f3196 hex face under the captions (38% covered)
+f3220 hex face under the captions (57% covered)
+f3224 hex face under the captions (58% covered)
+f3228 hex face under the captions (45% covered)
+f3232 hex face under the captions (34% covered)
+f3236 hex face under the captions (26% covered)
+f3240 hex face under the captions (17% covered)
+f3252 gran face hidden behind cookie
+f3252 gran face under the captions (18% covered)
+f3256 gran face hidden behind cookie
+f3256 gran face under the captions (18% covered)
+f3260 gran face hidden behind cookie
+f3260 gran face under the captions (17% covered)
+f3264 gran face hidden behind cookie
+f3268 gran face hidden behind cookie
+f3276 gran head cut by the frame edge (85% in frame)
+f3280 gran head cut by the frame edge (79% in frame)
+f3280 gran body cut at the side of the frame (31% outside)
+f3284 gran head cut by the frame edge (74% in frame)
+f3284 gran body cut at the side of the frame (35% outside)
+f3288 gran head cut by the frame edge (69% in frame)
+f3288 gran body cut at the side of the frame (38% outside)
+f3292 gran head cut by the frame edge (64% in frame)
+f3292 gran body cut at the side of the frame (41% outside)
+f3296 gran head cut by the frame edge (60% in frame)
+f3296 gran body cut at the side of the frame (44% outside)
+f3300 gran head cut by the frame edge (54% in frame)
+f3304 gran head cut by the frame edge (49% in frame)
+f3308 gran head cut by the frame edge (46% in frame)
+f3312 mom into mayor depth 0.75
+f3312 e1 into e2 depth 0.27
+f3312 prop into dad depth 0.43
+f3312 prop into mom depth 0.30
+f3312 prop into mayor depth 0.43
+f3312 prop into lopezJ depth 0.41
+f3312 prop into e1 depth 0.38
+f3312 prop into e2 depth 0.37
+f3316 mom into mayor depth 0.77
+f3316 e1 into e2 depth 0.27
+f3316 prop into dad depth 0.38
+f3316 prop into mom depth 0.40
+f3316 prop into mayor depth 0.44
+f3316 prop into lopezJ depth 0.29
+f3316 prop into e1 depth 0.41
+f3316 prop into e2 depth 0.50
+f3316 dad head cut by the frame edge (63% in frame)
+f3316 e1 head cut by the frame edge (79% in frame)
+f3316 e2 head cut by the frame edge (15% in frame)
+f3320 mom into mayor depth 0.78
+f3320 e1 into e2 depth 0.27
+f3320 prop into dad depth 0.37
+f3320 prop into mom depth 0.30
+f3320 prop into mayor depth 0.49
+f3320 prop into lopezJ depth 0.40
+f3320 prop into e1 depth 0.32
+f3320 prop into e2 depth 0.40
+f3320 dad head cut by the frame edge (46% in frame)
+f3320 dad body cut at the side of the frame (53% outside)
+f3320 e1 head cut by the frame edge (76% in frame)
+f3320 e1 body cut at the side of the frame (30% outside)
+f3320 e2 head cut by the frame edge (10% in frame)
+f3320 e2 body cut at the side of the frame (82% outside)
+f3324 mom into mayor depth 0.73
+f3324 e1 into e2 depth 0.28
+f3324 prop into dad depth 0.44
+f3324 prop into mom depth 0.38
+f3324 prop into mayor depth 0.38
+f3324 prop into lopezJ depth 0.32
+f3324 prop into e1 depth 0.44
+f3324 prop into e2 depth 0.45
+f3324 dad head cut by the frame edge (27% in frame)
+f3324 dad body cut at the side of the frame (67% outside)
+f3324 e1 head cut by the frame edge (71% in frame)
+f3324 e1 body cut at the side of the frame (34% outside)
+f3328 mom into mayor depth 0.79
+f3328 e1 into e2 depth 0.27
+f3328 prop into dad depth 0.32
+f3328 prop into mom depth 0.32
+f3328 prop into mayor depth 0.51
+f3328 prop into lopezJ depth 0.34
+f3328 prop into e1 depth 0.30
+f3328 prop into e2 depth 0.47
+f3328 dad head cut by the frame edge (9% in frame)
+f3328 dad body cut at the side of the frame (80% outside)
+f3328 e1 head cut by the frame edge (67% in frame)
+f3328 e1 body cut at the side of the frame (37% outside)
+f3332 e2 into tomb@-40000.0,0.0,0.0 depth 0.27
+f3332 mom into mayor depth 0.73
+f3332 e1 into e2 depth 0.27
+f3332 prop into dad depth 0.46
+f3332 prop into mom depth 0.32
+f3332 prop into mayor depth 0.38
+f3332 prop into lopezJ depth 0.39
+f3332 prop into e1 depth 0.43
+f3332 prop into e2 depth 0.39
+f3332 e1 head cut by the frame edge (63% in frame)
+f3332 e1 body cut at the side of the frame (41% outside)
+f3336 mom into mayor depth 0.78
+f3336 e1 into e2 depth 0.26
+f3336 prop into dad depth 0.33
+f3336 prop into mom depth 0.39
+f3336 prop into mayor depth 0.49
+f3336 prop into lopezJ depth 0.28
+f3336 prop into e1 depth 0.34
+f3336 prop into e2 depth 0.50
+f3336 e1 head cut by the frame edge (60% in frame)
+f3336 e1 body cut at the side of the frame (42% outside)
+f3340 e2 into tomb@-40000.0,0.0,0.0 depth 0.29
+f3340 mom into mayor depth 0.77
+f3340 e1 into e2 depth 0.25
+f3340 prop into dad depth 0.43
+f3340 prop into mom depth 0.31
+f3340 prop into mayor depth 0.43
+f3340 prop into lopezJ depth 0.42
+f3340 prop into e1 depth 0.38
+f3340 prop into e2 depth 0.37
+f3340 e1 head cut by the frame edge (59% in frame)
+f3340 e1 body cut at the side of the frame (44% outside)
+f3344 mom into mayor depth 0.78
+f3344 e1 into e2 depth 0.26
+f3344 prop into dad depth 0.39
+f3344 prop into mom depth 0.40
+f3344 prop into mayor depth 0.43
+f3344 prop into lopezJ depth 0.29
+f3344 prop into e1 depth 0.41
+f3344 prop into e2 depth 0.50
+f3344 e1 head cut by the frame edge (59% in frame)
+f3344 e1 body cut at the side of the frame (44% outside)
+f3348 mom into mayor depth 0.80
+f3348 e1 into e2 depth 0.25
+f3348 prop into dad depth 0.36
+f3348 prop into mom depth 0.30
+f3348 prop into mayor depth 0.49
+f3348 prop into lopezJ depth 0.40
+f3348 prop into e1 depth 0.31
+f3348 prop into e2 depth 0.41
+f3348 mayor face hidden behind lopezJ
+f3348 e1 head cut by the frame edge (59% in frame)
+f3348 e1 body cut at the side of the frame (44% outside)
+f3352 mom into mayor depth 0.75
+f3352 lopezJ into e1 depth 0.19
+f3352 e1 into e2 depth 0.27
+f3352 prop into dad depth 0.45
+f3352 prop into mom depth 0.37
+f3352 prop into mayor depth 0.38
+f3352 prop into lopezJ depth 0.33
+f3352 prop into e1 depth 0.44
+f3352 prop into e2 depth 0.45
+f3352 mayor face hidden behind lopezJ
+f3352 e1 head cut by the frame edge (59% in frame)
+f3352 e1 body cut at the side of the frame (44% outside)
+f3360 gran face hidden behind hex
+f3364 gran feet hidden behind hex
+f3388 hex head cut by the frame edge (50% in frame)
+f3388 gran face under the captions (38% covered)
+f3392 hex head cut by the frame edge (14% in frame)
+f3392 gran face under the captions (32% covered)
+f3396 prop into gran depth 0.20
+f3396 gran face under the captions (16% covered)
+f3400 prop into gran depth 0.16
+f3404 gran head cut by the frame edge (38% in frame)
+f3408 prop into gran depth 0.24
+f3408 gran head cut by the frame edge (6% in frame)
+f3412 prop into gran depth 0.21
+f3520 gran feet hidden behind counter
+f3524 gran feet hidden behind counter
+f3528 gran feet hidden behind counter
+f3532 gran feet hidden behind counter
+f3536 gran feet hidden behind counter
+f3540 gran feet hidden behind counter
+f3544 gran feet hidden behind counter
+f3548 gran feet hidden behind counter
+f3552 gran feet hidden behind counter
+f3556 gran feet hidden behind counter
+f3624 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3628 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3628 hex hovering 0.40 above the surface
+f3628 hex sitting
+f3632 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3632 hex sitting
+f3636 hex into bedroom@-40000.0,0.0,0.0 depth 1.14
+f3636 hex sitting
+f3640 hex into bedroom@-40000.0,0.0,0.0 depth 1.16
+f3640 hex hovering 0.40 above the surface
+f3640 hex sitting
+f3644 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3644 hex hovering 0.40 above the surface
+f3644 hex sitting
+f3648 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3648 hex hovering 0.40 above the surface
+f3648 hex sitting
+f3652 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3652 hex hovering 0.40 above the surface
+f3652 hex sitting
+f3656 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3656 hex hovering 0.40 above the surface
+f3656 hex sitting
+f3660 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3660 hex hovering 0.40 above the surface
+f3660 hex sitting
+f3696 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3700 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3700 hex sitting
+f3704 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3704 hex hovering 0.40 above the surface
+f3704 hex sitting
+f3708 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3708 hex hovering 0.40 above the surface
+f3708 hex sitting
+f3712 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3712 hex hovering 0.40 above the surface
+f3712 hex sitting
+f3716 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3716 hex hovering 0.40 above the surface
+f3716 hex sitting
+f3720 hex into bedroom@-40000.0,0.0,0.0 depth 1.14
+f3720 hex hovering 0.40 above the surface
+f3720 hex sitting
+f3724 hex into bedroom@-40000.0,0.0,0.0 depth 1.14
+f3724 hex hovering 0.40 above the surface
+f3724 hex sitting
+f3728 hex into bedroom@-40000.0,0.0,0.0 depth 1.15
+f3728 hex hovering 0.40 above the surface
+f3728 hex sitting
+f3736 gran face under the captions (50% covered)
+f3736 e2 head cut by the frame edge (43% in frame)
+f3740 gran feet hidden behind mayor
+f3740 gran face under the captions (74% covered)
+f3740 mayor feet hidden behind mom
+f3740 e2 head cut by the frame edge (9% in frame)
+f3740 e2 body cut at the side of the frame (84% outside)
+f3744 dad head cut by the frame edge (12% in frame)
+f3744 gran feet hidden behind mayor
+f3744 gran face under the captions (77% covered)
+f3744 e1 head cut by the frame edge (50% in frame)
+f3748 gran face under the captions (42% covered)
+f3748 lopezJ head cut by the frame edge (58% in frame)
+f3748 e1 head cut by the frame edge (23% in frame)
+f3748 e1 body cut at the side of the frame (72% outside)
+f3752 lopezJ head cut by the frame edge (48% in frame)
+f3752 lopezJ body cut at the side of the frame (54% outside)
+f3752 e1 head cut by the frame edge (5% in frame)
+f3756 lopezJ head cut by the frame edge (45% in frame)
+f3756 lopezJ body cut at the side of the frame (56% outside)
+f3760 mom head cut by the frame edge (36% in frame)
+f3760 lopezJ head cut by the frame edge (45% in frame)
+f3760 lopezJ body cut at the side of the frame (56% outside)
+f3772 e1 feet hidden behind tomb
+f3780 mom head cut by the frame edge (49% in frame)
+f3780 e1 head cut by the frame edge (62% in frame)
+f3784 mom head cut by the frame edge (20% in frame)
+f3784 mom body cut at the side of the frame (72% outside)
+f3784 e1 head cut by the frame edge (44% in frame)
+f3784 e1 body cut at the side of the frame (55% outside)
+f3784 tomb blob in front of the lens (30% of the frame)
+f3788 e1 head cut by the frame edge (33% in frame)
+f3788 e1 body cut at the side of the frame (64% outside)
+f3792 e1 head cut by the frame edge (28% in frame)
+f3792 e1 body cut at the side of the frame (67% outside)
+f3796 shovel into hex depth 0.24
+f3828 dad into mom depth 0.82
+f3828 mom into mayor depth 0.81
+f3828 mayor into lopezJ depth 0.85
+f3828 lopezJ into e1 depth 0.81
+f3828 e1 into e2 depth 0.78
+f3828 e3 into e4 depth 0.81
+f3828 e4 into e5 depth 0.82
+f3828 e5 into e6 depth 0.85
+f3828 e6 into e7 depth 0.82
+f3828 e7 into e8 depth 0.79
+f3832 dad into mom depth 0.82
+f3832 mom into mayor depth 0.85
+f3832 mayor into lopezJ depth 0.80
+f3832 lopezJ into e1 depth 0.78
+f3832 e1 into e2 depth 0.79
+f3832 e3 into e4 depth 0.81
+f3832 e4 into e5 depth 0.85
+f3832 e5 into e6 depth 0.81
+f3832 e6 into e7 depth 0.79
+f3832 e7 into e8 depth 0.77
+f3832 e3 head cut by the frame edge (66% in frame)
+f3832 e7 head cut by the frame edge (65% in frame)
+f3836 dad into mom depth 0.84
+f3836 mom into mayor depth 0.80
+f3836 mayor into lopezJ depth 0.77
+f3836 lopezJ into e1 depth 0.80
+f3836 e1 into e2 depth 0.82
+f3836 e3 into e4 depth 0.85
+f3836 e4 into e5 depth 0.81
+f3836 e5 into e6 depth 0.78
+f3836 e6 into e7 depth 0.79
+f3836 e7 into e8 depth 0.81
+f3836 e3 head cut by the frame edge (71% in frame)
+f3836 e3 body cut at the side of the frame (35% outside)
+f3836 e4 feet hidden behind mayor
+f3836 e6 feet hidden behind lopezJ
+f3836 e7 head cut by the frame edge (70% in frame)
+f3836 e7 body cut at the side of the frame (36% outside)
+f3840 dad into mom depth 0.79
+f3840 mom into mayor depth 0.77
+f3840 mayor into lopezJ depth 0.81
+f3840 lopezJ into e1 depth 0.81
+f3840 e1 into e2 depth 0.83
+f3840 e3 into e4 depth 0.80
+f3840 e4 into e5 depth 0.78
+f3840 e5 into e6 depth 0.80
+f3840 e6 into e7 depth 0.82
+f3840 e7 into e8 depth 0.81
+f3840 e3 head cut by the frame edge (76% in frame)
+f3840 e3 body cut at the side of the frame (32% outside)
+f3840 e4 feet hidden behind mayor
+f3840 e6 feet hidden behind lopezJ
+f3840 e7 head cut by the frame edge (77% in frame)
+f3840 e7 body cut at the side of the frame (31% outside)
+f3844 dad into mom depth 0.77
+f3844 mom into mayor depth 0.81
+f3844 mayor into lopezJ depth 0.77
+f3844 lopezJ into e1 depth 0.84
+f3844 e1 into e2 depth 0.84
+f3844 e3 into e4 depth 0.78
+f3844 e4 into e5 depth 0.81
+f3844 e5 into e6 depth 0.82
+f3844 e6 into e7 depth 0.82
+f3844 e7 into e8 depth 0.85
+f3844 e3 head cut by the frame edge (82% in frame)
+f3844 e3 body cut at the side of the frame (27% outside)
+f3844 e4 feet hidden behind mayor
+f3844 e6 feet hidden behind lopezJ
+f3844 e7 head cut by the frame edge (83% in frame)
+f3844 e7 body cut at the side of the frame (27% outside)
+f3848 dad into mom depth 0.81
+f3848 mom into mayor depth 0.82
+f3848 mayor into lopezJ depth 0.85
+f3848 lopezJ into e1 depth 0.82
+f3848 e1 into e2 depth 0.79
+f3848 e3 into e4 depth 0.81
+f3848 e4 into e5 depth 0.78
+f3848 e5 into e6 depth 0.83
+f3848 e6 into e7 depth 0.84
+f3848 e7 into e8 depth 0.80
+f3848 e3 head cut by the frame edge (87% in frame)
+f3848 e3 body cut at the side of the frame (24% outside)
+f3848 e4 feet hidden behind mayor
+f3848 e6 feet hidden behind lopezJ
+f3848 e7 head cut by the frame edge (87% in frame)
+f3848 e7 body cut at the side of the frame (24% outside)
+f3852 dad into mom depth 0.81
+f3852 mom into mayor depth 0.85
+f3852 mayor into lopezJ depth 0.81
+f3852 lopezJ into e1 depth 0.79
+f3852 e1 into e2 depth 0.77
+f3852 e3 into e4 depth 0.80
+f3852 e4 into e5 depth 0.84
+f3852 e5 into e6 depth 0.83
+f3852 e6 into e7 depth 0.79
+f3852 e7 into e8 depth 0.77
+f3852 e3 head cut by the frame edge (89% in frame)
+f3852 e3 body cut at the side of the frame (22% outside)
+f3852 e4 feet hidden behind mayor
+f3852 e6 feet hidden behind lopezJ
+f3852 e7 head cut by the frame edge (88% in frame)
+f3852 e7 body cut at the side of the frame (23% outside)
+f3856 dad into mom depth 0.85
+f3856 mom into mayor depth 0.81
+f3856 mayor into lopezJ depth 0.78
+f3856 lopezJ into e1 depth 0.79
+f3856 e1 into e2 depth 0.81
+f3856 e3 into e4 depth 0.85
+f3856 e4 into e5 depth 0.82
+f3856 e5 into e6 depth 0.79
+f3856 e6 into e7 depth 0.77
+f3856 e7 into e8 depth 0.81
+f3856 e3 head cut by the frame edge (91% in frame)
+f3856 e3 body cut at the side of the frame (21% outside)
+f3856 e4 feet hidden behind mayor
+f3856 e5 feet hidden behind mayor
+f3856 e6 feet hidden behind lopezJ
+f3856 e7 head cut by the frame edge (90% in frame)
+f3856 e7 body cut at the side of the frame (22% outside)
+f3860 dad into mom depth 0.80
+f3860 mom into mayor depth 0.78
+f3860 mayor into lopezJ depth 0.80
+f3860 lopezJ into e1 depth 0.82
+f3860 e1 into e2 depth 0.81
+f3860 e3 into e4 depth 0.81
+f3860 e4 into e5 depth 0.78
+f3860 e5 into e6 depth 0.78
+f3860 e6 into e7 depth 0.81
+f3860 e7 into e8 depth 0.82
+f3860 e3 head cut by the frame edge (95% in frame)
+f3860 e4 feet hidden behind mayor
+f3860 e5 feet hidden behind mayor
+f3860 e6 feet hidden behind lopezJ
+f3860 e7 head cut by the frame edge (96% in frame)
+f3864 dad into mom depth 0.78
+f3864 mom into mayor depth 0.81
+f3864 mayor into lopezJ depth 0.82
+f3864 lopezJ into e1 depth 0.82
+f3864 e1 into e2 depth 0.85
+f3864 e3 into e4 depth 0.78
+f3864 e4 into e5 depth 0.80
+f3864 e5 into e6 depth 0.82
+f3864 e6 into e7 depth 0.81
+f3864 e7 into e8 depth 0.85
+f3864 e4 feet hidden behind mayor
+f3864 e5 feet hidden behind mayor
+f3864 e6 feet hidden behind lopezJ
+f3868 dad into mom depth 0.81
+f3868 mom into mayor depth 0.78
+f3868 mayor into lopezJ depth 0.83
+f3868 lopezJ into e1 depth 0.84
+f3868 e1 into e2 depth 0.80
+f3868 e3 into e4 depth 0.80
+f3868 e4 into e5 depth 0.82
+f3868 e5 into e6 depth 0.81
+f3868 e6 into e7 depth 0.85
+f3868 e7 into e8 depth 0.81
+f3868 e4 feet hidden behind mayor
+f3868 e5 feet hidden behind mayor
+f3868 e6 feet hidden behind lopezJ

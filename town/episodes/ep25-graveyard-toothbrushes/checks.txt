@@ -1,0 +1,9 @@
+# The owner's notes as automatic checks: gate.sh runs them on every frame, every time. One rule per line + "# owner <date>: <note>".
+nosay "update"                          # TOWN format (owner, 3 Dec 2026): no spoken update line
+star hex 0                              # 2-second test (owner, 10 Dec 2026) + rule 15: frame 0 = Hex, eyes open, big, centred, uncovered
+star prop:hexbrush 0                    # frame 0's strange thing: Hex's own 3-bristle toothbrush, held up beside his face
+absent patch all                        # TOWN never uses EU's cast (owner, 6 Dec 2026)
+present prop:steve 1538-1700                 # owner 20 Dec 2026: "add steve to the story" (Steve on Hex's palm, then in the cup)
+nopost "Bristle|340|alive|empty|shovel|free cookie|300 years"   # the twist (Mrs. Bristle = Grandma, the graves are empty) never in the post pack
+present gran 0-35                             # the planted clue (script: "She was waving one at me in the very first shot."): Mrs. Bristle in frame 0
+present prop:cookie 0-35                      # ... with the RECIPE cookie in her hand
