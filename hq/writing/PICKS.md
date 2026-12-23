@@ -15,6 +15,7 @@ Older notes (3-22 Dec 2026): the log at the bottom of `hq/script-school/PROCESS.
 Approved as first written: 0 of 4.
 
 ## Owner's notes
+- 23 Dec 2026 | *Would Otto Get Up for It?*, third round | "Considerably stronger [...] The central town mechanism, Otto's kindness and Pim's character arc now connect properly. I want to preserve this version." Left: chair/bench continuity; the friendship clearer before the climax; "a stronger comedic payoff consistent with Blockburb's style [...] without weakening the emotional ending"; the audience must understand why Otto standing makes the whole town stand. No new character, rule or subplot. "Keep the distinction between emotional quality and comedy quality clear in your evaluation."
 - 23 Dec 2026 | tools | Don't use vidIQ. (I had spent credits on transcripts without asking.) Match checks = `ytcheck.py`, titles only; give the owner the link when a title looks close.
 - 23 Dec 2026 | *Would Otto Get Up for It?* | "A promising TOWN premise. I like the central rule, the relationship between Pim and Otto, and the idea that Otto's apparent laziness hides genuine kindness." To fix: "The ending where everyone relaxes because Pim is asleep doesn't follow the established rule"; Otto's kindness earned "through small, meaningful actions"; Pim's return "an important character moment"; "one dominant visual payoff rather than stacking several unrelated jokes"; physical logic of flood, hill, armchair. No new characters, rules or complications.
 - 22 Dec 2026 | *Nineteen Years Without a Blackout* | REJECTED: "The storytelling improvements are useful, but the central electricity-through-arguments premise is too close to an existing YouTube Short. Changing the mechanism doesn't sufficiently differentiate the core concept."
@@ -33,7 +34,15 @@ Approved as first written: 0 of 4.
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
-## 23 Dec 2026 · *Would Otto Get Up for It?*, final revised pitch · chosen: waiting for the owner
+## 23 Dec 2026 · *Would Otto Get Up for It?*, four fixes · chosen: waiting for the owner
+Same story as the section below, with these changes.
+**Seats:** only two ever matter: Otto's, and the empty one next to it with PIM painted on the back. When the town brings the armchair, Pim's chair goes to the one place nobody uses: his assembly point on the hill. No bench.
+**Friendship:** every morning for eleven years Pim brings the pudding and Otto says "Sit down, Pim." "Tomorrow." On the hill Pim finds his chair and can't sit in it without Otto next to it. He goes back, gives up arguing: "It's tomorrow, Otto," and sits down in the water. Otto stands up: "Not there. You'll get wet."
+**Rule shown early:** "Otto sits: everything's fine. Otto stands: we run." Otto leans forward for a dropped spoon, 4,000 people half rise; he leans back, they sit. Same picture at the saw, and at the end.
+**Comic payoff:** at the top Otto finally sits down on Pim's chair. Otto is sitting, so everything's fine: the whole town turns round and tiptoes back down towards the flood. He stands: they come back. Sits: down. Stands: up. The laziest man alive has to stay on his feet, next to an empty chair. Morning: "Good morning. Otto is standing." Pim wakes up: "Sit down, Otto." Otto looks at 4,000 people. "Tomorrow." (The opening picture with the two swapped.)
+**Weakest point:** the first 25 seconds carry the rule, the loop and the ritual. Hardest shot: the crowd going up and down a slope.
+
+## 23 Dec 2026 · *Would Otto Get Up for It?*, revised pitch · "considerably stronger", four fixes left (section above)
 (about 110 s; narrator: Pim.)
 **The engine:** the town is calm because Otto sits. Otto is calm because the town sits: "Look around, Pim. If it was serious, somebody would get up." Nobody has checked anything in eleven years. (This also closes a hole: a kind Otto would have got up when Pim told him.)
 **Otto, small things:** after each of Pim's fourteen false alarms everybody shouted, Otto said "Thanks for checking, Pim." He keeps an empty chair next to him: "That's Pim's." Pim never has time to sit.
