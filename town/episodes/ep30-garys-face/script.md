@@ -54,7 +54,7 @@ Twenty years. All he needed was a fool with a haircut.
 9. **23-25 "I shaved my head. Bye bye, curls."** Doug's curly hair drops off in one big clump; a shiny bald head.
 10. **25-27.5 "I glued on a mustache. Superglue. The good stuff."** Doug slaps on a big mustache. A huge tube: SUPERGLUE (label readable, never mirrored).
 11. **27.5-29 "Gary's door went green."** Frame 0's door from a wide angle: green flash, it opens, Doug walks in.
-12. **29-32 "His car. His pool. His dog. Dogs don't check paintings."** Doug in the red car, thumbs up; Doug on a sun lounger by the pool; Gary's dog planted in front of him, hopping on every bark; Doug backs off.
+12. **29-32 "His car. His pool. His dog. Dogs don't check paintings."** Doug in the red car, thumbs up; Doug on a sun lounger by the pool; Gary's dog planted in front of him, shaking its head "no" (`negative`) and barking; Doug backs off.
 13. **32-36 "And Gary? ...No door opens for him."** Gary, clean-shaven and bald, walks down the street; every door he passes flashes red.
 14. **36-38.5 "He grabbed his suitcase and left. Smiling."** Gary with the same suitcase from scene 7, a little skip in his step, whistling. Doug watches from Gary's window and shrugs.
 15. **38.5-39.5 "Then came Sunday."** The square: the giant cannon, banners "GARY!".
@@ -86,4 +86,4 @@ Two strange customs at once: the painting doors and the town's human cannonball.
 
 ## Models (ask the owner after the OK)
 Not in the kit (`engine/STAGING.md`): a dog, a giant circus cannon, a hammock, a church tower with a big bell, big framed paintings over doors (rendered portraits of Doug and Gary), a pool, a SUPERGLUE tube, a curly wig. Simple ones (cannon, hammock, frames, tube) are built as kit pieces.
-- **Dog: `dog.glb`** (the owner's download, 23 Dec 2026; facts + credit in `dog.LICENSE.txt`). **CC-BY, not CC0: post.md must carry the credit line.** It has no rig, so it can't walk or open its mouth: scene 12 is staged as the dog planted in front of Doug, a whole-body hop on every bark (bark SFX), Doug backing off. No trouser tug (that was mouth-to-leg contact anyway).
+- **Dog: `dog.glb`** = Kenney "Cube Pets" dog, **CC0** (facts in `dog.LICENSE.txt`; keep `Textures/colormap.png` next to it). Animated (23 clips): scene 12 = the dog planted in front of Doug playing `negative` (shakes its head "no") with a bark, then `idle`; Doug backs off. It can also `walk`, `run`, `jump`, `scared`, `head-tilt`.

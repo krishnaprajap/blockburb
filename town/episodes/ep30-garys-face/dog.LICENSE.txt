@@ -1,5 +1,7 @@
-dog.glb = "Beagle" by Poly by Google, downloaded by the owner from Poly Pizza (https://poly.pizza/m/0BnDT3T1wTE), 23 Dec 2026.
-Licence: CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/), as Poly by Google's models are; NOT CC0. Free to use, also commercially, WITH credit.
-Credit line for post.md (YouTube description + Instagram caption): Dog model: "Beagle" by Poly by Google (CC-BY 3.0) via Poly Pizza
-Model facts (checked 23 Dec 2026): 712 triangles, 1 mesh, 1 texture, 50 KB, no rig, no animations (one standing pose, head up).
-Raw size 30 x 78 x 102 (x, y up, z); the dog faces +z. Real beagle at 1 m = 3.1 units: total height ~0.5 m = 1.55 units -> scale ~0.0198.
+dog.glb = "animal-dog" from Kenney's "Cube Pets" 3.0 (https://kenney.nl/assets/cube-pets), downloaded 23 Dec 2026.
+Licence: CC0 (Creative Commons Zero, http://creativecommons.org/publicdomain/zero/1.0/). No credit required (crediting "Kenney" is welcome, not needed).
+Its texture is external: Textures/colormap.png must stay next to dog.glb (served as /ep/Textures/colormap.png).
+Model facts (checked 23 Dec 2026): 1080 triangles, node-animated (no skin), 23 clips: static, idle, walk, run, eat, dance, positive, negative (head shake "no"),
+jump, sleep, look-around, sniff, shake, wave, scared, lie-down, get-up, head-tilt, dig, sneeze, spin, hurt, hover. Play with THREE.AnimationMixer.
+Raw size ~1.84 x 1.47 x 2.02 (x, y up, z); faces +z. Chunky cube style: scale ~1.16 = 0.55 m tall (a little over real size so it reads on screen).
+Replaced the owner's first pick, Poly by Google's "Beagle" (CC-BY, static), at the owner's request ("Find a CC0 dog").
