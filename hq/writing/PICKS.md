@@ -34,12 +34,15 @@ Approved as first written: 0 of 4.
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
-## 23 Dec 2026 · *Would Otto Get Up for It?*, four fixes · chosen: waiting for the owner
+## 23 Dec 2026 · *Would Otto Get Up for It?*, four fixes · "the strongest version so far", only continuity left (fixed below) · chosen: waiting for the go for the full script
 Same story as the section below, with these changes.
 **Seats:** only two ever matter: Otto's, and the empty one next to it with PIM painted on the back. When the town brings the armchair, Pim's chair goes to the one place nobody uses: his assembly point on the hill. No bench.
 **Friendship:** every morning for eleven years Pim brings the pudding and Otto says "Sit down, Pim." "Tomorrow." On the hill Pim finds his chair and can't sit in it without Otto next to it. He goes back, gives up arguing: "It's tomorrow, Otto," and sits down in the water. Otto stands up: "Not there. You'll get wet."
 **Rule shown early:** "Otto sits: everything's fine. Otto stands: we run." Otto leans forward for a dropped spoon, 4,000 people half rise; he leans back, they sit. Same picture at the saw, and at the end.
 **Comic payoff:** at the top Otto finally sits down on Pim's chair. Otto is sitting, so everything's fine: the whole town turns round and tiptoes back down towards the flood. He stands: they come back. Sits: down. Stands: up. The laziest man alive has to stay on his feet, next to an empty chair. Morning: "Good morning. Otto is standing." Pim wakes up: "Sit down, Otto." Otto looks at 4,000 people. "Tomorrow." (The opening picture with the two swapped.)
+**Continuity (23 Dec, story unchanged):**
+- Seats: Otto's wooden chair (sawn, thrown away) -> the armchair on wheels. Pim's chair: next to Otto -> dumped at the assembly point, stays there. Square: Otto in the armchair, Pim sits in the water, Otto stands, Pim in the armchair until the last frame. Hill: the armchair is parked next to Pim's chair; Otto sits on and gets up from Pim's chair; last frame: Pim in the armchair, Pim's chair empty, Otto standing.
+- Water: lake at the top of the valley, town at the bottom, square = lowest point, assembly point higher than the lake (always dry). Crack: a trickle in the square -> it opens while Pim is up there dry -> he runs down, ankle-deep in the square (Otto's feet don't reach the ground) -> it follows the last heels onto the hill road -> the dam goes once everybody is up: roofs under, waterline partway up the slope (what the crowd tiptoes towards) -> morning: still there.
 **Weakest point:** the first 25 seconds carry the rule, the loop and the ritual. Hardest shot: the crowd going up and down a slope.
 
 ## 23 Dec 2026 · *Would Otto Get Up for It?*, revised pitch · "considerably stronger", four fixes left (section above)
