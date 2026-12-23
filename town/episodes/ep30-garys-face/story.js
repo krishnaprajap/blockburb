@@ -139,10 +139,10 @@ function build(A) {
   W.pool = (() => { const g = new THREE.Group(); const rim = std("#ffffff", { roughness: 0.5 }); for (const [w, d, x, z] of [[12, 0.8, 0, 3.6], [12, 0.8, 0, -3.6], [0.8, 8, 6, 0], [0.8, 8, -6, 0]]) { const b = box(w, 0.9, d, rim); b.position.set(x, 0.45, z); g.add(b); }
     const wt = new THREE.Mesh(new THREE.PlaneGeometry(11.2, 6.4), std("#3fc1ff", { roughness: 0.1, metalness: 0.2, emissive: "#1a7fd0", emissiveIntensity: 0.25 })); wt.rotation.x = -HP; wt.position.y = 0.72; g.add(wt);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.3, 8, 20), std("#ff6f9c")); ring.rotation.x = HP; ring.position.set(2, 0.8, 0.5); g.add(ring); return g; })(); add(W.pool, 17.5, 0, -11.0, "pool");
-  W.hammock = (() => { const g = new THREE.Group(); const wd = std("#8a5a2a"); for (const x of [-5.6, 5.6]) { const p = cyl(0.3, 0.35, 6.2, wd, 10); p.position.set(x, 3.1, 0); g.add(p); }
-    const cloth = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 2.8, 32, 1, true, -0.675, 1.35), std("#ff6f3a", { roughness: 0.9, side: THREE.DoubleSide })); cloth.rotation.x = HP; cloth.position.y = 9.74; g.add(cloth);
-    for (let i = 0; i < 5; i++) { const st = new THREE.Mesh(new THREE.CylinderGeometry(8.02, 8.02, 0.3, 32, 1, true, -0.675, 1.35), std("#ffd23f", { side: THREE.DoubleSide })); st.rotation.x = HP; st.position.set(0, 9.74, -1.1 + i * 0.55); g.add(st); }
-    for (const s of [-1, 1]) { const r = box(0.6, 0.06, 0.06, std("#ffffff")); r.position.set(s * 5.3, 3.4, 0); r.rotation.z = s * -0.4; g.add(r); } return g; })(); add(W.hammock, 15.5, 0, 11.5, "hammock");
+  W.hammock = (() => { const g = new THREE.Group(); const wd = std("#8a5a2a"); for (const x of [-3.8, 3.8]) { const p = cyl(0.3, 0.35, 6.2, wd, 10); p.position.set(x, 3.1, 0); g.add(p); }
+    const cloth = new THREE.Mesh(new THREE.CylinderGeometry(5.07, 5.07, 2.8, 32, 1, true, -0.789, 1.578), std("#ff6f3a", { roughness: 0.9, side: THREE.DoubleSide })); cloth.rotation.x = HP; cloth.position.y = 7.17; g.add(cloth);
+    for (let i = 0; i < 5; i++) { const st = new THREE.Mesh(new THREE.CylinderGeometry(5.09, 5.09, 0.3, 32, 1, true, -0.789, 1.578), std("#ffd23f", { side: THREE.DoubleSide })); st.rotation.x = HP; st.position.set(0, 7.17, -1.1 + i * 0.55); g.add(st); }
+    for (const s of [-1, 1]) { const r = box(0.6, 0.06, 0.06, std("#ffffff")); r.position.set(s * 3.65, 3.7, 0); r.rotation.z = s * -0.4; g.add(r); } return g; })(); add(W.hammock, 15.5, 0, 11.5, "hammock");
 
   // ---- the square: the striped cannon, banners, the church tower + bell ----
   const stripeT = tex(256, 64, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#ffffff" : "#e0243f"; g.fillRect(i * 32, 0, 32, h); } g.fillStyle = "#ffd23f"; for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(i * 32 + 16, h / 2, 7, 0, 7); g.fill(); } });
@@ -178,9 +178,9 @@ function build(A) {
   // ---- props: helmet, bandages, sling, suitcase, razor, foam, superglue, hair clump, a drink ----
   W.helmet = sph(0.95, std("#e0243f", { roughness: 0.3, metalness: 0.2 }), 20); W.helmet.scale.set(1, 0.7, 1); W.helmet.position.set(0, 0.78, -0.02); CH.gary.headG.add(skip(W.helmet));
   { const st = std("#ffd23f"); const s = box(0.18, 0.2, 1.95, st); s.position.set(0, 0.55, 0); W.helmet.add(skip(s)); }
-  W.bandage = new THREE.Group(); { const wb = std("#ffffff", { roughness: 0.9 }); const r = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.13, 8, 24), wb); r.rotation.x = HP; r.position.y = 0.42; W.bandage.add(r);
+  W.bandage = new THREE.Group(); { const wb = std("#ffffff", { roughness: 0.9 }); const r = new THREE.Mesh(new THREE.TorusGeometry(0.71, 0.1, 8, 28), wb); r.rotation.x = HP; r.position.y = 0.36; W.bandage.add(r);
     const p = box(0.32, 0.12, 0.08, std("#f0dcc0")); p.position.set(0.12, -0.05, 0.86); W.bandage.add(p); } CH.gary.headG.add(skip(W.bandage));
-  W.sling = box(0.9, 0.8, 0.5, std("#ffffff", { roughness: 0.9 })); W.sling.position.set(0.0, 0.0, 0.62); CH.gary.waist.add(skip(W.sling));
+  W.sling = box(0.66, 0.75, 0.66, std("#ffffff", { roughness: 0.9 })); W.sling.position.set(0.0, 0.42, 0.0); CH.gary.R.wr.add(skip(W.sling));
   W.suitcase = (() => { const g = new THREE.Group(); const sc = std("#2f6fd6", { roughness: 0.5 }); const b = box(2.4, 0.5, 1.5, sc); b.position.y = 0.25; g.add(b);
     const lid = new THREE.Group(); lid.position.set(0, 0.5, -0.75); const l = box(2.4, 0.45, 1.5, sc); l.position.set(0, 0.22, 0.75); lid.add(l); g.add(lid); W.lid = lid;
     for (let i = 0; i < 4; i++) { const c = box(0.5, 0.12, 1.1, std(["#ffd23f", "#e0243f", "#ffffff", "#3fbf5a"][i])); c.position.set(-0.85 + i * 0.56, 0.52, 0); g.add(c); }
@@ -256,7 +256,7 @@ export function shot(f, A) {
   // ---------- 1 (0-51) "As of this morning, I'm Gary." FRAME 0: Doug under Gary's painting, the door flashes green + opens ----------
   if (f < 52) { set(0, -12, 24); glow("gary", "#36ff6a", 0); open("gary", 4, 18);
     put("doug", 2.0, 0, -11.0, 0.12, idle({ ...THUMB, neckY: 0.05, neckX: -0.12 }), "smug");
-    cam(0, 51, [2.4, 3.1, -4.6], [0.9, 6.0, -15.0], 68, { push: 0.07, drift: -0.3 }); return S; }
+    cam(0, 51, [2.4, 3.1, -4.6], [0.9, 6.0, -15.0], 68, { push: 0.07, drift: -0.3, blur: 0 }); return S; }
   // ---------- 2 (52-123) "Every door here opens for whoever matches the painting above it." the lady at her door: green ----------
   if (f < 124) { set(-40, -10, 30); glow("lady", "#36ff6a", 86); open("lady", 88, 16);
     const k = k01(52, 82); const at = k >= 1; put("lady", -41.4, 0, lerp(-4.0, -11.6, k), at ? 0.5 : Math.PI + 0.25, at ? idle({ shRX: -0.8, shRZ: -0.2, elR: -1.3 }) : walk(f * 0.22), "smile");
@@ -348,9 +348,13 @@ export function shot(f, A) {
   if (f < 1235) { set(SQ[0], SQ[1] - 40, 60); crowd(f, put, idle, CHEER, 1);
     cam(1200, 1234, [SQ[0] + 2, 9, SQ[1] + 6], [SQ[0], 8, SQ[1] - 40], 58, { push: 0.1 }); return S; }
   // ---------- 21 (1235-1302) "The whole town chanted my name. Well, his." Doug waves like a star ----------
+  if (f < 1276) { set(SQ[0] - 24, SQ[1] - 40, 50); const ry = 0.5, cx = SQ[0] - 30 + Math.sin(ry) * 8, cz = SQ[1] - 50 + Math.cos(ry) * 8;
+    ["e1", "e4", "e2", "hippie", "e3"].forEach((k, i) => { const o = (i - 2) * 3.3; const dz = i % 2 ? -2.6 : 0; put(k, cx + Math.cos(ry) * o + Math.sin(ry) * dz, 0, cz - Math.sin(ry) * o + Math.cos(ry) * dz, ry, idle({ ...CHEER, shLZ: 0.06, shRZ: -0.06, shLX: -2.5 - 0.25 * Math.sin(f * 0.4 + i), shRX: -2.5 - 0.25 * Math.cos(f * 0.4 + i) }), "laugh"); });
+    const lx = cx + Math.cos(ry) * 0.9, lz = cz - Math.sin(ry) * 0.9;
+    cam(1235, 1275, [lx + Math.sin(ry) * 38, 7.0, lz + Math.cos(ry) * 38], [lx, 4.6, lz], 50, { push: 0.06 }); return S; }
   if (f < 1303) { set(SQ[0], SQ[1] - 40, 60);
     put("doug", SQ[0] + 5.5, 0, SQ[1] - 22, 0.3, idle(f < 1276 ? WAVE : { ...WAVE, neckY: -0.3 }), f < 1276 ? "laugh" : "smug");
-    face(1235, 1302, "doug", 8.4, 0.6, 0.2, 44, { push: 0.08, ly: -0.9 }); return S; }
+    face(1276, 1302, "doug", 8.4, 0.6, 0.2, 44, { push: 0.08, ly: -0.9 }); return S; }
   // ---------- 22 (1303-1338) "They loaded me into the cannon." Doug's head at the cannon mouth, eyes wide ----------
   const inCannon = (fc, extra = {}) => { A.scene.updateMatrixWorld(true); const m = B.mouth.getWorldPosition(new V3()); const q = B.barrel.getWorldQuaternion(new THREE.Quaternion()); const dir = new V3(0, 0, -1).applyQuaternion(q);
     const c = CH.doug; placeChar(c, [m.x, m.y, m.z], Math.PI, idle({ neckX: -0.9, ...extra }), fc, H.blink(31), null); c.root.visible = true; pitch("doug", Math.atan2(-dir.z, dir.y));
@@ -370,19 +374,22 @@ export function shot(f, A) {
     cam(1492, 1510, [SQ[0] + 14, 5, SQ[1] - 12], [SQ[0], 9.5, SQ[1] - 36], 56, { push: 0.04, drift: 0.3 }); return S; }
   // ---------- 26 (1511-1589) "Halfway over, I saw my old house. My door went green." ----------
   if (f < 1590) { set(0, 10, 40); glow("doug", "#36ff6a", 1560); open("doug", 1562, 12);
-    if (f < 1560) { const x = lerp(-34, -4, k01(1511, 1559)), y = 40; put("doug", x, y, 2, HP, addPose(POSES.idle(f), FLY), "shock", { feet: false }); pitch("doug", 0.35);
-      chase(1511, 1559, "doug", [8.0, 1.4, 2.2], null, 46); }
+    if (f < 1560) { const x = lerp(-16, -2, k01(1511, 1559)), y = 24; put("doug", x, y, 4, HP, addPose(POSES.idle(f), { ...FLY, neckX: -0.9 }), "shock", { feet: false }); pitch("doug", 1.1);
+      cam(1511, 1559, [x + 6, 34, -8], [x + 0.5, 8, 16], 46, { push: 0.04, blur: 0, drift: 0 }); }
     else frame(1560, 1589, [B.pic.doug, B.door.doug], { ry: Math.PI + 0.35, el: 0.55, band: 0.42, top: 0.12, fov: 50, blur: 0 });
     return S; }
-  // ---------- 27 (1590-1662) "For a man in a curly wig, lying in my hammock." ----------
-  if (f < 1663) { set(15, 10, 24); put("garyW", 15.5, 0.3, 11.5, Math.PI + 0.8, addPose(A.bedSit, { shLX: -0.6, shLZ: 0.3, elL: -1.6, neckX: 0.1 }), "smug", { feet: false });
-    cam(1590, 1662, [11.2, 5.6, 3.6], [15.2, 3.0, 11.5], 48, { push: 0.1, drift: 0.3 }); return S; }
+  // ---------- 27 (1590-1662) "For a man in a curly wig, lying in my hammock." starts on the wig, pulls back to the whole hammock ----------
+  const lounge = (pose, fc) => { const c = put("garyW", 15.5, 0, 11.5, -HP, addPose(A.bedSit, pose), fc, { feet: false }); pitch("garyW", -0.45);
+    A.scene.updateMatrixWorld(true); const w = c.waist.getWorldPosition(new V3()); c.root.position.x += PX + 15.9 - w.x; c.root.position.y += 2.95 - w.y; c.root.position.z += PZ + 11.5 - w.z; A.scene.updateMatrixWorld(true);
+    return c.headG.getWorldPosition(new V3()); };
+  if (f < 1663) { set(15, 10, 24); const h = lounge({ shLX: -0.3, shLZ: 0.5, elL: -1.9, shRX: -0.3, shRZ: -0.5, elR: -1.9, neckX: 0.25 }, "smug"); const hx = h.x - PX, hz = h.z - PZ;
+    path(1590, 1662, [hx - 5.0, h.y + 1.8, hz - 2.8], [hx - 13.0, h.y + 4.6, hz - 7.5], [hx, h.y - 0.2, hz], [15.3, 2.9, 11.5], 46); return S; }
   // ---------- 28 (1663-1678) "Gary waved." up at the sky ----------
-  if (f < 1679) { set(15, 10, 24); put("garyW", 15.5, 0.3, 11.5, Math.PI + 0.8, addPose(A.bedSit, { ...WAVE, shRX: -2.9, neckX: -0.45 }), "laugh", { feet: false });
-    frame(1663, 1678, [hd("garyW"), CH.garyW.R.wr], { ry: Math.PI + 0.35, el: 0.35, band: 0.44, top: 0.11, fov: 46 }); return S; }
+  if (f < 1679) { set(15, 10, 24); lounge({ ...WAVE, shRX: -2.9, shLX: -0.3, shLZ: 0.5, elL: -1.9, neckX: -0.2 }, "laugh");
+    frame(1663, 1678, [hd("garyW"), CH.garyW.R.wr], { ry: -HP - 0.4, el: 0.35, band: 0.44, top: 0.11, fov: 46 }); return S; }
   // ---------- 29 (1679-1767) "Twenty years. All he needed was a fool with a haircut." Doug flies at the bell: BONG on the cut ----------
   { set(CHU[0], CHU[1], 60); const bx = CHU[0], bz = CHU[1];
-    if (f < 1712) { put("doug", bx + 2, B.bellY - 30, bz + 120, Math.PI + 0.1, addPose(POSES.idle(f), FLY), "shock", { feet: false }); pitch("doug", 0.5);
+    if (f < 1712) { put("doug", bx + 2, B.bellY - 30, bz + 120, Math.PI + 0.1, addPose(POSES.idle(f), { ...FLY, neckX: -0.95 }), "shock", { feet: false }); pitch("doug", 1.1);
       face(1679, 1711, "doug", 9.0, 0, 0.6, 46, { ry: Math.PI, push: 0.08, ly: -0.6 }); return S; }
     const k = Math.pow(k01(1712, 1752), 1.25), hit = f >= 1752;
     put("doug", bx, 0, bz, Math.PI, addPose(POSES.idle(f), hit ? { shLX: -1.5, shRX: -1.5, shLZ: 1.2, shRZ: -1.2, elL: 0, elR: 0, neckX: -0.4 } : FLY), hit ? "horror" : "shock", { feet: false }); pitch("doug", 1.35);

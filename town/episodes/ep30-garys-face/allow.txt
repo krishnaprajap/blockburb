@@ -20,3 +20,5 @@ doug lying
 dougC feet hidden behind hedge
 # shaving: the razor on the face (scenes 10 + 13).
 razor into (gary|garyS|dougB)
+# Gary lies back in Doug's hammock (scenes 27-28): the story ("lying in my hammock").
+garyW lying

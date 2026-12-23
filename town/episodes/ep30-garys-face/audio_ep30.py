@@ -56,7 +56,7 @@ S(razor(0.9), 724, 0.22); hit(THUD, 764, 0.3); hit(POP, 814, 0.35)     # Doug's 
 hit(DING, 868, 0.7); S(snap(0.3), 870)                                # Gary's door went green
 S(HORN[:ns(0.3)], 900, 0.3, -0.2); S(splash(0.45), 921, p=0.2)
 hit(BARK, 974, 0.8, 0.2); hit(BARK, 994, 0.9, 0.2)                    # dogs don't check paintings
-hit(BUZZ, 1028, 0.3, -0.3); hit(BUZZ, 1110, 0.35, 0.3)                # no door opens for him
+hit(BUZZ, 1035, 0.35, -0.2); hit(BUZZ, 1104, 0.4, 0.2)                # no door opens for him
 S(SWISH, 1126, 0.35)
 S(cut(CHANT, 0, F(1303 - 1236)), 1236, 0.55)                          # the town chants "Gary"
 hit(CLANG, 1312, 0.4)                                                 # loaded into the cannon (music stops)
