@@ -84,6 +84,20 @@ Two strange customs at once: the painting doors and the town's human cannonball.
 - The music stop before "Boom" must stay under 1.5 s of silence (the crowd chant + countdown fill it).
 - Lying in the hammock (scene 21) goes in `allow.txt` + here: the story needs it.
 
+## Allowed contacts (allow.txt, build 23 Dec 2026)
+- Doug inside the cannon barrel, only his head out of the mouth (scenes 22-24): the story.
+- Gary (scene 8) and Doug (scenes 25-29) flying through the air: the story (no feet on the ground).
+- Gary in the curly wig lounging in Doug's hammock (scenes 27-28): the story.
+- Gary skipping off with his suitcase (little hops, scene 19).
+- Doug's head against the church bell on the last frames (BONG): the story.
+- Doug lying along the cannon barrel (scenes 22-24), only his head out of the mouth.
+- Doug's feet hidden behind his hedge while he peeks over it (scene 6).
+- The razor touching the face while Gary (scene 10) and Doug (scene 13) shave.
+
+## Build notes (23 Dec 2026)
+- Voice: the owner's 3 takes joined (fit_voice.py) -> voice.py --raw --fit 58.6 (x1.044, pauses trimmed) -> fix_words.py ("20" = "twenty"). END = 1768 (58.93 s).
+- Music: `numbers` (bright, cheeky town song) from frame 0, stops for the cannon (f1303: a lone drum roll while Doug tugs at the mustache), back on "Boom." (f1493), hard cut on the BONG.
+
 ## Models (ask the owner after the OK)
 Not in the kit (`engine/STAGING.md`): a dog, a giant circus cannon, a hammock, a church tower with a big bell, big framed paintings over doors (rendered portraits of Doug and Gary), a pool, a SUPERGLUE tube, a curly wig. Simple ones (cannon, hammock, frames, tube) are built as kit pieces.
 - **Dog: `dog.glb`** = Kenney "Cube Pets" dog, **CC0** (facts in `dog.LICENSE.txt`; keep `Textures/colormap.png` next to it). Animated (23 clips): scene 12 = the dog planted in front of Doug playing `negative` (shakes its head "no") with a bark, then `idle`; Doug backs off. It can also `walk`, `run`, `jump`, `scared`, `head-tilt`.

@@ -12,3 +12,11 @@ garyW.*hammock
 garyW hovering
 # Gary skips off with his suitcase (little hops).
 garyS hovering
+# Doug's head meets the church bell on the last frames (BONG).
+doug.*bell
+# Doug lies along the cannon barrel, head out of the mouth (scenes 22-24): the story.
+doug lying
+# Doug peeks over his hedge (scene 6): his feet are behind it on purpose.
+dougC feet hidden behind hedge
+# shaving: the razor on the face (scenes 10 + 13).
+razor into (gary|garyS|dougB)
