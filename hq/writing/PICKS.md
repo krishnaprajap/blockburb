@@ -22,6 +22,51 @@ Approved as first written: 0 of 4.
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
+## 23 Dec 2026 · TOWN idea (owner: "give me idea for town episode") · two pitches, waiting for the owner's pick
+**Premises weighed** (every one checked with `engine/research/ytcheck.py`, titles only: it can miss things). The "In this town + rule" space is full: 16 of 23 were already on YouTube.
+1. Every front door opens only for the face in its portrait; an envious neighbour copies Gary's face. **Pitched.** Not found (photo premises that exist: school photos, photos of tomorrow, "look like anyone").
+2. The town puts its one rain cloud on trial. **Pitched.** The exact premise was not found, but "you can sue anything" and personal rain clouds are crowded, so the rule is never said out loud.
+3. A guest nobody may say goodbye to has stayed 40 years. Taken ("never say goodbye", 20+ Shorts).
+4. A parade that never stops splits two lovers. Taken ("the parade can never stop").
+5. Courts decided by dance-off; the champion is the thief. Taken ("court cases are settled by dancing").
+6. You may only marry someone who beats you at arm wrestling. Taken.
+7. Say the same word at the same time and you're married. Taken.
+8. Whoever wakes first is king; two neighbours stop sleeping. Taken many times.
+9. Whoever eats the golden egg rules; it hatches. Taken (golden-egg rulers).
+10. Return what you borrow by sunset or lose everything to the lender. Taken.
+11. Break something and you become it. Taken.
+12. Snails have right of way; a three-week jam on the bridge. Taken ("nobody passes the snail").
+13. Sunlight is a paid subscription. Taken heavily.
+14. The town elects the dumbest person on purpose. Taken.
+15. The most annoying person is launched into space. Taken.
+16. Trade your little brother at the market. Taken.
+17. The wind delivers the mail; a love letter lands on Grandma. Taken.
+18. One official crime a year, drawn from a hat. Too close ("one free crime a year", "the town picks a villain").
+19. The town becomes whatever its sign says; a thief steals letters. A "do what the signs say" Short exists, and wordplay is hard to follow on one hearing.
+20. Each family keeps its own time; two lovers can only marry when both clocks agree. Not found, but the clock logic is easy to lose on one hearing (the last rejection was for confusing causality).
+21. A crime-free town's police chief commits a crime to save his job; his new officers copy him. Not TOWN: it works in any town.
+22. One man wakes the whole town with a pole; an alarm-clock salesman drugs him. Not TOWN enough (a real old job).
+23. A grumpy neighbour keeps every ball that lands in his yard. Too close to a famous film.
+
+**No third pitch:** every other candidate was taken or weak (guide step 4: weak ones go). Told the owner.
+
+**Pitch A: "I Stole Gary's Face"** (50-59.5 s; narrator: Doug, the envious neighbour)
+Every door opens only for the face in the portrait above it. Doug has envied Gary for 20 years: the red car, the pool, and the job the whole town cheers every Sunday, human cannonball (Gary is always bandaged: "that's how tough he is").
+Gary shaves off his famous moustache at his open window. Doug shaves his head, superglues on a moustache, Gary's door turns green: car, pool, dog, all Doug's. Gary, matching no portrait, walks off smiling.
+Sunday: the crowd chants "GARY!" and loads Doug into the cannon. He tries to rip the moustache off. Superglue.
+**Ending:** BOOM. Mid-air Doug flies over his own old house: Gary, in a curly wig just like Doug's hair, waves from Doug's hammock. Gary had wanted out for 20 years; he only needed someone who wanted in.
+Picture: a bald man with a crooked glued moustache being loaded into a cannon while a crowd chants another man's name. Weakest point: two customs (portrait doors + a town cannonball); the cannon must be planted in the first 10 s or the ending feels random. Gary's plan may be guessed when he shaves at the window.
+Repeat check: no close match (twist + ending kind shared with test3-snow-globe, a different story).
+
+**Pitch B: "We Put the Rain on Trial"** (100-140 s; narrator: Nell, the worst lawyer in town, 0 wins in 41)
+One small grey cloud has rained on the town, and only the town, every day for three years. The town puts it on trial; nobody will defend it but Nell. Prosecutor: Mr. Brolly, the umbrella king, who wants it evaporated by the giant hair dryer before Monday.
+The cloud can't talk: one rumble yes, two no. Does it want to stay? Two rumbles. Then why doesn't it leave? It drifts out every afternoon and is back every morning. Night stakeout: wind from the old windmill on Brolly's hill; it isn't turning in the wind, it's a fan.
+**Ending:** the dryer is already shrinking the cloud; Nell runs up the hill and turns the fan around. The cloud sails away, the sun comes out for the first time in three years, the little kids think the sky is on fire and call the fire brigade on it. Brolly's sign is on the fan. Nell: 1 win, 41 losses.
+Picture: a small grey cloud in the witness box, raining on the judge. Weakest point: courtrooms are talky; rain clouds are a crowded "In this town" image, so frame 0 must read as a trial; the skeleton (a nightly saboteur, the wrong suspect, a profiteer) echoes genre-07-stolen-hour (never made).
+
+**My pick:** A. It is faster, every beat can be seen with the sound off, frame 0 is one big face, and a culprit narrator is new for us.
+**Section 3 habits used on purpose:** none.
+
 ## 22 Dec 2026 · test script for the new guide · chosen: "My Brother Was on Time Once" (REJECTED by the owner; made with the first version of the guide)
 **Premises weighed** (YouTube checked with `ytcheck.py`, titles only: it can miss things)
 1. A man survives because he is late for everything, then promises to be punctual for his wedding. **Finalist.** The broad idea "being late saved my life" exists as true-story Shorts; this story wasn't found.
