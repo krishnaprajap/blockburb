@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""fit_voice.py: the owner's 3 voice parts for Ep30 (fish.audio "roblox rant" voice, 23 Dec 2026) -> work/voice_joined.wav.
+Same method as Ep26: trims each part's lead/tail silence and joins them with a short gap (no stretch).
+Then (the build chat): python3 ../../../engine/voice.py work/voice_joined.wav --raw ; then a fix_words.py like Ep26's."""
+import subprocess
+import numpy as np
+SR = 48000
+def load(p):
+    return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.float32).astype(np.float64)
+def trim(x, thr_db=-42, pad=0.04):
+    hop = SR // 100; k = len(x) // hop; e = 10 * np.log10((x[:k * hop].reshape(k, hop) ** 2).mean(1) + 1e-12)
+    on = np.where(e > e.max() + thr_db)[0]; a = max(0, on[0] * hop - int(pad * SR)); b = min(len(x), (on[-1] + 1) * hop + int(pad * SR))
+    return x[a:b]
+P = ["voice_parts/p1.mp3", "voice_parts/p2.mp3", "voice_parts/p3.mp3"]
+parts = [trim(load(p)) for p in P]
+for p, x in zip(P, parts): print(f"{p}: {len(x) / SR:.2f} s after trim")
+GAP = np.zeros(int(0.28 * SR))
+joined = np.concatenate(sum([[x, GAP] for x in parts[:-1]], []) + [parts[-1]])
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s24le", "work/voice_joined.wav"], input=joined.astype(np.float32).tobytes(), check=True)
+print(f"joined {len(joined) / SR:.2f} s")

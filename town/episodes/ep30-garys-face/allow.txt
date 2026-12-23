@@ -1,0 +1,14 @@
+# one regex per line = an INTENDED pose (also in script.md "Allowed contacts").
+# Doug in the cannon barrel, only his head out: the story.
+doug.*cannon
+doug hovering
+doug floating
+# Gary flies out of the cannon (scene 8) and Doug flies (scenes 25-29): the story.
+gary hovering
+gary floating
+# Gary lounges in Doug's hammock (scene 27-28): the story.
+garyW sitting
+garyW.*hammock
+garyW hovering
+# Gary skips off with his suitcase (little hops).
+garyS hovering
