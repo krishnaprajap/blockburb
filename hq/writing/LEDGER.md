@@ -41,14 +41,14 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 ## Cards (newest first)
 
 ### ep30-garys-face
-status: script only (v1 for the owner's OK, 23 Dec 2026), 50-60 s
+status: script LOCKED (owner OK 23 Dec 2026, v2 with 4 small changes), 50-60 s
 premise: Every front door opens only for the face in the painting above it; a jealous neighbour copies Gary's face to take his house, car and job.
 opening: "As of this morning, I'm Gary."
 conflict: Doug takes Gary's whole life by copying his face, and Gary's life includes being the town's human cannonball. [power-grab]
 structure: hook-image > rule > goal > plan > backfire > reveal > button
 roles: narrator=doug (jealous neighbour, culprit), gary, dog, crowd
 twist: Gary shaved on purpose in front of Doug; once Doug shaved his curls, Gary took Doug's house with a curly wig. [role-reversal]
-ending: Doug is fired from the cannon over Gary in Doug's hammock and hits the church bell. [final-joke]
+ending: Doug is fired from the cannon over Gary in Doug's hammock: "Twenty years. All he needed was a fool with a haircut." [final-joke]
 source: town/episodes/ep30-garys-face/script.md
 
 ### test-late-brother

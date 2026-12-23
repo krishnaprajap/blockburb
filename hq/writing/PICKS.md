@@ -7,15 +7,16 @@ Older notes (3-22 Dec 2026): the log at the bottom of `hq/script-school/PROCESS.
 ## Verdicts (the only measure of the writing that counts)
 | Date | Script | Owner's verdict | Reason |
 |---|---|---|---|
-| 23 Dec 2026 | I Stole Gary's Face (TOWN Ep30) | script v1 waiting | picked over "We Put the Rain on Trial" |
+| 23 Dec 2026 | I Stole Gary's Face (TOWN Ep30) | approved with small changes | "strong and production-worthy"; fix the door-rule continuity, plant the suitcase, the owner's last line |
 | 22 Dec 2026 | My Brother Was on Time Once | rejected | "confusing causality and an unclear final punchline" |
 | 22 Dec 2026 | The Lemonade War | rejected | "The escalation and ending lack convincing causality" |
 | 22 Dec 2026 | The Man Who Ties My Rope | needs a substantial rewrite | "strongest concept" |
 | 22 Dec 2026 | The War Ended Nine Years Ago | needs work | "interesting premise, but character motivations and payoff need improvement" |
 
-Approved as first written: 0 of 4.
+Approved as first written: 0 of 5 (1 approved with small changes).
 
 ## Owner's notes
+- 23 Dec 2026 | Ep30 Gary's Face | "fix the door-rule continuity before rendering: clearly establish that doors recognise whoever matches the current painting, not the original owner. Show Gary preparing his suitcase before shaving his moustache to subtly hint that his escape is planned." Lesson: when a rule decides the ending, show it working for a stranger early, not only for the hero.
 - 22 Dec 2026 | stories | "Do not confuse unusual premises with original storytelling. Do not force every story to have a twist. A genuinely hilarious story can be better than a predictable twist story."
 - 22 Dec 2026 | workflow | "Show me three concise story pitches with their endings before developing the full script. Do not hide the endings from me."
 - 22 Dec 2026 | the overhaul | "The new system must not force: 'In this town' openings, a dad or mom in every story, a particular story structure, emotional endings, a fixed number of twists, a particular genre. Every story must find its own structure."
