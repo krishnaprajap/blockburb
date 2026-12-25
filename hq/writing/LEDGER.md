@@ -41,6 +41,17 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 
 ## Cards (newest first)
 
+### ep31-balloon-boss
+status: script v1 for the owner's OK (25 Dec 2026), 15-30 s
+premise: The boss is a balloon, the narrator's job is holding his string, and today the boss fires him over a cold coffee.
+opening: "My boss is a balloon."
+conflict: The boss buys his way down with bigger and bigger titles; each one moves some of his air into the narrator, who wants more. [power-grab]
+structure: hook-image > personal-stake > hero-acts > escalation > backfire > reveal > frame0-callback
+roles: narrator=string holder (employee), balloon boss
+twist: The narrator becomes the balloon and the old boss, small and happy, holds the string. [role-reversal]
+ending: The narrator sips the same coffee and repeats the boss's words: "You're fi..." Cut. [new-cycle]
+source: town/episodes/ep31-balloon-boss/script.md
+
 ### ep30-garys-face
 status: posted 24 Dec 2026, 50-60 s (script OK'd by the owner 23 Dec 2026, v2 with 4 small changes)
 premise: Every front door opens only for the face in the painting above it; a jealous neighbour copies Gary's face to take his house, car and job.

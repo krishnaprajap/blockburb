@@ -7,6 +7,7 @@ Older notes (3-22 Dec 2026): the log at the bottom of `hq/script-school/PROCESS.
 ## Verdicts (the only measure of the writing that counts)
 | Date | Script | Owner's verdict | Reason |
 |---|---|---|---|
+| 25 Dec 2026 | My Boss Is a Balloon (TOWN Ep31, the pitch) | picked, 3 things to fix | "the strongest concept for your channel"; show the balloon mechanics, the air transfer, a stronger last joke |
 | 23 Dec 2026 | I Stole Gary's Face (TOWN Ep30) | approved with small changes | "strong and production-worthy"; fix the door-rule continuity, plant the suitcase, the owner's last line |
 | 22 Dec 2026 | My Brother Was on Time Once | rejected | "confusing causality and an unclear final punchline" |
 | 22 Dec 2026 | The Lemonade War | rejected | "The escalation and ending lack convincing causality" |
@@ -16,6 +17,10 @@ Older notes (3-22 Dec 2026): the log at the bottom of `hq/script-school/PROCESS.
 Approved as first written: 0 of 5 (1 approved with small changes).
 
 ## Owner's notes
+- 25 Dec 2026 | Ep31 balloon boss | "Make it obvious that the boss is literally an inflated human balloon, and the narrator controls him through the string." "Every time the boss gives away a promotion or title, he shrinks while the narrator visibly inflates. This makes the eventual role reversal understandable rather than random." "End immediately after the narrator starts repeating the boss's original behaviour." "Make this one extremely expressive." Lesson: a reversal is built step by step on screen, never announced.
+- 25 Dec 2026 | originality | "your YouTube check only searched titles. Don't call the concept original yet. Search descriptions and visual similarities before publishing."
+- 25 Dec 2026 | the pirate ship (pitch B) | "a good concept, but the pirate ship, flooded street, fire hydrant and sinking house require considerably more production work." Kept for later.
+- 25 Dec 2026 | the dragon (pitch C) | "too close to an existing concept. Changing the sleeping trick doesn't sufficiently separate the central premise." Dropped.
 - 23 Dec 2026 | Ep30 Gary's Face | "fix the door-rule continuity before rendering: clearly establish that doors recognise whoever matches the current painting, not the original owner. Show Gary preparing his suitcase before shaving his moustache to subtly hint that his escape is planned." Lesson: when a rule decides the ending, show it working for a stranger early, not only for the hero.
 - 22 Dec 2026 | stories | "Do not confuse unusual premises with original storytelling. Do not force every story to have a twist. A genuinely hilarious story can be better than a predictable twist story."
 - 22 Dec 2026 | workflow | "Show me three concise story pitches with their endings before developing the full script. Do not hide the endings from me."
@@ -24,7 +29,7 @@ Approved as first written: 0 of 5 (1 approved with small changes).
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
-## 25 Dec 2026 · TOWN Ep31 (owner: "learn from this and make a new script for ep31, today is christmas") · three pitches, waiting for the owner's pick
+## 25 Dec 2026 · TOWN Ep31 (owner: "learn from this and make a new script for ep31, today is christmas") · three pitches · the owner picked A: script v1
 **What changed after Ep30** (`hq/ANALYTICS.md` "Ep30 lesson"): every idea had to start as one impossible picture a stranger gets with no rule and no name to learn; the first line names that picture.
 **Christmas:** no Christmas premise (it would be posted after the 25th, CLAUDE.md rule 17). New Year countdowns: 15+ on YouTube in this format.
 **Premises weighed** (YouTube checked with `ytcheck.py`, titles only: it can miss things)
