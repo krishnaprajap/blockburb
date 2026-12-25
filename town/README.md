@@ -48,7 +48,7 @@ Playbook slate (owner, 7 Dec 2026; not picked; full drafts in `hq/PLAYBOOK.md` P
 - Proposed reusable TOWN extras: a grumpy `clerk` and a chaotic `rival` (new characters: owner's OK first).
 
 ## Status
-- **Ep30 "I Stole Gary's Face": POSTED 24 Dec 2026 13:02** as "I Stole My Neighbor's Face to Get His Life" (`episodes/ep30-garys-face/`). ~22 h: **64.0% stayed, 2.0K views, +4 subs, 39 likes**; the curve ends at 82% (`hq/ANALYTICS.md` "Ep30 lesson"): the story holds, frame 0 loses 36%. Never re-uploaded. **Next: the owner decides on "frame 0 before the script" (proposed 25 Dec 2026): rough frame-0 stills for several ideas, the owner picks by picture, only then a script.**
+- **Ep30 "I Stole Gary's Face": POSTED 24 Dec 2026 13:02** as "I Stole My Neighbor's Face to Get His Life" (`episodes/ep30-garys-face/`). ~22 h: **64.0% stayed, 2.0K views, +4 subs, 39 likes**; the curve ends at 82% (`hq/ANALYTICS.md` "Ep30 lesson"): the story holds, frame 0 loses 36%. Never re-uploaded. **Next: the owner picks one of the three Ep31 pitches (25 Dec 2026, `hq/writing/PICKS.md`: the balloon boss, the pirate ship, Grandma and the dragon), then the full script.**
 - **20 Dec 2026 (owner, "yes do all 9", CLAUDE.md rule 17, `hq/CHANNEL_ANALYSIS-2026-12-20.md`):** (replaced 22 Dec 2026 by `hq/writing/GUIDE.md`) two formats: LONG (`FORMAT-LONG.md`) + LOOP (`FORMAT-LOOP.md`); the 55-59 s length is retired.
   **Ep21 Santa's Sleigh = SHELVED** (Christmas + the old length; no Santa premise after 25 Dec). **Ep22 My Dad Is Six-Seven** was written for 55-59 s: cut it to a LOOP
   before the voice is recorded (the owner OKs the cut). **Slate:** the 17-foot monster comes back (no Santa hat) + a new story in the ketchup-bottle world, both standalone (never "Part 2").

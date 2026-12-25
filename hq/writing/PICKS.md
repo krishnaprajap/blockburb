@@ -24,6 +24,46 @@ Approved as first written: 0 of 5 (1 approved with small changes).
 - 22 Dec 2026 | the overhaul | "Do not let the 20-premise requirement become a reason to generate 20 low-quality variations. Genuine diversity matters more than the number."
 - 22 Dec 2026 | the overhaul | "Your objective is not to make me happy with your script. Your objective is to make the audience unable to stop watching it."
 
+## 25 Dec 2026 · TOWN Ep31 (owner: "learn from this and make a new script for ep31, today is christmas") · three pitches, waiting for the owner's pick
+**What changed after Ep30** (`hq/ANALYTICS.md` "Ep30 lesson"): every idea had to start as one impossible picture a stranger gets with no rule and no name to learn; the first line names that picture.
+**Christmas:** no Christmas premise (it would be posted after the 25th, CLAUDE.md rule 17). New Year countdowns: 15+ on YouTube in this format.
+**Premises weighed** (YouTube checked with `ytcheck.py`, titles only: it can miss things)
+1. The boss is a balloon, the narrator holds his string and gets fired. **Pitched.** Not found.
+2. A retired pirate parks his ship on the neighbour's car; no sea anywhere. **Pitched.** Not found; near: "A pirate ship appeared in our street", "Everybody Is A Pirate... But There's No Ocean".
+3. Grandma fell asleep during a staring contest with a dragon; her grandson painted eyes on her eyelids. **Pitched.** Near: "If My Mom Blinks, This Dragon Burns Our Town" (a contest; no sleeping, no painted eyes).
+4. The neighbour parks his whale on my car. Dropped for 2: "A Whale Parked In Our Driveway" exists, the ship has the better reason and ending.
+5. Grandma in a staring contest with the sun. Taken.
+6. Someone pulled the plug out of the ocean. Taken 15+ times.
+7. A thief rolls up the town's only road like a carpet. Taken (roads that roll up).
+8. A sister returns her brother to the store. Taken 15+ times.
+9. The moon is for rent. Taken.
+10. The town's bus is forty years late / never stops. Taken 15+ times; the driver stuck on a roundabout too.
+11. A family lives in a man's beard and is behind on the rent. Too close ("Your Town Lives In His Beard", "He Made Men Pay Rent for Their Own Beards").
+12. The town's statue quits. Too close (several statue-job Shorts).
+13. A man thinks he's invisible and the town pretends. Overdone (a famous TV prank, many Shorts), and built like Ep30.
+14. A balloon falls in love with a cactus. Taken 15+ times.
+15. The whole town is knitted from an ex-husband's sweater. Taken (the knitted town, the loose thread).
+16. The last snowman refuses to melt. Taken, and Christmas.
+17. The New Year countdown. Taken 15+ times.
+
+**Pitch A: "My Boss Is a Balloon"** (15-30 s; narrator: the man who holds the string)
+"My boss is a balloon. I hold the string." The coffee is cold, so he fires him. So he lets go. The boss shouts better offers the higher he drifts: rehired at the rooftops, a raise at the birds, partner at the plane, "Fine! You're the boss!" at the clouds. Each title he gives away lets a little air out of him, and the narrator's buttons start to pop.
+**Ending:** the old boss lands, a normal, smaller, relieved man. The narrator is now the balloon and the old boss holds his string. The narrator sips his coffee. It's cold. "You're f-" Cut.
+TOWN: here importance really blows you up. Picture: a huge red balloon with a furious face and a tie, straining on one string. Weakest point: the swap can be guessed halfway, so the swelling has to be funny to watch.
+
+**Pitch B: "My Neighbor Parked His Pirate Ship on My Car"** (50-59.5 s; narrator: the car's owner)
+There is no sea for 300 miles; the pirate is retired and had to put it somewhere. The narrator only wants his parking space, so he opens the hydrant to float the ship off. It works, but the handle comes off in his hand and the street becomes a sea. The pirate comes out on deck, sees water for the first time in twenty years and cries with joy. Then he goes back to work and robs the whole town, roof by roof. No sea was the only thing keeping him retired.
+**Ending:** the narrator dives down and opens the storm drain. The water goes, and the ship comes down on his house. The pirate leans over the rail: "Is this spot taken?"
+TOWN: a pirate ship is a parking dispute here. Picture: a full-size pirate ship on a flat little car. Weakest point: the most work to build (water rising over a whole street).
+
+**Pitch C: "The Dragon Thinks Grandma's Winning"** (50-59.5 s; narrator: her grandson)
+"My grandma is asleep. The dragon thinks she's winning." If she loses the staring contest, it eats the town. She dozed off on day three, so he painted eyes on her eyelids with nail polish. Then she snores: he grabs a tuba to cover it, and the whole town has to become a band. Then it rains, the paint starts to run, and the dragon leans in, nose to nose.
+**Ending:** the raindrops wake her. She opens her real eyes behind the painted ones. The dragon sees a woman open a second pair of eyes, screams and never comes back. Grandma: "Right. When do we start?"
+TOWN: the town's fate is a staring contest, and its defence is a bad brass band. Picture: a tiny grandma with painted eyes, nose to nose with a giant dragon. Weakest point: dragons and staring contests are both common here; only the trick is new.
+
+**My pick:** A. The picture needs no explaining, the conflict starts in the second sentence, the shorts under 30 s have done best on average, and it is the fastest to build.
+**Section 3 habits used on purpose:** none. A ends in a loop (6 of our newest 10 do), kept because the swap is the joke.
+
 ## 23 Dec 2026 · TOWN idea (owner: "give me idea for town episode") · two pitches · the owner picked A ("Write Gary's Face"): Ep30 script v1
 **Premises weighed** (every one checked with `engine/research/ytcheck.py`, titles only: it can miss things). The "In this town + rule" space is full: 16 of 23 were already on YouTube.
 1. Every front door opens only for the face in its portrait; an envious neighbour copies Gary's face. **Pitched.** Not found (photo premises that exist: school photos, photos of tomorrow, "look like anyone").
