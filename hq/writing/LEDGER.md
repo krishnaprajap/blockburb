@@ -42,7 +42,7 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 ## Cards (newest first)
 
 ### ep31-balloon-boss
-status: built 25 Dec 2026 (Christmas version; the office version in script-office.md is not made), 15-30 s
+status: rendered 25 Dec 2026, the owner is posting it (Christmas version; the office version in script-office.md is not made), 15-30 s
 premise: Santa is a balloon, the elf's job is holding his string, and today Santa fires him over a cold cocoa.
 opening: "Santa is a balloon."
 conflict: Santa buys his way down with bigger and bigger titles; each one moves some of his air into the elf, who wants more. [power-grab]
