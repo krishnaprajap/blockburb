@@ -26,6 +26,7 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 | ep05-moms-battery | ik4YFnzdt1c | 0:58 | 3658 | 69.5 | 65.7 | 6 | 0 | unknown |
 | test3-snow-globe | oAP0BUyK3WU | 0:23 | 2487 | 75.9 | unknown | 1 | 0 | unknown |
 | v1.02-words | eMmn2b0IzO0 | 0:29 | 2389 | 61.4 | 21.7 (first hour, 41 views) | 6 | 0 | unknown |
+| ep30-garys-face | unknown | 0:59 | 2000 (owner, 22 h) | unknown | 64.0 | 4 | unknown | 149% at 0:02, 118% at 0:08, 99% at 0:29, 82% at 0:58 |
 | ep07-dad-works-party | LqMdJ822XJ0 | 0:59 | 2341 | 44.3 | 61.1 | 5 | 0 | ~50% by 0:10, then 35-40% |
 | ep11-moms-purse | tow8OqhnfwY | 0:57 | 2215 | 64.1 | unknown | 1 | 0 | unknown |
 | ep03-my-twin-stopped | OcRQJv6PxEw | 1:00 | 1765 | 71.2 | unknown | 1 | 0 | 108% at 0:07, 76% at 0:19, 51% at the end |
@@ -41,7 +42,7 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 ## Cards (newest first)
 
 ### ep30-garys-face
-status: script LOCKED (owner OK 23 Dec 2026, v2 with 4 small changes), 50-60 s
+status: posted 24 Dec 2026, 50-60 s (script OK'd by the owner 23 Dec 2026, v2 with 4 small changes)
 premise: Every front door opens only for the face in the painting above it; a jealous neighbour copies Gary's face to take his house, car and job.
 opening: "As of this morning, I'm Gary."
 conflict: Doug takes Gary's whole life by copying his face, and Gary's life includes being the town's human cannonball. [power-grab]

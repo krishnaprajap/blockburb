@@ -42,6 +42,7 @@ Not tested: subtitles (H5): our captions are burned in; Studio's "94% no subtitl
 | TOWN Ep24 Nobody Has Ever Tasted Ketchup (2:07) | 19 Dec 2026 | **78.5%** | 21.5% | [original/world, goopie-style LONG] **Our best ever on every number** (owner's Studio, 21 h, 20 Dec 2026): **8.7K views** ("3.5x your other Shorts", "shared more"), **avg view 1:19 = 62.5% of 2:07** (the Engagement card says 1:32, "0:52 more than usual"), **+24 subs** (usual +0 to +6), **Instagram 8K**. Stayed-to-watch broke the 61-67% wall (old best 66.7%). ~191 watch hours (8.7K x 1:19) vs Ep07's 9.9 h. Music: the owner's `numbers` over 60 s, not blocked. Full read: "Ep24 lesson" below. **Update (owner, 20 Dec 2026): 25K views at 1 day 11 h.** |
 | TOWN Ep25 We Clean Graveyards With Toothbrushes (LONG) | 20 Dec 2026 | (pending) | (pending) | [original, LONG] **1.3K views at 5 h** (owner, 20 Dec 2026). Too early to judge: Ep24 sat at ~1.7K for its first ~9 h, then YouTube's second push took it to ~6K in an hour (judge at 12 h+). Log stayed %, the curve and 24/48 h views when the owner sends them. |
 | TOWN Ep26 In This Town, We Make Fries for a Giant (2:08) | 21 Dec 2026 13:00 | **65.1%** | 34.9% | [original/world, LONG] Owner's Studio at ~22 h (22 Dec 2026): **1.5K views** (flat after hour ~3, under the "typical" band; ketchup had 8.7K at 21 h), 15.7 watch hours, +1 sub, 23 likes, Shorts feed 96%, India 100%. Posted = the FIRST render (the one the owner rejected: actions not visible, floor flicker); the redo was never rendered. Curve: ~120% at 0:00, then a steady slide to ~45% by 1:03 and ~40% at 2:07 (ketchup: flat from 0:32). Back inside the 61-67% wall. Read: "Ep26 lesson" below. |
+| TOWN Ep30 I Stole My Neighbor's Face to Get His Life (0:59) | 24 Dec 2026 13:02 | **64.0%** | 36.0% | [original] Owner's Studio at ~22 h (25 Dec 2026): **2.0K views** (middle of the "typical" band; 1.3K in the first ~2 h, then slow), 12.9 watch hours (~23 s per view), +4 subs, 39 likes (~2.0%, the highest like rate logged here), Shorts feed 96%. Read: "Ep30 lesson" below. |
 
 ## The 61-67% wall (13 Dec 2026, after TOWN-TEST 2)
 Every video we measured lands in one band whatever the story: v1.01 60.7%, channel 61.3% (28 days), TEST 2 63.6%, Ep05 65.6%, TEST 1 66.7%
@@ -87,6 +88,17 @@ Hex, and the first line says only that ("a ketchup bottle as tall as a mountain"
 - Frame 0's strange object fills 40%+ of the frame behind the star with its WORD readable (gate: a size floor on frame 0's prop stars, e.g. `star prop:x 0 0.35`).
 - The premise passes the "say it = see it" test: the first sentence names ONE thing the camera can show whole at frame 0. A hidden giant / an unseen force fails it.
 - Action lines show the hands + the prop (engine/STAGING.md "ACTION LINES"); never post a render the owner flagged.
+
+## Ep30 lesson (25 Dec 2026, owner's Studio at ~22 h): the story holds, the first two seconds still don't
+**Curve** (measured off the screenshot, over 100% = replays): 177% at 0:00 -> 149% at 0:02 -> 118% at 0:08 -> 103% at 0:20 -> 99% at 0:29 -> 88% at 0:50 -> **82% at 0:58**.
+The other ~1-minute stories we have curves for ended at 35-40% (Ep07), 51% (Ep03) and 78% (v1.04, 50 s). First video written by `hq/writing/GUIDE.md`. One video, so a sign, not proof.
+**But 36% still swiped**, the same wall. Compared side by side (work/f0 of Ep07, 14, 23, 24, 26, 30):
+- Ep30's frame 0 passed every gate check (luma 173, near-black 0.2%, colourfulness 138). Those checks don't predict stayed-to-watch.
+- It needs working out: a stranger must compare a face with a painting, notice a door and care about an unknown "Gary". Doug's eyes are half shut, the mustache hides his mouth, and he barely moves for 1.7 s.
+- The second shot is a stranger's back by a door, and 1.7-10 s explains the door rule with three people who never matter again. The script's risk; it was not flagged to the owner before the build.
+- Ketchup (78.7%, the only break): one huge everyday thing with its word readable, named in the first line, then a cut at ~1.5 s that shows how huge it is. Fries (same format, small object) = 65.1%.
+**Hypothesis (not proven, ketchup is one video and 94% India):** a stranger must get one impossible thing from the picture alone, with no rule and no name to learn.
+**Views vs the two numbers** (16 posted videos in the ledger, rank correlation): average % viewed 0.68; stayed % 0.47 (9 videos only). Small sample, but holding people matters at least as much as the swipe number.
 
 ## Ep11 lesson (15 Dec 2026): Mom's Purse = 7.3K on Instagram, 1.5K on YouTube
 What we know: Instagram 7.3K (our highest Instagram ever) vs YouTube 1.5K (an ordinary YouTube number: Ep03-06 sat at 1.2-3.6K). Same cut, same day.
