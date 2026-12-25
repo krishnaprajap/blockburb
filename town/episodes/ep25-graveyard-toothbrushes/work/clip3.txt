@@ -1,0 +1,332 @@
+331 problems
+f900 e1 into cushion@-40000.0,0.0,0.0 depth 0.36
+f900 hairbrush into e1 depth 0.30
+f904 e1 into cushion@-40000.0,0.0,0.0 depth 0.54
+f904 hairbrush into e1 depth 0.29
+f928 washer into lopez depth 0.31
+f932 washer into lopez depth 0.33
+f936 washer into lopez depth 0.39
+f940 washer into lopez depth 0.30
+f944 washer into lopez depth 0.34
+f948 washer into lopez depth 0.34
+f952 washer into lopez depth 0.34
+f956 washer into lopez depth 0.35
+f960 washer into lopez depth 0.35
+f964 washer into lopez depth 0.35
+f968 washer into lopez depth 0.35
+f972 washer into lopez depth 0.34
+f976 washer into lopez depth 0.34
+f980 washer into lopez depth 0.30
+f984 washer into lopez depth 0.30
+f984 lopez head cut by the frame edge (22% in frame)
+f988 washer into lopez depth 0.30
+f988 lopez head cut by the frame edge (30% in frame)
+f992 washer into lopez depth 0.30
+f992 lopez head cut by the frame edge (30% in frame)
+f992 lopez body cut at the side of the frame (68% outside)
+f996 washer into lopez depth 0.30
+f996 lopez head cut by the frame edge (24% in frame)
+f996 lopez body cut at the side of the frame (74% outside)
+f1000 washer into lopez depth 0.30
+f1000 lopez head cut by the frame edge (13% in frame)
+f1000 lopez body cut at the side of the frame (84% outside)
+f1004 washer into lopez depth 0.30
+f1008 washer into lopez depth 0.30
+f1012 washer into lopez depth 0.30
+f1016 washer into lopez depth 0.30
+f1020 washer into lopez depth 0.30
+f1024 washer into lopez depth 0.30
+f1028 washer into lopez depth 0.30
+f1032 washer into lopez depth 0.30
+f1313 e10 head cut by the frame edge (67% in frame)
+f1317 e10 head cut by the frame edge (45% in frame)
+f1321 mayor feet hidden behind tomb
+f1321 e10 head cut by the frame edge (22% in frame)
+f1321 e10 body cut at the side of the frame (72% outside)
+f1325 mayor feet hidden behind tomb
+f1333 e9 head cut by the frame edge (71% in frame)
+f1337 e9 head cut by the frame edge (55% in frame)
+f1341 mayor face under the captions (20% covered)
+f1341 e9 head cut by the frame edge (44% in frame)
+f1341 e9 body cut at the side of the frame (54% outside)
+f1345 mayor face under the captions (23% covered)
+f1345 e9 head cut by the frame edge (38% in frame)
+f1345 e9 body cut at the side of the frame (59% outside)
+f1349 mayor face under the captions (51% covered)
+f1349 e9 head cut by the frame edge (7% in frame)
+f1353 mayor face under the captions (51% covered)
+f1357 bristlestack in the ground depth 0.18
+f1357 mayor face under the captions (46% covered)
+f1361 bristlestack into mayor depth 0.27
+f1361 mayor face under the captions (35% covered)
+f1365 bristlestack into mayor depth 0.34
+f1365 mayor face under the captions (28% covered)
+f1369 cookie into mayor depth 0.16
+f1373 cookie into mayor depth 0.17
+f1373 tomb blob in front of the lens (18% of the frame)
+f1377 cookie into mayor depth 0.18
+f1377 tomb blob in front of the lens (11% of the frame)
+f1381 cookie into mayor depth 0.21
+f1385 cookie into mayor depth 0.21
+f1389 cookie into mayor depth 0.22
+f1393 cookie into mayor depth 0.22
+f1397 cookie into mayor depth 0.21
+f1401 cookie into mayor depth 0.21
+f1405 cookie into mayor depth 0.19
+f1837 prop into mayor depth 0.10
+f1841 prop into mayor depth 0.10
+f1845 prop into mayor depth 0.11
+f1849 prop into mayor depth 0.12
+f1853 prop into mayor depth 0.13
+f1857 prop into mayor depth 0.13
+f1861 prop into mayor depth 0.13
+f1865 prop into mayor depth 0.14
+f1877 mayor face hidden behind mayor
+f1881 mayor face hidden behind mayor
+f1885 mayor face hidden behind mayor
+f1889 mayor face hidden behind mayor
+f1893 mayor face hidden behind mayor
+f1973 prop into mom depth 0.31
+f1985 prop into mom depth 0.18
+f1993 prop into mom depth 0.42
+f2001 prop into lopezJ depth 0.38
+f2005 prop into lopezJ depth 0.37
+f2009 prop into lopezJ depth 0.31
+f2013 prop into lopezJ depth 0.36
+f2069 dog into e17 depth 0.27
+f2073 dog into e17 depth 0.31
+f2089 e18 face under the captions (43% covered)
+f2089 e19 face hidden behind e18
+f2093 e19 face under the captions (57% covered)
+f2097 dog into e17 depth 0.25
+f2097 e19 face under the captions (54% covered)
+f2101 dog into e17 depth 0.29
+f2101 e19 face under the captions (51% covered)
+f2205 e6 into board@-40000.0,0.0,0.0 depth 0.51
+f2209 e6 into board@-40000.0,0.0,0.0 depth 0.52
+f2213 e6 into board@-40000.0,0.0,0.0 depth 0.52
+f2217 e6 into board@-40000.0,0.0,0.0 depth 0.52
+f2221 e6 into board@-40000.0,0.0,0.0 depth 0.52
+f2225 e6 into board@-40000.0,0.0,0.0 depth 0.51
+f2229 e6 into board@-40000.0,0.0,0.0 depth 0.51
+f2233 e6 into board@-40000.0,0.0,0.0 depth 0.50
+f2237 e6 into board@-40000.0,0.0,0.0 depth 0.53
+f2241 e6 into board@-40000.0,0.0,0.0 depth 0.53
+f2241 e2 into e4 depth 0.26
+f2245 e6 into board@-40000.0,0.0,0.0 depth 0.52
+f2249 e6 into board@-40000.0,0.0,0.0 depth 0.52
+f2253 e6 into board@-40000.0,0.0,0.0 depth 0.52
+f2257 e6 into board@-40000.0,0.0,0.0 depth 0.53
+f2341 hexbrush into hex depth 0.13
+f2353 hexbrush into hex depth 0.49
+f2353 hex sitting
+f2357 dad into tomb@-40000.0,0.0,0.0 depth 0.95
+f2357 e1 into e2 depth 0.29
+f2357 prop into e2 depth 0.31
+f2357 prop into e3 depth 0.38
+f2361 mom into tomb@-40000.0,0.0,0.0 depth 0.97
+f2361 dad into mom depth 0.35
+f2361 prop into e5 depth 0.35
+f2361 prop into mayor depth 0.42
+f2361 mayor face hidden behind dad
+f2361 mayor sitting
+f2361 lopezJ face hidden behind mom
+f2361 e1 face hidden behind mayor
+f2361 e2 face hidden behind mom
+f2361 e2 sitting
+f2361 e3 face hidden behind e1
+f2361 e4 face hidden behind e2
+f2361 e5 face hidden behind e1
+f2365 mayor into tomb@-40000.0,0.0,0.0 depth 0.92
+f2365 e1 into e2 depth 0.32
+f2365 prop into e2 depth 0.43
+f2365 dad feet hidden behind hex
+f2365 mom feet hidden behind hex
+f2365 mayor face hidden behind dad
+f2365 mayor sitting
+f2365 lopezJ face hidden behind mom
+f2365 e1 face hidden behind mayor
+f2365 e1 feet hidden behind dad
+f2365 e2 face hidden behind mom
+f2365 e2 sitting
+f2365 e3 face hidden behind mayor
+f2365 e4 face hidden behind prop@-39999.5,3.3,-1.8
+f2365 e4 feet hidden behind dad
+f2365 e5 face hidden behind e1
+f2365 e5 sitting
+f2369 lopezJ into tomb@-40000.0,0.0,0.0 depth 0.75
+f2369 dad into mom depth 0.31
+f2369 e3 into e4 depth 0.41
+f2369 prop into e5 depth 0.43
+f2369 prop into mom depth 0.27
+f2369 prop into mayor depth 0.40
+f2369 dad feet hidden behind hex
+f2369 mayor face hidden behind dad
+f2369 mayor sitting
+f2369 lopezJ face hidden behind mom
+f2369 lopezJ feet hidden behind mom
+f2369 e1 face hidden behind dad
+f2369 e1 feet hidden behind dad
+f2369 e2 face hidden behind mom
+f2369 e2 sitting
+f2369 e3 face hidden behind mayor
+f2369 e3 feet hidden behind dad
+f2369 e4 face hidden behind lopezJ
+f2369 e4 feet hidden behind mom
+f2369 e5 face hidden behind mayor
+f2369 e5 sitting
+f2373 e1 into tomb@-40000.0,0.0,0.0 depth 0.93
+f2373 e1 into e2 depth 0.32
+f2373 hexbrush into hex depth 0.45
+f2373 prop into e1 depth 0.32
+f2373 prop into e2 depth 0.37
+f2373 hex sitting
+f2373 hex face under the captions (18% covered)
+f2373 dad feet hidden behind hex
+f2373 mayor face hidden behind dad
+f2373 mayor sitting
+f2373 lopezJ feet hidden behind dad
+f2373 e1 face hidden behind dad
+f2373 e2 face hidden behind lopezJ
+f2373 e2 sitting
+f2373 e3 feet hidden behind dad
+f2373 e4 face hidden behind prop@-39999.5,3.4,2.4
+f2373 e4 feet hidden behind dad
+f2373 e5 face hidden behind mayor
+f2373 e5 sitting
+f2377 e2 into tomb@-40000.0,0.0,0.0 depth 0.38
+f2377 prop into e5 depth 0.33
+f2377 prop into mom depth 0.42
+f2377 prop into e4 depth 0.37
+f2377 dad feet hidden behind hex
+f2377 mom sitting
+f2377 mayor face hidden behind dad
+f2377 lopezJ feet hidden behind hex
+f2377 e1 face hidden behind dad
+f2377 e1 sitting
+f2377 e2 face hidden behind lopezJ
+f2377 e3 feet hidden behind dad
+f2377 e4 face hidden behind lopezJ
+f2377 e5 face hidden behind mayor
+f2377 e5 sitting
+f2381 e3 into tomb@-40000.0,0.0,0.0 depth 0.57
+f2381 e4 into tomb@-40000.0,0.0,0.0 depth 0.62
+f2381 mayor into lopezJ depth 0.47
+f2381 e1 into e2 depth 0.47
+f2381 prop into e1 depth 0.43
+f2381 prop into tomb@-40000.0,0.0,0.0 depth 0.32
+f2381 dad feet hidden behind hex
+f2381 mom sitting
+f2381 mayor face hidden behind dad
+f2381 lopezJ feet hidden behind hex
+f2381 e1 face hidden behind dad
+f2381 e1 sitting
+f2381 e2 face hidden behind prop@-39999.5,3.1,6.8
+f2381 e3 face hidden behind mayor
+f2381 e3 feet hidden behind hex
+f2381 e4 face hidden behind prop@-39999.5,3.1,6.8
+f2381 e4 sitting
+f2381 e5 face hidden behind mayor
+f2385 e5 into tomb@-40000.0,0.0,0.0 depth 0.75
+f2385 hexbrush into hex depth 0.29
+f2385 prop into mom depth 0.39
+f2385 prop into e4 depth 0.43
+f2385 dad feet hidden behind hex
+f2385 mom sitting
+f2385 mayor feet hidden behind hex
+f2385 lopezJ face hidden behind mom
+f2385 lopezJ feet hidden behind hex
+f2385 e1 face hidden behind mayor
+f2385 e1 sitting
+f2385 e2 face hidden behind lopezJ
+f2385 e2 feet hidden behind dad
+f2385 e3 face hidden behind mayor
+f2385 e3 feet hidden behind dad
+f2385 e4 face hidden behind lopezJ
+f2385 e4 sitting
+f2385 e5 face hidden behind mayor
+f2389 mayor into lopezJ depth 0.33
+f2389 e1 into e2 depth 0.29
+f2389 prop into lopezJ depth 0.34
+f2389 prop into e1 depth 0.36
+f2389 mom sitting
+f2389 mayor feet hidden behind dad
+f2389 lopezJ face hidden behind mom
+f2389 e1 face hidden behind mayor
+f2389 e1 sitting
+f2389 e2 feet hidden behind dad
+f2389 e3 face hidden behind mayor
+f2389 e3 feet hidden behind dad
+f2389 e4 face hidden behind lopezJ
+f2389 e4 sitting
+f2389 e5 face hidden behind mayor
+f2389 e5 feet hidden behind dad
+f2393 e1 into e2 depth 0.39
+f2393 hexbrush into hex depth 0.44
+f2393 prop into e3 depth 0.38
+f2393 prop into e4 depth 0.31
+f2393 hex sitting
+f2393 dad sitting
+f2393 mayor feet hidden behind hex
+f2393 lopezJ face hidden behind mom
+f2393 lopezJ sitting
+f2393 e1 face hidden behind mayor
+f2393 e2 feet hidden behind mom
+f2393 e3 face hidden behind mayor
+f2393 e4 face hidden behind prop@-39999.5,3.0,12.8
+f2393 e4 sitting
+f2393 e5 feet hidden behind dad
+f2401 prop into mom depth 0.38
+f2401 mom sitting
+f2401 mayor face hidden behind electric
+f2405 mayor face hidden behind mom
+f2409 prop into mom depth 0.49
+f2409 mayor face hidden behind mom
+f2409 mayor feet hidden behind dad
+f2413 mayor face hidden behind mom
+f2413 mayor feet hidden behind mom
+f2417 mom into tomb@-40000.0,0.0,0.0 depth 1.03
+f2417 prop into tomb@-40000.0,0.0,0.0 depth 0.32
+f2417 mayor face hidden behind mom
+f2417 mayor feet hidden behind dad
+f2421 prop into mayor depth 0.33
+f2421 mayor face hidden behind mom
+f2421 mayor feet hidden behind dad
+f2425 dad into tomb@-40000.0,0.0,0.0 depth 0.52
+f2425 dad sitting
+f2425 mayor face hidden behind mom
+f2425 mayor feet hidden behind dad
+f2429 prop into mom depth 0.48
+f2429 prop into mayor depth 0.40
+f2429 dad face hidden behind mom
+f2429 dad sitting
+f2429 mayor face hidden behind mom
+f2429 mayor feet hidden behind mom
+f2433 dad face hidden behind mom
+f2433 dad sitting
+f2433 mayor face hidden behind mom
+f2433 mayor feet hidden behind dad
+f2437 prop into mom depth 0.36
+f2437 prop into mayor depth 0.45
+f2437 dad face hidden behind mom
+f2437 dad sitting
+f2437 mayor feet hidden behind mom
+f2441 mom sitting
+f2441 mayor feet hidden behind dad
+f2445 hexbrush into hex depth 0.34
+f2449 hex sitting
+f2453 hexbrush into hex depth 0.46
+f2465 hexbrush into hex depth 0.36
+f2473 hexbrush into hex depth 0.41
+f2485 hexbrush into hex depth 0.38
+f2493 hexbrush into hex depth 0.31
+f2501 hex into laststone@-40000.0,0.0,0.0 depth 0.82
+f2501 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.33
+f2505 hex into laststone@-40000.0,0.0,0.0 depth 0.90
+f2505 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.58
+f2509 hex into laststone@-40000.0,0.0,0.0 depth 0.73
+f2509 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.57
+f2513 hex into laststone@-40000.0,0.0,0.0 depth 0.82
+f2513 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.58
+f2517 hex into laststone@-40000.0,0.0,0.0 depth 0.96
+f2517 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.59

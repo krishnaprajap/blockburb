@@ -1,0 +1,407 @@
+406 problems
+f612 prop in the ground depth 0.08
+f616 prop in the ground depth 0.08
+f620 prop in the ground depth 0.08
+f624 prop in the ground depth 0.08
+f628 prop in the ground depth 0.08
+f632 prop in the ground depth 0.08
+f636 prop in the ground depth 0.08
+f640 prop in the ground depth 0.08
+f756 prop into kitchen@-40000.0,0.0,0.0 depth 0.42
+f760 prop into kitchen@-40000.0,0.0,0.0 depth 0.61
+f760 prop into kitchen@-40000.0,0.0,0.0 depth 0.45
+f764 prop into kitchen@-40000.0,0.0,0.0 depth 0.79
+f764 prop into kitchen@-40000.0,0.0,0.0 depth 0.57
+f764 prop into kitchen@-40000.0,0.0,0.0 depth 0.35
+f768 prop into kitchen@-40000.0,0.0,0.0 depth 0.75
+f768 prop into kitchen@-40000.0,0.0,0.0 depth 0.68
+f772 prop into kitchen@-40000.0,0.0,0.0 depth 0.44
+f780 prop into kitchen@-40000.0,0.0,0.0 depth 0.46
+f784 prop into kitchen@-40000.0,0.0,0.0 depth 0.43
+f928 washer into lopez depth 0.31
+f932 washer into lopez depth 0.33
+f936 washer into lopez depth 0.39
+f940 washer into lopez depth 0.30
+f944 washer into lopez depth 0.34
+f948 washer into lopez depth 0.34
+f952 washer into lopez depth 0.34
+f956 washer into lopez depth 0.35
+f960 washer into lopez depth 0.35
+f964 washer into lopez depth 0.35
+f968 washer into lopez depth 0.35
+f972 washer into lopez depth 0.34
+f976 washer into lopez depth 0.34
+f980 washer into lopez depth 0.30
+f984 washer into lopez depth 0.30
+f988 washer into lopez depth 0.30
+f992 washer into lopez depth 0.30
+f996 washer into lopez depth 0.30
+f1000 washer into lopez depth 0.30
+f1004 washer into lopez depth 0.30
+f1008 washer into lopez depth 0.30
+f1012 washer into lopez depth 0.30
+f1016 washer into lopez depth 0.30
+f1020 washer into lopez depth 0.30
+f1024 washer into lopez depth 0.30
+f1028 washer into lopez depth 0.30
+f1032 washer into lopez depth 0.30
+f1156 gran sitting
+f1160 gran sitting
+f1164 gran sitting
+f1168 prop into gran depth 0.14
+f1168 gran sitting
+f1172 prop into gran depth 0.16
+f1172 gran sitting
+f1176 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1176 prop into gran depth 0.14
+f1176 gran sitting
+f1180 gran into rocker@-40000.0,0.0,0.0 depth 0.17
+f1180 prop into gran depth 0.15
+f1180 gran sitting
+f1184 gran into rocker@-40000.0,0.0,0.0 depth 0.17
+f1184 prop into gran depth 0.17
+f1184 gran sitting
+f1188 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1188 gran sitting
+f1192 gran sitting
+f1196 gran sitting
+f1200 gran sitting
+f1204 gran sitting
+f1208 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1208 gran sitting
+f1212 gran into rocker@-40000.0,0.0,0.0 depth 0.15
+f1212 gran sitting
+f1216 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1216 gran sitting
+f1220 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1220 gran sitting
+f1224 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1224 gran sitting
+f1228 gran into rocker@-40000.0,0.0,0.0 depth 0.12
+f1228 prop into gran depth 0.15
+f1228 gran sitting
+f1232 gran into rocker@-40000.0,0.0,0.0 depth 0.13
+f1232 prop into gran depth 0.15
+f1232 gran sitting
+f1236 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1236 prop into gran depth 0.14
+f1236 gran sitting
+f1240 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1240 prop into gran depth 0.14
+f1240 gran sitting
+f1244 gran into rocker@-40000.0,0.0,0.0 depth 0.17
+f1244 prop into gran depth 0.15
+f1244 gran sitting
+f1248 gran into rocker@-40000.0,0.0,0.0 depth 0.16
+f1248 prop into gran depth 0.15
+f1248 gran sitting
+f1252 gran into rocker@-40000.0,0.0,0.0 depth 0.14
+f1252 prop into gran depth 0.16
+f1252 gran sitting
+f1256 cookie into gran depth 0.27
+f1260 cookie into gran depth 0.27
+f1264 cookie into gran depth 0.18
+f1268 cookie into gran depth 0.29
+f1272 cookie into gran depth 0.29
+f1276 cookie into gran depth 0.30
+f1280 cookie into gran depth 0.30
+f1284 cookie into gran depth 0.30
+f1288 cookie into gran depth 0.30
+f1292 cookie into gran depth 0.30
+f1296 cookie into gran depth 0.30
+f1356 bristlestack in the ground depth 0.22
+f1364 bristlestack into mayor depth 0.26
+f1368 cookie into mayor depth 0.19
+f1372 cookie into mayor depth 0.21
+f1376 cookie into mayor depth 0.21
+f1380 cookie into mayor depth 0.23
+f1384 cookie into mayor depth 0.22
+f1388 cookie into mayor depth 0.22
+f1392 cookie into mayor depth 0.21
+f1396 cookie into mayor depth 0.19
+f1400 cookie into mayor depth 0.19
+f1404 cookie into mayor depth 0.23
+f1408 cookie into mayor depth 0.22
+f1576 prop into hex depth 0.12
+f1580 prop into hex depth 0.12
+f1584 prop into hex depth 0.12
+f1588 prop into hex depth 0.12
+f1592 prop into hex depth 0.12
+f1596 prop into hex depth 0.12
+f1600 prop into hex depth 0.12
+f1604 prop into hex depth 0.12
+f1608 prop into hex depth 0.13
+f1612 prop into hex depth 0.13
+f1616 prop into hex depth 0.13
+f1620 prop into hex depth 0.13
+f1624 prop into hex depth 0.13
+f1628 prop into hex depth 0.32
+f1632 prop into hex depth 0.32
+f1636 prop into hex depth 0.32
+f1640 prop into hex depth 0.32
+f1644 prop into hex depth 0.32
+f1648 prop into hex depth 0.32
+f1664 hex hovering 2.64 above the surface
+f1668 hex hovering 2.65 above the surface
+f1672 hex hovering 2.65 above the surface
+f1676 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1680 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1680 hex sitting
+f1684 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1684 hex hovering 0.40 above the surface
+f1684 hex sitting
+f1688 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1688 hex hovering 0.40 above the surface
+f1688 hex sitting
+f1692 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1692 hex hovering 0.40 above the surface
+f1692 hex sitting
+f1696 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1696 hex hovering 0.40 above the surface
+f1696 hex sitting
+f1700 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1700 hex hovering 0.40 above the surface
+f1700 hex sitting
+f1704 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1704 hex hovering 0.40 above the surface
+f1704 hex sitting
+f1708 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1708 hex sitting
+f1712 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1712 hex sitting
+f1716 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1716 hex sitting
+f1720 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1720 hex hovering 0.40 above the surface
+f1720 hex sitting
+f1724 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1724 hex hovering 0.40 above the surface
+f1724 hex sitting
+f1728 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1728 hex hovering 0.40 above the surface
+f1728 hex sitting
+f1732 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1732 hex hovering 0.40 above the surface
+f1732 hex sitting
+f1736 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1736 hex hovering 0.40 above the surface
+f1736 hex sitting
+f1740 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1740 hex hovering 0.40 above the surface
+f1740 hex sitting
+f1744 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1744 hex sitting
+f1748 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1748 hex sitting
+f1752 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f1752 hex hovering 0.40 above the surface
+f1752 hex sitting
+f1840 prop into mayor depth 0.10
+f1844 prop into mayor depth 0.11
+f1848 prop into mayor depth 0.12
+f1852 prop into mayor depth 0.12
+f1856 prop into mayor depth 0.13
+f1860 prop into mayor depth 0.13
+f1864 prop into mayor depth 0.14
+f1868 prop into mayor depth 0.14
+f1968 prop into mom depth 0.21
+f1972 prop into mom depth 0.17
+f1984 prop into mom depth 0.38
+f2000 prop into lopezJ depth 0.38
+f2004 prop into lopezJ depth 0.38
+f2008 prop into lopezJ depth 0.31
+f2012 prop into lopezJ depth 0.43
+f2256 prop in the ground depth 0.08
+f2352 hexbrush into hex depth 0.41
+f2368 hexbrush into hex depth 0.27
+f2372 hexbrush into hex depth 0.24
+f2384 prop into mom depth 0.25
+f2388 hexbrush into hex depth 0.38
+f2464 hexbrush into hex depth 0.45
+f2472 hexbrush into hex depth 0.46
+f2496 hexbrush into hex depth 0.39
+f2500 hex into laststone@-40000.0,0.0,0.0 depth 0.79
+f2500 hexbrush into hex depth 0.38
+f2504 hex into laststone@-40000.0,0.0,0.0 depth 0.92
+f2504 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.58
+f2508 hex into laststone@-40000.0,0.0,0.0 depth 0.77
+f2508 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.57
+f2512 hex into laststone@-40000.0,0.0,0.0 depth 0.77
+f2512 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.57
+f2512 hex hovering 15.65 above the surface
+f2516 hex into laststone@-40000.0,0.0,0.0 depth 0.95
+f2516 hexbrush into laststone@-40000.0,0.0,0.0 depth 0.59
+f2532 hex hovering 15.50 above the surface
+f2552 hex hovering 15.47 above the surface
+f2556 hex hovering 15.47 above the surface
+f2560 hex hovering 15.47 above the surface
+f2564 hex hovering 15.47 above the surface
+f2572 hex hovering 15.47 above the surface
+f2576 hex hovering 15.47 above the surface
+f2592 hex hovering 15.47 above the surface
+f2596 hex hovering 15.47 above the surface
+f2600 hex hovering 15.47 above the surface
+f2604 hex hovering 15.47 above the surface
+f2608 hex hovering 15.47 above the surface
+f2612 hex hovering 15.47 above the surface
+f2628 hex hovering 15.47 above the surface
+f2632 hex hovering 15.47 above the surface
+f2636 hex hovering 15.47 above the surface
+f2640 hex hovering 15.47 above the surface
+f2668 prop into hex depth 0.10
+f2672 prop into hex depth 0.10
+f2672 hex hovering 15.47 above the surface
+f2676 prop into hex depth 0.10
+f2676 hex hovering 15.47 above the surface
+f2680 prop into hex depth 0.10
+f2680 hex hovering 15.47 above the surface
+f2684 prop into hex depth 0.11
+f2684 hex hovering 15.47 above the surface
+f2688 prop into hex depth 0.30
+f2692 prop into hex depth 0.30
+f2696 prop into hex depth 0.31
+f2696 hex hovering 15.47 above the surface
+f2700 prop into hex depth 0.32
+f2700 hex hovering 15.47 above the surface
+f2704 prop into hex depth 0.33
+f2704 hex hovering 15.47 above the surface
+f2708 prop into hex depth 0.34
+f2708 hex hovering 15.47 above the surface
+f2712 prop into hex depth 0.35
+f2712 hex hovering 15.47 above the surface
+f2716 prop into hex depth 0.12
+f2716 hex hovering 15.47 above the surface
+f2720 prop into hex depth 0.12
+f2720 hex hovering 15.47 above the surface
+f2728 prop into hex depth 0.12
+f2732 hex hovering 15.47 above the surface
+f2736 prop into hex depth 0.12
+f2736 hex hovering 15.47 above the surface
+f2740 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2748 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2752 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2756 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2760 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2764 prop into laststone@-40000.0,0.0,0.0 depth 0.07
+f2768 prop into laststone@-40000.0,0.0,0.0 depth 0.08
+f2772 prop into laststone@-40000.0,0.0,0.0 depth 0.08
+f2776 prop into laststone@-40000.0,0.0,0.0 depth 0.08
+f2780 prop into laststone@-40000.0,0.0,0.0 depth 0.08
+f2800 hex hovering 15.47 above the surface
+f2804 hex hovering 15.47 above the surface
+f2808 hex hovering 15.47 above the surface
+f2812 hex hovering 15.47 above the surface
+f2816 hex hovering 15.47 above the surface
+f2820 hex hovering 15.47 above the surface
+f3164 prop into hex depth 0.75
+f3312 prop into dad depth 0.43
+f3312 prop into mom depth 0.30
+f3312 prop into mayor depth 0.43
+f3312 prop into lopezJ depth 0.41
+f3312 prop into e1 depth 0.38
+f3316 prop into dad depth 0.38
+f3316 prop into mom depth 0.40
+f3316 prop into mayor depth 0.44
+f3316 prop into lopezJ depth 0.29
+f3316 prop into e1 depth 0.41
+f3320 prop into dad depth 0.37
+f3320 prop into mom depth 0.30
+f3320 prop into mayor depth 0.49
+f3320 prop into lopezJ depth 0.40
+f3320 prop into e1 depth 0.32
+f3324 prop into dad depth 0.44
+f3324 prop into mom depth 0.38
+f3324 prop into mayor depth 0.38
+f3324 prop into lopezJ depth 0.32
+f3324 prop into e1 depth 0.44
+f3328 prop into dad depth 0.32
+f3328 prop into mom depth 0.32
+f3328 prop into mayor depth 0.51
+f3328 prop into lopezJ depth 0.34
+f3328 prop into e1 depth 0.30
+f3332 prop into dad depth 0.46
+f3332 prop into mom depth 0.32
+f3332 prop into mayor depth 0.38
+f3332 prop into lopezJ depth 0.39
+f3332 prop into e1 depth 0.43
+f3336 prop into dad depth 0.33
+f3336 prop into mom depth 0.39
+f3336 prop into mayor depth 0.49
+f3336 prop into lopezJ depth 0.28
+f3336 prop into e1 depth 0.34
+f3340 prop into dad depth 0.43
+f3340 prop into mom depth 0.31
+f3340 prop into mayor depth 0.43
+f3340 prop into lopezJ depth 0.42
+f3340 prop into e1 depth 0.38
+f3344 prop into dad depth 0.39
+f3344 prop into mom depth 0.40
+f3344 prop into mayor depth 0.43
+f3344 prop into lopezJ depth 0.29
+f3344 prop into e1 depth 0.41
+f3348 prop into dad depth 0.36
+f3348 prop into mom depth 0.30
+f3348 prop into mayor depth 0.49
+f3348 prop into lopezJ depth 0.40
+f3348 prop into e1 depth 0.31
+f3352 prop into dad depth 0.45
+f3352 prop into mom depth 0.37
+f3352 prop into mayor depth 0.38
+f3352 prop into lopezJ depth 0.33
+f3352 prop into e1 depth 0.44
+f3384 prop into gran depth 0.13
+f3392 prop into gran depth 0.09
+f3396 prop into gran depth 0.12
+f3400 prop into gran depth 0.09
+f3408 prop into gran depth 0.11
+f3412 prop into gran depth 0.10
+f3624 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3628 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3628 hex hovering 0.40 above the surface
+f3628 hex sitting
+f3632 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3632 hex sitting
+f3636 hex into bedroom@-40000.0,0.0,0.0 depth 1.14
+f3636 hex sitting
+f3640 hex into bedroom@-40000.0,0.0,0.0 depth 1.16
+f3640 hex hovering 0.40 above the surface
+f3640 hex sitting
+f3644 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3644 hex hovering 0.40 above the surface
+f3644 hex sitting
+f3648 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3648 hex hovering 0.40 above the surface
+f3648 hex sitting
+f3652 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3652 hex hovering 0.40 above the surface
+f3652 hex sitting
+f3656 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3656 hex hovering 0.40 above the surface
+f3656 hex sitting
+f3660 hex into bedroom@-40000.0,0.0,0.0 depth 1.17
+f3660 hex hovering 0.40 above the surface
+f3660 hex sitting
+f3696 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3700 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3700 hex sitting
+f3704 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3704 hex hovering 0.40 above the surface
+f3704 hex sitting
+f3708 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3708 hex hovering 0.40 above the surface
+f3708 hex sitting
+f3712 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3712 hex hovering 0.40 above the surface
+f3712 hex sitting
+f3716 hex into bedroom@-40000.0,0.0,0.0 depth 1.13
+f3716 hex hovering 0.40 above the surface
+f3716 hex sitting
+f3720 hex into bedroom@-40000.0,0.0,0.0 depth 1.14
+f3720 hex hovering 0.40 above the surface
+f3720 hex sitting
+f3724 hex into bedroom@-40000.0,0.0,0.0 depth 1.14
+f3724 hex hovering 0.40 above the surface
+f3724 hex sitting
+f3728 hex into bedroom@-40000.0,0.0,0.0 depth 1.15
+f3728 hex hovering 0.40 above the surface
+f3728 hex sitting
