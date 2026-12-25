@@ -1,0 +1,21 @@
+# The owner's notes as automatic checks: gate.sh runs them on every frame, every time. One rule per line + "# owner <date>: <note>".
+nosay "update"                          # TOWN format (owner, 3 Dec 2026): no spoken update line
+nosay "full tantrum|\bcut\b"            # the TTS read the stage labels aloud (25 Dec 2026): they must never come back
+absent patch all                        # TOWN never uses EU's cast (owner, 6 Dec 2026)
+star prop:santa 0 0.35                  # frame 0 (rule 13 + the Ep26 lesson): the balloon Santa, huge
+star prop:string 0                      # owner 25 Dec 2026: "the narrator controls him through the string"
+present prop:elf 0-31
+# owner 25 Dec 2026: "Every time the boss gives away a promotion or title, he shrinks while the narrator visibly inflates": both + the string on screen in every transfer
+present prop:santa 198-216
+present prop:elf 198-216
+present prop:string 198-216
+present prop:santa 305-322
+present prop:elf 305-322
+present prop:santa 404-420
+present prop:elf 404-420
+present prop:santa 588-612
+present prop:elf 588-612
+# owner 25 Dec 2026: "The cold coffee callback is excellent. Keep it."
+present prop:mug 68-84
+present prop:mug 776-812
+nopost "swap|other end|now I'm santa|becomes santa|the elf becomes"

@@ -1,0 +1,12 @@
+{
+  "title": "In This Town ep31 - Santa Is a Balloon",
+  "frames": 842,
+  "seconds": 28.07,
+  "audio": "audio_ep31.py",
+  "format": "loop",
+  "style": 2,
+  "star0": true,
+  "hooktest": true,
+  "opener": "Santa is a balloon",
+  "bright0": true
+}

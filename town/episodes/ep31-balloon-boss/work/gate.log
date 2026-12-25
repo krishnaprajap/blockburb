@@ -1,0 +1,6 @@
+2 frames 0-841:1: clips, look, owner's notes...
+  note: pace 2.9 words/s (82 words)
+  note: frame 0 measured (frames 0-59): luma 174 / near-black 0.3% / colourfulness 128
+  note: title 39 characters: "Santa Is a Balloon and He Just Fired Me"
+  note: mix -18.44 LUFS -> gain +4.44 dB; final -14.26 LUFS, true peak -1.20 dBTP, limiter max GR -2.64 dB, 8.3% of the time over 0.5 dB, largest gain step 0.005 dB
+[42;30m ✅ GATE GREEN (render, frames 0-841:1): every check passed. [0m

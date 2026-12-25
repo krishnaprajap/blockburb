@@ -1,0 +1,8 @@
+# one regex per line = an INTENDED contact (also in script.md "Allowed contacts").
+# The candy-striped string is tied to both men and held in the hand: the story.
+(santa|elf) into string@
+# clipcheck wraps these two round bodies in boxes, and the boxes overlap while they float side by side. Their real shapes are tested by bodycheck.mjs: no contact.
+santa into elf
+elf into santa
+# The puff of smoke around the elf when he turns into Santa (f603-615): the story.
+elf into poof@

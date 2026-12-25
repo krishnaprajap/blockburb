@@ -1,0 +1,12 @@
+DONE 30
+sheet: work/sheet.jpg (30 stills, captions burned in, UI zones in red)
+0 selftest: the engine changed, proving the checks still catch every planted mistake (~40 s)...
+SELFTEST PASS
+2 frames 0-841:2: clips, look, owner's notes...
+  note: pace 2.9 words/s (82 words)
+  note: frame 0 measured (frames 0-59): luma 174 / near-black 0.2% / colourfulness 129
+  note: title 39 characters: "Santa Is a Balloon and He Just Fired Me"
+  note: mix -18.45 LUFS -> gain +4.45 dB; final -14.26 LUFS, true peak -1.20 dBTP, limiter max GR -2.65 dB, 8.4% of the time over 0.5 dB, largest gain step 0.005 dB
+[41;97m 🔴 GATE RED (stills): 1 problems. Fix EVERY one before the owner sees anything (allowed only via allow.txt + script.md). [0m
+1x prop:santa STAR cut by the frame edge  (frames 0-0)
+all lines: work/gate.txt

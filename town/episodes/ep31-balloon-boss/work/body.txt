@@ -1,0 +1,4 @@
+string through elf: frames 315-315, deepest 0.14
+string through elf: frames 414-414, deepest 0.4
+string through santa: frames 630-645, deepest 0.35
+281 frames tested, 8 contacts

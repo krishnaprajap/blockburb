@@ -1,0 +1,1 @@
+note: frame 0 measured (frames 0-59): luma 174 / near-black 0.3% / colourfulness 128

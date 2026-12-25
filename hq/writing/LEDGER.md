@@ -42,14 +42,14 @@ Average % viewed counts replays, so short loops read high. Different lengths are
 ## Cards (newest first)
 
 ### ep31-balloon-boss
-status: script v1 for the owner's OK (25 Dec 2026), 15-30 s
-premise: The boss is a balloon, the narrator's job is holding his string, and today the boss fires him over a cold coffee.
-opening: "My boss is a balloon."
-conflict: The boss buys his way down with bigger and bigger titles; each one moves some of his air into the narrator, who wants more. [power-grab]
+status: built 25 Dec 2026 (Christmas version; the office version in script-office.md is not made), 15-30 s
+premise: Santa is a balloon, the elf's job is holding his string, and today Santa fires him over a cold cocoa.
+opening: "Santa is a balloon."
+conflict: Santa buys his way down with bigger and bigger titles; each one moves some of his air into the elf, who wants more. [power-grab]
 structure: hook-image > personal-stake > hero-acts > escalation > backfire > reveal > frame0-callback
-roles: narrator=string holder (employee), balloon boss
-twist: The narrator becomes the balloon and the old boss, small and happy, holds the string. [role-reversal]
-ending: The narrator sips the same coffee and repeats the boss's words: "You're fi..." Cut. [new-cycle]
+roles: narrator=elf (string holder, employee), santa (balloon boss)
+twist: The elf becomes the balloon Santa and the old Santa, small and happy, holds the string. [role-reversal]
+ending: The elf sips the same cocoa and repeats Santa's words: "You're fi..." Cut. [new-cycle]
 source: town/episodes/ep31-balloon-boss/script.md
 
 ### ep30-garys-face
