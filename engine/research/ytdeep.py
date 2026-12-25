@@ -44,7 +44,7 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(5) as ex:
         res = list(ex.map(ids, a.q)); bad = [q for q, f, _ in res if not f]; snip = {k: x for _, _, d in res for k, x in d.items()}
         allv = list(dict.fromkeys(v for _, f, _ in res for v in f)); rows = list(ex.map(lambda v: info(v, snip.get(v, '')), allv))
-    rx = re.compile(a.match, re.I); rows.sort(key=lambda r: -len(set(x.lower() for x in rx.findall(r["title"] + " " + r["desc"]))))
+    rx = re.compile(a.match, re.I); rows.sort(key=lambda r: -len(set(m.group().lower() for m in rx.finditer(r["title"] + " " + r["desc"]))))
     nodesc = sum(1 for r in rows if not r["desc"]); notitle = sum(1 for r in rows if not r["title"]); noim = sum(1 for r in rows if r["im"] is None)
     with open(a.out + "/hits.txt", "w") as f:
         for i, r in enumerate(rows): f.write(f'{i:3d} {r["id"]} | {r["ch"]} | {r["title"][:110]}\n      {" ".join(r["desc"].split())[:420]}\n')
